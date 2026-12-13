@@ -1,0 +1,985 @@
+type:t = "radar"
+name:t = "5N63S"
+transivers {
+	common {
+		power:r = 450
+		band:i = 8
+		rcs:r = 4
+		range:r = 100000
+		rangeMax:r = 180000
+		antenna {
+			angleHalfSens:r = 6
+			sideLobesSensitivity:r = -32
+		}
+	}
+}
+illuminationTransmitter {
+	power:r = 450
+	antenna {
+		angleHalfSens:r = 2.8
+		sideLobesSensitivity:r = -35
+	}
+}
+scanPatterns {
+	search {
+		type:t = "pyramide"
+		azimuthLimits:p2 = -180, 180
+		elevationLimits:p2 = -10.7, 89.6
+		yawStabLimit:r = 180
+		pitchStabLimit:r = 89.6
+		rollStabLimit:r = 10
+		period:r = 3
+		width:r = 45
+		barHeight:r = 5
+		barsCount:i = 18
+		rowMajor:b = false
+		barsOneWay:b = true
+		isSmoothMajor:b = true
+	}
+	lock {
+		type:t = "pyramide"
+		azimuthLimits:p2 = -180, 180
+		elevationLimits:p2 = -10.7, 89.6
+		yawStabLimit:r = 180
+		pitchStabLimit:r = 89.6
+		rollStabLimit:r = 10
+		period:r = 1
+		width:r = 22.5
+		barHeight:r = 1
+		barsCount:i = 6
+		rowMajor:b = false
+		indicate:b = true
+	}
+	losLock {
+		type:t = "pyramide"
+		azimuthLimits:p2 = -180, 180
+		elevationLimits:p2 = -10.7, 89.6
+		yawStabLimit:r = 180
+		pitchStabLimit:r = 89.6
+		rollStabLimit:r = 10
+		period:r = 0.1
+		width:r = 1.5
+		barHeight:r = 1
+		barsCount:i = 3
+		rowMajor:b = false
+		indicate:b = true
+	}
+	track {
+		type:t = "pyramide"
+		azimuthLimits:p2 = -180, 180
+		elevationLimits:p2 = -10.7, 89.6
+		yawStabLimit:r = 180
+		pitchStabLimit:r = 89.6
+		rollStabLimit:r = 10
+		period:r = 1
+		width:r = 45
+		barHeight:r = 5
+		barsCount:i = 18
+		rowMajor:b = false
+		preciseMinor:b = true
+		tws:b = true
+	}
+	fastTws {
+		type:t = "pyramide"
+		azimuthLimits:p2 = -180, 180
+		elevationLimits:p2 = -10.7, 89.6
+		yawStabLimit:r = 180
+		pitchStabLimit:r = 89.6
+		rollStabLimit:r = 10
+		period:r = 0.4
+		width:r = 45
+		barHeight:r = 5
+		barsCount:i = 18
+		rowMajor:b = false
+		preciseMinor:b = true
+		tws:b = true
+	}
+}
+scanPatternSets {
+	search {
+		scanPattern2:t = "search"
+	}
+}
+scopeRangeSets {
+	common {
+		range1:r = 180000
+	}
+}
+signals {
+	common {
+		groundClutter:b = false
+		absDopplerSpeed:b = true
+		track:b = true
+		distance {
+			presents:b = true
+			minValue:r = 75
+			maxValue:r = 180000
+		}
+		dopplerSpeed {
+			presents:b = true
+			minValue:r = 15
+			maxValue:r = 2000
+			signalWidthMin:r = 5
+			width:r = 0
+		}
+	}
+}
+fsms {
+	main {
+		stateInit:t = "init"
+		actionsTemplates {
+			init {
+				setEnabled {
+					value:b = false
+				}
+				setTransiver {
+					transiver:t = "common"
+				}
+				setSignal {
+					signal:t = "common"
+				}
+				setTargetDesignationRange {
+					azimuthRange:p2 = -180, 180
+					azimuthWidth:r = 5
+					distanceRange:p2 = 0, 180000
+				}
+				setScopeRangeSet {
+					scopeRangeSet:t = "common"
+				}
+			}
+			setLockMode {
+				setModeName {
+					name:t = "acquisition"
+				}
+				setEnabled {
+					value:b = true
+				}
+				setDesignatedTarget {
+					set:b = true
+				}
+				clearTargetsOfInterest {
+
+				}
+				setScanPatternSet {
+
+				}
+				setCenterAzimuth {
+					source:t = "targetDesignation"
+				}
+				setScanPattern {
+					scanPattern:t = "lock"
+				}
+				resetScanPhase {
+
+				}
+				setFsmActive {
+					fsm:t = "lock"
+					active:b = true
+				}
+				setCenterElevation {
+					source:t = "constant"
+					value:r = 22.5
+				}
+				setDistGatePos {
+					source:t = "targetDesignation"
+					width:r = 1000
+				}
+				setCenterAzimuth {
+					source:t = "targetDesignation"
+				}
+			}
+			setLosVisualPreLockMode {
+				setEnabled {
+					value:b = true
+				}
+				setScanPatternSet {
+
+				}
+				setScanPattern {
+					scanPattern:t = "losLock"
+				}
+				resetScanPhase {
+
+				}
+				setCenterAzimuth {
+					source:t = "targetDesignation"
+				}
+				setCenterElevation {
+					source:t = "targetDesignation"
+				}
+				clearTargetsOfInterest {
+
+				}
+				setFsmActive {
+					fsm:t = "lock"
+					active:b = true
+				}
+			}
+			setLosLockMode {
+				setModeName {
+					name:t = "acquisition"
+				}
+				setEnabled {
+					value:b = true
+				}
+				setWeaponDetectionAllowance {
+					source:t = "targetDesignation"
+				}
+				setDesignatedTarget {
+					set:b = false
+				}
+				setEnabled {
+					value:b = true
+				}
+				setDistGatePos {
+					source:t = "constRange"
+					pos:r = 90000
+					width:r = 180000
+				}
+			}
+			setVisualLockMode {
+				setModeName {
+					name:t = "acquisition"
+				}
+				setEnabled {
+					value:b = true
+				}
+				setWeaponDetectionAllowance {
+					source:t = "const"
+					value:b = true
+				}
+				setDesignatedTarget {
+					set:b = true
+				}
+				setDistGatePos {
+					source:t = "targetDesignation"
+					width:r = 1000
+				}
+			}
+			setTrackMode {
+				setModeName {
+					name:t = "track"
+				}
+				setEnabled {
+					value:b = true
+				}
+				setWeaponDetectionAllowance {
+					source:t = "const"
+					value:b = true
+				}
+				setDesignatedTarget {
+					set:b = false
+				}
+				setScanPatternSet {
+
+				}
+				setScanPattern {
+					scanPattern:t = "track"
+				}
+				clearTargetsOfInterest {
+
+				}
+				addTargetOfInterest {
+
+				}
+				setLastTargetOfInterestActive {
+
+				}
+				updateActiveTargetOfInterest {
+
+				}
+				setCenterAzimuth {
+					source:t = "activeTargetOfInterest"
+				}
+				setCenterElevation {
+					source:t = "activeTargetOfInterest"
+				}
+				setDistGatePos {
+					source:t = "activeTargetOfInterest"
+					width:r = 0
+				}
+				setFsmActive {
+					fsm:t = "track"
+					active:b = true
+				}
+				setEnabled {
+					value:b = true
+				}
+				setFsmActive {
+					fsm:t = "illumination"
+					active:b = true
+				}
+			}
+		}
+		transitions {
+			init {
+				stateFrom:t = "init"
+				event:t = "init"
+				stateTo:t = "standbyOrSearch"
+				actions {
+					init {
+
+					}
+					setFsmActive {
+						fsm:t = "standbyOrSearch"
+						active:b = true
+					}
+				}
+			}
+			selectTarget {
+				stateFrom:t = "standbyOrSearch"
+				command:t = "selectTarget"
+				actions {
+					updateActiveDetectedTarget {
+
+					}
+					designateTargetUnderCue {
+						type:t = "cue"
+						self:b = true
+						sensorIndex:i = 0
+					}
+					designateActiveDetectedTarget {
+						type:t = "target"
+						self:b = true
+						sensorIndex:i = 0
+					}
+					setDesignatedTarget {
+						aiOnly:b = true
+						set:b = true
+					}
+				}
+			}
+			checkLockType0 {
+				stateFrom:t = "standbyOrSearch"
+				command:t = "designateTarget"
+				stateTo:t = "checkLockType0"
+				actions {
+					checkDesignationTypeEquals {
+						type:t = "target"
+						type:t = "cue"
+					}
+				}
+			}
+			lock {
+				stateFrom:t = "checkLockType0"
+				event:t = "designationTypeEquals"
+				stateTo:t = "lock"
+				actions {
+					setFsmActive {
+						fsm:t = "standbyOrSearch"
+						active:b = false
+					}
+					setLockMode {
+
+					}
+				}
+			}
+			checkLockTypeLos {
+				stateFrom:t = "checkLockType0"
+				event:t = "designationTypeNotEquals"
+				stateTo:t = "checkLockTypeLos"
+				actions {
+					checkDesignationTypeEquals {
+						type:t = "los"
+					}
+				}
+			}
+			losLock {
+				stateFrom:t = "checkLockTypeLos"
+				event:t = "designationTypeEquals"
+				stateTo:t = "losLock"
+				actions {
+					setFsmActive {
+						fsm:t = "standbyOrSearch"
+						active:b = false
+					}
+					setLosVisualPreLockMode {
+
+					}
+					setLosLockMode {
+
+					}
+				}
+			}
+			checkLockTypeVisual {
+				stateFrom:t = "checkLockTypeLos"
+				event:t = "designationTypeNotEquals"
+				stateTo:t = "checkLockTypeVisual"
+				actions {
+					checkDesignationTypeEquals {
+						type:t = "visual"
+					}
+				}
+			}
+			visualLock {
+				stateFrom:t = "checkLockTypeVisual"
+				event:t = "designationTypeEquals"
+				stateTo:t = "visualLock"
+				actions {
+					setFsmActive {
+						fsm:t = "standbyOrSearch"
+						active:b = false
+					}
+					setLosVisualPreLockMode {
+
+					}
+					setVisualLockMode {
+
+					}
+				}
+			}
+			finishLockTypeCheck {
+				stateFrom:t = "checkLockTypeVisual"
+				event:t = "designationTypeNotEquals"
+				stateTo:t = "standbyOrSearch"
+			}
+			track {
+				stateFrom:t = "lock"
+				stateFrom:t = "losLock"
+				stateFrom:t = "visualLock"
+				event:t = "targetDetected"
+				stateTo:t = "track"
+				actions {
+					setFsmActive {
+						fsm:t = "lock"
+						active:b = false
+					}
+					setFsmActive {
+						fsm:t = "lock"
+						active:b = false
+					}
+					setTrackMode {
+
+					}
+				}
+			}
+			failedLock {
+				stateFrom:t = "lock"
+				stateFrom:t = "losLock"
+				stateFrom:t = "visualLock"
+				event:t = "scanFinished"
+				stateTo:t = "standbyOrSearch"
+				actions {
+					setFsmActive {
+						fsm:t = "lock"
+						active:b = false
+					}
+					setFsmActive {
+						fsm:t = "standbyOrSearch"
+						active:b = true
+					}
+				}
+			}
+			finishedTrack {
+				stateFrom:t = "track"
+				event:t = "targetsOfInterestCleanup"
+				command:t = "selectTarget"
+				command:t = "designateTarget"
+				stateTo:t = "standbyOrSearch"
+				actions {
+					setFsmActive {
+						fsm:t = "track"
+						active:b = false
+					}
+					setFsmActive {
+						fsm:t = "standbyOrSearch"
+						active:b = true
+					}
+					setFsmActive {
+						fsm:t = "illumination"
+						active:b = false
+					}
+				}
+			}
+			switchScanPattern {
+				stateFrom:t = "standbyOrSearch"
+				command:t = "scanPatternSwitch"
+				actions {
+					setNextScanPattern {
+
+					}
+				}
+			}
+			switchScopeRange {
+				command:t = "rangeSwitch"
+				actions {
+					setNextScopeRange {
+
+					}
+				}
+			}
+		}
+	}
+	search {
+		stateInit:t = "search"
+		transitions {
+			scan {
+				event:t = "update"
+				actions {
+					setCenterAzimuth {
+						source:t = "body"
+					}
+					scan {
+
+					}
+				}
+			}
+			detect {
+				event:t = "targetInSight"
+				actions {
+					setDistGatePos {
+						source:t = "continuousScale"
+						width:r = 0
+					}
+					setRelSpeedGatePos {
+						source:t = "continuousScale"
+						width:r = 0
+					}
+					detectTarget {
+
+					}
+				}
+			}
+			addTarget {
+				event:t = "targetDetected"
+				actions {
+					addTarget {
+
+					}
+					updateActiveDetectedTarget {
+
+					}
+				}
+			}
+			switchSelectedTarget {
+				command:t = "switchTarget"
+				actions {
+					setNextDetectedTargetActive {
+
+					}
+				}
+			}
+			setCueAzimuth {
+				command:t = "cueAxisX"
+				actions {
+					setCueAzimuth {
+
+					}
+				}
+			}
+			setCueDist {
+				command:t = "cueAxisY"
+				actions {
+					setCueDist {
+
+					}
+				}
+			}
+			setCueElevation {
+				command:t = "cueAxisZ"
+				actions {
+					setCueElevation {
+
+					}
+				}
+			}
+			setSelectedTarget {
+				command:t = "switchToTarget"
+				actions {
+					setDetectedTargetActive {
+
+					}
+				}
+			}
+		}
+	}
+	standbyOrSearch {
+		stateInit:t = "init"
+		actionsTemplates {
+			setStandbyMode {
+				setModeName {
+					name:t = "standby"
+				}
+				setEnabled {
+					value:b = false
+				}
+				clearTargetsOfInterest {
+
+				}
+				setScanPattern {
+					scanPattern:t = "search"
+				}
+				setCenterElevation {
+					source:t = "constant"
+					value:r = 22.5
+				}
+			}
+			setSearchMode {
+				setModeName {
+					name:t = "search"
+				}
+				setEnabled {
+					value:b = true
+				}
+				setWeaponDetectionAllowance {
+					source:t = "const"
+					value:b = true
+				}
+				setDesignatedTarget {
+					set:b = false
+				}
+				setCenterAzimuth {
+					source:t = "constant"
+					value:r = 0
+				}
+				setFsmActive {
+					fsm:t = "search"
+					active:b = true
+				}
+				clearTargetsOfInterest {
+
+				}
+				setCueEnabled {
+					value:b = true
+				}
+				setTransiver {
+					transiver:t = "common"
+				}
+				setScanPattern {
+					scanPattern:t = "search"
+				}
+				setCenterElevation {
+					source:t = "constant"
+					value:r = 22.5
+				}
+			}
+			resetSearchMode {
+				clearTargets {
+
+				}
+				setFsmActive {
+					fsm:t = "search"
+					active:b = false
+				}
+				setCueEnabled {
+					value:b = false
+				}
+			}
+		}
+		transitions {
+			init {
+				stateFrom:t = "init"
+				event:t = "init"
+				stateTo:t = "standby"
+				actions {
+					setStandbyMode {
+
+					}
+				}
+			}
+			switchToSearch {
+				stateFrom:t = "standby"
+				command:t = "switch"
+				event:t = "enable"
+				stateTo:t = "search"
+				actions {
+					setSearchMode {
+
+					}
+				}
+			}
+			switchToStandby {
+				stateFrom:t = "search"
+				command:t = "switch"
+				event:t = "disable"
+				stateTo:t = "standby"
+				actions {
+					resetSearchMode {
+
+					}
+					setStandbyMode {
+
+					}
+				}
+			}
+			activateStandby {
+				stateFrom:t = "standbyInactive"
+				event:t = "fsmActivate"
+				stateTo:t = "standby"
+				actions {
+					resetSearchMode {
+
+					}
+					setStandbyMode {
+
+					}
+					setDesignatedTarget {
+						aiOnly:b = true
+						set:b = false
+					}
+				}
+			}
+			deactivateStandby {
+				stateFrom:t = "standby"
+				event:t = "fsmDeactivate"
+				stateTo:t = "standbyInactive"
+			}
+			activateSearch {
+				stateFrom:t = "searchInactive"
+				event:t = "fsmActivate"
+				stateTo:t = "search"
+				actions {
+					setSearchMode {
+
+					}
+					setDesignatedTarget {
+						aiOnly:b = true
+						set:b = false
+					}
+				}
+			}
+			deactivateSearch {
+				stateFrom:t = "search"
+				event:t = "fsmDeactivate"
+				stateTo:t = "searchInactive"
+				actions {
+					resetSearchMode {
+
+					}
+				}
+			}
+		}
+	}
+	lock {
+		stateInit:t = "lock"
+		transitions {
+			scan {
+				event:t = "update"
+				actions {
+					scan {
+
+					}
+					setCenterAzimuth {
+						source:t = "targetDesignation"
+					}
+				}
+			}
+			detect {
+				event:t = "targetInSight"
+				actions {
+					detectTarget {
+						ignoreOwnWeapon:b = true
+						rangeMult:r = 1
+					}
+				}
+			}
+		}
+	}
+	track {
+		stateInit:t = "track"
+		transitions {
+			scan {
+				event:t = "update"
+				stateFrom:t = "track"
+				stateTo:t = "search"
+				actions {
+					scan {
+						ignoreOwnWeapon:b = true
+					}
+					extrapolateTargetsOfInterest {
+
+					}
+					clearTargetsOfInterest {
+						timeOut:r = 2
+					}
+					setCueToActiveTargetOfInterest {
+
+					}
+					update {
+
+					}
+				}
+			}
+			scanTrack {
+				stateFrom:t = "search"
+				event:t = "update"
+				stateTo:t = "track"
+				actions {
+					scan {
+						ignoreOwnWeapon:b = true
+						scanPattern:t = "fastTws"
+					}
+					extrapolateTargetsOfInterest {
+
+					}
+					clearTargetsOfInterest {
+						timeOut:r = 2
+					}
+					setCueToActiveTargetOfInterest {
+
+					}
+					setCenterAzimuth {
+						source:t = "activeTargetOfInterest"
+					}
+					setDistGatePos {
+						source:t = "activeTargetOfInterest"
+						width:r = 0
+					}
+				}
+			}
+			detect {
+				event:t = "targetInSight"
+				actions {
+					setDistGatePos {
+						source:t = "continuousScale"
+						width:r = 0
+					}
+					setRelSpeedGatePos {
+						source:t = "continuousScale"
+						width:r = 0
+					}
+					detectTarget {
+						ignoreOwnWeapon:b = true
+					}
+				}
+			}
+			addTarget {
+				stateFrom:t = "search"
+				event:t = "targetDetected"
+				actions {
+					updateTargetOfInterest {
+						limit:i = 30
+						posGateTimeInitial:p2 = 2, 4
+						posGateRangeInitial:r = 1500
+						posGateMaxTime:r = 2
+						posGateRange:p2 = 50, 2000
+						dopplerSpeedGateMaxTime:r = 2
+						dopplerSpeedGateRange:p2 = 0, 400
+					}
+					updateActiveDetectedTarget {
+
+					}
+					setCueToActiveTargetOfInterest {
+
+					}
+					updateActiveDetectedTarget {
+
+					}
+					setCueToActiveTargetOfInterest {
+
+					}
+				}
+			}
+			addTargetTrack {
+				stateFrom:t = "track"
+				event:t = "targetDetected"
+				actions {
+					updateTargetOfInterest {
+						limit:i = 30
+						onlyExisting:b = true
+						posGateTimeInitial:p2 = 2, 4
+						posGateRangeInitial:r = 1500
+						posGateMaxTime:r = 2
+						posGateRange:p2 = 0, 1000
+						dopplerSpeedGateMaxTime:r = 2
+						dopplerSpeedGateRange:p2 = 0, 400
+					}
+					updateActiveDetectedTarget {
+
+					}
+					setCueToActiveTargetOfInterest {
+
+					}
+					setCenterAzimuth {
+						source:t = "activeTargetOfInterest"
+					}
+					setDistGatePos {
+						source:t = "activeTargetOfInterest"
+						width:r = 0
+					}
+				}
+			}
+			switchSelectedTarget {
+				command:t = "switchTarget"
+				actions {
+					setNextDetectedTargetActive {
+
+					}
+				}
+			}
+			setCueAzimuth {
+				command:t = "cueAxisX"
+				actions {
+					setCueAzimuth {
+
+					}
+				}
+			}
+			setCueDist {
+				command:t = "cueAxisY"
+				actions {
+					setCueDist {
+
+					}
+				}
+			}
+			setCueElevation {
+				command:t = "cueAxisZ"
+				actions {
+					setCueElevation {
+
+					}
+				}
+			}
+			setSelectedTarget {
+				command:t = "switchToTarget"
+				actions {
+					setDetectedTargetActive {
+
+					}
+				}
+			}
+		}
+	}
+	illumination {
+		stateInit:t = "init"
+		transitions {
+			activate {
+				event:t = "fsmActivate"
+				stateTo:t = "active"
+				actions {
+					checkIlluminationTimeOut {
+						transiver:b = true
+						pauseMax:r = 20
+					}
+				}
+			}
+			deactivate {
+				event:t = "fsmDeactivate"
+				stateTo:t = "inactive"
+				actions {
+					setIllumination {
+						transiver:b = false
+					}
+				}
+			}
+			activateIllumination {
+				event:t = "sarhMissileLaunch"
+				actions {
+					setIlluminationTimeOut {
+						timeOut:r = 120
+					}
+				}
+			}
+			updateIllumination {
+				event:t = "update"
+				actions {
+					checkIlluminationTimeOut {
+						transiver:b = true
+						pauseMax:r = 20
+					}
+				}
+			}
+		}
+	}
+}

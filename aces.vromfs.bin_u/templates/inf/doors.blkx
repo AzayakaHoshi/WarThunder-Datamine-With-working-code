@@ -1,0 +1,699 @@
+rotating_rendinst {
+	rendinst_axis_rotation__enabled:tag {
+
+	}
+}
+rotating_rendinst_simple_phys_processing {
+	rotating_rendinst_simple_phys__timeAcc:r = 0
+	rotating_rendinst_simple_phys__physAngle:r = 0
+	rotating_rendinst_simple_phys__physAnglePrevUpdate:r = 0
+	rotating_rendinst_simple_phys__angularVelocity:r = 0
+	rotating_rendinst_simple_phys__torque:r = 0
+	rotating_rendinst_simple_phys__minAngularVelocityToStopServer:r = 0.7
+	rotating_rendinst_simple_phys__minAngularVelocityToStopClient:r = 0.1
+	rotating_rendinst_simple_phys__kinematicCollisionsEnabled:b = true
+	rotating_rendinst_simple_phys__idleUpdate:b = false
+	loud_noise__rotating_rendinst_simple_phys__updateAt:r = 0
+	loud_noise__rotating_rendinst_simple_phys__interval:r = 0.33
+	loud_noise__rotating_rendinst_simple_phys__accNoise:r = 0
+	rotating_rendinst_simple_phys_processing:tag {
+
+	}
+}
+rotating_rendinst_simple_phys {
+	rotating_rendinst_simple_phys__processingTemplate:t = "rotating_rendinst_simple_phys_processing"
+	rotating_rendinst_simple_phys__startEnabled:b = true
+	_tracked:t = "rotating_rendinst_simple_phys__startEnabled"
+	_replicated:t = "rotating_rendinst_simple_phys__startEnabled"
+	rotating_rendinst_simple_phys__angularDamping:r = 1
+	rotating_rendinst_simple_phys__invMomentOfInertia:r = 1
+	rotating_rendinst_simple_phys__momentOfInertiaFromMassDiv:r = 40
+	rotating_rendinst_simple_phys__rendinstImpulseActors:list<ip2> {
+
+	}
+}
+rotating_door_simple_phys_processing {
+	_use:t = "rotating_rendinst_simple_phys_processing"
+}
+rotating_door_simple_phys {
+	_use:t = "rotating_rendinst_simple_phys"
+	rotating_rendinst_simple_phys__angularDamping:r = 1.5
+	rotating_door_simple_phys__closeOnClosedAngleReached:b = true
+	rotating_rendinst_simple_phys__startEnabled:b = false
+	rotating_rendinst_simple_phys__clampAngles:p2 = 0, 0
+	_group {
+		_tags:t = "gameClient"
+		rotating_door_simple_phys__collisionDesyncCheckInterval:r = 0.5
+		rotating_door_simple_phys__collisionDesyncCheckAt:r = 0
+	}
+}
+rotating_rendinst_decal_matrixes {
+	decals__explosionPatchMatrixId:i = 0
+	decals__useDecalMatrices:b {
+		value:b = false
+		_hide:b = true
+	}
+}
+door_client_prediction_tracker {
+	door_client_prediction__atTime:r = -1
+	door_client_prediction__timeout:r = 1
+	door_client_prediction__doorEid:eid {
+
+	}
+}
+door_base_comps {
+	door_operations__reqState:i = 0
+	_replicated:t = "door_operations__reqState"
+	door_operations__state:i = 0
+	_tracked:t = "door_operations__state"
+	_replicated:t = "door_operations__state"
+	use_object__haveAltUse:b = true
+	rendinst_axis_rotation__rotSpeedKoef:r = 1
+	item__setCustomUsePrompt:t = "hud/open_door"
+	item__setCustomUseAltPrompt:t = "hud/open_door"
+	door_operations__ajarAngleKoef:r = 0.35
+	door_operations__ajarSpeedKoef:r = 0.35
+	rendinst__mass:r = 0
+}
+static_rotating_door {
+	_use:t = "ecs_no_debug"
+	_use:t = "door_base_comps"
+	_use:t = "rotating_rendinst_decal_matrixes"
+	_use:t = "rotating_door_simple_phys"
+	_tracked:t = "transform"
+	_tracked:t = "door_operations__state"
+	_tracked:t = "door_operations__serverTargetAngle"
+	_tracked:t = "rendinst_axis_rotation__targetAngle"
+	_replicated:t = "door_operations__serverTargetAngle"
+	_replicated:t = "door_operations__state"
+	_replicated:t = "ri_extra__handle"
+	transform:m = [[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [0.0, 0.0, 0.0]]
+	initialTransform:m = [[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [0.0, 0.0, 0.0]]
+	_skipInitialReplication:t = "transform,initialTransform"
+	doorEscapePos:p3 = 1.3, 0, 0
+	pair_door__searchDist:r = 3
+	pair_door__checkMargin:r = 0.05
+	isDoor:b = true
+	_use:t = "replicating"
+	rendinst_axis_rotation__axis:p3 = 0, 1, 0
+	rendinst_axis_rotation__rotSpeed:r = 150
+	rendinst_axis_rotation__curAngle:r = 0
+	rendinst_axis_rotation__appliedAngle:r = 0
+	rendinst_axis_rotation__targetAngle:r = -95
+	door_operations__reqState:i = 0
+	door_operations__state:i = 0
+	door_operations__omniRotate:b = true
+	door_operations__lastUseTime:r = -1
+	door_operations__useCooldown:r = 1
+	door_operations__serverTargetAngle:r = -95
+	net__scopeDistanceSq:r = 108900
+	shreddableInDarkZone:b = true
+	_use:t = "rendinst_extra_base"
+	grid_obj__gridType:t = "doors"
+	grid_obj__fixedTmScale:r = -1
+	ri_extra__destroyed:b = false
+	pair_door__eid:eid {
+
+	}
+	grid_obj {
+
+	}
+	_group {
+		_tags:t = "server"
+		obstacle__lastCheckTime:r = -1
+		obstacle__checkDelta:r = 1
+		obstacle__handle:i = 0
+		obstacle__padding:r = 0.7
+		obstacle__doorMaxAngleDeviationFromClosed:r = 45
+		obstacle__doorMaxStillAngularVelocity:r = 10
+	}
+	_group {
+		_tags:t = "server"
+		door_operations__lastServerSyncTime:r = 0
+	}
+	obstacle__isDestructible:tag {
+
+	}
+	ri_extra__handle:u64 {
+		value:i64 = -1
+	}
+}
+standart_right_door {
+	_use:t = "static_rotating_door"
+	rendinst_axis_rotation__targetAngle:r = -95
+	rendinst_axis_rotation__curAngle:r = -95
+	door_operations__openedAngle:r = 0
+	door_operations__closedAngle:r = -95
+	door_operations__state:i = 0
+}
+standart_right_door_90 {
+	_use:t = "static_rotating_door"
+	rendinst_axis_rotation__targetAngle:r = -90
+	rendinst_axis_rotation__curAngle:r = -90
+	door_operations__openedAngle:r = 0
+	door_operations__closedAngle:r = -90
+	door_operations__state:i = 0
+}
+standart_left_door {
+	_use:t = "static_rotating_door"
+	rendinst_axis_rotation__targetAngle:r = 95
+	rendinst_axis_rotation__curAngle:r = 95
+	door_operations__openedAngle:r = 0
+	door_operations__closedAngle:r = 95
+	door_operations__state:i = 0
+}
+standart_left_door_90 {
+	_use:t = "static_rotating_door"
+	rendinst_axis_rotation__targetAngle:r = 90
+	rendinst_axis_rotation__curAngle:r = 90
+	door_operations__openedAngle:r = 0
+	door_operations__closedAngle:r = 90
+	door_operations__state:i = 0
+}
+standart_r_door {
+	_use:t = "static_rotating_door"
+	rendinst_axis_rotation__targetAngle:r = 95
+	door_operations__openedAngle:r = 0
+	door_operations__closedAngle:r = 95
+	rendinst_axis_rotation__curAngle:r = 95
+	door_operations__state:i = 0
+}
+standart_l_door {
+	_use:t = "static_rotating_door"
+	rendinst_axis_rotation__targetAngle:r = -95
+	door_operations__openedAngle:r = 0
+	door_operations__closedAngle:r = -95
+	rendinst_axis_rotation__curAngle:r = -95
+	door_operations__state:i = 0
+}
+closed_r_door {
+	_use:t = "static_rotating_door"
+	rendinst_axis_rotation__targetAngle:r = 0
+	rendinst_axis_rotation__curAngle:r = 0
+	door_operations__openedAngle:r = 95
+	door_operations__closedAngle:r = 0
+	door_operations__state:i = 0
+}
+closed_l_door_90 {
+	_use:t = "static_rotating_door"
+	rendinst_axis_rotation__targetAngle:r = 0
+	rendinst_axis_rotation__curAngle:r = 0
+	door_operations__openedAngle:r = -90
+	door_operations__closedAngle:r = 0
+	door_operations__state:i = 0
+}
+one_sided_closed_l_door_90 {
+	_use:t = "static_rotating_door"
+	rendinst_axis_rotation__targetAngle:r = 0
+	rendinst_axis_rotation__curAngle:r = 0
+	rendinst_axis_rotation__rotSpeed:r = 85
+	door_operations__openedAngle:r = -90
+	door_operations__closedAngle:r = 0
+	door_operations__state:i = 0
+	door_operations__omniRotate:b = false
+}
+closed_r_door_90 {
+	_use:t = "static_rotating_door"
+	rendinst_axis_rotation__targetAngle:r = 0
+	rendinst_axis_rotation__curAngle:r = 0
+	door_operations__openedAngle:r = 90
+	door_operations__closedAngle:r = 0
+	door_operations__state:i = 0
+}
+one_sided_closed_r_door_90 {
+	_use:t = "static_rotating_door"
+	rendinst_axis_rotation__targetAngle:r = 0
+	rendinst_axis_rotation__curAngle:r = 0
+	rendinst_axis_rotation__rotSpeed:r = 85
+	door_operations__openedAngle:r = 90
+	door_operations__closedAngle:r = 0
+	door_operations__state:i = 0
+	door_operations__omniRotate:b = false
+}
+closed_l_door {
+	_use:t = "static_rotating_door"
+	rendinst_axis_rotation__targetAngle:r = 0
+	rendinst_axis_rotation__curAngle:r = 0
+	door_operations__openedAngle:r = -95
+	door_operations__closedAngle:r = 0
+	door_operations__state:i = 0
+}
+wooden_door_240x130cm_a_door {
+	_use:t = "closed_l_door"
+	_use:t = "lock_on_door"
+	_skipInitialReplication:t = "door_ri_extra__handles"
+	door_ri_extra__handles:list<u64> {
+
+	}
+	door_ri_extra__handlesPriority:object {
+		wooden_door_240x130cm_a_part_b:list<t> {
+			gameObject:t = "wooden_door_240x130cm_a_part_c1"
+			gameObject:t = "wooden_door_240x130cm_a_part_c1_dmg"
+			gameObject:t = "wooden_door_240x130cm_a_part_c2"
+			gameObject:t = "wooden_door_240x130cm_a_part_c2_dmg"
+		}
+		wooden_door_240x130cm_a_part_c1:list<t> {
+			gameObject:t = "wooden_door_240x130cm_a_part_c2"
+			gameObject:t = "wooden_door_240x130cm_a_part_c2_dmg"
+		}
+	}
+}
+club_main_door_190_180cm_l_door {
+	_use:t = "closed_l_door"
+	_use:t = "lock_on_door"
+	_skipInitialReplication:t = "door_ri_extra__handles"
+	door_ri_extra__handles:list<u64> {
+
+	}
+	door_ri_extra__handlesPriority:object {
+
+	}
+}
+club_main_door_190_180cm_r_door {
+	_use:t = "closed_r_door"
+	_use:t = "lock_on_door"
+	_skipInitialReplication:t = "door_ri_extra__handles"
+	door_ri_extra__handles:list<u64> {
+
+	}
+	door_ri_extra__handlesPriority:object {
+
+	}
+}
+wooden_door_110x230cm_a_door {
+	_use:t = "closed_l_door"
+	_use:t = "lock_on_door"
+	_skipInitialReplication:t = "door_ri_extra__handles"
+	door_ri_extra__handles:list<u64> {
+
+	}
+	door_ri_extra__handlesPriority:object {
+		wooden_door_240x130cm_a_part_b:list<t> {
+			gameObject:t = "wooden_door_110x230cm_a_part_glass1"
+			gameObject:t = "wooden_door_110x230cm_a_part_glass2"
+			gameObject:t = "wooden_door_110x230cm_a_part_glass3"
+		}
+	}
+}
+plastic_door_135x230cm_a_door {
+	_use:t = "closed_l_door"
+	_use:t = "lock_on_door"
+	_skipInitialReplication:t = "door_ri_extra__handles"
+	door_ri_extra__handles:list<u64> {
+
+	}
+	door_ri_extra__handlesPriority:object {
+		plastic_door_135x230cm_a_part_b:list<t> {
+			gameObject:t = "plastic_door_135x230cm_a_glass"
+		}
+	}
+}
+plastic_door_135x230cm_b_door {
+	_use:t = "closed_l_door"
+	_use:t = "lock_on_door"
+	_skipInitialReplication:t = "door_ri_extra__handles"
+	door_ri_extra__handles:list<u64> {
+
+	}
+	door_ri_extra__handlesPriority:object {
+
+	}
+}
+plastic_door_135x230cm_c_door {
+	_use:t = "closed_l_door"
+	_use:t = "lock_on_door"
+	_skipInitialReplication:t = "door_ri_extra__handles"
+	door_ri_extra__handles:list<u64> {
+
+	}
+	door_ri_extra__handlesPriority:object {
+		plastic_door_135x230cm_c_part_b:list<t> {
+			gameObject:t = "plastic_door_135x230cm_c_glass"
+		}
+	}
+}
+plastic_door_220x235cm_a_l_door {
+	_use:t = "closed_l_door"
+	_use:t = "lock_on_door"
+	_skipInitialReplication:t = "door_ri_extra__handles"
+	door_ri_extra__handles:list<u64> {
+
+	}
+	door_ri_extra__handlesPriority:object {
+		plastic_door_220x235cm_a_l_part_b:list<t> {
+			gameObject:t = "plastic_door_220x235cm_a_l_glass"
+		}
+	}
+}
+plastic_door_220x235cm_a_r_door {
+	_use:t = "closed_l_door"
+	_use:t = "lock_on_door"
+	_skipInitialReplication:t = "door_ri_extra__handles"
+	door_ri_extra__handles:list<u64> {
+
+	}
+	door_ri_extra__handlesPriority:object {
+		plastic_door_220x235cm_a_r_part_b:list<t> {
+			gameObject:t = "plastic_door_220x235cm_a_r_glass"
+		}
+	}
+}
+wooden_door_225x245cm_a_l_door {
+	_use:t = "closed_l_door"
+	_use:t = "lock_on_door"
+	_skipInitialReplication:t = "door_ri_extra__handles"
+	door_ri_extra__handles:list<u64> {
+
+	}
+	door_ri_extra__handlesPriority:object {
+
+	}
+}
+wooden_door_225x245cm_a_r_door {
+	_use:t = "closed_r_door"
+	_use:t = "lock_on_door"
+	_skipInitialReplication:t = "door_ri_extra__handles"
+	door_ri_extra__handles:list<u64> {
+
+	}
+	door_ri_extra__handlesPriority:object {
+
+	}
+}
+mir_office_window_a_sash_l_window {
+	_use:t = "closed_l_door"
+	_use:t = "lock_on_door"
+	_skipInitialReplication:t = "door_ri_extra__handles"
+	door_ri_extra__handles:list<u64> {
+
+	}
+	door_ri_extra__handlesPriority:object {
+
+	}
+}
+mir_office_window_a_sash_r_window {
+	_use:t = "closed_r_door"
+	_use:t = "lock_on_door"
+	_skipInitialReplication:t = "door_ri_extra__handles"
+	door_ri_extra__handles:list<u64> {
+
+	}
+	door_ri_extra__handlesPriority:object {
+
+	}
+}
+wc_door {
+	_use:t = "standart_l_door"
+	rendinst_axis_rotation__targetAngle:r = -90
+	rendinst_axis_rotation__curAngle:r = -90
+	door_operations__closedAngle:r = -90
+	door_operations__omniRotate:b = false
+}
+standart_right_window {
+	_use:t = "static_rotating_door"
+	isDoor:b = false
+	door_operations__state:i = 0
+	door_operations__openedAngle:r = -95
+	door_operations__closedAngle:r = 0
+	rendinst_axis_rotation__curAngle:r = 0
+	rendinst_axis_rotation__targetAngle:r = 0
+	door_operations__omniRotate:b = false
+}
+standart_left_window {
+	_use:t = "static_rotating_door"
+	isDoor:b = false
+	door_operations__state:i = 0
+	door_operations__openedAngle:r = 95
+	door_operations__closedAngle:r = 0
+	rendinst_axis_rotation__curAngle:r = 0
+	rendinst_axis_rotation__targetAngle:r = 0
+	door_operations__omniRotate:b = false
+}
+standart_right_shutters {
+	_use:t = "standart_right_window"
+	door_operations__openedAngle:r = -95
+}
+standart_left_shutters {
+	_use:t = "standart_left_window"
+	door_operations__openedAngle:r = 95
+}
+gate_door_left {
+	_use:t = "static_rotating_door"
+	rendinst_axis_rotation__targetAngle:r = 0
+	doorEscapePos:p3 = 1.5, 0, 0
+	rendinst_axis_rotation__rotSpeed:r = 45
+	door_operations__openedAngle:r = 90
+	door_operations__closedAngle:r = 0
+	door_operations__state:i = 0
+}
+gate_door_left_90 {
+	_use:t = "static_rotating_door"
+	rendinst_axis_rotation__targetAngle:r = 90
+	doorEscapePos:p3 = 1.5, 0, 0
+	rendinst_axis_rotation__rotSpeed:r = 75
+	door_operations__openedAngle:r = 0
+	door_operations__closedAngle:r = 90
+	door_operations__state:i = 0
+}
+gate_door_l {
+	_use:t = "static_rotating_door"
+	rendinst_axis_rotation__targetAngle:r = -95
+	doorEscapePos:p3 = 3.1, 0, 0
+	rendinst_axis_rotation__curAngle:r = -95
+	door_operations__openedAngle:r = 0
+	door_operations__closedAngle:r = -95
+	door_operations__state:i = 0
+}
+gate_door_r {
+	_use:t = "static_rotating_door"
+	rendinst_axis_rotation__targetAngle:r = 95
+	doorEscapePos:p3 = 3.1, 0, 0
+	door_operations__openedAngle:r = 0
+	door_operations__closedAngle:r = 95
+	rendinst_axis_rotation__curAngle:r = 95
+	door_operations__state:i = 0
+}
+closed_gate_door_l {
+	_use:t = "static_rotating_door"
+	rendinst_axis_rotation__targetAngle:r = 0
+	rendinst_axis_rotation__curAngle:r = 0
+	doorEscapePos:p3 = 3.1, 0, 0
+	door_operations__openedAngle:r = -95
+	door_operations__closedAngle:r = 0
+	door_operations__state:i = 0
+}
+closed_gate_door_l_90 {
+	_use:t = "static_rotating_door"
+	rendinst_axis_rotation__targetAngle:r = 0
+	rendinst_axis_rotation__curAngle:r = 0
+	doorEscapePos:p3 = 3.1, 0, 0
+	door_operations__openedAngle:r = -90
+	door_operations__closedAngle:r = 0
+	door_operations__state:i = 0
+}
+closed_gate_door_r {
+	_use:t = "static_rotating_door"
+	rendinst_axis_rotation__targetAngle:r = 0
+	rendinst_axis_rotation__curAngle:r = 0
+	doorEscapePos:p3 = 3.1, 0, 0
+	door_operations__openedAngle:r = 95
+	door_operations__closedAngle:r = 0
+	door_operations__state:i = 0
+}
+closed_gate_door_r_90 {
+	_use:t = "static_rotating_door"
+	rendinst_axis_rotation__targetAngle:r = 0
+	rendinst_axis_rotation__curAngle:r = 0
+	doorEscapePos:p3 = 3.1, 0, 0
+	door_operations__openedAngle:r = 90
+	door_operations__closedAngle:r = 0
+	door_operations__state:i = 0
+}
+fence_door_lr {
+	_use:t = "static_rotating_door"
+	rendinst_axis_rotation__targetAngle:r = 0
+	door_operations__openedAngle:r = -95
+	door_operations__closedAngle:r = 0
+	door_operations__state:i = 0
+}
+bunker_door_left {
+	_use:t = "static_rotating_door"
+	rendinst_axis_rotation__targetAngle:r = -90
+	rendinst_axis_rotation__rotSpeed:r = 45
+	door_operations__openedAngle:r = 0
+	door_operations__closedAngle:r = -90
+	door_operations__state:i = 0
+	door_operations__omniRotate:b = false
+}
+bunker_door_right {
+	_use:t = "static_rotating_door"
+	rendinst_axis_rotation__targetAngle:r = 90
+	rendinst_axis_rotation__rotSpeed:r = 45
+	door_operations__openedAngle:r = 0
+	door_operations__closedAngle:r = 90
+	door_operations__state:i = 0
+	door_operations__omniRotate:b = false
+}
+bunker_closed_door_left {
+	_use:t = "static_rotating_door"
+	rendinst_axis_rotation__targetAngle:r = 0
+	rendinst_axis_rotation__curAngle:r = 0
+	rendinst_axis_rotation__rotSpeed:r = 45
+	door_operations__openedAngle:r = -95
+	door_operations__closedAngle:r = 0
+	door_operations__state:i = 0
+	door_operations__omniRotate:b = false
+}
+bunker_closed_door_right {
+	_use:t = "static_rotating_door"
+	rendinst_axis_rotation__targetAngle:r = 0
+	rendinst_axis_rotation__curAngle:r = 0
+	rendinst_axis_rotation__rotSpeed:r = 45
+	door_operations__openedAngle:r = 95
+	door_operations__closedAngle:r = 0
+	door_operations__state:i = 0
+	door_operations__omniRotate:b = false
+}
+gate_door_right {
+	_use:t = "static_rotating_door"
+	rendinst_axis_rotation__targetAngle:r = 45
+	doorEscapePos:p3 = 1.5, 0, 0
+	rendinst_axis_rotation__rotSpeed:r = 45
+	door_operations__openedAngle:r = -45
+	door_operations__closedAngle:r = 45
+	door_operations__state:i = 0
+}
+gate_door_right_90 {
+	_use:t = "static_rotating_door"
+	rendinst_axis_rotation__targetAngle:r = -90
+	doorEscapePos:p3 = 1.5, 0, 0
+	rendinst_axis_rotation__rotSpeed:r = 75
+	door_operations__openedAngle:r = 0
+	door_operations__closedAngle:r = -90
+	door_operations__state:i = 0
+}
+gate_huge_door_right_90 {
+	_use:t = "static_rotating_door"
+	rendinst_axis_rotation__targetAngle:r = -90
+	doorEscapePos:p3 = 1.5, 0, 0
+	rendinst_axis_rotation__rotSpeed:r = 45
+	door_operations__openedAngle:r = 0
+	door_operations__closedAngle:r = -90
+	door_operations__state:i = 0
+}
+gate_huge_door_left_90 {
+	_use:t = "static_rotating_door"
+	rendinst_axis_rotation__targetAngle:r = 90
+	doorEscapePos:p3 = 1.5, 0, 0
+	rendinst_axis_rotation__rotSpeed:r = 45
+	door_operations__openedAngle:r = 0
+	door_operations__closedAngle:r = 90
+	door_operations__state:i = 0
+}
+european_fence_arch_gate_door_l {
+	_use:t = "static_rotating_door"
+	rendinst_axis_rotation__targetAngle:r = 90
+	rendinst_axis_rotation__curAngle:r = 90
+	door_operations__openedAngle:r = 0
+	door_operations__closedAngle:r = 90
+	door_operations__state:i = 0
+}
+european_fence_arch_gate_door_r {
+	_use:t = "static_rotating_door"
+	rendinst_axis_rotation__targetAngle:r = -90
+	rendinst_axis_rotation__curAngle:r = -90
+	door_operations__openedAngle:r = 0
+	door_operations__closedAngle:r = -90
+	door_operations__state:i = 0
+}
+base_hatch {
+	_use:t = "static_rotating_door"
+	rendinst_axis_rotation__axis:p3 = 0, 1, 0
+	rendinst_axis_rotation__rotSpeed:r = 180
+	rendinst_axis_rotation__curAngle:r = 0
+	rendinst_axis_rotation__targetAngle:r = 0
+	door_operations__openedAngle:r = 105
+	door_operations__closedAngle:r = 0
+	door_operations__state:i = 0
+	door_operations__omniRotate:b = false
+}
+one_sided_door_left {
+	_use:t = "static_rotating_door"
+	rendinst_axis_rotation__targetAngle:r = -90
+	rendinst_axis_rotation__rotSpeed:r = 85
+	door_operations__openedAngle:r = 0
+	door_operations__closedAngle:r = -90
+	door_operations__state:i = 0
+	door_operations__omniRotate:b = false
+}
+one_sided_door_right {
+	_use:t = "static_rotating_door"
+	rendinst_axis_rotation__targetAngle:r = 90
+	rendinst_axis_rotation__rotSpeed:r = 85
+	door_operations__openedAngle:r = 0
+	door_operations__closedAngle:r = 90
+	door_operations__state:i = 0
+	door_operations__omniRotate:b = false
+}
+locker_door_left_90 {
+	_use:t = "static_rotating_door"
+	rendinst_axis_rotation__targetAngle:r = 1
+	doorEscapePos:p3 = 0.02, 0, 0
+	rendinst_axis_rotation__rotSpeed:r = 95
+	door_operations__openedAngle:r = 90
+	door_operations__closedAngle:r = 90
+}
+locker_door_right_90 {
+	_use:t = "static_rotating_door"
+	rendinst_axis_rotation__targetAngle:r = 1
+	doorEscapePos:p3 = 0.02, 0, 0
+	rendinst_axis_rotation__rotSpeed:r = 95
+	door_operations__openedAngle:r = -90
+	door_operations__closedAngle:r = -90
+}
+closed_huge_metal_door_r_90 {
+	_use:t = "static_rotating_door"
+	rendinst_axis_rotation__targetAngle:r = 0
+	rendinst_axis_rotation__curAngle:r = 0
+	rendinst_axis_rotation__rotSpeed:r = 45
+	door_operations__openedAngle:r = 90
+	door_operations__closedAngle:r = 0
+	door_operations__state:i = 0
+}
+closed_huge_metal_door_l_90 {
+	_use:t = "static_rotating_door"
+	rendinst_axis_rotation__targetAngle:r = 0
+	rendinst_axis_rotation__curAngle:r = 0
+	rendinst_axis_rotation__rotSpeed:r = 45
+	door_operations__openedAngle:r = -90
+	door_operations__closedAngle:r = 0
+	door_operations__state:i = 0
+}
+door_ent_generator {
+	ri_extra_gen__riName:t = "normandy_decor_door_arch_c2"
+	ri_extra_gen__template:t = "standart_right_door+wooden_rotating_door_sound"
+	ri_extra_gen {
+		_tags:t = "server"
+	}
+}
+door_mult_ent_generator {
+	_use:t = "replicating"
+	ri_extra_gen__blk:t = ""
+	ri_extra_gen__createEntityWhenDone:t = "doors_generation_done"
+	ri_extra_gen {
+		_tags:t = "server"
+	}
+}
+doors_generation_done {
+	connectDoubleDoors:tag {
+
+	}
+}
+lock_on_door {
+	door__isLocked:b = false
+	door__isLocking:b = false
+	door__isBreaking:b = false
+	_replicated:t = "door__isLocked"
+	_replicated:t = "door__isLocking"
+	_replicated:t = "door__isBreaking"
+}

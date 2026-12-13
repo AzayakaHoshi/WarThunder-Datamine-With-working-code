@@ -1,0 +1,148 @@
+repeat {
+	name:t = "scripted_soldier"
+	setDebugSym {
+		beh:t = "S0"
+	}
+	copyEcsValue {
+		ecsName:t = "scripted_bot__combatMode"
+		blackboardName:t = "combatMode"
+	}
+	orderedSelector {
+		sequencer {
+			name:t = "scripted.combat"
+			subTree {
+				treeName:t = "scripted.acquireTarget"
+			}
+			orderedSelector {
+				sequencer {
+					isVarsIntEqual {
+						lhs:t = "combatMode"
+						rhs_value:i = 1
+					}
+					followScriptedRoute {
+						outPosParam:t = "wishPos"
+					}
+					setDebugSym {
+						act:t = "C1"
+					}
+					success {
+						parallel {
+							repeat {
+								followScriptedRoute {
+									outPosParam:t = "wishPos"
+								}
+							}
+							moveShoot {
+								posParam:t = "wishPos"
+								targetUnitParam:t = "shootEnemy"
+								angleThreshold:r = 180
+								onlyAliveTarget:b = true
+								keepCrouch:b = false
+								minStance:i = 2
+								chooseStance:b = true
+								forceStanceLimit:b = true
+								alwaysAiming:b = true
+								shootCyclesRange:ip2 = 2, 3
+								shootTime:p2 = 0.3, 1
+								minAimTime:p2 = 0.15, 0.2
+								cyclesSuccess:b = true
+								closeShootRange:p2 = 1, 25
+								closeShootAngles:p2 = 30, 30
+								lostTargetCooldownRange:p2 = 0, 1
+								checkFriendlyFireRadius:r = 0.05
+							}
+						}
+					}
+				}
+				sequencer {
+					setDebugSym {
+						act:t = "C0"
+					}
+					shootAtUnit {
+						targetUnitParam:t = "shootEnemy"
+						alwaysAiming:b = true
+						minStance:i = 2
+						chooseStance:b = true
+						chooseWeapon:b = true
+						forceStanceLimit:b = true
+						shootCyclesRange:ip2 = 2, 3
+						shootTime:p2 = 0.3, 1
+						minAimTime:p2 = 0.15, 0.2
+						cyclesSuccess:b = true
+						closeShootRange:p2 = 1, 25
+						closeShootAngles:p2 = 30, 30
+						lostTargetCooldownRange:p2 = 0, 1
+						checkFriendlyFireRadius:r = 0.05
+					}
+				}
+			}
+		}
+		sequencer {
+			name:t = "scripted.route"
+			setDebugSym {
+				act:t = "R0"
+			}
+			parallel {
+				repeat {
+					followScriptedRoute {
+						outPosParam:t = "wishPos"
+					}
+				}
+				repeat {
+					checkReloadWeapon {
+						waitReloadFinish:b = false
+						enoughAmmoRatio:r = 0.5
+					}
+				}
+				repeat {
+					sequencer {
+						subTree {
+							treeName:t = "scripted.acquireTarget"
+						}
+						recalculateTree {
+
+						}
+					}
+				}
+				moveToPos {
+					posParam:t = "wishPos"
+					incLadders:b = true
+					jumpDownTraceCheck:p3 = 0.4, 1, 0.15
+				}
+			}
+		}
+	}
+}
+sequencer {
+	name:t = "scripted.acquireTarget"
+	getUnitFireType {
+		outParam:t = "fireType"
+	}
+	not {
+		isVarsIntEqual {
+			lhs:t = "fireType"
+			rhs_value:i = 0
+		}
+	}
+	not {
+		isVarsIntEqual {
+			lhs:t = "fireType"
+			rhs_value:i = 1
+		}
+	}
+	not {
+		checkReloadWeapon {
+			checkOnly:b = true
+			enoughAmmoRatio:r = 0.5
+		}
+	}
+	findDanger {
+		paramName:t = "shootEnemy"
+		radiusParamName:t = "enemyRadius"
+		minDanger:r = 0.1
+		tag:t = "human"
+	}
+	checkTargetTraceable {
+		targetParam:t = "shootEnemy"
+	}
+}

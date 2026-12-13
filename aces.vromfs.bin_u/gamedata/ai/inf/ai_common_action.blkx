@@ -1,0 +1,4609 @@
+repeat {
+	count:i = 1
+	name:t = "action.performReactions_01"
+	subTree {
+		treeName:t = "prep.chooseMaxStance"
+	}
+	subTree {
+		treeName:t = "prep.deactivateWeapMod"
+	}
+	subTree {
+		treeName:t = "try.swimUp"
+	}
+	subTree {
+		treeName:t = "try.selfExtinguish"
+	}
+	subTree {
+		treeName:t = "try.selfHealing"
+	}
+	subTree {
+		treeName:t = "try.dmgZoneEscape"
+	}
+	subTree {
+		treeName:t = "try.dangerousVehicleEscape"
+	}
+	subTree {
+		treeName:t = "try.grenadeEscape"
+	}
+	subTree {
+		treeName:t = "try.rethrowGrenade"
+	}
+	subTree {
+		treeName:t = "try.unblockLeader"
+	}
+	subTree {
+		treeName:t = "try.bombEscape"
+	}
+	success {
+		subTree {
+			treeName:t = "move.updateDestination"
+		}
+	}
+	success {
+		subTree {
+			treeName:t = "move.updateLeaderDestination"
+		}
+	}
+	subTree {
+		treeName:t = "try.forceDoor"
+	}
+	subTree {
+		treeName:t = "try.forceMove"
+	}
+	subTree {
+		treeName:t = "try.forcePeekLook"
+	}
+	subTree {
+		treeName:t = "coverattack.checkEnd"
+	}
+}
+repeat {
+	count:i = 1
+	name:t = "action.prepareForActions"
+	setIntVar {
+		to:t = "grenadeAttackFailed"
+		value:i = 0
+	}
+	setIntVar {
+		to:t = "dangerNearbyBeware"
+		value:i = 0
+	}
+	setIntVar {
+		to:t = "doNotAdvance"
+		value:i = 0
+	}
+}
+sequencer {
+	name:t = "action.findMeleeEnemyAndPerformMeleeAttack"
+	findDanger {
+		paramName:t = "meleeEnemy"
+		radiusParamName:t = "enemyMeleeRadius"
+		minDanger:r = 0.1
+		tag:t = "human"
+	}
+	debugDanger {
+		type:i = 1
+		kind:i = 10
+		paramName:t = "meleeEnemy"
+		newDanger:b = true
+	}
+	getTime {
+		to:t = "enemyNearTime"
+	}
+	increaseDangerLevel {
+		paramName:t = "dangerLevel"
+		targetParam:t = "meleeEnemy"
+	}
+	subTree {
+		treeName:t = "attack.meleeAttack"
+	}
+}
+sequencer {
+	name:t = "action.botSquadPeriodical_findVehicleAndShootWithAntiTankWeapon"
+	not {
+		isTestPerfAI {
+
+		}
+	}
+	isAgentPlayerBot {
+
+	}
+	isReadyForAction {
+
+	}
+	isVarsIntEqual {
+		lhs:t = "coverAttack"
+		rhs_value:i = 0
+	}
+	setIntVar {
+		to:t = "antiTankAttackTarget"
+		value:i = 0
+	}
+	subTree {
+		treeName:t = "antitank.tryFindAndAttackVehicle"
+	}
+}
+sequencer {
+	name:t = "action.botSquadPeriodical_findVehicleAndThrowGrenade"
+	isAgentPlayerBot {
+
+	}
+	isReadyForAction {
+
+	}
+	isVarsIntEqual {
+		lhs:t = "coverAttack"
+		rhs_value:i = 0
+	}
+	hasGrenade {
+
+	}
+	findDanger {
+		paramName:t = "shootEnemy"
+		radiusParamName:t = "enemyVehicleRadius"
+		minDanger:r = 0
+		tag:t = "vehicle"
+	}
+	debugDanger {
+		type:i = 1
+		kind:i = 14
+		paramName:t = "shootEnemy"
+		newDanger:b = true
+	}
+	setIntVar {
+		to:t = "dangerNearbyBeware"
+		value:i = 1
+	}
+	setIntVar {
+		to:t = "grenadeAttackFailed"
+		value:i = 1
+	}
+	subTree {
+		treeName:t = "attack.tryAttackVehicleWithGrenade"
+	}
+	setIntVar {
+		to:t = "grenadeAttackFailed"
+		value:i = 0
+	}
+}
+sequencer {
+	name:t = "action.continueCoverAttack"
+	not {
+		isVarsIntEqual {
+			lhs:t = "coverAttack"
+			rhs_value:i = 0
+		}
+	}
+	not {
+		isVarsIntEqual {
+			lhs:t = "coverAttackEnemy"
+			rhs_value:i = 0
+		}
+	}
+	copyIntVar {
+		to:t = "shootEnemy"
+		from:t = "coverAttackEnemy"
+	}
+	setIntVar {
+		to:t = "dangerNearbyBeware"
+		value:i = 1
+	}
+	getTime {
+		to:t = "enemyNearTime"
+	}
+	debugDanger {
+		type:i = 1
+		kind:i = 16
+		paramName:t = "shootEnemy"
+		newDanger:b = true
+	}
+	setIntVar {
+		to:t = "performOneShootAttack"
+		value:i = 2
+	}
+}
+sequencer {
+	name:t = "action.attackNearTarget"
+	orderedSelector {
+		sequencer {
+			checkTarget {
+				targetUnitParam:t = "shootEnemy"
+			}
+			checkTargetVisibility {
+				targetUnitParam:t = "shootEnemy"
+			}
+			setPosFromEntity {
+				to:t = "enemyPos"
+				from:t = "shootEnemy"
+			}
+			orderedSelector {
+				sequencer {
+					checkAtTime {
+						timeParam:t = "shootEnemyTime"
+						range:p2 = 0, 7
+					}
+					checkDistance {
+						posParam:t = "enemyPos"
+						radiusParam:t = "enemyCloseRadius"
+					}
+					getTime {
+						to:t = "fastReactTime"
+					}
+				}
+				sequencer {
+					checkAtTime {
+						timeParam:t = "shootEnemyTime"
+						range:p2 = 0, 3
+					}
+					checkDistance {
+						posParam:t = "enemyPos"
+						radiusParam:t = "enemyNearRadius"
+					}
+					getTime {
+						to:t = "fastReactTime"
+					}
+				}
+			}
+			debugDanger {
+				type:i = 1
+				kind:i = 11
+				paramName:t = "shootEnemy"
+				newDanger:b = true
+			}
+		}
+		sequencer {
+			findDanger {
+				paramName:t = "shootEnemy"
+				outSeeTimeParam:t = "shootEnemyTime"
+				radiusParamName:t = "enemyNearRadius"
+				minDanger:r = 0.1
+				tag:t = "human"
+			}
+			debugDanger {
+				type:i = 1
+				kind:i = 12
+				paramName:t = "shootEnemy"
+				newDanger:b = true
+			}
+		}
+		sequencer {
+			not {
+				isTestPerfAI {
+
+				}
+			}
+			not {
+				isOrderOverwatch {
+
+				}
+			}
+			not {
+				checkReloadWeapon {
+					checkOnly:b = true
+					enoughAmmoRatio:r = 0.2
+				}
+			}
+			findTacticalTarget {
+				outTargetPosParam:t = "tryShootEnemyPos"
+				outTargetEidParam:t = "tryShootEnemy"
+				maxActualTime:r = 10
+			}
+			orderedSelector {
+				sequencer {
+					isVarsIntEqual {
+						lhs:t = "farReply"
+						rhs_value:i = 1
+					}
+					setIntVar {
+						to:t = "farReply"
+						value:i = 0
+					}
+					acceptActiveDanger {
+						eidParam:t = "tryShootEnemy"
+						time:r = 10
+						chanceMakeTraceable:r = 0
+					}
+				}
+				acceptActiveDanger {
+					eidParam:t = "tryShootEnemy"
+					time:r = 10
+					chanceMakeTraceable:r = 0
+					ignoreFarDangerousTargets:b = true
+				}
+			}
+			orderedSelector {
+				sequencer {
+					isTargetTraceable {
+						targetEidParam:t = "tryShootEnemy"
+					}
+					isTargetStillTraceable {
+						targetEidParam:t = "tryShootEnemy"
+					}
+					copyIntVar {
+						to:t = "shootEnemy"
+						from:t = "tryShootEnemy"
+					}
+				}
+				sequencer {
+					traceMoveToSeeTarget {
+						targetPosParam:t = "tryShootEnemyPos"
+						targetEidParam:t = "tryShootEnemy"
+						outMoveToPosParam:t = "movePos"
+						leanWallMaxDistParam:t = "persLeanMaxWallDist"
+						outLeanParam:t = "strafeAttackLean"
+						leanChance:r = 1
+						leanDistRange:p2 = 5, 75
+						distToLean:r = 0.3
+						distCutLean:r = 0.2
+						avoidTeamGroupingZones:b = true
+						stepLocalDir:p3 = 1, 0, 0
+						stepsRange:ip2 = 1, 3
+						stepDist:r = 0.9
+						stepTryTwoDirs:b = true
+					}
+					copyIntVar {
+						to:t = "shootEnemy"
+						from:t = "tryShootEnemy"
+					}
+					getRandomPointAroundTarget {
+						targetPosParam:t = "tryShootEnemyPos"
+						posParam:t = "posNearTarget"
+						radiusRange:p2 = 0, 1
+						awayMinRadius:r = 7
+						minDistanceFromAllies:r = 7
+					}
+					orderedSelector {
+						isLookingToPos {
+							posParam:t = "posNearTarget"
+							offAngle:r = 5
+						}
+						rotateToPoint {
+							posParam:t = "posNearTarget"
+							aimSpeedCoef:r = 0.5
+							maxSimAngle:p2 = 70, 90
+							minSimAngle:r = 33
+							minSimSpeedCoef:r = 0.5
+						}
+					}
+					acquireTacticalTarget {
+						targetEidParam:t = "tryShootEnemy"
+					}
+					setDebugSym {
+						act:t = "r20"
+					}
+					setIntVar {
+						to:t = "minStance"
+						value:i = 1
+					}
+					success {
+						sequencer {
+							isAgentPlayerBot {
+
+							}
+							copyPoint3Var {
+								to:t = "wishPosition"
+								from:t = "movePos"
+							}
+							copyPoint3Var {
+								to:t = "regroupPosition"
+								from:t = "movePos"
+							}
+							copyPoint3Var {
+								to:t = "storedRegroupPosition"
+								from:t = "movePos"
+							}
+						}
+					}
+					orderedSelector {
+						not {
+							isAtStance {
+								stanceParam:t = "crawlStance"
+							}
+						}
+						setRealVar {
+							to:t = "strafeAttackLean"
+							value:r = 0
+						}
+					}
+					changeLean {
+						leanToParam:t = "strafeAttackLean"
+					}
+					wait {
+						range:p2 = 0.2, 0.3
+						resetable:b = true
+					}
+					success {
+						parallel {
+							moveToPos {
+								posParam:t = "movePos"
+								sprintTimerRange:p2 = 20, 20
+								minDistToSprint:r = 2.5
+								distThreshold:r = 0.1
+								minStanceParam:t = "minStance"
+								maxStanceParam:t = "maxStanceInAttack"
+								maxClimbWalkSpeed:r = 0.25
+								avoidAiObstacles:b = true
+								timeToStuck:r = 0.25
+								jumpDownTraceCheck:p3 = 0.4, 1, 0.15
+								incLadders:b = false
+								strafeNearDist:r = 7
+								maxAroundCoef:r = 1.33
+								restTimerRange:p2 = 3, 5
+							}
+							wait {
+								range:p2 = 0.4, 0.6
+								resetable:b = true
+							}
+						}
+					}
+					setDebugSym {
+						act:t = "r22"
+					}
+					setIntVar {
+						to:t = "defReact"
+						value:i = 202
+					}
+					setIntVar {
+						to:t = "minStance"
+						value:i = 1
+					}
+					success {
+						moveShoot {
+							posParam:t = "movePos"
+							distThreshold:r = 0.15
+							angleThreshold:r = 180
+							keepCrouch:b = true
+							onlyAliveTarget:b = false
+							distOfAimingFade:r = 7
+							accuracyForceShot:p2 = 0.75, 0.5
+							failOnNotReady:b = true
+							forceStanceLimit:b = true
+							incLadders:b = false
+							chooseStance:b = true
+							tryToSaveCurrentStance:b = true
+							minStanceChance:r = 0
+							targetUnitParam:t = "tryShootEnemy"
+							minStanceParam:t = "minStance"
+							shootCyclesRange:ip2 = 1, 2
+							shootTime:p2 = 1.5, 2.1
+							cooldownTime:p2 = 0.1, 0.1
+							minAimTime:p2 = 0.15, 0.25
+							maxStanceParam:t = "maxStanceInAttack"
+							alwaysAiming:b = true
+							cyclesSuccess:b = true
+							lostTargetCooldownRange:p2 = 0.1, 0.2
+							closeShootRange:p2 = 1, 50
+							closeShootAngles:p2 = 45, 30
+							criticalShotTime:r = 0.5
+							criticalShotAngle:r = 60
+							checkFriendlyFireRadius:r = 0.05
+							ignoreLostTargetParam:t = "enemiesWatching50"
+							useTeamCustomNav:b = true
+						}
+					}
+					changeLean {
+						leanTo:r = 0
+					}
+					setIntVar {
+						to:t = "defReact"
+						value:i = 0
+					}
+				}
+				sequencer {
+					checkDistance {
+						posParam:t = "tryShootEnemyPos"
+						radius:r = 42
+						yRadius:r = 30
+					}
+					not {
+						checkAtTime {
+							timeParam:t = "rememberEnemyTime"
+							range:p2 = 0, 7
+						}
+					}
+					not {
+						checkAtTime {
+							timeParam:t = "huntEnemyTime"
+							range:p2 = 0, 10
+						}
+					}
+					orderedSelector {
+						checkAtTime {
+							timeParam:t = "huntLogicTime"
+							range:p2 = -50, 0
+						}
+						success {
+							sequencer {
+								getTime {
+									to:t = "huntLogicTime"
+									addRange:p2 = 30, 50
+								}
+								success {
+									sequencer {
+										setIntVar {
+											to:t = "huntLogic"
+											value:i = 1
+										}
+										ignoreChance {
+											chance:r = 0.65
+										}
+										setIntVar {
+											to:t = "huntLogic"
+											value:i = 2
+										}
+										isVarsIntEqual {
+											lhs:t = "persHuntAround"
+											rhs_value:i = 1
+										}
+										ignoreChance {
+											chance:r = 0.65
+										}
+										setIntVar {
+											to:t = "huntLogic"
+											value:i = 3
+										}
+									}
+								}
+							}
+						}
+					}
+					not {
+						isVarsIntEqual {
+							lhs:t = "huntLogic"
+							rhs_value:i = 1
+						}
+					}
+					orderedSelector {
+						sequencer {
+							isVarsIntEqual {
+								lhs:t = "huntLogic"
+								rhs_value:i = 3
+							}
+							copyPoint3Var {
+								to:t = "movePos"
+								from:t = "tryShootEnemyPos"
+							}
+							not {
+								checkAtTime {
+									timeParam:t = "huntEnemyTime3"
+									range:p2 = 0, 5
+								}
+							}
+							getTime {
+								to:t = "huntEnemyTime3"
+							}
+							tryFindPathAroundToAttack {
+								posParam:t = "movePos"
+								outPosParam1:t = "posMove1"
+								outPosParam2:t = "posMove2"
+							}
+							acquireTacticalTarget {
+								targetEidParam:t = "tryShootEnemy"
+							}
+							getTime {
+								to:t = "huntEnemyTime"
+							}
+							copyIntVar {
+								to:t = "huntEnemy"
+								from:t = "tryShootEnemy"
+							}
+							setDebugSym {
+								act:t = "r26"
+							}
+							setIntVar {
+								to:t = "defReact"
+								value:i = 202
+							}
+							setIntVar {
+								to:t = "minStance"
+								value:i = 1
+							}
+							success {
+								sequencer {
+									isAgentPlayerBot {
+
+									}
+									copyPoint3Var {
+										to:t = "wishPosition"
+										from:t = "posMove1"
+									}
+									copyPoint3Var {
+										to:t = "regroupPosition"
+										from:t = "posMove1"
+									}
+									copyPoint3Var {
+										to:t = "storedRegroupPosition"
+										from:t = "posMove1"
+									}
+								}
+							}
+							success {
+								sequencer {
+									orderedSelector {
+										isLookingToPos {
+											posParam:t = "posMove1"
+											offAngle:r = 5
+										}
+										rotateToPoint {
+											posParam:t = "posMove1"
+											aimSpeedCoef:r = 0.5
+											maxSimAngle:p2 = 70, 90
+											minSimAngle:r = 33
+											minSimSpeedCoef:r = 0.5
+											pitchRange:p2 = -5, 5
+										}
+									}
+									updateGroupMask {
+										customNavUsageMaskParam:t = "groupMask"
+									}
+									success {
+										parallel {
+											moveToPos {
+												posParam:t = "posMove1"
+												sprintTimerRange:p2 = 20, 20
+												minDistToSprint:r = 1000
+												distThreshold:r = 2
+												minStanceParam:t = "minStance"
+												maxStanceParam:t = "maxStance"
+												incLadders:b = false
+												restTimerRange:p2 = 3, 5
+												avoidAiObstacles:b = true
+												timeToStuck:r = 0.25
+												jumpDownTraceCheck:p3 = 0.4, 1, 0.15
+												navLookAhead:r = 10
+												incLadders:b = false
+												strafeNearDist:r = 2.5
+												maxAroundCoef:r = 1.33
+												useTeamCustomNav:b = true
+												customNavUsageMaskParam:t = "groupMask"
+											}
+											wait {
+												range:p2 = 10, 15
+												resetable:b = true
+											}
+										}
+									}
+									wait {
+										range:p2 = 1, 2
+										resetable:b = true
+									}
+								}
+							}
+							setIntVar {
+								to:t = "defReact"
+								value:i = 0
+							}
+							setDebugSym {
+								act:t = "r27"
+							}
+							setIntVar {
+								to:t = "defReact"
+								value:i = 202
+							}
+							setIntVar {
+								to:t = "minStance"
+								value:i = 1
+							}
+							success {
+								sequencer {
+									isAgentPlayerBot {
+
+									}
+									copyPoint3Var {
+										to:t = "wishPosition"
+										from:t = "posMove2"
+									}
+									copyPoint3Var {
+										to:t = "regroupPosition"
+										from:t = "posMove2"
+									}
+									copyPoint3Var {
+										to:t = "storedRegroupPosition"
+										from:t = "posMove2"
+									}
+								}
+							}
+							success {
+								sequencer {
+									updateGroupMask {
+										customNavUsageMaskParam:t = "groupMask"
+									}
+									success {
+										parallel {
+											moveToPos {
+												posParam:t = "posMove2"
+												sprintTimerRange:p2 = 20, 20
+												minDistToSprint:r = 1000
+												distThreshold:r = 2
+												minStanceParam:t = "minStance"
+												maxStanceParam:t = "maxStance"
+												incLadders:b = false
+												restTimerRange:p2 = 3, 5
+												avoidAiObstacles:b = true
+												timeToStuck:r = 0.25
+												jumpDownTraceCheck:p3 = 0.4, 1, 0.15
+												navLookAhead:r = 10
+												incLadders:b = false
+												strafeNearDist:r = 2.5
+												maxAroundCoef:r = 1.33
+												useTeamCustomNav:b = true
+												customNavUsageMaskParam:t = "groupMask"
+											}
+											sequencer {
+												considerCornersAlongMovementPath {
+													outPosFromParam:t = "movePeekFrom"
+													outPosLookParam:t = "movePeekLook"
+													outPosMoveParam:t = "movePeekMove"
+													outPosLeanParam:t = "movePeekLean"
+												}
+												recalculateTree {
+
+												}
+											}
+											wait {
+												range:p2 = 10, 15
+												resetable:b = true
+											}
+										}
+									}
+								}
+							}
+							setIntVar {
+								to:t = "defReact"
+								value:i = 0
+							}
+							setDebugSym {
+								act:t = "r28"
+							}
+							setIntVar {
+								to:t = "defReact"
+								value:i = 202
+							}
+							setIntVar {
+								to:t = "minStance"
+								value:i = 1
+							}
+							success {
+								sequencer {
+									isAgentPlayerBot {
+
+									}
+									copyPoint3Var {
+										to:t = "wishPosition"
+										from:t = "posMove2"
+									}
+									copyPoint3Var {
+										to:t = "regroupPosition"
+										from:t = "posMove2"
+									}
+									copyPoint3Var {
+										to:t = "storedRegroupPosition"
+										from:t = "posMove2"
+									}
+								}
+							}
+							success {
+								sequencer {
+									updateGroupMask {
+										customNavUsageMaskParam:t = "groupMask"
+									}
+									success {
+										parallel {
+											moveToPos {
+												posParam:t = "movePos"
+												sprintTimerRange:p2 = 20, 20
+												minDistToSprint:r = 1000
+												distThreshold:r = 5
+												minStanceParam:t = "minStance"
+												maxStanceParam:t = "maxStance"
+												incLadders:b = false
+												restTimerRange:p2 = 3, 5
+												avoidAiObstacles:b = true
+												timeToStuck:r = 0.25
+												jumpDownTraceCheck:p3 = 0.4, 1, 0.15
+												navLookAhead:r = 10
+												incLadders:b = false
+												strafeNearDist:r = 2.5
+												maxAroundCoef:r = 1.33
+												useTeamCustomNav:b = true
+												customNavUsageMaskParam:t = "groupMask"
+											}
+											sequencer {
+												considerCornersAlongMovementPath {
+													outPosFromParam:t = "movePeekFrom"
+													outPosLookParam:t = "movePeekLook"
+													outPosMoveParam:t = "movePeekMove"
+													outPosLeanParam:t = "movePeekLean"
+												}
+												recalculateTree {
+
+												}
+											}
+											wait {
+												range:p2 = 10, 15
+												resetable:b = true
+											}
+										}
+									}
+									wait {
+										range:p2 = 1, 2
+										resetable:b = true
+									}
+								}
+							}
+							setIntVar {
+								to:t = "defReact"
+								value:i = 0
+							}
+						}
+						sequencer {
+							not {
+								checkAtTime {
+									timeParam:t = "huntEnemyTime2"
+									range:p2 = 0, 5
+								}
+							}
+							getTime {
+								to:t = "huntEnemyTime2"
+							}
+							checkFindPathDirectSafe {
+								posParam:t = "tryShootEnemyPos"
+							}
+							acquireTacticalTarget {
+								targetEidParam:t = "tryShootEnemy"
+							}
+							getRandomPointAroundTarget {
+								targetPosParam:t = "tryShootEnemyPos"
+								posParam:t = "posNearTarget"
+								radiusRange:p2 = 1, 2
+								awayMinRadius:r = 7
+								minDistanceFromAllies:r = 7
+							}
+							copyPoint3Var {
+								to:t = "movePos"
+								from:t = "posNearTarget"
+							}
+							getTime {
+								to:t = "huntEnemyTime"
+							}
+							copyIntVar {
+								to:t = "huntEnemy"
+								from:t = "tryShootEnemy"
+							}
+							setDebugSym {
+								act:t = "r25"
+							}
+							setIntVar {
+								to:t = "defReact"
+								value:i = 202
+							}
+							setIntVar {
+								to:t = "minStance"
+								value:i = 1
+							}
+							success {
+								sequencer {
+									isAgentPlayerBot {
+
+									}
+									copyPoint3Var {
+										to:t = "wishPosition"
+										from:t = "movePos"
+									}
+									copyPoint3Var {
+										to:t = "regroupPosition"
+										from:t = "movePos"
+									}
+									copyPoint3Var {
+										to:t = "storedRegroupPosition"
+										from:t = "movePos"
+									}
+								}
+							}
+							success {
+								sequencer {
+									orderedSelector {
+										isLookingToPos {
+											posParam:t = "posNearTarget"
+											offAngle:r = 5
+										}
+										rotateToPoint {
+											posParam:t = "posNearTarget"
+											aimSpeedCoef:r = 0.5
+											maxSimAngle:p2 = 70, 90
+											minSimAngle:r = 33
+											minSimSpeedCoef:r = 0.5
+											pitchRange:p2 = -5, 5
+										}
+									}
+									updateGroupMask {
+										customNavUsageMaskParam:t = "groupMask"
+									}
+									success {
+										parallel {
+											moveToPos {
+												posParam:t = "posNearTarget"
+												sprintTimerRange:p2 = 20, 20
+												minDistToSprint:r = 1000
+												distThreshold:r = 5
+												minStanceParam:t = "minStance"
+												maxStanceParam:t = "maxStance"
+												incLadders:b = false
+												restTimerRange:p2 = 3, 5
+												avoidAiObstacles:b = true
+												timeToStuck:r = 0.25
+												jumpDownTraceCheck:p3 = 0.4, 1, 0.15
+												navLookAhead:r = 10
+												incLadders:b = false
+												strafeNearDist:r = 2.5
+												maxAroundCoef:r = 1.33
+												useTeamCustomNav:b = true
+												customNavUsageMaskParam:t = "groupMask"
+											}
+											wait {
+												range:p2 = 7, 15
+												resetable:b = true
+											}
+										}
+									}
+									wait {
+										range:p2 = 1, 2
+										resetable:b = true
+									}
+								}
+							}
+							setIntVar {
+								to:t = "defReact"
+								value:i = 0
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	setIntVar {
+		to:t = "dangerNearbyBeware"
+		value:i = 1
+	}
+	getTime {
+		to:t = "enemyNearTime"
+	}
+	addUpdateTacticalTarget {
+		targetEidParam:t = "shootEnemy"
+	}
+	setIntVar {
+		to:t = "performOneShootAttack"
+		value:i = 1
+	}
+}
+sequencer {
+	name:t = "action.attackFarTarget"
+	isVarsIntEqual {
+		lhs:t = "dangerNearbyBeware"
+		rhs_value:i = 0
+	}
+	findDanger {
+		paramName:t = "shootEnemy"
+		outSeeTimeParam:t = "shootEnemyTime"
+		radiusParamName:t = "enemyFarRadius"
+		minDanger:r = 0.1
+		tag:t = "human"
+	}
+	orderedSelector {
+		sequencer {
+			isVarsIntEqual {
+				lhs:t = "farReply"
+				rhs_value:i = 1
+			}
+			setIntVar {
+				to:t = "farReply"
+				value:i = 0
+			}
+			acceptActiveDanger {
+				eidParam:t = "shootEnemy"
+				time:r = 10
+				chanceMakeTraceable:r = 0
+			}
+		}
+		acceptActiveDanger {
+			eidParam:t = "shootEnemy"
+			time:r = 10
+			chanceMakeTraceable:r = 0
+			ignoreFarDangerousTargets:b = true
+		}
+		sequencer {
+			setIntVar {
+				to:t = "shootEnemy"
+				value:i = 0
+			}
+			break {
+
+			}
+		}
+	}
+	debugDanger {
+		type:i = 1
+		kind:i = 13
+		paramName:t = "shootEnemy"
+		newDanger:b = true
+	}
+	setIntVar {
+		to:t = "performOneShootAttack"
+		value:i = 1
+	}
+	setIntVar {
+		to:t = "performAttackFarFinish"
+		value:i = 1
+	}
+}
+sequencer {
+	name:t = "attack.attackFarTargetFinish"
+	parallel {
+		wait {
+			range:p2 = 0.5, 1
+			resetable:b = true
+		}
+		success {
+			sequencer {
+				checkAtTime {
+					timeParam:t = "rememberEnemyTime"
+					range:p2 = 0, 10
+				}
+				not {
+					checkDistance {
+						posParam:t = "rememberEnemyPos"
+						radius:r = 5
+						yRadius:r = 5
+					}
+				}
+				checkTarget {
+					targetUnitParam:t = "rememberEnemy"
+				}
+				rotateToPoint {
+					posParam:t = "rememberEnemyPos"
+					aimSpeedCoef:r = 0.33
+					maxSimAngle:p2 = 60, 80
+					strafeChance:r = 0.9
+					strafeTimes:p2 = 0.4, 0.6
+					minSimAngle:r = 5
+					minSimSpeedCoef:r = 0.25
+				}
+			}
+		}
+	}
+}
+sequencer {
+	name:t = "action.attackOff"
+	failed {
+		sequencer {
+			isVarsIntEqual {
+				lhs:t = "dangerNearbyBeware"
+				rhs_value:i = 0
+			}
+			decreaseDangerLevel {
+				paramName:t = "dangerLevel"
+				decreaseCoef:r = 0.5
+			}
+		}
+	}
+}
+sequencer {
+	name:t = "action.executeAttacksBegin"
+	setIntVar {
+		to:t = "performOneShootAttack"
+		value:i = 0
+	}
+	setIntVar {
+		to:t = "performAttackFarFinish"
+		value:i = 0
+	}
+}
+orderedSelector {
+	name:t = "action.executeAttacksEnd"
+	isVarsIntEqual {
+		lhs:t = "performOneShootAttack"
+		rhs_value:i = 0
+	}
+	orderedSelector {
+		sequencer {
+			subTree {
+				treeName:t = "attack.oneShootAttack"
+			}
+			orderedSelector {
+				isVarsIntEqual {
+					lhs:t = "performAttackFarFinish"
+					rhs_value:i = 0
+				}
+				subTree {
+					treeName:t = "attack.attackFarTargetFinish"
+				}
+			}
+		}
+		isVarsIntEqual {
+			lhs:t = "performOneShootAttack"
+			rhs_value:i = 2
+		}
+	}
+	subTree {
+		treeName:t = "action.attackOff"
+	}
+}
+sequencer {
+	name:t = "action.botSquadLeaderActions"
+	isLeader {
+
+	}
+	isAgentPlayerBot {
+
+	}
+	not {
+		isTestPerfAI {
+
+		}
+	}
+	orderedSelector {
+		sequencer {
+			getValidatedSquadPathAction {
+				outActionTypeParam:t = "squadActionType"
+				outActionTargetEidParam:t = "squadActionTarget"
+				outActionPosBackParam:t = "squadActionPosBack"
+				outActionPosFromParam:t = "squadActionPosFrom"
+				outActionPosLookParam:t = "squadActionPosLook"
+				outActionPosToParam:t = "squadActionPosTo"
+			}
+			orderedSelector {
+				sequencer {
+					isVarsIntEqual {
+						lhs:t = "squadActionType"
+						rhs_value:i = 0
+					}
+					setDebugSym {
+						act:t = "L20"
+					}
+					copyPoint3Var {
+						to:t = "regroupPosition"
+						from:t = "squadActionPosFrom"
+					}
+					copyPoint3Var {
+						to:t = "wishPosition"
+						from:t = "squadActionPosFrom"
+					}
+					success {
+						sequencer {
+							setIntVar {
+								to:t = "defReact"
+								value:i = 212
+							}
+							setDebugSym {
+								act:t = "L21"
+							}
+							success {
+								orderedSelector {
+									isOnNavmesh {
+										minPolys:i = 10
+										maxDepth:i = 3
+									}
+									isInAir {
+
+									}
+									subTree {
+										treeName:t = "move.returnToNavmesh"
+									}
+								}
+							}
+							changeStance {
+								stanceName:t = "stand"
+								maxStanceParam:t = "maxStance"
+								wait:b = true
+							}
+							orderedSelector {
+								callTree {
+									treeName:t = "soldier.move_look_remember"
+								}
+								sequencer {
+									orderedSelector {
+										checkDistance {
+											posParam:t = "squadActionPosFrom"
+											radius:r = 2.5
+											yRadius:r = 1
+										}
+										isLookingToPos {
+											posParam:t = "squadActionPosFrom"
+											offAngle:r = 10
+										}
+										rotateToPoint {
+											posParam:t = "squadActionPosFrom"
+											aimSpeedCoef:r = 0.25
+											maxSimAngle:p2 = 30, 80
+											pitchRange:p2 = -5, 5
+											minSimAngle:r = 20
+											minSimSpeedCoef:r = 0.25
+										}
+										continue {
+
+										}
+									}
+									updateGroupMask {
+										customNavUsageMaskParam:t = "groupMask"
+									}
+									parallel {
+										moveToPos {
+											startRestTimerRange:p2 = 0.465, 0.47
+											noSprintTurnDeg:r = 75
+											restTimerRange:p2 = 3, 5
+											posParam:t = "squadActionPosFrom"
+											sprintTimerRange:p2 = 10, 20
+											minDistToSprint:r = 7
+											lookVisc:r = 0.1
+											tryClimbing:b = true
+											minStanceParam:t = "minStance"
+											maxStanceParam:t = "maxStance"
+											stuckDirParam:t = "stuckDir"
+											incLadders:b = true
+											strafeNearDist:r = 2.5
+											rotateDistThreshold:r = 0.7
+											rotateFactors:p4 = 0.7, 0.5, 0.5, 0.25
+											rotateStartTime:r = 0.5
+											useTeamCustomNav:b = true
+											timeToStuck:r = 0.9
+											incObstacles:b = false
+											avoidAiObstacles:b = false
+											distThreshold:r = 0.5
+											jumpDownTraceCheck:p3 = 0.4, 1, 0.15
+											customNavUsageMaskParam:t = "groupMask"
+										}
+										sequencer {
+											considerCornersAlongMovementPath {
+												outPosFromParam:t = "movePeekFrom"
+												outPosLookParam:t = "movePeekLook"
+												outPosMoveParam:t = "movePeekMove"
+												outPosLeanParam:t = "movePeekLean"
+											}
+											recalculateTree {
+
+											}
+										}
+									}
+								}
+							}
+							setDebugSym {
+								act:t = "L22"
+							}
+							initPeriodicTimer {
+								timeParam:t = "onChangeLeaderFollowPos"
+								timePeriod:p2 = 0, 0
+							}
+							success {
+								setSquadGoal {
+									resetAction:b = true
+								}
+							}
+							orderedSelector {
+								sequencer {
+									findDanger {
+										paramName:t = "testEnemy"
+										radiusParamName:t = "enemyMoveFindRadius"
+										minDanger:r = -1
+										tag:t = "human"
+									}
+									setDebugSym {
+										act:t = "L23"
+									}
+								}
+								sequencer {
+									setDebugSym {
+										act:t = "L24"
+									}
+									setIntVar {
+										to:t = "defReact"
+										value:i = 1603
+									}
+									callTree {
+										treeName:t = "stay.lookAroundWithRecon"
+									}
+								}
+								continue {
+
+								}
+							}
+							setDebugSym {
+								act:t = "L25"
+							}
+							recalculateTree {
+
+							}
+						}
+					}
+					setIntVar {
+						to:t = "defReact"
+						value:i = 0
+					}
+				}
+				sequencer {
+					isVarsIntEqual {
+						lhs:t = "squadActionType"
+						rhs_value:i = 1
+					}
+					setDebugSym {
+						act:t = "L30"
+					}
+					not {
+						checkDistance {
+							posParam:t = "squadActionPosFrom"
+							otherPosParam:t = "lastPlantedMinePosFrom"
+							radius:r = 2
+							yRadius:r = 1
+						}
+					}
+					not {
+						checkAtTime {
+							timeParam:t = "lastPlantMineTime"
+							range:p2 = 0, 7
+						}
+					}
+					isPointSafe {
+						posParam:t = "squadActionPosFrom"
+						checkSeenByEnemyAI:b = true
+					}
+					orderedSelector {
+						checkSafeMove {
+							posParam:t = "squadActionPosFrom"
+						}
+						not {
+							initPeriodicTimer {
+								timeParam:t = "onChangeLeaderFollowPos"
+								timePeriod:p2 = 1, 1
+							}
+						}
+						break {
+
+						}
+					}
+					copyPoint3Var {
+						to:t = "regroupPosition"
+						from:t = "squadActionPosFrom"
+					}
+					copyPoint3Var {
+						to:t = "wishPosition"
+						from:t = "squadActionPosFrom"
+					}
+					setDebugSym {
+						act:t = "L31"
+					}
+					subTree {
+						treeName:t = "soldier.plantDestrWallMine"
+					}
+				}
+				sequencer {
+					isVarsIntEqual {
+						lhs:t = "squadActionType"
+						rhs_value:i = 2
+					}
+					setDebugSym {
+						act:t = "L40"
+					}
+					copyPoint3Var {
+						to:t = "regroupPosition"
+						from:t = "squadActionPosFrom"
+					}
+					copyPoint3Var {
+						to:t = "wishPosition"
+						from:t = "squadActionPosFrom"
+					}
+					success {
+						sequencer {
+							setIntVar {
+								to:t = "defReact"
+								value:i = 312
+							}
+							setDebugSym {
+								act:t = "L41"
+							}
+							changeStance {
+								stanceName:t = "stand"
+								maxStanceParam:t = "maxStance"
+								wait:b = true
+							}
+							success {
+								orderedSelector {
+									isOnNavmesh {
+										minPolys:i = 10
+										maxDepth:i = 3
+									}
+									isInAir {
+
+									}
+									subTree {
+										treeName:t = "move.returnToNavmesh"
+									}
+								}
+							}
+							setIntVar {
+								to:t = "keepMoving"
+								value:i = 1
+							}
+							orderedSelector {
+								callTree {
+									treeName:t = "soldier.move_look_remember"
+								}
+								sequencer {
+									orderedSelector {
+										checkDistance {
+											posParam:t = "squadActionPosFrom"
+											radius:r = 2.5
+											yRadius:r = 1
+										}
+										isLookingToPos {
+											posParam:t = "squadActionPosFrom"
+											offAngle:r = 10
+										}
+										rotateToPoint {
+											posParam:t = "squadActionPosFrom"
+											aimSpeedCoef:r = 0.25
+											maxSimAngle:p2 = 30, 80
+											pitchRange:p2 = -5, 5
+											minSimAngle:r = 20
+											minSimSpeedCoef:r = 0.25
+										}
+										continue {
+
+										}
+									}
+									updateGroupMask {
+										customNavUsageMaskParam:t = "groupMask"
+									}
+									parallel {
+										moveToPos {
+											startRestTimerRange:p2 = 0.465, 0.47
+											noSprintTurnDeg:r = 75
+											forceNavDirTimeAfterClimb:r = 1.5
+											jumpClimbTime:r = 1
+											restTimerRange:p2 = 3, 5
+											posParam:t = "squadActionPosFrom"
+											sprintTimerRange:p2 = 10, 20
+											minDistToSprint:r = 7.5
+											lookVisc:r = 0.1
+											tryClimbing:b = true
+											maxClimbWalkSpeed:r = 0.25
+											minStanceParam:t = "minStance"
+											maxStanceParam:t = "maxStance"
+											stuckDirParam:t = "stuckDir"
+											incLadders:b = true
+											strafeNearDist:r = 2.5
+											timeToStuck:r = 0.9
+											incObstacles:b = false
+											avoidAiObstacles:b = false
+											distThreshold:r = 0.5
+											jumpDownTraceCheck:p3 = 0.4, 1, 0.15
+											rotateDistThreshold:r = 0.7
+											rotateFactors:p4 = 0.7, 0.5, 0.5, 0.25
+											rotateStartTime:r = 0.5
+											useTeamCustomNav:b = true
+											finalLookSetup:p4 = 1, 5, 5, 0.3
+											finalLookPosParam:t = "squadActionPosLook"
+											doNotStopParam:t = "keepMoving"
+											customNavUsageMaskParam:t = "groupMask"
+										}
+										sequencer {
+											considerCornersAlongMovementPath {
+												outPosFromParam:t = "movePeekFrom"
+												outPosLookParam:t = "movePeekLook"
+												outPosMoveParam:t = "movePeekMove"
+												outPosLeanParam:t = "movePeekLean"
+											}
+											recalculateTree {
+
+											}
+										}
+									}
+								}
+								setIntVar {
+									to:t = "keepMoving"
+									value:i = 0
+								}
+							}
+							setIntVar {
+								to:t = "keepMoving"
+								value:i = 0
+							}
+							setDebugSym {
+								act:t = "L42"
+							}
+							changeStance {
+								stanceName:t = "stand"
+								maxStanceParam:t = "maxStance"
+								wait:b = true
+							}
+							updateGroupMask {
+								customNavUsageMaskParam:t = "groupMask"
+							}
+							orderedSelector {
+								callTree {
+									treeName:t = "soldier.move_look_remember"
+								}
+								parallel {
+									moveToPos {
+										posParam:t = "squadActionPosTo"
+										sprintTimerRange:p2 = 25, 30
+										minDistToSprint:r = 7.5
+										lookVisc:r = 0.1
+										tryClimbing:b = true
+										maxClimbWalkSpeed:r = 0.25
+										jumpClimbTime:r = 1
+										minStanceParam:t = "minStance"
+										maxStanceParam:t = "maxStance"
+										stuckDirParam:t = "stuckDir"
+										incLadders:b = true
+										strafeNearDist:r = 10
+										restTimerRange:p2 = 3, 5
+										timeToStuck:r = 0.9
+										incObstacles:b = false
+										avoidAiObstacles:b = false
+										distThreshold:r = 0.5
+										jumpDownTraceCheck:p3 = 0.4, 1, 0.15
+										rotateDistThreshold:r = 0.7
+										rotateFactors:p4 = 0.7, 0.5, 0.5, 0.25
+										rotateStartTime:r = 0.5
+										forceNavDirTimeAfterClimb:r = 1.5
+										finalLookSetup:p4 = 1, 5, 5, 0.3
+										finalLookPosParam:t = "squadActionPosLook"
+										useTeamCustomNav:b = true
+										customNavUsageMaskParam:t = "groupMask"
+									}
+									sequencer {
+										considerCornersAlongMovementPath {
+											outPosFromParam:t = "movePeekFrom"
+											outPosLookParam:t = "movePeekLook"
+											outPosMoveParam:t = "movePeekMove"
+											outPosLeanParam:t = "movePeekLean"
+										}
+										recalculateTree {
+
+										}
+									}
+								}
+							}
+						}
+					}
+					setIntVar {
+						to:t = "defReact"
+						value:i = 0
+					}
+					stopSpeed {
+
+					}
+					setDebugSym {
+						act:t = "L43"
+					}
+					initPeriodicTimer {
+						timeParam:t = "onChangeLeaderFollowPos"
+						timePeriod:p2 = 0, 0
+					}
+					success {
+						setSquadGoal {
+							resetAction:b = true
+						}
+					}
+					recalculateTree {
+
+					}
+				}
+				success {
+					sequencer {
+						setDebugSym {
+							act:t = "L70"
+						}
+						orderedSelector {
+							findDanger {
+								paramName:t = "testEnemy"
+								radiusParamName:t = "enemyMoveFindRadius"
+								minDanger:r = -1
+								tag:t = "human"
+							}
+							sequencer {
+								setIntVar {
+									to:t = "defReact"
+									value:i = 1603
+								}
+								callTree {
+									treeName:t = "stay.lookAroundWithRecon"
+								}
+							}
+							continue {
+
+							}
+						}
+					}
+				}
+			}
+		}
+		sequencer {
+			not {
+				isVarsIntEqual {
+					lhs:t = "leader_full_stay"
+					rhs_value:i = 0
+				}
+			}
+			setDebugSym {
+				act:t = "L71"
+			}
+			callTree {
+				treeName:t = "soldier.find_safe_pos_to_reload_and_get_there2"
+			}
+			checkReloadWeapon {
+				waitReloadFinish:b = false
+				enoughAmmoRatio:r = 1
+				skipEnemyNearRadius:r = 7
+			}
+			setDebugSym {
+				act:t = "L72"
+			}
+			success {
+				sequencer {
+					isVarsIntEqual {
+						lhs:t = "leader_full_wait"
+						rhs_value:i = 1
+					}
+					setIntVar {
+						to:t = "defReact"
+						value:i = 801
+					}
+					wait {
+						range:p2 = 1, 1.5
+						resetable:b = true
+					}
+				}
+			}
+			setIntVar {
+				to:t = "defReact"
+				value:i = 0
+			}
+			success {
+				sequencer {
+					isVarsIntEqual {
+						lhs:t = "leader_full_stay"
+						rhs_value:i = 1
+					}
+					setDebugSym {
+						act:t = "L73"
+					}
+					setIntVar {
+						to:t = "defReact"
+						value:i = 312
+					}
+					orderedSelector {
+						ignoreChance {
+							chance:r = 0.1
+						}
+						parallel {
+							wait {
+								range:p2 = 3, 5
+								resetable:b = true
+							}
+							success {
+								callTree {
+									treeName:t = "move.leaderMove"
+								}
+							}
+						}
+						continue {
+
+						}
+					}
+					setIntVar {
+						to:t = "defReact"
+						value:i = 301
+					}
+					setDebugSym {
+						act:t = "L74"
+					}
+					sequencer {
+						name:t = "stay"
+						stopSpeed {
+
+						}
+						callTree {
+							treeName:t = "soldier.stay_no_order"
+						}
+					}
+				}
+			}
+			success {
+				sequencer {
+					isVarsIntEqual {
+						lhs:t = "leader_full_stay"
+						rhs_value:i = 2
+					}
+					setDebugSym {
+						act:t = "L75"
+					}
+					setIntVar {
+						to:t = "defReact"
+						value:i = 312
+					}
+					orderedSelector {
+						sequencer {
+							ignoreChance {
+								chance:r = 0.5
+							}
+							parallel {
+								wait {
+									range:p2 = 0, 1
+									resetable:b = true
+								}
+								success {
+									subTree {
+										treeName:t = "move.leaderMove"
+									}
+								}
+							}
+						}
+						parallel {
+							wait {
+								range:p2 = 3, 5
+								resetable:b = true
+							}
+							success {
+								callTree {
+									treeName:t = "move.leaderMove"
+								}
+							}
+						}
+					}
+					setDebugSym {
+						act:t = "L76"
+					}
+					setIntVar {
+						to:t = "defReact"
+						value:i = 301
+					}
+					sequencer {
+						name:t = "stay"
+						stopSpeed {
+
+						}
+						callTree {
+							treeName:t = "soldier.stay_no_order"
+						}
+					}
+				}
+			}
+			setIntVar {
+				to:t = "defReact"
+				value:i = 0
+			}
+		}
+		sequencer {
+			setDebugSym {
+				act:t = "L77"
+			}
+			success {
+				orderedSelector {
+					isOnNavmesh {
+						minPolys:i = 10
+						maxDepth:i = 3
+					}
+					isInAir {
+
+					}
+					subTree {
+						treeName:t = "move.returnToNavmesh"
+					}
+				}
+			}
+			callTree {
+				treeName:t = "soldier.find_safe_pos_to_reload_and_get_there2"
+			}
+			checkReloadWeapon {
+				waitReloadFinish:b = false
+				enoughAmmoRatio:r = 1
+				skipEnemyNearRadius:r = 7
+			}
+			initPeriodicTimer {
+				timeParam:t = "onChangeLeaderFollowPos"
+				timePeriod:p2 = 0, 0
+			}
+			wait {
+				range:p2 = 0.5, 1
+				resetable:b = true
+			}
+		}
+	}
+}
+sequencer {
+	name:t = "soldier.plantDestrWallMine"
+	setDebugSym {
+		act:t = "L50"
+	}
+	orderedSelector {
+		setPosFromEntity {
+			to:t = "tmpPos"
+			from:t = "squadActionTarget"
+		}
+		sequencer {
+			initPeriodicTimer {
+				timeParam:t = "onChangeLeaderFollowPos"
+				timePeriod:p2 = 0, 1
+			}
+			success {
+				setSquadGoal {
+					resetAction:b = true
+				}
+			}
+			recalculateTree {
+
+			}
+			break {
+
+			}
+		}
+	}
+	exitHandler {
+		sequencer {
+			setIntVar {
+				to:t = "defReact"
+				value:i = 311
+			}
+			changeStance {
+				stanceName:t = "stand"
+				maxStanceParam:t = "maxStance"
+				wait:b = true
+			}
+			orderedSelector {
+				checkDistance {
+					posParam:t = "squadActionPosFrom"
+					radius:r = 2.5
+					yRadius:r = 1
+				}
+				isLookingToPos {
+					posParam:t = "squadActionPosFrom"
+					offAngle:r = 10
+				}
+				rotateToPoint {
+					posParam:t = "squadActionPosFrom"
+					aimSpeedCoef:r = 0.25
+					maxSimAngle:p2 = 60, 80
+					pitchRange:p2 = -5, 5
+					minSimAngle:r = 15
+					minSimSpeedCoef:r = 0.33
+				}
+			}
+			updateGroupMask {
+				customNavUsageMaskParam:t = "groupMask"
+			}
+			parallel {
+				moveToPos {
+					incBlocked:b = true
+					startRestTimerRange:p2 = 0.465, 0.47
+					noSprintTurnDeg:r = 75
+					restTimerRange:p2 = 3, 5
+					posParam:t = "squadActionPosFrom"
+					sprintTimerRange:p2 = 10, 20
+					minDistToSprint:r = 3.5
+					lookVisc:r = 0.1
+					tryClimbing:b = true
+					maxClimbWalkSpeed:r = 0.25
+					jumpClimbTime:r = 1
+					minStanceParam:t = "minStance"
+					maxStanceParam:t = "maxStance"
+					stuckDirParam:t = "stuckDir"
+					incLadders:b = true
+					strafeNearDist:r = 2.5
+					rotateDistThreshold:r = 0.7
+					rotateFactors:p4 = 0.7, 0.5, 0.5, 0.25
+					rotateStartTime:r = 0.5
+					useTeamCustomNav:b = true
+					timeToStuck:r = 0.9
+					incObstacles:b = true
+					avoidAiObstacles:b = false
+					distThreshold:r = 0.5
+					jumpDownTraceCheck:p3 = 0.4, 1, 0.15
+					customNavUsageMaskParam:t = "groupMask"
+				}
+			}
+			waitBeforePlantWallMine {
+				eidParam:t = "squadActionTarget"
+				maxTimeToWait:r = 10
+			}
+		}
+		setIntVar {
+			to:t = "defReact"
+			value:i = 0
+		}
+	}
+	exitHandler {
+		sequencer {
+			setIntVar {
+				to:t = "defReact"
+				value:i = 1
+			}
+			setDebugSym {
+				act:t = "L51"
+			}
+			wait {
+				range:p2 = 0.5, 1
+				resetable:b = true
+			}
+			changeStance {
+				stanceName:t = "crouch"
+				wait:b = true
+			}
+			moveByDir {
+				lookLocked:b = true
+				endPos:t = "squadActionPosTo"
+				duration:r = 0.5
+				distThreshold:r = 1.1
+			}
+			changeStance {
+				stanceName:t = "crouch"
+				wait:b = true
+			}
+			orderedSelector {
+				checkDistance {
+					posParam:t = "squadActionPosTo"
+					radius:r = 2.5
+					yRadius:r = 1
+				}
+				isLookingToPos {
+					posParam:t = "squadActionPosTo"
+					offAngle:r = 2
+				}
+				rotateToPoint {
+					posParam:t = "squadActionPosTo"
+					aimSpeedCoef:r = 0.25
+					maxSimAngle:p2 = 60, 80
+					pitchRange:p2 = -5, 5
+					minSimAngle:r = 15
+					minSimSpeedCoef:r = 0.33
+				}
+			}
+			setDebugSym {
+				act:t = "L52"
+			}
+			orderedSelector {
+				sequencer {
+					checkPlantWallMine {
+						eidParam:t = "squadActionTarget"
+						outPosParam:t = "realPlantPos"
+						outNormParam:t = "realPlantNorm"
+					}
+					getTime {
+						to:t = "lastPlantMineTime"
+					}
+					success {
+						moveByDir {
+							lookLocked:b = true
+							endPos:t = "realPlantPos"
+							duration:r = 0.7
+							distThreshold:r = 0.35
+						}
+					}
+					plantWallMine {
+						eidParam:t = "squadActionTarget"
+						posParam:t = "realPlantPos"
+						normParam:t = "realPlantNorm"
+					}
+				}
+				sequencer {
+					setDebugSym {
+						act:t = "L53"
+					}
+					rotateToPoint {
+						posParam:t = "squadActionPosTo"
+						aimSpeedCoef:r = 0.25
+						maxSimAngle:p2 = 60, 80
+						pitchRange:p2 = -5, 5
+						minSimAngle:r = 15
+						minSimSpeedCoef:r = 0.33
+					}
+					moveByDir {
+						lookLocked:b = true
+						endPos:t = "squadActionPosTo"
+						duration:r = 1
+						distThreshold:r = 0.3
+					}
+					checkPlantWallMine {
+						eidParam:t = "squadActionTarget"
+						outPosParam:t = "realPlantPos"
+						outNormParam:t = "realPlantNorm"
+					}
+					getTime {
+						to:t = "lastPlantMineTime"
+					}
+					success {
+						moveByDir {
+							lookLocked:b = true
+							endPos:t = "realPlantPos"
+							duration:r = 0.7
+							distThreshold:r = 0.35
+						}
+					}
+					plantWallMine {
+						eidParam:t = "squadActionTarget"
+						posParam:t = "realPlantPos"
+						normParam:t = "realPlantNorm"
+					}
+				}
+			}
+			copyPoint3Var {
+				to:t = "lastPlantedMinePosFrom"
+				from:t = "squadActionPosFrom"
+			}
+			initPeriodicTimer {
+				timeParam:t = "onChangeLeaderFollowPos"
+				timePeriod:p2 = 1, 2
+			}
+			success {
+				setSquadGoal {
+					resetAction:b = true
+				}
+			}
+			setDebugSym {
+				act:t = "L54"
+			}
+			wait {
+				range:p2 = 0.3, 0.4
+				resetable:b = true
+			}
+			setDebugSym {
+				act:t = "L55"
+			}
+			changeStance {
+				stanceName:t = "stand"
+				maxStanceParam:t = "maxStance"
+				wait:b = false
+			}
+			success {
+				sequencer {
+					sequencer {
+						reaction {
+							event:t = "regularCheck"
+							repeat {
+								count:i = 1
+								subTree {
+									treeName:t = "prep.chooseMaxStance"
+								}
+								findObstaclesAlongsidePath {
+									dist:r = 3
+								}
+								sequencer {
+									findDanger {
+										paramName:t = "otherEnemy"
+										outSeeTimeParam:t = "otherEnemyTime"
+										radiusParamName:t = "enemyRadius"
+										minDanger:r = 0.2
+										tag:t = "human"
+									}
+									copyIntVar {
+										to:t = "escapeEnemy"
+										from:t = "otherEnemy"
+									}
+								}
+								subTree {
+									treeName:t = "react.needSwimUp"
+								}
+							}
+						}
+						success {
+							moveByDir {
+								lookLocked:b = true
+								endPos:t = "squadActionPosBack"
+								duration:r = 1.5
+								distThreshold:r = 0.25
+							}
+						}
+						checkTeamLimiter {
+							kind:t = "LOCAL_ESCAPE"
+							limit:i = 1
+							wait:b = true
+						}
+						findSafeFromGrenadePos {
+							posParam:t = "dmgZoneEscapePos"
+							grenPosParam:t = "realPlantPos"
+							grenRadius:r = 15
+							radius:r = 20
+						}
+						setDebugSym {
+							act:t = "L60"
+						}
+						success {
+							moveByDir {
+								lookLocked:b = true
+								endPos:t = "dmgZoneEscapePos"
+								duration:r = 0.2
+								distThreshold:r = 0.5
+							}
+						}
+						setDebugSym {
+							act:t = "L61"
+						}
+						orderedSelector {
+							checkDistance {
+								posParam:t = "dmgZoneEscapePos"
+								radius:r = 2.5
+								yRadius:r = 1
+							}
+							isLookingToPos {
+								posParam:t = "dmgZoneEscapePos"
+								offAngle:r = 90
+							}
+							parallel {
+								rotateToPoint {
+									posParam:t = "dmgZoneEscapePos"
+									aimSpeedCoef:r = 0.5
+									maxSimAngle:p2 = 60, 80
+									pitchRange:p2 = -5, 5
+									minSimAngle:r = 15
+									minSimSpeedCoef:r = 0.7
+								}
+								wait {
+									range:p2 = 0.5, 1
+									resetable:b = true
+								}
+							}
+							continue {
+
+							}
+						}
+						setDebugSym {
+							act:t = "L62"
+						}
+						success {
+							moveShoot {
+								noTargetMovement:b = true
+								doSprint:b = true
+								posParam:t = "dmgZoneEscapePos"
+								distThreshold:r = 0.4
+								angleThreshold:r = 180
+								keepCrouch:b = false
+								onlyAliveTarget:b = false
+								distOfAimingFade:r = 7
+								accuracyForceShot:p2 = 0.75, 0.5
+								failOnNotReady:b = false
+								forceStanceLimit:b = true
+								chooseStance:b = true
+								tryToSaveCurrentStance:b = true
+								minStanceChance:r = 0
+								targetUnitParam:t = "escapeEnemy"
+								minStanceParam:t = "standStance"
+								shootCyclesRange:ip2 = 1, 2
+								incLadders:b = false
+								shootTime:p2 = 1.5, 2.1
+								cooldownTime:p2 = 0.1, 0.1
+								minAimTime:p2 = 0.15, 0.25
+								maxStanceParam:t = "standStance"
+								alwaysAiming:b = false
+								cyclesSuccess:b = true
+								lostTargetCooldownRange:p2 = 1, 2
+								closeShootRange:p2 = 1, 50
+								closeShootAngles:p2 = 45, 30
+								criticalShotTime:r = 0.5
+								criticalShotAngle:r = 60
+								checkFriendlyFireRadius:r = 0.05
+								useTeamCustomNav:b = true
+							}
+						}
+					}
+					setDebugSym {
+						act:t = "L63"
+					}
+					success {
+						moveByDir {
+							lookLocked:b = true
+							endPos:t = "dmgZoneEscapePos"
+							duration:r = 0.2
+							distThreshold:r = 0.5
+						}
+					}
+					setDebugSym {
+						act:t = "L64"
+					}
+					success {
+						sequencer {
+							findDanger {
+								paramName:t = "otherEnemy"
+								outSeeTimeParam:t = "otherEnemyTime"
+								radiusParamName:t = "enemyRadius"
+								minDanger:r = 0.2
+								tag:t = "human"
+							}
+							copyIntVar {
+								to:t = "escapeEnemy"
+								from:t = "otherEnemy"
+							}
+						}
+					}
+					success {
+						moveShoot {
+							noTargetMovement:b = true
+							doSprint:b = true
+							posParam:t = "dmgZoneEscapePos"
+							distThreshold:r = 0.4
+							angleThreshold:r = 180
+							keepCrouch:b = false
+							onlyAliveTarget:b = false
+							distOfAimingFade:r = 7
+							accuracyForceShot:p2 = 0.75, 0.5
+							failOnNotReady:b = false
+							forceStanceLimit:b = true
+							chooseStance:b = true
+							tryToSaveCurrentStance:b = true
+							minStanceChance:r = 0
+							targetUnitParam:t = "escapeEnemy"
+							minStanceParam:t = "standStance"
+							shootCyclesRange:ip2 = 1, 2
+							incLadders:b = false
+							shootTime:p2 = 1.5, 2.1
+							cooldownTime:p2 = 0.1, 0.1
+							minAimTime:p2 = 0.15, 0.25
+							maxStanceParam:t = "standStance"
+							alwaysAiming:b = false
+							cyclesSuccess:b = true
+							lostTargetCooldownRange:p2 = 1, 2
+							closeShootRange:p2 = 1, 50
+							closeShootAngles:p2 = 45, 30
+							criticalShotTime:r = 0.5
+							criticalShotAngle:r = 60
+							checkFriendlyFireRadius:r = 0.05
+							useTeamCustomNav:b = true
+						}
+					}
+					wait {
+						range:p2 = 0.2, 0.3
+						resetable:b = true
+					}
+					setDebugSym {
+						act:t = "L65"
+					}
+					orderedSelector {
+						checkDistance {
+							posParam:t = "squadActionPosTo"
+							radius:r = 2.5
+							yRadius:r = 1
+						}
+						isLookingToPos {
+							posParam:t = "squadActionPosTo"
+							offAngle:r = 90
+						}
+						rotateToPoint {
+							posParam:t = "squadActionPosTo"
+							aimSpeedCoef:r = 0.25
+							maxSimAngle:p2 = 60, 80
+							pitchRange:p2 = -5, 5
+							minSimAngle:r = 15
+							minSimSpeedCoef:r = 0.33
+						}
+					}
+					wait {
+						range:p2 = 0.5, 0.7
+						resetable:b = true
+					}
+				}
+			}
+			recalculateTree {
+
+			}
+		}
+		setIntVar {
+			to:t = "defReact"
+			value:i = 0
+		}
+	}
+}
+sequencer {
+	name:t = "action.onShootState_checkContinueAttack"
+	orderedSelector {
+		isAgentPlayerBot {
+
+		}
+		sequencer {
+			hasOrder {
+				positionalOrder:b = true
+			}
+			getRegroupPos {
+				posParam:t = "tmpPos"
+			}
+			checkDistance {
+				posParam:t = "tmpPos"
+				radius:r = 7
+			}
+		}
+		not {
+			hasOrder {
+
+			}
+		}
+	}
+	and {
+		isVarsIntEqual {
+			lhs:t = "isInShootState"
+			rhs_value:i = 1
+		}
+		checkAtTime {
+			timeParam:t = "isInShootStateTime"
+			range:p2 = 0, 10
+		}
+	}
+	findDanger {
+		paramName:t = "shootEnemy"
+		outSeeTimeParam:t = "shootEnemyTime"
+		radiusParamName:t = "enemyFarRadius"
+		minDanger:r = 0.001
+		tag:t = "human"
+	}
+	orderedSelector {
+		acceptActiveDanger {
+			eidParam:t = "shootEnemy"
+			time:r = 10
+			chanceMakeTraceable:r = 0
+			ignoreFarDangerousTargets:b = true
+		}
+		sequencer {
+			setIntVar {
+				to:t = "shootEnemy"
+				value:i = 0
+			}
+			break {
+
+			}
+		}
+	}
+	checkTarget {
+		targetUnitParam:t = "shootEnemy"
+	}
+	setPosFromEntity {
+		to:t = "enemyPos"
+		from:t = "shootEnemy"
+	}
+	orderedSelector {
+		checkDistance {
+			posParam:t = "enemyPos"
+			radius:r = 60
+		}
+		isZeroPoint3 {
+			var:t = "regroupPosition"
+		}
+		checkDistance {
+			posParam:t = "regroupPosition"
+			otherPosParam:t = "enemyPos"
+			radius:r = 40
+		}
+		sequencer {
+			getAgentAIPos {
+				outPosParam:t = "tmpPos"
+			}
+			calcDistance {
+				startPosParam:t = "tmpPos"
+				endPosParam:t = "enemyPos"
+				distanceParam:t = "tmpDist1"
+			}
+			calcDistance {
+				startPosParam:t = "regroupPosition"
+				endPosParam:t = "enemyPos"
+				distanceParam:t = "tmpDist2"
+			}
+			isVarsRealLess {
+				lhs:t = "tmpDist1"
+				rhs:t = "tmpDist2"
+			}
+		}
+	}
+	orderedSelector {
+		sequencer {
+			isVarsIntEqual {
+				lhs:t = "continuedAttack"
+				rhs_value:i = 1
+			}
+			checkAtTime {
+				timeParam:t = "continuedAttackTime"
+				range:p2 = 10, 1000000
+			}
+			ignoreChance {
+				chance:r = 0.95
+			}
+			setIntVar {
+				to:t = "continuedAttack"
+				value:i = 0
+			}
+		}
+		sequencer {
+			isVarsIntEqual {
+				lhs:t = "continuedAttack"
+				rhs_value:i = 1
+			}
+			getTime {
+				to:t = "rememberEnemyTime"
+			}
+			copyIntVar {
+				to:t = "rememberEnemy"
+				from:t = "shootEnemy"
+			}
+			setPosFromEntity {
+				to:t = "rememberEnemyPos"
+				from:t = "shootEnemy"
+			}
+			recalculateTree {
+
+			}
+		}
+		sequencer {
+			getTime {
+				to:t = "rememberEnemyTime"
+			}
+			copyIntVar {
+				to:t = "rememberEnemy"
+				from:t = "shootEnemy"
+			}
+			setPosFromEntity {
+				to:t = "rememberEnemyPos"
+				from:t = "shootEnemy"
+			}
+			setIntVar {
+				to:t = "continuedAttack"
+				value:i = 1
+			}
+			getTime {
+				to:t = "continuedAttackTime"
+			}
+			recalculateTree {
+
+			}
+		}
+	}
+}
+sequencer {
+	name:t = "action.onFailedGrenadeAttack_sometimesRestart"
+	isVarsIntEqual {
+		lhs:t = "grenadeAttackFailed"
+		rhs_value:i = 1
+	}
+	setIntVar {
+		to:t = "grenadeAttackFailed"
+		value:i = 0
+	}
+	ignoreChance {
+		chance:r = 0.3
+	}
+	setDebugSym {
+		r:i = 32
+	}
+	recalculateTree {
+
+	}
+}
+sequencer {
+	name:t = "action.tryBuildIfSafeNearby"
+	isVarsIntEqual {
+		lhs:t = "tryBuild"
+		rhs_value:i = 1
+	}
+	setIntVar {
+		to:t = "tryBuild"
+		value:i = 0
+	}
+	isVarsIntEqual {
+		lhs:t = "dangerNearbyBeware"
+		rhs_value:i = 0
+	}
+}
+orderedSelector {
+	name:t = "action.inShootState_delayReactions_01"
+	sequencer {
+		and {
+			isVarsIntEqual {
+				lhs:t = "isInShootState"
+				rhs_value:i = 1
+			}
+			checkAtTime {
+				timeParam:t = "isInShootStateTime"
+				range:p2 = 0, 10
+			}
+		}
+		initPeriodicTimer {
+			timeParam:t = "onHitTimer"
+			timePeriod:p2 = 3, 4
+		}
+		initPeriodicTimer {
+			timeParam:t = "onBulletNearbyTimer"
+			timePeriod:p2 = 2, 4
+		}
+		initPeriodicTimer {
+			timeParam:t = "onTraceableDangerTimer"
+			timePeriod:p2 = 0.6, 0.9
+		}
+		initPeriodicTimer {
+			timeParam:t = "onFollowPosFindDangerTimer"
+			timePeriod:p2 = 0.8, 1
+		}
+	}
+	continue {
+
+	}
+}
+sequencer {
+	name:t = "action.executeOrdersPrepare_01"
+}
+orderedSelector {
+	name:t = "action.executeOrdersAction_01"
+	sequencer {
+		not {
+			isLeader {
+
+			}
+		}
+		not {
+			isAgentPlayerBot {
+
+			}
+		}
+		not {
+			hasOrder {
+				outsideOfCurrentVehicle:b = true
+			}
+		}
+		subTree {
+			treeName:t = "action.performActiveFollow"
+		}
+	}
+	sequencer {
+		or {
+			not {
+				isLeader {
+
+				}
+			}
+			isTestPerfAI {
+
+			}
+		}
+		isAgentPlayerBot {
+
+		}
+		not {
+			hasOrder {
+				outsideOfCurrentVehicle:b = true
+			}
+		}
+		subTree {
+			treeName:t = "action.performMovement"
+		}
+	}
+	sequencer {
+		isOrderOverwatch {
+
+		}
+		subTree {
+			treeName:t = "action.performOrderedMoveToPositionAndStay"
+		}
+	}
+	sequencer {
+		isOrderPeekout {
+
+		}
+		subTree {
+			treeName:t = "action.performOrderedMoveToPositionAndPeekOut"
+		}
+	}
+	sequencer {
+		isOrderThrowGrenade {
+
+		}
+		subTree {
+			treeName:t = "action.performOrderThrowGrenadeAndReturn"
+		}
+	}
+	sequencer {
+		isOrderAttackVehicle {
+
+		}
+		subTree {
+			treeName:t = "action.performAttackVehicle"
+		}
+	}
+}
+orderedSelector {
+	name:t = "action.performMovement"
+	sequencer {
+		isAgentPlayerBot {
+
+		}
+		isVarsIntEqual {
+			lhs:t = "doNotAdvance"
+			rhs_value:i = 1
+		}
+		ignoreChance {
+			chance:r = 0.2
+		}
+	}
+	sequencer {
+		isAgentPlayerBot {
+
+		}
+		not {
+			isVarsIntEqual {
+				lhs:t = "coverAttack"
+				rhs_value:i = 0
+			}
+		}
+	}
+	sequencer {
+		name:t = "move"
+		orderedSelector {
+			checkAtTime {
+				timeParam:t = "waitBeforeUpdateDestinationTime"
+				range:p2 = -10000, 0
+			}
+			success {
+				subTree {
+					treeName:t = "move.updateDestination"
+				}
+			}
+		}
+		setCurrentAiAction {
+			state:t = "move"
+		}
+		orderedSelector {
+			sequencer {
+				not {
+					checkDistance {
+						posParam:t = "wishPosition"
+						radius:r = 0.5
+						yRadius:r = 1
+					}
+				}
+				subTree {
+					treeName:t = "soldier.move_look_remember"
+				}
+			}
+			sequencer {
+				subTree {
+					treeName:t = "soldier.move_active"
+				}
+				orderedSelector {
+					isVarsIntEqual {
+						lhs:t = "dangerNearbyBeware"
+						rhs_value:i = 1
+					}
+					sequencer {
+						name:t = "stay"
+						subTree {
+							treeName:t = "soldier.stay_no_order"
+						}
+					}
+				}
+			}
+		}
+	}
+}
+sequencer {
+	name:t = "action.performActiveFollow"
+	orderedSelector {
+		sequencer {
+			not {
+				isZeroPoint3 {
+					var:t = "wishPosition"
+				}
+			}
+			not {
+				checkDistance {
+					posParam:t = "wishPosition"
+					radius:r = 16
+					yRadius:r = 4
+				}
+			}
+		}
+		sequencer {
+			not {
+				findDanger {
+					paramName:t = "shootEnemy"
+					outSeeTimeParam:t = "shootEnemyTime"
+					radiusParamName:t = "enemyFarRadius"
+					minDanger:r = 0.001
+					tag:t = "human"
+				}
+			}
+			orderedSelector {
+				checkAtTime {
+					timeParam:t = "lastTimeOfActiveFollow"
+					range:p2 = 0, 5
+				}
+				exitHandler {
+					sequencer {
+						setIntVar {
+							to:t = "defReact"
+							value:i = 1400
+						}
+						wait {
+							range:p2 = 0.5, 2
+							resetable:b = true
+						}
+					}
+					setIntVar {
+						to:t = "defReact"
+						value:i = 0
+					}
+				}
+			}
+		}
+		break {
+
+		}
+	}
+	getTime {
+		to:t = "lastTimeOfActiveFollow"
+	}
+	sequencer {
+		name:t = "move"
+		reaction {
+			event:t = "leaderRedirect"
+			recalculateTree {
+
+			}
+		}
+		reaction {
+			event:t = "followLeader"
+			sequencer {
+				not {
+					isAgentPlayerBot {
+
+					}
+				}
+				isVarsIntEqual {
+					lhs:t = "activeFollowing"
+					rhs_value:i = 1
+				}
+				getRegroupPos {
+					posParam:t = "tmpPos"
+					runParam:t = "tmpRun"
+					stanceParam:t = "tmpStance"
+				}
+				not {
+					checkDistance {
+						posParam:t = "tmpPos"
+						radius:r = 1.5
+						yRadius:r = 0.2
+					}
+				}
+				copyPoint3Var {
+					to:t = "regroupPosition"
+					from:t = "tmpPos"
+				}
+				copyIntVar {
+					to:t = "regroupRun"
+					from:t = "tmpRun"
+				}
+				copyIntVar {
+					to:t = "regroupStance"
+					from:t = "tmpStance"
+				}
+				copyPoint3Var {
+					to:t = "storedRegroupPosition"
+					from:t = "regroupPosition"
+				}
+				copyPoint3Var {
+					to:t = "wishPosition"
+					from:t = "regroupPosition"
+				}
+				copyPoint3Var {
+					to:t = "movePos"
+					from:t = "regroupPosition"
+				}
+				setRealVar {
+					to:t = "minDistToSprint"
+					value:r = 7.5
+				}
+				success {
+					sequencer {
+						isVarsIntEqual {
+							lhs:t = "regroupRun"
+							rhs_value:i = 0
+						}
+						setRealVar {
+							to:t = "minDistToSprint"
+							value:r = 1000
+						}
+					}
+				}
+				setRealVar {
+					to:t = "maxMoveSpeed"
+					value:r = 1
+				}
+				success {
+					sequencer {
+						checkDistance {
+							posParam:t = "wishPosition"
+							radius:r = 5
+						}
+						setRealVar {
+							to:t = "minDistToSprint"
+							value:r = 1000
+						}
+					}
+				}
+			}
+		}
+		setDebugSym {
+			act:t = "F1"
+		}
+		setCurrentAiAction {
+			state:t = "move"
+		}
+		orderedSelector {
+			checkAtTime {
+				timeParam:t = "lastMoveContinueTime"
+				range:p2 = 0, 2
+			}
+			wait {
+				range:p2 = 0, 0.5
+				resetable:b = true
+			}
+		}
+		success {
+			repeatUntilFail {
+				getRegroupPos {
+					posParam:t = "regroupPosition"
+					runParam:t = "regroupRun"
+					stanceParam:t = "regroupStance"
+				}
+				copyPoint3Var {
+					to:t = "storedRegroupPosition"
+					from:t = "regroupPosition"
+				}
+				copyPoint3Var {
+					to:t = "wishPosition"
+					from:t = "regroupPosition"
+				}
+				not {
+					checkDistance {
+						posParam:t = "wishPosition"
+						radius:r = 0.5
+						yRadius:r = 1
+					}
+				}
+				callTree {
+					treeName:t = "prep.chooseMaxStance"
+				}
+				callTree {
+					treeName:t = "prep.limitMinStanceByOrder"
+				}
+				orderedSelector {
+					isVarsIntEqual {
+						lhs:t = "regroupStance"
+						rhs_value:i = 0
+					}
+					setIntVar {
+						to:t = "regroupStance"
+						value:i = 2
+					}
+				}
+				orderedSelector {
+					isVarsIntEqual {
+						lhs:t = "regroupStance"
+						rhs_value:i = 0
+					}
+					not {
+						isAtStance {
+							stanceParam:t = "crawlStance"
+						}
+					}
+					wait {
+						range:p2 = 1, 2
+						resetable:b = true
+					}
+				}
+				changeStance {
+					stanceToParam:t = "regroupStance"
+					wait:b = false
+				}
+				setIntVar {
+					to:t = "activeFollowing"
+					value:i = 1
+				}
+				setIntVar {
+					to:t = "doNotStop"
+					value:i = 1
+				}
+				getTime {
+					to:t = "lastFollowMoveEndTime"
+				}
+				parallel {
+					orderedSelector {
+						callTree {
+							treeName:t = "soldier.move_look_remember"
+						}
+						callTree {
+							treeName:t = "soldier.move_active"
+						}
+					}
+					wait {
+						range:p2 = 5, 7
+						resetable:b = true
+					}
+				}
+				getTime {
+					to:t = "lastFollowMoveEndTime"
+				}
+				setIntVar {
+					to:t = "defReact"
+					value:i = 1
+				}
+				setIntVar {
+					to:t = "doNotStop"
+					value:i = 0
+				}
+				setIntVar {
+					to:t = "activeFollowing"
+					value:i = 0
+				}
+			}
+		}
+		setIntVar {
+			to:t = "defReact"
+			value:i = 0
+		}
+		setIntVar {
+			to:t = "doNotStop"
+			value:i = 0
+		}
+		setIntVar {
+			to:t = "activeFollowing"
+			value:i = 0
+		}
+		stopSpeed {
+
+		}
+		getRegroupPos {
+			posParam:t = "regroupPosition"
+			runParam:t = "regroupRun"
+		}
+		copyPoint3Var {
+			to:t = "storedRegroupPosition"
+			from:t = "regroupPosition"
+		}
+		copyPoint3Var {
+			to:t = "wishPosition"
+			from:t = "regroupPosition"
+		}
+		setDebugSym {
+			act:t = "F2"
+		}
+		orderedSelector {
+			isVarsIntEqual {
+				lhs:t = "dangerNearbyBeware"
+				rhs_value:i = 1
+			}
+			findDanger {
+				paramName:t = "testEnemy"
+				outSeeTimeParam:t = "testEnemyTime"
+				radiusParamName:t = "enemyFarRadius"
+				minDanger:r = 0.001
+				tag:t = "human"
+			}
+			sequencer {
+				exitHandler {
+					sequencer {
+						setIntVar {
+							to:t = "defReact"
+							value:i = 1402
+						}
+						getRegroupPos {
+							posParam:t = "regroupPosition"
+							runParam:t = "regroupRun"
+							stanceParam:t = "regroupStance"
+						}
+						checkDistance {
+							posParam:t = "regroupPosition"
+							radius:r = 1
+						}
+						setDebugSym {
+							act:t = "F3"
+						}
+						parallel {
+							waitForLeaderChangeOrStop {
+								stopMinTime:r = 1
+							}
+							wait {
+								range:p2 = 1.3, 1.5
+								resetable:b = true
+							}
+						}
+						setDebugSym {
+							act:t = "F4"
+						}
+						wait {
+							range:p2 = 0, 0.2
+							resetable:b = true
+						}
+						setDebugSym {
+							act:t = "F5"
+						}
+					}
+					setIntVar {
+						to:t = "defReact"
+						value:i = 0
+					}
+				}
+				sequencer {
+					getRegroupPos {
+						posParam:t = "tmpPos"
+						runParam:t = "tmpRun"
+						stanceParam:t = "tmpStance"
+					}
+					getAgentAIPos {
+						outPosParam:t = "tmpPos2"
+					}
+					checkDistance {
+						posParam:t = "tmpPos"
+						otherPosParam:t = "tmpPos2"
+						radius:r = 2
+						yRadius:r = 1
+					}
+					sequencer {
+						name:t = "stay"
+						setDebugSym {
+							act:t = "F7"
+						}
+						callTree {
+							treeName:t = "soldier.stay_no_order"
+						}
+					}
+				}
+			}
+		}
+	}
+}
+sequencer {
+	name:t = "action.performOrderedMoveToPositionAndStay"
+	success {
+		subTree {
+			treeName:t = "move.updateDestination"
+		}
+	}
+	sequencer {
+		name:t = "move"
+		setCurrentAiAction {
+			state:t = "move"
+		}
+		subTree {
+			treeName:t = "soldier.move_passive"
+		}
+	}
+	sequencer {
+		name:t = "stay"
+		subTree {
+			treeName:t = "soldier.stay_in_taken_position"
+		}
+	}
+}
+sequencer {
+	name:t = "action.performOrderedMoveToPositionAndPeekOut"
+	success {
+		subTree {
+			treeName:t = "move.updateDestination"
+		}
+	}
+	sequencer {
+		name:t = "move"
+		setCurrentAiAction {
+			state:t = "move"
+		}
+		callTree {
+			treeName:t = "soldier.move_passive"
+		}
+	}
+	sequencer {
+		name:t = "stay"
+		subTree {
+			treeName:t = "soldier.peek_out_at_taken_position"
+		}
+	}
+}
+sequencer {
+	name:t = "action.performOrderThrowGrenadeAndReturn"
+	getRegroupPos {
+		posParam:t = "regroupPosition"
+		toPosParam:t = "posNearTarget"
+	}
+	not {
+		isZeroPoint3 {
+			var:t = "regroupPosition"
+		}
+	}
+	not {
+		isZeroPoint3 {
+			var:t = "posNearTarget"
+		}
+	}
+	copyPoint3Var {
+		to:t = "wishPosition"
+		from:t = "regroupPosition"
+	}
+	rotateToPoint {
+		posParam:t = "posNearTarget"
+		aimSpeedCoef:r = 0.25
+		maxSimAngle:p2 = 50, 70
+		minSimAngle:r = 33
+		minSimSpeedCoef:r = 0.33
+	}
+	subTree {
+		treeName:t = "soldier.select_grenade_to_throw"
+	}
+	sequencer {
+		name:t = "move"
+		setCurrentAiAction {
+			state:t = "move"
+		}
+		setIntVar {
+			to:t = "regroupRun"
+			value:i = -1
+		}
+		callTree {
+			treeName:t = "soldier.move_passive"
+		}
+	}
+	sequencer {
+		name:t = "action"
+		orderedSelector {
+			sequencer {
+				subTree {
+					treeName:t = "soldier.throw_grenade_to_posNearTarget"
+				}
+				switchToNextOrder {
+
+				}
+			}
+			sequencer {
+				switchToNextOrder {
+
+				}
+				reportToPlayer {
+					heroLogEvent:t = "squad_order_canceled"
+					heroLogText:t = "squad_orders/soldier_reports_failed_to_throw_grenade"
+				}
+				chooseBestWeapon {
+
+				}
+			}
+		}
+		success {
+			subTree {
+				treeName:t = "move.updateDestination"
+			}
+		}
+		success {
+			callTree {
+				treeName:t = "soldier.move_passive"
+			}
+		}
+	}
+	recalculateTree {
+
+	}
+}
+sequencer {
+	name:t = "action.performAttackVehicle"
+	getRegroupPos {
+		posParam:t = "regroupPosition"
+		toPosParam:t = "shootAtLocalPos"
+		useEntityParam:t = "shootVehicle"
+	}
+	not {
+		isZeroPoint3 {
+			var:t = "regroupPosition"
+		}
+	}
+	copyPoint3Var {
+		to:t = "wishPosition"
+		from:t = "regroupPosition"
+	}
+	sequencer {
+		name:t = "move"
+		setCurrentAiAction {
+			state:t = "move"
+		}
+		setIntVar {
+			to:t = "regroupRun"
+			value:i = -1
+		}
+		callTree {
+			treeName:t = "soldier.move_passive"
+		}
+	}
+	sequencer {
+		name:t = "action"
+		orderedSelector {
+			sequencer {
+				subTree {
+					treeName:t = "soldier.attack_vehicle"
+				}
+				switchToNextOrder {
+
+				}
+			}
+			sequencer {
+				switchToNextOrder {
+
+				}
+				reportToPlayer {
+					heroLogEvent:t = "squad_order_canceled"
+					heroLogText:t = "squad_orders/soldier_reports_failed_to_attack_vehicle"
+				}
+				chooseBestWeapon {
+
+				}
+			}
+		}
+		success {
+			subTree {
+				treeName:t = "move.updateDestination"
+			}
+		}
+		success {
+			callTree {
+				treeName:t = "soldier.move_passive"
+			}
+		}
+	}
+	recalculateTree {
+
+	}
+}
+repeat {
+	name:t = "soldier.react.specialActions"
+	count:i = 1
+	subTree {
+		treeName:t = "antitank.react.timeToTryAttack"
+	}
+	subTree {
+		treeName:t = "team_heal.react.foundWounded"
+	}
+}
+repeat {
+	name:t = "soldier.move.regularCheck"
+	count:i = 1
+	callTree {
+		treeName:t = "react.defaultRegularCheck"
+	}
+	sequencer {
+		not {
+			isTestPerfAI {
+
+			}
+		}
+		subTree {
+			treeName:t = "react.dangerousVehicleEscape"
+		}
+	}
+	callTree {
+		treeName:t = "prep.limitMinStanceByOrder"
+	}
+	sequencer {
+		isReadyForAction {
+			checkFence:b = true
+		}
+		periodicTimer {
+			timeParam:t = "onFollowPosFindDangerTimer"
+			timePeriod:p2 = 0.4, 0.5
+		}
+		subTree {
+			treeName:t = "react.enemySeenAndReadyToAttack"
+		}
+	}
+	subTree {
+		treeName:t = "react.unblockLeader"
+	}
+	sequencer {
+		isReadyForAction {
+			checkFence:b = true
+		}
+		subTree {
+			treeName:t = "soldier.react.specialActions"
+		}
+	}
+	subTree {
+		treeName:t = "react.onMove"
+	}
+}
+repeat {
+	name:t = "soldier.stay.regularCheck"
+	count:i = 1
+	callTree {
+		treeName:t = "react.defaultRegularCheck"
+	}
+	sequencer {
+		not {
+			isTestPerfAI {
+
+			}
+		}
+		callTree {
+			treeName:t = "react.dangerousVehicleEscape"
+		}
+	}
+	callTree {
+		treeName:t = "prep.limitMaxStanceByOrder"
+	}
+	sequencer {
+		isReadyForAction {
+
+		}
+		subTree {
+			treeName:t = "react.enemySeen"
+		}
+	}
+	subTree {
+		treeName:t = "react.unblockLeader"
+	}
+	sequencer {
+		isReadyForAction {
+
+		}
+		periodicTimer {
+			timeParam:t = "onStayBotherCheckForNearEnemy"
+			timePeriod:p2 = 2, 4
+		}
+		findDanger {
+			paramName:t = "testEnemy"
+			radiusParamName:t = "enemyNearRadius"
+			minDanger:r = -1
+			tag:t = "human"
+		}
+		initPeriodicTimer {
+			timeParam:t = "onChangeLeaderFollowPos"
+			timePeriod:p2 = 0, 0
+		}
+		recalculateTree {
+
+		}
+	}
+	sequencer {
+		periodicTimer {
+			timeParam:t = "onStopStayOnTacticalTargets"
+			timePeriod:p2 = 1, 2
+		}
+		hasTacticalTargets {
+			maxActualTime:r = 5
+		}
+		recalculateTree {
+
+		}
+	}
+	sequencer {
+		isReadyForAction {
+
+		}
+		subTree {
+			treeName:t = "soldier.react.specialActions"
+		}
+	}
+	subTree {
+		treeName:t = "react.onStay"
+	}
+}
+repeat {
+	name:t = "soldier.peekout.regularCheck"
+	count:i = 1
+	callTree {
+		treeName:t = "react.defaultRegularCheck"
+	}
+	callTree {
+		treeName:t = "prep.limitMaxStanceByOrder"
+	}
+	subTree {
+		treeName:t = "react.onStay"
+	}
+}
+sequencer {
+	name:t = "soldier.react.teamMateTrouble"
+	count:i = 1
+	setIntVar {
+		to:t = "forceMove"
+		value:i = 1
+	}
+	copyPoint3Var {
+		to:t = "forceMovePos"
+		from:t = "reactionPos"
+	}
+	copyIntVar {
+		to:t = "rememberEnemy"
+		from:t = "reactionEnemyEid"
+	}
+	copyPoint3Var {
+		to:t = "rememberEnemyPos"
+		from:t = "reactionEnemyPos"
+	}
+	copyIntVar {
+		to:t = "forceMoveEnemy"
+		from:t = "reactionEnemyEid"
+	}
+	copyPoint3Var {
+		to:t = "forceMoveEnemyPos"
+		from:t = "reactionEnemyPos"
+	}
+	getTime {
+		to:t = "rememberEnemyTime"
+	}
+	getTime {
+		to:t = "forceMoveEnemyTime"
+	}
+	setDebugSym {
+		r:i = 33
+	}
+	recalculateTree {
+
+	}
+}
+orderedSelector {
+	name:t = "soldier.performStayByOrder"
+	sequencer {
+		not {
+			isLeader {
+
+			}
+		}
+		not {
+			isAgentPlayerBot {
+
+			}
+		}
+		hasWatchDirection {
+
+		}
+		success {
+			subTree {
+				treeName:t = "stay.lookByDirection"
+			}
+		}
+	}
+	subTree {
+		treeName:t = "stay.lookAroundWithRecon"
+	}
+}
+orderedSelector {
+	name:t = "soldier.performPeekoutByOrder"
+	sequencer {
+		reaction {
+			event:t = "onEnemyPlayerNear"
+			sequencer {
+				periodicTimer {
+					timeParam:t = "onEnemyPlayerNearTimer"
+					timePeriod:p2 = 0.2, 0.3
+				}
+				findDanger {
+					paramName:t = "shootEnemy"
+					outSeeTimeParam:t = "shootEnemyTime"
+					radiusParamName:t = "enemyNearRadius"
+					minDanger:r = 0.1
+					tag:t = "human"
+				}
+				setPosFromEntity {
+					to:t = "enemyPos"
+					from:t = "shootEnemy"
+				}
+				not {
+					isPointInDirection {
+						fromPosParam:t = "stayPos"
+						posParam:t = "enemyPos"
+						dirPosParam:t = "peekoutLookPos"
+						angle:r = 50
+					}
+				}
+				decideOnAttackTarget {
+					targetParam:t = "shootEnemy"
+					targetSeeTimeParam:t = "shootEnemyTime"
+					stillTimeOutParam:t = "attackStillTime"
+					turnAngleOutParam:t = "attackTurnAngle"
+					focusTimeOutParam:t = "attackFocusTime"
+					checkOnly:b = true
+					forceAlwaysInstant:b = true
+					instantSpotChances:p4 = 1, 0.9, 0.5, 0.9
+				}
+				recalculateTree {
+
+				}
+			}
+		}
+		reaction {
+			event:t = "onTraceableDanger"
+			sequencer {
+				periodicTimer {
+					timeParam:t = "onTraceableDangerTimer"
+					timePeriod:p2 = 0.6, 0.9
+				}
+				findDanger {
+					paramName:t = "shootEnemy"
+					outSeeTimeParam:t = "shootEnemyTime"
+					radiusParamName:t = "enemyNearRadius"
+					minDanger:r = 0.1
+					tag:t = "human"
+				}
+				setPosFromEntity {
+					to:t = "enemyPos"
+					from:t = "shootEnemy"
+				}
+				not {
+					isPointInDirection {
+						fromPosParam:t = "stayPos"
+						posParam:t = "enemyPos"
+						dirPosParam:t = "peekoutLookPos"
+						angle:r = 50
+					}
+				}
+				decideOnAttackTarget {
+					targetParam:t = "shootEnemy"
+					targetSeeTimeParam:t = "shootEnemyTime"
+					stillTimeOutParam:t = "attackStillTime"
+					turnAngleOutParam:t = "attackTurnAngle"
+					focusTimeOutParam:t = "attackFocusTime"
+					checkOnly:b = true
+					forceAlwaysInstant:b = true
+					instantSpotChances:p4 = 1, 0.8, 0.4, 0.8
+				}
+				recalculateTree {
+
+				}
+			}
+		}
+		not {
+			isLeader {
+
+			}
+		}
+		not {
+			isAgentPlayerBot {
+
+			}
+		}
+		getRegroupPos {
+			posParam:t = "stayPos"
+			dirPosParam:t = "stayLookPos"
+			toPosParam:t = "peekoutPos"
+			toDirPosParam:t = "peekoutLookPos"
+			stanceParam:t = "lookStance"
+			leanParam:t = "peekoutLean"
+		}
+		changeStance {
+			stanceToParam:t = "lookStance"
+			wait:b = true
+		}
+		setIntVar {
+			to:t = "shouldPeekout"
+			value:i = 0
+		}
+		copyPoint3Var {
+			to:t = "storedPeekoutLookPos"
+			from:t = "peekoutLookPos"
+		}
+		repeat {
+			sequencer {
+				isVarsIntEqual {
+					lhs:t = "shouldPeekout"
+					rhs_value:i = 0
+				}
+				parallel {
+					success {
+						moveToPos {
+							sprintTimerRange:p2 = 10, 20
+							startRestTimerRange:p2 = 1, 2
+							restTimerRange:p2 = 3, 5
+							posParam:t = "stayPos"
+							jumpDownTraceCheck:p3 = 0.4, 1, 0.15
+							distThreshold:r = 0.4
+							strafeNearDist:r = 2.5
+							tryClimbing:b = false
+							rotateDistThreshold:r = 0.7
+							rotateFactors:p4 = 0.7, 0.5, 0.5, 0.25
+							rotateStartTime:r = 0.5
+							useTeamCustomNav:b = true
+						}
+					}
+					wait {
+						range:p2 = 0.3, 0.5
+						resetable:b = true
+					}
+				}
+				rotateToPoint {
+					posParam:t = "stayLookPos"
+					aimSpeedCoef:r = 0.25
+					minSimSpeedCoef:r = 0.25
+				}
+				setIntVar {
+					to:t = "shouldPeekout"
+					value:i = 1
+				}
+				copyPoint3Var {
+					to:t = "peekoutLookPos"
+					from:t = "storedPeekoutLookPos"
+				}
+				parallel {
+					moveByDir {
+						lookLocked:b = true
+						endPos:t = "stayPos"
+						duration:r = 0.2
+						distThreshold:r = 0.1
+					}
+					wait {
+						range:p2 = 1.5, 1.7
+						resetable:b = true
+					}
+				}
+				checkReloadWeapon {
+					waitReloadFinish:b = true
+					enoughAmmoRatio:r = 0.8
+				}
+				parallel {
+					wanderLook {
+						posParam:t = "stayLookPos"
+						range:p2 = 0.2, 0.1
+						maxStanceParam:t = "lookStance"
+						timerMult:p2 = 0.25, 0.15
+					}
+					wait {
+						range:p2 = 3, 6
+						resetable:b = true
+					}
+				}
+			}
+			sequencer {
+				reaction {
+					event:t = "onTraceableDanger"
+					continue {
+
+					}
+				}
+				reaction {
+					event:t = "onEnemyPlayerNear"
+					continue {
+
+					}
+				}
+				isVarsIntEqual {
+					lhs:t = "shouldPeekout"
+					rhs_value:i = 1
+				}
+				rotateToPoint {
+					posParam:t = "peekoutLookPos"
+					aimSpeedCoef:r = 0.25
+					minSimSpeedCoef:r = 0.25
+				}
+				success {
+					sequencer {
+						not {
+							checkDistance {
+								posParam:t = "peekoutPos"
+								radius:r = 0.3
+							}
+						}
+						moveToPos {
+							posParam:t = "peekoutPos"
+							jumpDownTraceCheck:p3 = 0.4, 1, 0.15
+							distThreshold:r = 0.3
+							strafeNearDist:r = 2.5
+							tryClimbing:b = false
+							rotateDistThreshold:r = 0.7
+							rotateFactors:p4 = 0.7, 0.5, 0.5, 0.25
+							rotateStartTime:r = 0.5
+							useTeamCustomNav:b = true
+						}
+						parallel {
+							moveByDir {
+								lookLocked:b = true
+								endPos:t = "peekoutPos"
+								duration:r = 0.2
+								distThreshold:r = 0.1
+							}
+							wait {
+								range:p2 = 1.5, 1.7
+								resetable:b = true
+							}
+						}
+					}
+				}
+				setIntVar {
+					to:t = "shouldPeekout"
+					value:i = 0
+				}
+				success {
+					orderedSelector {
+						sequencer {
+							isOrderPeekout {
+								peekoutType:t = "STAND_UP"
+							}
+							changeStance {
+								stanceName:t = "stand"
+								wait:b = true
+							}
+						}
+						changeLean {
+							leanToParam:t = "peekoutLean"
+						}
+					}
+				}
+				fixLookDirPos {
+					posParam:t = "peekoutLookPos"
+					fromPosOffsetDirPosParam:t = "stayLookPos"
+					fromPosOffsetDist:r = 0.35
+					goodLookDist:r = 2
+					shootPreOffset:r = 0
+				}
+				setIntVar {
+					to:t = "stopShooting"
+					value:i = 0
+				}
+				parallel {
+					repeatUntilFail {
+						reaction {
+							event:t = "regularCheck"
+							continue {
+
+							}
+						}
+						wait {
+							range:p2 = 0.5, 1
+							resetable:b = true
+						}
+						isVarsIntEqual {
+							lhs:t = "stopShooting"
+							rhs_value:i = 0
+						}
+						checkReloadWeapon {
+							waitReloadFinish:b = false
+							enoughAmmoRatio:r = 0.5
+						}
+						success {
+							sequencer {
+								findDanger {
+									paramName:t = "shootEnemy"
+									outSeeTimeParam:t = "shootEnemyTime"
+									radiusParamName:t = "enemyRadius"
+									minDanger:r = 0.1
+									tag:t = "human"
+								}
+								decideOnAttackTarget {
+									targetParam:t = "shootEnemy"
+									targetSeeTimeParam:t = "shootEnemyTime"
+									stillTimeOutParam:t = "attackStillTime"
+									turnAngleOutParam:t = "attackTurnAngle"
+									focusTimeOutParam:t = "attackFocusTime"
+									forceAlwaysInstant:b = true
+									instantSpotChances:p4 = 1, 1, 0.5, 0.9
+									instantSpotLowerPerMeter:r = 0
+								}
+								shootAtUnit {
+									distOfAimingFade:r = 25
+									accuracyForceShot:p2 = 0.01, 1.5
+									failOnNotReady:b = true
+									forceStanceLimit:b = true
+									targetUnitParam:t = "shootEnemy"
+									minStanceParam:t = "minStance"
+									shootCyclesRange:ip2 = 2, 3
+									tryToSaveCurrentStance:b = true
+									minStanceChance:r = 0
+									shootTime:p2 = 0.1, 1
+									cooldownTime:p2 = 0, 0
+									minAimTime:p2 = 0.15, 0.2
+									maxStanceParam:t = "maxStance"
+									alwaysAiming:b = true
+									cyclesSuccess:b = true
+									lostTargetCooldownRange:p2 = 0, 1
+									closeShootRange:p2 = 1, 25
+									closeShootAngles:p2 = 30, 30
+									criticalShotTime:r = 1.5
+									criticalShotAngle:r = 60
+									checkFriendlyFireRadius:r = 0.05
+									chooseStance:b = false
+									keepLean:b = true
+								}
+								setIntVar {
+									to:t = "stopShooting"
+									value:i = 1
+								}
+							}
+						}
+					}
+					wanderLook {
+						posParam:t = "peekoutLookPos"
+						range:p2 = 0.2, 0.1
+						timerMult:p2 = 1.5, 1.15
+					}
+					wait {
+						range:p2 = 3, 4
+						resetable:b = true
+					}
+				}
+			}
+		}
+	}
+}
+sequencer {
+	name:t = "soldier.move_look_remember"
+	not {
+		isVarsIntEqual {
+			lhs:t = "rememberEnemy"
+			rhs_value:i = 0
+		}
+	}
+	not {
+		checkDistance {
+			posParam:t = "rememberEnemyPos"
+			radius:r = 2
+			yRadius:r = 2
+		}
+	}
+	not {
+		isZeroPoint3 {
+			var:t = "wishPosition"
+		}
+	}
+	orderedSelector {
+		sequencer {
+			not {
+				isAgentPlayerBot {
+
+				}
+			}
+			checkAtTime {
+				timeParam:t = "rememberEnemyTime"
+				range:p2 = 0, 12
+			}
+		}
+		sequencer {
+			ignoreChance {
+				chance:r = 0.9
+			}
+			checkAtTime {
+				timeParam:t = "rememberEnemyTime"
+				range:p2 = 0, 12
+			}
+		}
+		sequencer {
+			ignoreChance {
+				chance:r = 0.7
+			}
+			checkAtTime {
+				timeParam:t = "rememberEnemyTime"
+				range:p2 = 0, 10
+			}
+		}
+		sequencer {
+			ignoreChance {
+				chance:r = 0.5
+			}
+			checkAtTime {
+				timeParam:t = "rememberEnemyTime"
+				range:p2 = 0, 8
+			}
+		}
+		checkAtTime {
+			timeParam:t = "rememberEnemyTime"
+			range:p2 = 0, 6
+		}
+	}
+	setDebugSym {
+		act:t = "m200"
+	}
+	orderedSelector {
+		isVarsIntEqual {
+			lhs:t = "doNotStop"
+			rhs_value:i = 1
+		}
+		wait {
+			range:p2 = 0.2, 0.5
+			resetable:b = true
+		}
+	}
+	setDebugSym {
+		act:t = "m201"
+	}
+	getTime {
+		to:t = "waitBeforeReactToEnemyTime"
+		addRange:p2 = 0.9, 1.2
+	}
+	exitHandler {
+		sequencer {
+			setIntVar {
+				to:t = "defReact"
+				value:i = 502
+			}
+			copyPoint3Var {
+				to:t = "lookPos"
+				from:t = "rememberEnemyPos"
+			}
+			fixLookDirPos {
+				posParam:t = "lookPos"
+				goodLookDist:r = 2
+			}
+			getAgentAIPos {
+				outPosParam:t = "tmpPos"
+			}
+			orderedSelector {
+				not {
+					isPointInDirection {
+						fromPosParam:t = "tmpPos"
+						posParam:t = "lookPos"
+						dirPosParam:t = "wishPosition"
+						angle:r = 10
+					}
+				}
+				copyPoint3Var {
+					to:t = "lookPos"
+					from:t = "rememberEnemyPos"
+				}
+			}
+			orderedSelector {
+				not {
+					checkDistance {
+						posParam:t = "wishPosition"
+						radius:r = 25
+					}
+				}
+				isLookingToPos {
+					posParam:t = "lookPos"
+					offAngle:r = 25
+				}
+				rotateToPoint {
+					posParam:t = "lookPos"
+					aimSpeedCoef:r = 0.25
+					maxSimAngle:p2 = 40, 60
+					minSimAngle:r = 30
+					minSimSpeedCoef:r = 0.2
+				}
+			}
+			setRealVar {
+				to:t = "minDistToSprint_MLR"
+				value:r = 1000
+			}
+			setRealVar {
+				to:t = "maxMoveSpeed_MLR"
+				value:r = 0.85
+			}
+			setDebugSym {
+				act:t = "m202"
+			}
+			success {
+				sequencer {
+					isAgentPlayerBot {
+
+					}
+					checkDistance {
+						posParam:t = "rememberEnemyPos"
+						radius:r = 60
+					}
+					traceSeePoint {
+						posParam:t = "lookPos"
+						addHeight:r = 1
+						maxTraceDist:r = 3
+					}
+					getTime {
+						to:t = "lastMoveContinueTime"
+					}
+					setIntVar {
+						to:t = "defReact"
+						value:i = 502
+					}
+					updateGroupMask {
+						customNavUsageMaskParam:t = "groupMask"
+					}
+					success {
+						parallel {
+							moveToPos {
+								startRestTimerRange:p2 = 10, 10
+								noSprintTurnDeg:r = 60
+								forceNavDirTimeAfterClimb:r = 1.5
+								tryClimbing:b = true
+								maxClimbWalkSpeed:r = 0.25
+								jumpClimbTime:r = 1
+								posParam:t = "wishPosition"
+								sprintTimerRange:p2 = 10, 20
+								minDistToSprintParam:t = "minDistToSprint_MLR"
+								lookVisc:r = 0.1
+								restTimerRange:p2 = 3, 5
+								minStanceParam:t = "minStance"
+								maxStanceParam:t = "maxStance"
+								stuckDirParam:t = "stuckDir"
+								incLadders:b = true
+								strafeNearDist:r = 10000
+								timeToStuck:r = 2
+								incObstacles:b = true
+								avoidAiObstacles:b = false
+								distThreshold:r = 0.5
+								pauseStuckTimerOnHtVel:r = 0.5
+								rotateDistThreshold:r = 0.7
+								rotateFactors:p4 = 0.7, 0.5, 0.5, 0.25
+								rotateStartTime:r = -1
+								finalLookSetup:p4 = 1, 1, 4, 0.17
+								finalLookPosParam:t = "lookPos"
+								doNotStopParam:t = "doNotStop"
+								noCrouchParam:t = "doNotStop"
+								maxSpeedParam:t = "maxMoveSpeed_MLR"
+								jumpDownTraceCheck:p3 = 0.4, 1, 0.15
+								useTeamCustomNav:b = true
+								customNavUsageMaskParam:t = "groupMask"
+							}
+							sequencer {
+								considerCornersAlongMovementPath {
+									outPosFromParam:t = "movePeekFrom"
+									outPosLookParam:t = "movePeekLook"
+									outPosMoveParam:t = "movePeekMove"
+									outPosLeanParam:t = "movePeekLean"
+								}
+								recalculateTree {
+
+								}
+							}
+							wait {
+								range:p2 = 2, 3
+								resetable:b = true
+							}
+						}
+					}
+				}
+			}
+			setDebugSym {
+				act:t = "m203"
+			}
+			traceSeePoint {
+				posParam:t = "lookPos"
+				addHeight:r = 1
+				maxTraceDist:r = 3
+			}
+			getTime {
+				to:t = "lastMoveContinueTime"
+			}
+			setIntVar {
+				to:t = "defReact"
+				value:i = 502
+			}
+			updateGroupMask {
+				customNavUsageMaskParam:t = "groupMask"
+			}
+			success {
+				parallel {
+					moveToPos {
+						startRestTimerRange:p2 = 10, 10
+						noSprintTurnDeg:r = 60
+						forceNavDirTimeAfterClimb:r = 1.5
+						tryClimbing:b = true
+						maxClimbWalkSpeed:r = 0.25
+						jumpClimbTime:r = 1
+						posParam:t = "wishPosition"
+						sprintTimerRange:p2 = 10, 20
+						minDistToSprintParam:t = "minDistToSprint_MLR"
+						lookVisc:r = 0.1
+						restTimerRange:p2 = 3, 5
+						minStanceParam:t = "minStance"
+						maxStanceParam:t = "maxStance"
+						stuckDirParam:t = "stuckDir"
+						incLadders:b = true
+						strafeNearDist:r = 25
+						timeToStuck:r = 2
+						incObstacles:b = true
+						avoidAiObstacles:b = false
+						distThreshold:r = 0.5
+						pauseStuckTimerOnHtVel:r = 0.5
+						rotateDistThreshold:r = 0.7
+						rotateFactors:p4 = 0.7, 0.5, 0.5, 0.25
+						rotateStartTime:r = -1
+						finalLookSetup:p4 = 1, 1, 4, 0.17
+						finalLookPosParam:t = "lookPos"
+						doNotStopParam:t = "doNotStop"
+						noCrouchParam:t = "doNotStop"
+						maxSpeedParam:t = "maxMoveSpeed_MLR"
+						jumpDownTraceCheck:p3 = 0.4, 1, 0.15
+						useTeamCustomNav:b = true
+						customNavUsageMaskParam:t = "groupMask"
+					}
+					sequencer {
+						considerCornersAlongMovementPath {
+							outPosFromParam:t = "movePeekFrom"
+							outPosLookParam:t = "movePeekLook"
+							outPosMoveParam:t = "movePeekMove"
+							outPosLeanParam:t = "movePeekLean"
+						}
+						recalculateTree {
+
+						}
+					}
+					wait {
+						range:p2 = 2, 3
+						resetable:b = true
+					}
+				}
+			}
+			setDebugSym {
+				act:t = "m205"
+			}
+			getTime {
+				to:t = "lastMoveContinueTime"
+			}
+			orderedSelector {
+				isVarsIntEqual {
+					lhs:t = "doNotStop"
+					rhs_value:i = 1
+				}
+				wait {
+					range:p2 = 0.2, 0.3
+					resetable:b = true
+				}
+			}
+		}
+		setIntVar {
+			to:t = "defReact"
+			value:i = 0
+		}
+	}
+}
+sequencer {
+	name:t = "soldier.move_active"
+	reaction {
+		event:t = "leaderRedirect"
+		recalculateTree {
+
+		}
+	}
+	getTime {
+		to:t = "waitBeforeReactToEnemyTime"
+		addRange:p2 = 0.4, 0.5
+	}
+	getTime {
+		to:t = "lastMoveContinueTime"
+	}
+	setIntVar {
+		to:t = "defReact"
+		value:i = 1402
+	}
+	exitHandler {
+		orderedSelector {
+			subTree {
+				treeName:t = "move.runToCover"
+			}
+			subTree {
+				treeName:t = "move.runToWishPos"
+			}
+		}
+		setIntVar {
+			to:t = "defReact"
+			value:i = 0
+		}
+	}
+}
+sequencer {
+	name:t = "soldier.move_passive"
+	reaction {
+		event:t = "leaderRedirect"
+		recalculateTree {
+
+		}
+	}
+	reaction {
+		event:t = "followLeader"
+		orderedSelector {
+			isAgentPlayerBot {
+
+			}
+			isVarsIntEqual {
+				lhs:t = "activeFollowing"
+				rhs_value:i = 1
+			}
+			recalculateTree {
+
+			}
+		}
+	}
+	getTime {
+		to:t = "waitBeforeReactToEnemyTime"
+		addRange:p2 = 0.5, 0.6
+	}
+	setIntVar {
+		to:t = "defReact"
+		value:i = 502
+	}
+	exitHandler {
+		orderedSelector {
+			callTree {
+				treeName:t = "move.runToCover"
+			}
+			callTree {
+				treeName:t = "move.runToWishPos"
+			}
+		}
+		setIntVar {
+			to:t = "defReact"
+			value:i = 0
+		}
+	}
+}
+sequencer {
+	name:t = "soldier.stay_no_order"
+	reaction {
+		event:t = "leaderRedirect"
+		recalculateTree {
+
+		}
+	}
+	reaction {
+		event:t = "followLeader"
+		sequencer {
+			not {
+				isAgentPlayerBot {
+
+				}
+			}
+			recalculateTree {
+
+			}
+		}
+	}
+	setIntVar {
+		to:t = "defReact"
+		value:i = 1603
+	}
+	exitHandler {
+		orderedSelector {
+			subTree {
+				treeName:t = "team_heal.tryHealWounded"
+			}
+			subTree {
+				treeName:t = "soldier.performStayByOrder"
+			}
+		}
+		setIntVar {
+			to:t = "defReact"
+			value:i = 0
+		}
+	}
+}
+sequencer {
+	name:t = "soldier.stay_in_taken_position"
+	reaction {
+		event:t = "leaderRedirect"
+		recalculateTree {
+
+		}
+	}
+	reaction {
+		event:t = "followLeader"
+		sequencer {
+			not {
+				isAgentPlayerBot {
+
+				}
+			}
+			recalculateTree {
+
+			}
+		}
+	}
+	setIntVar {
+		to:t = "defReact"
+		value:i = 603
+	}
+	exitHandler {
+		orderedSelector {
+			subTree {
+				treeName:t = "soldier.performStayByOrder"
+			}
+		}
+		setIntVar {
+			to:t = "defReact"
+			value:i = 0
+		}
+	}
+}
+sequencer {
+	name:t = "soldier.peek_out_at_taken_position"
+	reaction {
+		event:t = "leaderRedirect"
+		recalculateTree {
+
+		}
+	}
+	reaction {
+		event:t = "followLeader"
+		sequencer {
+			not {
+				isAgentPlayerBot {
+
+				}
+			}
+			recalculateTree {
+
+			}
+		}
+	}
+	reaction {
+		event:t = "regularCheck"
+		subTree {
+			treeName:t = "soldier.peekout.regularCheck"
+		}
+	}
+	setIntVar {
+		to:t = "defReact"
+		value:i = 700
+	}
+	exitHandler {
+		orderedSelector {
+			subTree {
+				treeName:t = "soldier.performPeekoutByOrder"
+			}
+		}
+		setIntVar {
+			to:t = "defReact"
+			value:i = 0
+		}
+	}
+}
+sequencer {
+	name:t = "soldier.select_grenade_to_throw"
+	orderedSelector {
+		sequencer {
+			isOrderThrowGrenade {
+				grenadeKind:t = "FRAG"
+			}
+			chooseGrenadeOfType {
+				grenadeType:t = "fougasse"
+			}
+		}
+		sequencer {
+			isOrderThrowGrenade {
+				grenadeKind:t = "SMOKE"
+			}
+			chooseGrenadeOfType {
+				grenadeType:t = "smoke"
+			}
+		}
+		sequencer {
+			isOrderThrowGrenade {
+				grenadeKind:t = "FLASH"
+			}
+			chooseGrenadeOfType {
+				grenadeType:t = "flash"
+			}
+		}
+	}
+}
+sequencer {
+	name:t = "soldier.throw_grenade_to_posNearTarget"
+	rotateToPoint {
+		posParam:t = "posNearTarget"
+		aimSpeedCoef:r = 0.33
+		maxSimAngle:p2 = 50, 70
+		minSimAngle:r = 33
+		minSimSpeedCoef:r = 0.33
+	}
+	orderedSelector {
+		sequencer {
+			isOrderThrowGrenade {
+				grenadeKind:t = "FRAG"
+			}
+			chooseGrenadeOfType {
+				grenadeType:t = "fougasse"
+			}
+			wait {
+				range:p2 = 0.1, 0.2
+				resetable:b = true
+			}
+			changeStance {
+				stanceName:t = "stand"
+				wait:b = true
+			}
+			throwGrenade {
+				targetPosParam:t = "posNearTarget"
+				targetUnitParam:t = "tmpEnemy"
+				minThrowDistance:r = -1
+				grenadeThrowDelay:r = 5
+			}
+			changeStance {
+				stanceName:t = "stand"
+				maxStanceParam:t = "maxStance"
+				wait:b = true
+			}
+		}
+		sequencer {
+			isOrderThrowGrenade {
+				grenadeKind:t = "SMOKE"
+			}
+			chooseGrenadeOfType {
+				grenadeType:t = "smoke"
+			}
+			wait {
+				range:p2 = 0.1, 0.2
+				resetable:b = true
+			}
+			changeStance {
+				stanceName:t = "stand"
+				wait:b = true
+			}
+			throwGrenade {
+				targetPosParam:t = "posNearTarget"
+				targetUnitParam:t = "tmpEnemy"
+				minThrowDistance:r = -1
+				grenadeThrowDelay:r = 33
+			}
+			changeStance {
+				stanceName:t = "stand"
+				maxStanceParam:t = "maxStance"
+				wait:b = true
+			}
+		}
+		sequencer {
+			isOrderThrowGrenade {
+				grenadeKind:t = "FLASH"
+			}
+			chooseGrenadeOfType {
+				grenadeType:t = "flash"
+			}
+			wait {
+				range:p2 = 0.1, 0.2
+				resetable:b = true
+			}
+			changeStance {
+				stanceName:t = "stand"
+				wait:b = true
+			}
+			throwGrenade {
+				targetPosParam:t = "posNearTarget"
+				targetUnitParam:t = "tmpEnemy"
+				minThrowDistance:r = -1
+				grenadeThrowDelay:r = 5
+			}
+			changeStance {
+				stanceName:t = "stand"
+				maxStanceParam:t = "maxStance"
+				wait:b = true
+			}
+		}
+	}
+	wait {
+		range:p2 = 1, 1
+		resetable:b = true
+	}
+	chooseBestWeapon {
+
+	}
+}
+sequencer {
+	name:t = "soldier.attack_vehicle"
+	setPosFromEntity {
+		to:t = "shootVehiclePos"
+		from:t = "shootVehicle"
+		projectToNavmesh:b = false
+	}
+	orderedSelector {
+		isLookingToPos {
+			posParam:t = "shootVehiclePos"
+			offAngle:r = 10
+		}
+		rotateToPoint {
+			posParam:t = "shootVehiclePos"
+			aimSpeedCoef:r = 0.33
+		}
+	}
+	wait {
+		range:p2 = 0.5, 1
+		resetable:b = true
+	}
+	sequencer {
+		changeStance {
+			stanceName:t = "stand"
+			wait:b = true
+		}
+		setIntVar {
+			to:t = "maxStance"
+			value:i = 2
+		}
+		traceLineOfSight {
+			fromPosOffset:p3 = 0, 1.45, 0
+			toEidParam:t = "shootVehicle"
+			toLocalPosParam:t = "shootAtLocalPos"
+			traceDistance:r = 10
+			traceRadius:r = 0.5
+			traceWorld:b = false
+			traceHumans:b = true
+			traceVehicles:b = true
+		}
+		orderedSelector {
+			reaction {
+				event:t = "onEnemyPlayerNear"
+				continue {
+
+				}
+			}
+			reaction {
+				event:t = "onTraceableDanger"
+				continue {
+
+				}
+			}
+			reaction {
+				event:t = "onBulletNearby"
+				continue {
+
+				}
+			}
+			reaction {
+				event:t = "onHit"
+				subTree {
+					treeName:t = "react.onHit"
+				}
+			}
+			reaction {
+				event:t = "regularCheck"
+				repeat {
+					count:i = 1
+					subTree {
+						treeName:t = "react.isHurt"
+					}
+					subTree {
+						treeName:t = "react.isBurning"
+					}
+					subTree {
+						treeName:t = "react.nearDangerGrenade"
+					}
+					subTree {
+						treeName:t = "react.nearDamageZone"
+					}
+				}
+			}
+			sequencer {
+				findWeaponSlotWithSpecAIType {
+					specAIWeapTypeName:t = "ROCKET_LAUNCHERS"
+					toParam:t = "weaponSlot"
+					targetEidParam:t = "shootVehicle"
+					minAmmo:i = 1
+				}
+				changeWeapon {
+					param:t = "weaponSlot"
+				}
+				checkReloadWeapon {
+					waitReloadFinish:b = true
+				}
+				success {
+					shootAtUnit {
+						distOfAimingFade:r = 10
+						accuracyForceShot:p2 = 0.9, 0.75
+						forceStanceLimit:b = true
+						targetUnitParam:t = "shootVehicle"
+						targetLocalPosParam:t = "shootAtLocalPos"
+						shootCycles:i = 0
+						minStanceParam:t = "maxStance"
+						maxStanceParam:t = "maxStance"
+						chooseStance:b = false
+						accuracyRescale:p2 = 0.8, 0.9
+						time:p2 = 4, 5
+						cooldownTime:p2 = 0.3, 0.5
+						minAimTime:p2 = 1.5, 2.1
+						checkFriendlyFireRadius:r = 1
+					}
+				}
+			}
+			sequencer {
+				findWeaponSlotWithSpecAIType {
+					specAIWeapTypeName:t = "ATGM_MPADS_LAUNCHERS"
+					toParam:t = "weaponSlot"
+					targetEidParam:t = "shootVehicle"
+					minAmmo:i = 1
+				}
+				changeWeapon {
+					param:t = "weaponSlot"
+				}
+				checkReloadWeapon {
+					waitReloadFinish:b = true
+				}
+				success {
+					shootGuidedMissle {
+						targetUnitParam:t = "shootVehicle"
+						targetLocalPosParam:t = "shootAtLocalPos"
+					}
+				}
+			}
+		}
+		checkReloadWeapon {
+			waitReloadFinish:b = true
+		}
+	}
+	subTree {
+		treeName:t = "prep.readyBestWeapon"
+	}
+}

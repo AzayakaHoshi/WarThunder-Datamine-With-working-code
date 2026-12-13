@@ -1,0 +1,1085 @@
+type:t = "radar"
+name:t = "ESM"
+transivers {
+	common {
+		visibilityType:t = "radarIntercept"
+		band:i = 2
+		band:i = 3
+		band:i = 4
+		band:i = 5
+		band:i = 6
+		band:i = 7
+		band:i = 8
+		band:i = 9
+		active:b = false
+		sideLobesAttenuation:r = -60
+		multipathEffect:p4 = 0, 1, 60, 0
+		receiver {
+			rcs:r = 5
+			range:r = 100000
+			rangeMax:r = 250000
+			antenna {
+				angleHalfSens:r = 2
+				sideLobesSensitivity:r = -60
+			}
+		}
+	}
+}
+scanPatterns {
+	searchNarrow {
+		type:t = "pyramide"
+		azimuthLimits:p2 = -32, 32
+		elevationLimits:p2 = -16, 0
+		pitchStabLimit:r = 50
+		rollStabLimit:r = 30
+		period:r = 2
+		width:r = 10
+		barHeight:r = 2.5
+		barsCount:i = 2
+		rowMajor:b = true
+		barsOneWay:b = true
+		preciseMinor:b = true
+		tws:b = true
+		centerElevation:r = -2
+	}
+	searchWide {
+		type:t = "pyramide"
+		azimuthLimits:p2 = -32, 32
+		elevationLimits:p2 = -16, 0
+		pitchStabLimit:r = 50
+		rollStabLimit:r = 30
+		period:r = 6
+		width:r = 32
+		barHeight:r = 2.5
+		barsCount:i = 2
+		rowMajor:b = true
+		barsOneWay:b = true
+		preciseMinor:b = true
+		tws:b = true
+		centerElevation:r = -2
+	}
+	bvrLockSearch {
+		type:t = "pyramide"
+		azimuthLimits:p2 = -32, 32
+		elevationLimits:p2 = -16, 0
+		pitchStabLimit:r = 50
+		rollStabLimit:r = 30
+		period:r = 1
+		width:r = 30
+		barHeight:r = 1.5
+		barsCount:i = 2
+		rowMajor:b = false
+		preciseMinor:b = true
+		tws:b = true
+		centerElevation:r = -2
+		indicate:b = true
+	}
+	track {
+		type:t = "no"
+		azimuthLimits:p2 = -32, 32
+		elevationLimits:p2 = -16, 0
+	}
+}
+signals {
+	search {
+		aircraftAsTarget:b = true
+		groundVehiclesAsTarget:b = true
+		shipsAsTarget:b = true
+		detectWeapon:b = false
+		targetId:b = true
+		groundClutter:b = false
+		rangeFinder:b = true
+		friendFoeId:b = true
+		showBScope:b = false
+		showCScope:b = true
+	}
+	track {
+		aircraftAsTarget:b = true
+		groundVehiclesAsTarget:b = true
+		shipsAsTarget:b = true
+		detectWeapon:b = false
+		targetId:b = true
+		groundClutter:b = false
+		rangeFinder:b = true
+		track:b = true
+		angularAccuracy:r = 0.06
+		targetId:b = true
+	}
+}
+scanPatternSets {
+	search {
+		scanPattern1:t = "searchWide"
+		scanPattern2:t = "searchNarrow"
+	}
+}
+scopeRangeSets {
+	search {
+		range1:r = 200000
+	}
+}
+fsms {
+	main {
+		stateInit:t = "init"
+		actionsTemplates {
+			init {
+				setEnabled {
+					value:b = false
+				}
+				setCenterAzimuth {
+					source:t = "constant"
+					value:r = 0
+				}
+				setCenterElevation {
+					source:t = "constant"
+					value:r = 0
+				}
+				setScanPatternSet {
+					scanPatternSet:t = "search"
+				}
+				setScopeRangeSet {
+					scopeRangeSet:t = "search"
+				}
+				setTargetDesignationRange {
+					azimuthRange:p2 = -32, 32
+					elevationRange:p2 = -16, 0
+					azimuthWidth:r = 2
+					distanceRange:p2 = 0, 200000
+					distanceWidth:r = 200000
+					distanceRelWidthMin:r = 0.05
+				}
+				setTransiver {
+					transiver:t = "common"
+				}
+				setSignal {
+					signal:t = "search"
+				}
+			}
+			setStandbyMode {
+				setModeName {
+					name:t = "ESM standby"
+				}
+				setEnabled {
+					value:b = false
+				}
+				setScanPatternSet {
+					scanPatternSet:t = "search"
+				}
+				setScopeRangeSet {
+					scopeRangeSet:t = "search"
+				}
+				setDesignatedTarget {
+					aiOnly:b = true
+					set:b = false
+				}
+				setSignal {
+					signal:t = "search"
+				}
+				setDesignatedTarget {
+					set:b = false
+				}
+			}
+			resetStandbyMode {
+
+			}
+			setSearchMode {
+				setModeName {
+					name:t = "ESM search"
+				}
+				setEnabled {
+					value:b = true
+				}
+				setFsmActive {
+					fsm:t = "tws"
+					active:b = true
+				}
+				setScanPatternSet {
+					scanPatternSet:t = "search"
+				}
+				setScopeRangeSet {
+					scopeRangeSet:t = "search"
+				}
+				setDesignatedTarget {
+					aiOnly:b = true
+					set:b = false
+				}
+				setSignal {
+					signal:t = "search"
+				}
+				setDesignatedTarget {
+					set:b = false
+				}
+				setDesignationSourceType {
+					sourceType:t = "dummy"
+				}
+			}
+			resetSearchMode {
+				setFsmActive {
+					fsm:t = "tws"
+					active:b = false
+				}
+				clearTargetsOfInterest {
+
+				}
+			}
+			setBvrLockMode {
+				setModeName {
+					name:t = "ESM acquisition"
+				}
+				setEnabled {
+					value:b = true
+				}
+				setScanPatternSet {
+
+				}
+				setScanPattern {
+					scanPattern:t = "bvrLockSearch"
+				}
+				resetScanPhase {
+
+				}
+				setCenterAzimuth {
+					source:t = "targetDesignation"
+				}
+				setCenterElevation {
+					source:t = "targetDesignation"
+				}
+				setFsmActive {
+					fsm:t = "lock"
+					active:b = true
+				}
+				setSignal {
+					signal:t = "track"
+				}
+				setDesignatedTarget {
+					set:b = true
+				}
+				setDesignationSourceType {
+
+				}
+			}
+			resetBvrLockMode {
+				setFsmActive {
+					fsm:t = "lock"
+					active:b = false
+				}
+			}
+			setTrackMode {
+				setModeName {
+					name:t = "ESM track"
+				}
+				setEnabled {
+					value:b = true
+				}
+				setScanPatternSet {
+
+				}
+				setScanPattern {
+					scanPattern:t = "track"
+				}
+				clearTargetsOfInterest {
+
+				}
+				addTargetOfInterest {
+
+				}
+				setLastTargetOfInterestActive {
+
+				}
+				updateActiveTargetOfInterest {
+
+				}
+				setCenterAzimuth {
+					source:t = "activeTargetOfInterest"
+				}
+				setCenterElevation {
+					source:t = "activeTargetOfInterest"
+				}
+				setDistGatePos {
+					source:t = "activeTargetOfInterest"
+					width:r = 0
+				}
+				setFsmActive {
+					fsm:t = "track"
+					active:b = true
+				}
+				setDesignatedTarget {
+					aiOnly:b = true
+					set:b = false
+				}
+				setSignal {
+					signal:t = "track"
+				}
+				setDesignationSourceType {
+
+				}
+			}
+			resetTrackMode {
+				clearTargetsOfInterest {
+
+				}
+				setCenterAzimuth {
+					source:t = "constant"
+					value:r = 0
+				}
+				setCenterElevation {
+					source:t = "constant"
+					value:r = 0
+				}
+				setFsmActive {
+					fsm:t = "track"
+					active:b = false
+				}
+				setDesignationSourceType {
+					sourceType:t = "dummy"
+				}
+			}
+		}
+		transitions {
+			init {
+				stateFrom:t = "init"
+				event:t = "init"
+				stateTo:t = "standby"
+				actions {
+					init {
+
+					}
+					setStandbyMode {
+
+					}
+				}
+			}
+			switchOn {
+				stateFrom:t = "standby"
+				command:t = "switch"
+				event:t = "enable"
+				stateTo:t = "search"
+				actions {
+					setSearchMode {
+
+					}
+				}
+			}
+			switchOff {
+				stateFrom:t = "search"
+				command:t = "switch"
+				event:t = "disable"
+				stateTo:t = "standby"
+				actions {
+					resetSearchMode {
+
+					}
+					setStandbyMode {
+
+					}
+				}
+			}
+			switchScanPattern {
+				stateFrom:t = "standby"
+				stateFrom:t = "search"
+				command:t = "scanPatternSwitch"
+				actions {
+					setNextScanPattern {
+
+					}
+				}
+			}
+			switchScopeRange {
+				command:t = "rangeSwitch"
+				actions {
+					setNextScopeRange {
+
+					}
+				}
+			}
+			bvrLock {
+				stateFrom:t = "search"
+				command:t = "selectTarget"
+				actions {
+					designateTargetUnderCue {
+						type:t = "cue"
+						self:b = true
+						sensorIndex:i = 0
+						selectTarget:b = true
+					}
+					designateActiveDetectedTarget {
+						type:t = "target"
+						self:b = true
+						sensorIndex:i = 0
+					}
+					setDesignatedTarget {
+						aiOnly:b = true
+						set:b = true
+					}
+				}
+			}
+			checkBvrType0 {
+				stateFrom:t = "search"
+				command:t = "designateTarget"
+				stateTo:t = "checkBvrType0"
+				actions {
+					checkDesignationTypeEquals {
+						type:t = "target"
+						type:t = "cue"
+					}
+				}
+			}
+			bvrLockResponce {
+				stateFrom:t = "checkBvrType0"
+				event:t = "designationTypeEquals"
+				stateTo:t = "bvrLock"
+				actions {
+					resetSearchMode {
+
+					}
+					setBvrLockMode {
+
+					}
+				}
+			}
+			returnToSearchMode {
+				stateFrom:t = "checkBvrType0"
+				event:t = "designationTypeNotEquals"
+				stateTo:t = "search"
+			}
+			bvrLockToBVRTrack {
+				stateFrom:t = "bvrLock"
+				event:t = "targetDetected"
+				stateTo:t = "bvrTrack"
+				actions {
+					resetBvrLockMode {
+
+					}
+					setTrackMode {
+
+					}
+				}
+			}
+			failedBvrLock {
+				stateFrom:t = "bvrLock"
+				event:t = "scanFinished"
+				stateTo:t = "search"
+				actions {
+					resetBvrLockMode {
+
+					}
+					setSearchMode {
+
+					}
+				}
+			}
+			finishedBvrTrack {
+				stateFrom:t = "bvrTrack"
+				event:t = "targetsOfInterestCleanup"
+				command:t = "selectTarget"
+				command:t = "switch"
+				stateTo:t = "search"
+				actions {
+					resetTrackMode {
+
+					}
+					setSearchMode {
+
+					}
+				}
+			}
+			finishBvrTrackAndSwitchOff {
+				stateFrom:t = "bvrTrack"
+				event:t = "disable"
+				stateTo:t = "standby"
+				actions {
+					resetTrackMode {
+
+					}
+					setStandbyMode {
+
+					}
+				}
+			}
+		}
+	}
+	tws {
+		stateInit:t = "search"
+		stateInit:t = "search"
+		transitions {
+			scan {
+				event:t = "update"
+				actions {
+					scan {
+
+					}
+					extrapolateTargetsOfInterest {
+
+					}
+					clearTargetsOfInterest {
+						timeOut:r = 15
+					}
+					setCenterAzimuth {
+						source:t = "constant"
+						value:r = 0
+					}
+					setCenterAzimuth {
+						source:t = "designationCue"
+					}
+					setCenterElevation {
+						source:t = "constant"
+						value:r = 0
+					}
+					setCenterElevation {
+						source:t = "designationCue"
+					}
+				}
+			}
+			detect {
+				event:t = "targetInSight"
+				actions {
+					setDistGatePos {
+						source:t = "continuousScale"
+						width:r = 0
+						widthRange:r = 200000
+					}
+					setRelSpeedGatePos {
+						source:t = "continuousScale"
+						width:r = 0
+						widthRange:r = 1000
+					}
+					detectTarget {
+
+					}
+				}
+			}
+			addTarget {
+				event:t = "targetDetected"
+				actions {
+					updateTargetOfInterest {
+						limit:i = 100
+						timeMin:r = 2
+						posGateTimeInitial:p2 = 2, 4
+						posGateRangeInitial:r = 1500
+						posGateMaxTime:r = 2
+						posGateRange:p2 = 0, 1000
+						dopplerSpeedGateMaxTime:r = 2
+						dopplerSpeedGateRange:p2 = 0, 400
+					}
+					updateActiveDetectedTarget {
+
+					}
+				}
+			}
+			switchSelectedTarget {
+				command:t = "switchTarget"
+				actions {
+					setNextDetectedTargetActive {
+
+					}
+				}
+			}
+			setCueAzimuth {
+				command:t = "cueAxisX"
+				actions {
+					setCueAzimuth {
+
+					}
+				}
+			}
+			setCueDist {
+				command:t = "cueAxisY"
+				actions {
+					setCueDist {
+
+					}
+				}
+			}
+			setCueElevation {
+				command:t = "cueAxisZ"
+				actions {
+					setCueElevation {
+
+					}
+				}
+			}
+			setSelectedTarget {
+				command:t = "switchToTarget"
+				actions {
+					setDetectedTargetActive {
+
+					}
+				}
+			}
+			centerZone {
+				command:t = "directionAxesReset"
+				actions {
+					setCueToBoresight {
+
+					}
+					setCenterAzimuth {
+						source:t = "designationCue"
+					}
+					setCenterElevation {
+						source:t = "designationCue"
+					}
+					updateActiveDetectedTarget {
+
+					}
+				}
+			}
+		}
+	}
+	lock {
+		stateInit:t = "lock"
+		transitions {
+			scan {
+				event:t = "update"
+				actions {
+					scan {
+						singleTargetScan:b = true
+					}
+				}
+			}
+			detect {
+				event:t = "targetInSight"
+				actions {
+					detectTarget {
+						ignoreOwnWeapon:b = true
+						rangeMult:r = 1
+					}
+				}
+			}
+		}
+	}
+	track {
+		stateInit:t = "track"
+		transitions {
+			detect {
+				event:t = "update"
+				actions {
+					detectTarget {
+						ignoreOwnWeapon:b = true
+						rangeMult:r = 1
+					}
+				}
+			}
+			track {
+				event:t = "targetDetected"
+				actions {
+					updateActiveTargetOfInterest {
+
+					}
+					setCenterAzimuth {
+						source:t = "activeTargetOfInterest"
+					}
+					setCenterElevation {
+						source:t = "activeTargetOfInterest"
+					}
+					setDistGatePos {
+						source:t = "activeTargetOfInterest"
+						width:r = 0
+					}
+				}
+			}
+			extrapolate {
+				event:t = "targetNotDetected"
+				actions {
+					extrapolateTargetsOfInterest {
+
+					}
+					clearTargetsOfInterest {
+						timeOut:r = 10
+						dirRateLim:r = 1
+					}
+					setCenterAzimuth {
+						source:t = "activeTargetOfInterest"
+					}
+					setCenterElevation {
+						source:t = "activeTargetOfInterest"
+					}
+					setDistGatePos {
+						source:t = "activeTargetOfInterest"
+						width:r = 0
+					}
+				}
+			}
+		}
+	}
+}
+targetTypeId {
+	name:t = "hud/ewr"
+	targetType:t = "AN/TPS-59"
+	targetType:t = "55ZH6"
+}
+targetTypeId {
+	name:t = "hud/tor"
+	targetType:t = "9K330 TA"
+	targetType:t = "9K330 TT"
+}
+targetTypeId {
+	name:t = "hud/gepard"
+	targetType:t = "Gepard TA"
+	targetType:t = "Gepard TT"
+	targetType:t = "PRTL TA"
+	targetType:t = "PRTL TT"
+}
+targetTypeId {
+	name:t = "hud/adats"
+	targetType:t = "ADATS TA"
+}
+targetTypeId {
+	name:t = "hud/zsu23"
+	targetType:t = "1RL33"
+}
+targetTypeId {
+	name:t = "hud/2s6"
+	targetType:t = "1RL114 TA"
+	targetType:t = "1RL114 TT"
+}
+targetTypeId {
+	name:t = "hud/roland"
+	targetType:t = "Roland TA"
+	targetType:t = "Roland TT"
+}
+targetTypeId {
+	name:t = "hud/hawk"
+	targetType:t = "AN/MPQ-50"
+	targetType:t = "AN/MPQ-61"
+}
+targetTypeId {
+	name:t = "hud/patriot"
+	targetType:t = "AN/MPQ-53"
+}
+targetTypeId {
+	name:t = "hud/standart"
+	targetType:t = "AN-SPG-51"
+}
+targetTypeId {
+	name:t = "hud/s300"
+	targetType:t = "5N63S"
+	targetType:t = "5N64S"
+}
+targetTypeId {
+	name:t = "hud/buk"
+	targetType:t = "9S18"
+	targetType:t = "9S35"
+	targetType:t = "9S35M1"
+}
+targetTypeId {
+	name:t = "hud/zsu_37_2"
+	targetType:t = "1RL34"
+}
+targetTypeId {
+	name:t = "hud/osa"
+	targetType:t = "9K33 TT"
+	targetType:t = "9K33 TA"
+}
+targetTypeId {
+	name:t = "hud/strela_10"
+	targetType:t = "9S86"
+}
+targetTypeId {
+	name:t = "hud/pantsir_s1"
+	targetType:t = "1RS1"
+	targetType:t = "1RS2"
+}
+targetTypeId {
+	name:t = "hud/pantsir_sm_sv"
+	targetType:t = "1RS1-4"
+	targetType:t = "1RS2-3"
+}
+targetTypeId {
+	name:t = "hud/buk_m3"
+	targetType:t = "9S18M3"
+	targetType:t = "viking"
+}
+targetTypeId {
+	name:t = "hud/iris_t"
+	targetType:t = "TRML-4D"
+}
+targetTypeId {
+	name:t = "hud/m_163"
+	targetType:t = "AN/VPS-2"
+}
+targetTypeId {
+	name:t = "hud/xm_246"
+	targetType:t = "Phalanx Search Radar"
+	targetType:t = "Phalanx Track Radar"
+}
+targetTypeId {
+	name:t = "hud/m_247"
+	targetType:t = "M-247 TA"
+}
+targetTypeId {
+	name:t = "hud/claws"
+	targetType:t = "AN/MPQ-64"
+}
+targetTypeId {
+	name:t = "hud/falcon"
+	targetType:t = "Type A.14D"
+}
+targetTypeId {
+	name:t = "hud/marksman"
+	targetType:t = "Marconi S-400"
+}
+targetTypeId {
+	name:t = "hud/za_35"
+	targetType:t = "EDR 110"
+}
+targetTypeId {
+	name:t = "hud/rapier"
+	targetType:t = "Rapier TA"
+	targetType:t = "Rapier TT"
+}
+targetTypeId {
+	name:t = "hud/sky_sabre"
+	targetType:t = "Giraffe AMB"
+}
+targetTypeId {
+	name:t = "hud/type_87"
+	targetType:t = "Type-87 TT"
+}
+targetTypeId {
+	name:t = "hud/type_81"
+	targetType:t = "Type 81 TA"
+}
+targetTypeId {
+	name:t = "hud/type_03"
+	targetType:t = "Type 03 TA"
+}
+targetTypeId {
+	name:t = "hud/pgz_88"
+	targetType:t = "WA 316LD"
+}
+targetTypeId {
+	name:t = "hud/pgz_09"
+	targetType:t = "PGZ-09 TA"
+	targetType:t = "PGZ-09 TT"
+}
+targetTypeId {
+	name:t = "hud/pgz_04"
+	targetType:t = "CLC-1"
+}
+targetTypeId {
+	name:t = "hud/antelope"
+	targetType:t = "Antelope"
+}
+targetTypeId {
+	name:t = "hud/hq_17"
+	targetType:t = "HQ-17 TA"
+	targetType:t = "HQ-17 TT"
+}
+targetTypeId {
+	name:t = "hud/pgz_625"
+	targetType:t = "PGZ-625 TA"
+	targetType:t = "PGZ-625 TT"
+}
+targetTypeId {
+	name:t = "hud/hq_11"
+	targetType:t = "HQ-11 TA"
+}
+targetTypeId {
+	name:t = "hud/fk_2000"
+	targetType:t = "FK-2000 TA"
+	targetType:t = "FK-2000 TT"
+}
+targetTypeId {
+	name:t = "hud/otomatic"
+	targetType:t = "SMA VPS-A05"
+	targetType:t = "SMA VPS-A06"
+}
+targetTypeId {
+	name:t = "hud/samp_t"
+	targetType:t = "Arabel"
+}
+targetTypeId {
+	name:t = "hud/amx_30_dca"
+	targetType:t = "DR-VC-1A"
+}
+targetTypeId {
+	name:t = "hud/crotale"
+	targetType:t = "Crotale TA"
+	targetType:t = "Crotale TT"
+}
+targetTypeId {
+	name:t = "hud/lvkv_9040_c"
+	targetType:t = "TriAD TA"
+}
+targetTypeId {
+	name:t = "hud/asrad"
+	targetType:t = "ASRAD TA"
+}
+targetTypeId {
+	name:t = "hud/elde_98"
+	targetType:t = "Giraffe 1X"
+}
+targetTypeId {
+	name:t = "hud/nomads"
+	targetType:t = "XENTA M5"
+}
+targetTypeId {
+	name:t = "hud/spyder"
+	targetType:t = "SPYDER AIO TA"
+}
+targetTypeId {
+	name:t = "hud/ship"
+	targetType:t = "FuMo-21"
+	targetType:t = "FuMo-22"
+	targetType:t = "FuMo-24/25"
+	targetType:t = "FuMo-26"
+	targetType:t = "FuMo-27"
+	targetType:t = "FuMo-33"
+	targetType:t = "FuMo-61"
+	targetType:t = "FuMo-63"
+	targetType:t = "SGR-103/02"
+	targetType:t = "SGR-108"
+	targetType:t = "WM-27"
+	targetType:t = "DRBI-10"
+	targetType:t = "DRBV-11"
+	targetType:t = "DRBV-15"
+	targetType:t = "DRBV-20A"
+	targetType:t = "DRBV-23B"
+	targetType:t = "ME-140/MR-126"
+	targetType:t = "3ST-7/250"
+	targetType:t = "EC3-ter"
+	targetType:t = "MLN 1A"
+	targetType:t = "MM/SPS-702"
+	targetType:t = "RTN 10X"
+	targetType:t = "RTN 150"
+	targetType:t = "SPQ-701"
+	targetType:t = "OPS-2"
+	targetType:t = "OPS-14"
+	targetType:t = "OPS-16"
+	targetType:t = "Type 3 Mark 1 Model 3"
+	targetType:t = "Type-21"
+	targetType:t = "Type-22"
+	targetType:t = "3R95"
+	targetType:t = "4R-90-Yatagan"
+	targetType:t = "Foot-B"
+	targetType:t = "Foot-N"
+	targetType:t = "Giuys-1B"
+	targetType:t = "Giuys-1M"
+	targetType:t = "Giuys-2"
+	targetType:t = "MR-90"
+	targetType:t = "H/LJP-345"
+	targetType:t = "MR-102-Baklan"
+	targetType:t = "MR-103-Bars"
+	targetType:t = "MR-104-Rys"
+	targetType:t = "MR-105"
+	targetType:t = "MR-123-176"
+	targetType:t = "MR-220-Reyd"
+	targetType:t = "MR-302-Rubka"
+	targetType:t = "MR-352-Pozitiv"
+	targetType:t = "MR-750-Kil-U"
+	targetType:t = "MR-750 Fregat-MA"
+	targetType:t = "P-10-Volga-A"
+	targetType:t = "Redan-2"
+	targetType:t = "Redan"
+	targetType:t = "Rif"
+	targetType:t = "Vympel-2"
+	targetType:t = "Yakor-M"
+	targetType:t = "LWS Type 6"
+	targetType:t = "Type-79Y"
+	targetType:t = "Type-262"
+	targetType:t = "Type-275"
+	targetType:t = "Type 277"
+	targetType:t = "Type-279"
+	targetType:t = "Type-281"
+	targetType:t = "Type-282"
+	targetType:t = "Type-284b"
+	targetType:t = "Type-286"
+	targetType:t = "Type-291"
+	targetType:t = "Type-293"
+	targetType:t = "Type 293q"
+	targetType:t = "Type 903"
+	targetType:t = "Type-960"
+	targetType:t = "Type 992Q"
+	targetType:t = "Type-1006"
+	targetType:t = "AN-SC-2"
+	targetType:t = "AN-SPG-34"
+	targetType:t = "AN-SPG-48"
+	targetType:t = "AN-SPG-50"
+	targetType:t = "AN-SPG-51"
+	targetType:t = "Mk-95"
+	targetType:t = "AN-SPG-70"
+	targetType:t = "AN-SPS-4"
+	targetType:t = "AN-SPS-5"
+	targetType:t = "AN-SPS-6"
+	targetType:t = "AN-SPS-8A"
+	targetType:t = "AN-SPS-10"
+	targetType:t = "AN-SPS-12"
+	targetType:t = "AN-SPS-37"
+	targetType:t = "AN-SPS-39"
+	targetType:t = "AN-SPS-40"
+	targetType:t = "AN-SPS-48"
+	targetType:t = "AN-SPS-49"
+	targetType:t = "AN-SPS-52"
+	targetType:t = "AN-SPS-72"
+	targetType:t = "AN/SPY-1"
+	targetType:t = "FC-radar"
+	targetType:t = "MK3-radar"
+	targetType:t = "MK8-radar"
+	targetType:t = "MK12-radar"
+	targetType:t = "MK19-radar"
+	targetType:t = "MK25-radar"
+	targetType:t = "MK28-radar"
+	targetType:t = "MK34-radar"
+	targetType:t = "Rascar 3400c"
+	targetType:t = "SA-radar"
+	targetType:t = "SC-radar"
+	targetType:t = "SC-2 radar"
+	targetType:t = "SG-radar"
+	targetType:t = "SG6-radar"
+	targetType:t = "SK"
+	targetType:t = "SK-2"
+	targetType:t = "SP-radar"
+	targetType:t = "SP-2-radar"
+	targetType:t = "SR-6-radar"
+}
+targetTypeId {
+	name:t = "hud/aircraft"
+	targetType:t = "AN/APQ-72"
+	targetType:t = "AN/APQ-120"
+	targetType:t = "AN/APG-59"
+	targetType:t = "AN/AWG-9"
+	targetType:t = "AN/APG-63"
+	targetType:t = "AN/APG-65"
+	targetType:t = "AN/APG-66"
+	targetType:t = "AN/APG-67"
+	targetType:t = "AN/APG-68"
+	targetType:t = "AN/APG-69"
+	targetType:t = "AN/APG-78"
+	targetType:t = "AN/APG-76 / AN/ASX-1"
+	targetType:t = "AN/APG-79"
+	targetType:t = "AN/APG-83"
+	targetType:t = "CD-30"
+	targetType:t = "Sapphire-21"
+	targetType:t = "Sapphire-23"
+	targetType:t = "Sapphire-25"
+	targetType:t = "Orion"
+	targetType:t = "N019"
+	targetType:t = "N001"
+	targetType:t = "N010"
+	targetType:t = "N011M"
+	targetType:t = "N035"
+	targetType:t = "V004"
+	targetType:t = "J/APG-1"
+	targetType:t = "J/APG-2"
+	targetType:t = "Type 208A"
+	targetType:t = "Type 1473"
+	targetType:t = "Type 1492"
+	targetType:t = "JL-7A"
+	targetType:t = "JL-10A"
+	targetType:t = "KLJ-7"
+	targetType:t = "KLJ-10A"
+	targetType:t = "KLJ-16"
+	targetType:t = "ELTA EL/M-2001B"
+	targetType:t = "ELTA EL/M-2052"
+	targetType:t = "PS-37"
+	targetType:t = "PS-05"
+	targetType:t = "ES-05"
+	targetType:t = "AI.24 Foxhunter"
+	targetType:t = "ARI 23274"
+	targetType:t = "Ferranti Blue Fox"
+	targetType:t = "Ferranti Blue Vixen"
+	targetType:t = "CAPTOR-M"
+	targetType:t = "CAPTOR-E"
+	targetType:t = "Thales RDY"
+	targetType:t = "Thomson-CSF RDI"
+	targetType:t = "Thales RBE2 AESA"
+}

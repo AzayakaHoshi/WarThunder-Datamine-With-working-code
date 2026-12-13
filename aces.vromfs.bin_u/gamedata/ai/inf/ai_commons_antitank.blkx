@@ -1,0 +1,542 @@
+sequencer {
+	name:t = "antitank.react.timeToTryAttack"
+	not {
+		sequencer {
+			checkTarget {
+				targetUnitParam:t = "shootEnemy"
+			}
+			setPosFromEntity {
+				to:t = "enemyPos"
+				from:t = "shootEnemy"
+			}
+			checkAtTime {
+				timeParam:t = "shootEnemyTime"
+				range:p2 = 0, 7
+			}
+		}
+	}
+	not {
+		checkAtTime {
+			timeParam:t = "lastMoveContinueTime"
+			range:p2 = 0, 2
+		}
+	}
+	subTree {
+		treeName:t = "antitank.checkAttack"
+	}
+	setIntVar {
+		to:t = "tryAntiTankWeaponAttack"
+		value:i = 1
+	}
+	setDebugSym {
+		r:i = 20
+	}
+	recalculateTree {
+
+	}
+}
+sequencer {
+	name:t = "antitank.tryFindAndAttackVehicle"
+	setIntVar {
+		to:t = "attackTarget"
+		value:i = 0
+	}
+	orderedSelector {
+		sequencer {
+			isVarsIntEqual {
+				lhs:t = "tryAntiTankWeaponAttack"
+				rhs_value:i = 1
+			}
+			wait {
+				range:p2 = 1, 1
+				resetable:b = true
+			}
+		}
+		sequencer {
+			not {
+				isVarsIntEqual {
+					lhs:t = "antiTankAttackTarget"
+					rhs_value:i = 0
+				}
+			}
+			copyIntVar {
+				to:t = "attackTarget"
+				from:t = "antiTankAttackTarget"
+			}
+			setIntVar {
+				to:t = "antiTankAttackTarget"
+				value:i = 0
+			}
+			wait {
+				range:p2 = 1, 1
+				resetable:b = true
+			}
+		}
+		subTree {
+			treeName:t = "antitank.checkAttack"
+		}
+	}
+	setIntVar {
+		to:t = "tryAntiTankWeaponAttack"
+		value:i = 0
+	}
+	setIntVar {
+		to:t = "antiTankAttackTarget"
+		value:i = 0
+	}
+	orderedSelector {
+		sequencer {
+			findWeaponSlotWithSpecAIType {
+				specAIWeapTypeName:t = "ANTI_TANK_RIFLES"
+				toParam:t = "weaponSlot"
+				minAmmo:i = 1
+			}
+			findPiercableEnemyVehicle {
+				outTargetEidParam:t = "shootVehicle"
+				outLocalPosParam:t = "shootAtLocalPos"
+				weaponSlotParam:t = "weaponSlot"
+				outShootStanceParam:t = "toStance"
+				shootStances:ip3 = 1, 0, 1
+				wideTraceRadius:r = 0.1
+				wideTraceOffsetUp:r = 0.1
+				wideTraceDistance:r = 10
+				inTargetEidParam:t = "attackTarget"
+				outShootLocalPosParam:t = "shootFromLocalPos"
+			}
+			initPeriodicTimer {
+				timeParam:t = "onCheckShootWithAntiTankGuns"
+				timePeriod:p2 = 10, 20
+			}
+			setPosFromEntity {
+				to:t = "shootVehiclePos"
+				from:t = "shootVehicle"
+				projectToNavmesh:b = false
+			}
+			rotateToPoint {
+				posParam:t = "shootVehiclePos"
+				aimSpeedCoef:r = 0.25
+			}
+			wait {
+				range:p2 = 1, 2
+				resetable:b = true
+			}
+			orderedSelector {
+				sequencer {
+					isVarsIntEqual {
+						lhs:t = "toStance"
+						rhs_value:i = 1
+					}
+					changeStance {
+						stanceName:t = "crouch"
+						wait:b = true
+					}
+				}
+				changeStance {
+					stanceName:t = "crawl"
+					wait:b = true
+				}
+			}
+			changeWeapon {
+				param:t = "weaponSlot"
+			}
+			success {
+				sequencer {
+					wait {
+						range:p2 = 0.5, 1
+						resetable:b = true
+					}
+					copyIntVar {
+						to:t = "maxStance"
+						from:t = "toStance"
+					}
+					traceLineOfSight {
+						fromLocalPosParam:t = "shootFromLocalPos"
+						toEidParam:t = "shootVehicle"
+						toLocalPosParam:t = "shootAtLocalPos"
+						traceDistance:r = 10
+						traceRadius:r = 0.1
+						traceWorld:b = false
+						traceHumans:b = true
+						traceVehicles:b = true
+					}
+					subTree {
+						treeName:t = "antitank.shootWeapon"
+					}
+					wait {
+						range:p2 = 1.5, 2
+						resetable:b = true
+					}
+					rotateToPoint {
+						posParam:t = "shootVehiclePos"
+						aimSpeedCoef:r = 0.25
+						pitchRange:p2 = -1, 1
+					}
+				}
+			}
+			subTree {
+				treeName:t = "prep.readyBestWeapon"
+			}
+		}
+		sequencer {
+			findWeaponSlotWithSpecAIType {
+				specAIWeapTypeName:t = "ROCKET_LAUNCHERS"
+				toParam:t = "weaponSlot"
+				minAmmo:i = 1
+			}
+			changeStance {
+				stanceName:t = "crouch"
+				wait:b = true
+			}
+			findPiercableEnemyVehicle {
+				outTargetEidParam:t = "shootVehicle"
+				outLocalPosParam:t = "shootAtLocalPos"
+				weaponSlotParam:t = "weaponSlot"
+				shootStance:i = 2
+				wideTraceRadius:r = 0.5
+				wideTraceOffsetUp:r = 0.2
+				wideTraceDistance:r = 10
+				inTargetEidParam:t = "attackTarget"
+				outShootLocalPosParam:t = "shootFromLocalPos"
+			}
+			initPeriodicTimer {
+				timeParam:t = "onCheckShootWithAntiTankGuns"
+				timePeriod:p2 = 10, 20
+			}
+			setPosFromEntity {
+				to:t = "shootVehiclePos"
+				from:t = "shootVehicle"
+			}
+			rotateToPoint {
+				posParam:t = "shootVehiclePos"
+				aimSpeedCoef:r = 0.5
+			}
+			wait {
+				range:p2 = 1, 2
+				resetable:b = true
+			}
+			changeWeapon {
+				param:t = "weaponSlot"
+			}
+			success {
+				sequencer {
+					changeStance {
+						stanceName:t = "stand"
+						wait:b = true
+					}
+					wait {
+						range:p2 = 1, 2
+						resetable:b = true
+					}
+					setIntVar {
+						to:t = "maxStance"
+						value:i = 2
+					}
+					traceLineOfSight {
+						fromLocalPosParam:t = "shootFromLocalPos"
+						toEidParam:t = "shootVehicle"
+						toLocalPosParam:t = "shootAtLocalPos"
+						traceDistance:r = 10
+						traceRadius:r = 0.5
+						traceWorld:b = false
+						traceHumans:b = true
+						traceVehicles:b = true
+					}
+					subTree {
+						treeName:t = "antitank.shootWeapon"
+					}
+					wait {
+						range:p2 = 2, 3
+						resetable:b = true
+					}
+					changeStance {
+						stanceName:t = "crouch"
+						wait:b = true
+					}
+				}
+			}
+			subTree {
+				treeName:t = "prep.readyBestWeapon"
+			}
+		}
+		sequencer {
+			findWeaponSlotWithSpecAIType {
+				specAIWeapTypeName:t = "ATGM_MPADS_LAUNCHERS"
+				toParam:t = "weaponSlot"
+				minAmmo:i = 1
+			}
+			changeStance {
+				stanceName:t = "crouch"
+				wait:b = true
+			}
+			findPiercableEnemyVehicle {
+				outTargetEidParam:t = "shootVehicle"
+				outLocalPosParam:t = "shootAtLocalPos"
+				weaponSlotParam:t = "weaponSlot"
+				shootStance:i = 2
+				wideTraceRadius:r = 0.5
+				wideTraceOffsetUp:r = 0.2
+				wideTraceDistance:r = 20
+				inTargetEidParam:t = "attackTarget"
+				outShootLocalPosParam:t = "shootFromLocalPos"
+			}
+			initPeriodicTimer {
+				timeParam:t = "onCheckShootWithAntiTankGuns"
+				timePeriod:p2 = 10, 20
+			}
+			setTransformPosFromEntity {
+				to:t = "shootVehiclePos"
+				from:t = "shootVehicle"
+			}
+			rotateToPoint {
+				posParam:t = "shootVehiclePos"
+				aimSpeedCoef:r = 0.5
+			}
+			wait {
+				range:p2 = 1, 2
+				resetable:b = true
+			}
+			changeWeapon {
+				param:t = "weaponSlot"
+			}
+			success {
+				sequencer {
+					changeStance {
+						stanceName:t = "stand"
+						wait:b = true
+					}
+					setTransformPosFromEntity {
+						to:t = "shootVehiclePos"
+						from:t = "shootVehicle"
+					}
+					rotateToPoint {
+						posParam:t = "shootVehiclePos"
+						aimSpeedCoef:r = 0.5
+					}
+					setTransformPosFromEntity {
+						to:t = "shootVehiclePos"
+						from:t = "shootVehicle"
+						local:t = "shootAtLocalPos"
+					}
+					rotateToPoint {
+						posParam:t = "shootVehiclePos"
+						aimSpeedCoef:r = 0.5
+					}
+					traceLineOfSight {
+						fromLocalPosParam:t = "shootFromLocalPos"
+						toEidParam:t = "shootVehicle"
+						toLocalPosParam:t = "shootAtLocalPos"
+						traceDistance:r = 20
+						traceRadius:r = 0.5
+						traceWorld:b = false
+						traceHumans:b = true
+						traceVehicles:b = true
+					}
+					subTree {
+						treeName:t = "antitank.shootGuided"
+					}
+					wait {
+						range:p2 = 1, 2
+						resetable:b = true
+					}
+					changeStance {
+						stanceName:t = "crouch"
+						wait:b = true
+					}
+				}
+			}
+			subTree {
+				treeName:t = "prep.readyBestWeapon"
+			}
+		}
+	}
+}
+sequencer {
+	name:t = "antitank.checkAttack"
+	orderedSelector {
+		not {
+			isVarsIntEqual {
+				lhs:t = "hasAntiTankWeapons"
+				rhs_value:i = 0
+			}
+		}
+		subTree {
+			treeName:t = "antitank.checkAttack.hasWeapons"
+		}
+	}
+	isVarsIntEqual {
+		lhs:t = "hasAntiTankWeapons"
+		rhs_value:i = 1
+	}
+	periodicTimer {
+		timeParam:t = "onCheckShootWithAntiTankGuns"
+		timePeriod:p2 = 7, 15
+	}
+}
+sequencer {
+	name:t = "antitank.checkAttack.hasWeapons"
+	setIntVar {
+		to:t = "hasAntiTankWeapons"
+		value:i = -1
+	}
+	repeat {
+		count:i = 1
+		sequencer {
+			findWeaponSlotWithSpecAIType {
+				specAIWeapTypeName:t = "ANTI_TANK_RIFLES"
+				toParam:t = "weaponSlot"
+			}
+			setIntVar {
+				to:t = "hasAntiTankWeapons"
+				value:i = 1
+			}
+		}
+		sequencer {
+			findWeaponSlotWithSpecAIType {
+				specAIWeapTypeName:t = "ROCKET_LAUNCHERS"
+				toParam:t = "weaponSlot"
+			}
+			setIntVar {
+				to:t = "hasAntiTankWeapons"
+				value:i = 1
+			}
+		}
+		sequencer {
+			findWeaponSlotWithSpecAIType {
+				specAIWeapTypeName:t = "ATGM_MPADS_LAUNCHERS"
+				toParam:t = "weaponSlot"
+			}
+			setIntVar {
+				to:t = "hasAntiTankWeapons"
+				value:i = 1
+			}
+		}
+	}
+}
+sequencer {
+	name:t = "antitank.shootWeapon"
+	reaction {
+		event:t = "onEnemyPlayerNear"
+		continue {
+
+		}
+	}
+	reaction {
+		event:t = "onTraceableDanger"
+		continue {
+
+		}
+	}
+	reaction {
+		event:t = "onBulletNearby"
+		continue {
+
+		}
+	}
+	reaction {
+		event:t = "onHit"
+		subTree {
+			treeName:t = "react.onHit"
+		}
+	}
+	reaction {
+		event:t = "regularCheck"
+		repeat {
+			count:i = 1
+			subTree {
+				treeName:t = "react.isHurt"
+			}
+			subTree {
+				treeName:t = "react.isBurning"
+			}
+			subTree {
+				treeName:t = "react.nearDangerGrenade"
+			}
+			subTree {
+				treeName:t = "react.nearDamageZone"
+			}
+		}
+	}
+	checkReloadWeapon {
+		waitReloadFinish:b = true
+	}
+	initPeriodicTimer {
+		timeParam:t = "onCheckShootWithAntiTankGuns"
+		timePeriod:p2 = 10, 20
+	}
+	success {
+		shootAtUnit {
+			distOfAimingFade:r = 10
+			accuracyForceShot:p2 = 0.9, 0.75
+			forceStanceLimit:b = true
+			targetUnitParam:t = "shootVehicle"
+			targetLocalPosParam:t = "shootAtLocalPos"
+			shootCycles:i = 0
+			minStanceParam:t = "maxStance"
+			maxStanceParam:t = "maxStance"
+			chooseStance:b = false
+			accuracyRescale:p2 = 0.8, 0.9
+			time:p2 = 4, 5
+			cooldownTime:p2 = 0.3, 0.5
+			minAimTime:p2 = 1.5, 2.1
+			checkFriendlyFireRadius:r = 1
+		}
+	}
+}
+sequencer {
+	name:t = "antitank.shootGuided"
+	reaction {
+		event:t = "onEnemyPlayerNear"
+		continue {
+
+		}
+	}
+	reaction {
+		event:t = "onTraceableDanger"
+		continue {
+
+		}
+	}
+	reaction {
+		event:t = "onBulletNearby"
+		continue {
+
+		}
+	}
+	reaction {
+		event:t = "onHit"
+		subTree {
+			treeName:t = "react.onHit"
+		}
+	}
+	reaction {
+		event:t = "regularCheck"
+		repeat {
+			count:i = 1
+			subTree {
+				treeName:t = "react.isHurt"
+			}
+			subTree {
+				treeName:t = "react.isBurning"
+			}
+			subTree {
+				treeName:t = "react.nearDangerGrenade"
+			}
+			subTree {
+				treeName:t = "react.nearDamageZone"
+			}
+		}
+	}
+	checkReloadWeapon {
+		waitReloadFinish:b = true
+	}
+	initPeriodicTimer {
+		timeParam:t = "onCheckShootWithAntiTankGuns"
+		timePeriod:p2 = 20, 30
+	}
+	success {
+		shootGuidedMissle {
+			targetUnitParam:t = "shootVehicle"
+			targetLocalPosParam:t = "shootAtLocalPos"
+		}
+	}
+}

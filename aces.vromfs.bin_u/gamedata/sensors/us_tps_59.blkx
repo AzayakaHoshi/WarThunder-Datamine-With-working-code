@@ -1,0 +1,345 @@
+type:t = "radar"
+name:t = "AN/TPS-59"
+transivers {
+	search {
+		power:r = 11000
+		band:i = 5
+		rcs:r = 4.19
+		range:r = 150000
+		rangeMax:r = 200000
+		antenna {
+			azimuth {
+				angleHalfSens:r = 8
+				sideLobesSensitivity:r = -27
+			}
+			elevation {
+				angleHalfSens:r = 15
+				sideLobesSensitivity:r = -30
+			}
+		}
+	}
+}
+scanPatterns {
+	search {
+		type:t = "cylinder"
+		azimuthLimits:p2 = -180, 180
+		elevationLimits:p2 = 0, 16
+		yawStabLimit:r = 180
+		pitchStabLimit:r = 10
+		rollStabLimit:r = 10
+		period:r = 10
+		barHeight:r = 16
+		barsCount:i = 1
+		rowMajor:b = true
+		centerElevation:r = 8
+	}
+}
+signals {
+	search {
+		groundClutter:b = false
+		friendFoeId:b = true
+		absDopplerSpeed:b = true
+		absDopplerSpeed:b = true
+		mainBeamDopplerSpeed:b = true
+		distance {
+			presents:b = true
+			minValue:r = 1500
+			maxValue:r = 200000
+			maxUnambiguousValue:r = 200000
+		}
+		dopplerSpeed {
+			presents:b = true
+			minValue:r = 15
+			maxValue:r = 1000
+			signalWidthMin:r = 5
+			width:r = 0
+		}
+	}
+}
+scanPatternSets {
+	search {
+		scanPattern1:t = "search"
+	}
+}
+scopeRangeSets {
+	search {
+		range1:r = 200000
+	}
+}
+fsms {
+	main {
+		stateInit:t = "init"
+		actionsTemplates {
+			init {
+				setEnabled {
+					value:b = false
+				}
+				setCenterAzimuth {
+					source:t = "constant"
+					value:r = 0
+				}
+				setCenterElevation {
+					source:t = "constant"
+					value:r = 0
+				}
+				setScanPatternSet {
+					scanPatternSet:t = "search"
+				}
+				setScopeRangeSet {
+					scopeRangeSet:t = "search"
+				}
+				setTransiver {
+					transiver:t = "search"
+				}
+				setSignal {
+					signal:t = "search"
+				}
+				setTargetDesignationRange {
+					azimuthRange:p2 = -15, 15
+					azimuthWidth:r = 5
+					distanceRange:p2 = 0, 180000
+				}
+			}
+			setStandbyMode {
+				setModeName {
+					name:t = "standby"
+				}
+				setEnabled {
+					value:b = false
+				}
+			}
+			resetStandbyMode {
+
+			}
+			setSearchMode {
+				setModeName {
+					name:t = "search"
+				}
+				setEnabled {
+					value:b = true
+				}
+				setFsmActive {
+					fsm:t = "search"
+					active:b = true
+				}
+				setCueEnabled {
+					value:b = true
+				}
+				setScanDirectionPhase {
+					azimuth:r = -180
+					elevation:r = 0
+				}
+			}
+			resetSearchMode {
+				clearTargets {
+
+				}
+				setFsmActive {
+					fsm:t = "search"
+					active:b = false
+				}
+				setCueEnabled {
+					value:b = false
+				}
+			}
+		}
+		transitions {
+			init {
+				stateFrom:t = "init"
+				event:t = "init"
+				stateTo:t = "standby"
+				actions {
+					init {
+
+					}
+					setStandbyMode {
+
+					}
+				}
+			}
+			switchOn {
+				stateFrom:t = "standby"
+				command:t = "switch"
+				event:t = "enable"
+				stateTo:t = "search"
+				actions {
+					setSearchMode {
+
+					}
+				}
+			}
+			switchScanPattern {
+				stateFrom:t = "standby"
+				stateFrom:t = "search"
+				command:t = "scanPatternSwitch"
+				actions {
+					setNextScanPattern {
+
+					}
+				}
+			}
+			switchScopeRange {
+				command:t = "rangeSwitch"
+				actions {
+					setNextScopeRange {
+
+					}
+				}
+			}
+			switchingOff {
+				stateFrom:t = "search"
+				command:t = "switch"
+				event:t = "disable"
+				stateTo:t = "antennaParking"
+				actions {
+					setFsmActive {
+						fsm:t = "parkAntenna"
+						active:b = true
+					}
+				}
+			}
+			switchOff {
+				stateFrom:t = "antennaParking"
+				event:t = "inScanDirectionPhase"
+				stateTo:t = "standby"
+				actions {
+					setFsmActive {
+						fsm:t = "parkAntenna"
+						active:b = false
+					}
+					setScanDirectionPhase {
+						azimuth:r = -180
+						elevation:r = 0
+					}
+					setStandbyMode {
+
+					}
+				}
+			}
+		}
+	}
+	search {
+		stateInit:t = "search"
+		transitions {
+			scan {
+				stateFrom:t = "search"
+				event:t = "update"
+				actions {
+					scan {
+
+					}
+				}
+			}
+			detect {
+				event:t = "targetInSight"
+				actions {
+					setDistGatePos {
+						source:t = "continuousScale"
+						width:r = 0
+						widthRange:r = 200000
+					}
+					setRelSpeedGatePos {
+						source:t = "continuousScale"
+						width:r = 0
+						widthRange:r = 1000
+					}
+					detectTarget {
+
+					}
+				}
+			}
+			addTarget {
+				event:t = "targetDetected"
+				actions {
+					addTarget {
+
+					}
+					updateActiveDetectedTarget {
+
+					}
+				}
+			}
+			switchSelectedTarget {
+				command:t = "switchTarget"
+				actions {
+					setNextDetectedTargetActive {
+
+					}
+				}
+			}
+			setCueAzimuth {
+				command:t = "cueAxisX"
+				actions {
+					setCueAzimuth {
+
+					}
+				}
+			}
+			setCueDist {
+				command:t = "cueAxisY"
+				actions {
+					setCueDist {
+
+					}
+				}
+			}
+			setCueElevation {
+				command:t = "cueAxisZ"
+				actions {
+					setCueElevation {
+
+					}
+				}
+			}
+			setSelectedTarget {
+				command:t = "switchToTarget"
+				actions {
+					setDetectedTargetActive {
+
+					}
+				}
+			}
+			designateTarget {
+				stateFrom:t = "search"
+				command:t = "selectTarget"
+				stateTo:t = "designateActiveDetectedTarget"
+				actions {
+					designateActiveDetectedTarget {
+						type:t = "target"
+						sensorIndex:i = 1
+					}
+				}
+			}
+			designateActiveDetectedTarget {
+				stateFrom:t = "designateActiveDetectedTarget"
+				command:t = "designateTarget"
+				stateTo:t = "search"
+			}
+			designateTargetUnderCue {
+				stateFrom:t = "designateActiveDetectedTarget"
+				event:t = "update"
+				stateTo:t = "search"
+				actions {
+					designateTargetUnderCue {
+						type:t = "cue"
+						sensorIndex:i = 1
+					}
+				}
+			}
+		}
+	}
+	parkAntenna {
+		stateInit:t = "init"
+		transitions {
+			checkAntennaParked {
+				event:t = "update"
+				actions {
+					checkInScanDirectionPhase {
+						azimuth:r = -180
+						elevation:r = 0
+					}
+				}
+			}
+		}
+	}
+}

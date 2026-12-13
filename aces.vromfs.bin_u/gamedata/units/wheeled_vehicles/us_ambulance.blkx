@@ -1,121 +1,115 @@
-model:t="dodge_wc51_ambulance_a"
-hasExpl:b=yes
-hasDmg2:b=yes
-collisionSphere0:p4=0.0, -1.5, 0.0, 5.0
-collisionSphere1:p4=5.0, 2.0, 0.0, 1.0
-timeToFire:r=5.0
-fireFx:t="fire_ground_black_fx"
-fireFx:t="ground_model_fire"
-subclass:t="lightVehicle"
-expClass:t="exp_vehicle"
-moveType:t="vehicle"
-maxFwdSpeed:r=60.0
-maxRevSpeed:r=30.0
-maxAngSpeed:r=50.0
-maxAccel:r=40.0
-maxDecel:r=40.0
-maxAngAccel0:r=4.0
-maxAngAccelV:r=3.0
-maxAngAccel:r=170.0
-groundNormSmoothViscosity:r=0.1
-minDistBetween:r=10.0
-mass:r=60000.0
-bulletHitFx:t="ground_model_hit"
-partDamageFx:t="part_damage"
-explosionFx:t="ground_model_expl"
-destroysRendInstances:b=no
-destroysTrees:b=no
-
-attach{
-  inc_driver:t="usa_driver_middle"
-  inc_sit00:t="usa_sit_young"
+model:t = "dodge_wc51_ambulance_a"
+hasExpl:b = true
+hasDmg2:b = true
+collisionSphere0:p4 = 0, -1.5, 0, 5
+collisionSphere1:p4 = 5, 2, 0, 1
+timeToFire:r = 5
+fireFx:t = "fire_ground_black_fx"
+subclass:t = "lightVehicle"
+expClass:t = "exp_vehicle"
+moveType:t = "vehicle"
+maxFwdSpeed:r = 75
+maxRevSpeed:r = 30
+maxAngSpeed:r = 50
+maxAccel:r = 40
+maxDecel:r = 40
+maxAngAccel0:r = 4
+maxAngAccelV:r = 3
+maxAngAccel:r = 170
+groundNormSmoothViscosity:r = 0.1
+minDistBetween:r = 10
+mass:r = 60000
+bulletHitFx:t = "ground_model_hit"
+partDamageFx:t = "part_damage"
+explosionFx:t = "ground_model_expl"
+fireFx:t = "ground_model_fire"
+destroysRendInstances:b = false
+destroysTrees:b = false
+attach {
+	inc_driver:t = "usa_driver_middle"
+	inc_sit00:t = "usa_sit_young"
 }
-
-DamageParts{
-  formatVersion:i=2
-  armorClass:t="RHA_tank"
-  hp:r=1000.0
-
-  cover{
-    armorClass:t="RHA_tank"
-    hp:r=480.0
-    armorThickness:r=2.0
-
-    engine_dm{
-      armorThickness:r=1.0
-      hp:r=30.0
-      explosionDamageMult:r=3.0
-    }
-
-    body_dm{
-      armorThickness:r=2.0
-      hp:r=60.0
-      explosionDamageMult:r=3.0
-      napalmDamageMult:r=1.0
-    }
-  }
+DamageParts {
+	formatVersion:i = 2
+	armorClass:t = "RHA_tank"
+	hp:r = 1000
+	cover {
+		armorClass:t = "RHA_tank"
+		hp:r = 480
+		armorThickness:r = 2
+		engine_dm {
+			armorThickness:r = 4
+			hp:r = 30
+			shatterDamageMult:r = 0.5
+			explosionDamageMult:r = 1
+			pressureDamageMult:r = 0
+		}
+		body_dm {
+			armorThickness:r = 2
+			hp:r = 200
+			shatterDamageMult:r = 0.5
+			explosionDamageMult:r = 1
+			napalmDamageMult:r = 1
+			pressureDamageMult:r = 0
+		}
+	}
 }
+DamageEffects {
+	part {
+		name:t = "body_dm"
+		onHit {
 
-DamageEffects{
-
-  part{
-    name:t="body_dm"
-
-    onHit{
-    }
-
-    onKill{
-      fire:r=2.0
-      smoke:r=5.0
-      expl:r=5.0
-    }
-  }
-
-  part{
-    name:t="engine_dm"
-
-    onHit{
-      smoke:r=0.1
-    }
-
-    onKill{
-      body_dm:r=1.0
-    }
-  }
+		}
+		onKill {
+			fire:r = 2
+			smoke:r = 5
+			expl:r = 5
+		}
+	}
+	part {
+		name:t = "engine_dm"
+		onHit {
+			damageType:t = "explosion"
+			smoke:r = 0.1
+		}
+		onHit {
+			damageType:t = "shatter"
+			smoke:r = 0.1
+		}
+		onKill {
+			body_dm:r = 1
+		}
+	}
 }
-
-explosion{
-
-  expl{
-    node:t="body"
-    partNo:i=0
-    timeToExplode:r=0.5
-    preEffectName:t=""
-    postEffectName:t="smoke_ground_black_fx"
-    explosionEffectName:t="explosion_midair_medium"
-    timeForPostEffect:r=60.0
-    preScale:r=1.0
-    postScale:r=1.0
-  }
+explosion {
+	expl {
+		node:t = "body"
+		partNo:i = 0
+		timeToExplode:r = 0
+		preEffectName:t = ""
+		postEffectName:t = "smoke_ground_black_fx"
+		explosionEffectName:t = "tank_explosion"
+		timeForPostEffect:r = 60
+		preScale:r = 1
+		postScale:r = 1
+	}
 }
-
-sound{
-  path:t="sounds/engines"
-  pathStudio:t="aircraft/engines"
-  engine:t="truck"
+sound {
+	path:t = "sounds/engines"
+	pathStudio:t = "aircraft/engines"
+	engine:t = "truck"
 }
-
-class_tags{
-  pacific:b=yes
-  mediterran:b=yes
-  westernfront:b=yes
-  country_usa:b=yes
-  country_australia:b=yes
-  light_vehicles:b=yes
-  year1940:b=yes
-  year1941:b=yes
-  year1942:b=yes
-  year1943:b=yes
-  year1944:b=yes
-  year1945:b=yes
+class_tags {
+	pacific:b = true
+	mediterran:b = true
+	westernfront:b = true
+	country_usa:b = true
+	country_australia:b = true
+	light_vehicles:b = true
+	year1940:b = true
+	year1941:b = true
+	year1942:b = true
+	year1943:b = true
+	year1944:b = true
+	year1945:b = true
 }

@@ -1,0 +1,2458 @@
+repeat {
+	name:t = "react.defaultRegularCheck"
+	count:i = 1
+	subTree {
+		treeName:t = "prep.chooseMaxStance"
+	}
+	subTree {
+		treeName:t = "prep.deactivateWeapMod"
+	}
+	subTree {
+		treeName:t = "react.isHurt"
+	}
+	subTree {
+		treeName:t = "react.isBurning"
+	}
+	subTree {
+		treeName:t = "react.needSwimUp"
+	}
+	subTree {
+		treeName:t = "force.openDoorsByPath"
+	}
+	subTree {
+		treeName:t = "react.nearDangerGrenade"
+	}
+	subTree {
+		treeName:t = "react.nearDamageZone"
+	}
+}
+sequencer {
+	name:t = "react.onMove"
+	orderedSelector {
+		orderedSelector {
+			callTree {
+				treeName:t = "cover.check"
+			}
+			sequencer {
+				checkTeamLimiter {
+					kind:t = "FIND_COVER_A"
+					limit:i = 4
+				}
+				callTree {
+					treeName:t = "cover.findCoverAround"
+				}
+			}
+		}
+		subTree {
+			treeName:t = "move.updateWishPos"
+		}
+	}
+}
+sequencer {
+	name:t = "react.onStay"
+	orderedSelector {
+		sequencer {
+			not {
+				isLeader {
+
+				}
+			}
+			not {
+				isAgentPlayerBot {
+
+				}
+			}
+			getRegroupPos {
+				posParam:t = "regroupPosition"
+				runParam:t = "regroupRun"
+			}
+			callTree {
+				treeName:t = "move.updateWishPos"
+			}
+			setDebugSym {
+				r:i = 5
+			}
+			recalculateTree {
+
+			}
+		}
+		orderedSelector {
+			checkAtTime {
+				timeParam:t = "lastCheckedCoverTime"
+				range:p2 = 0, 5
+			}
+			checkAtTime {
+				timeParam:t = "lastCoverCheckTime"
+				range:p2 = 0, 3
+			}
+			sequencer {
+				getTime {
+					to:t = "lastCoverCheckTime"
+				}
+				callTree {
+					treeName:t = "cover.check"
+				}
+				getTime {
+					to:t = "lastCheckedCoverTime"
+				}
+			}
+			sequencer {
+				checkTeamLimiter {
+					kind:t = "FIND_COVER_A"
+					limit:i = 4
+				}
+				orderedSelector {
+					ignoreChance {
+						chance:r = 0.37
+					}
+					callTree {
+						treeName:t = "move.updateWishPos"
+					}
+					continue {
+
+					}
+				}
+				callTree {
+					treeName:t = "cover.findCoverAround"
+				}
+				setDebugSym {
+					r:i = 4
+				}
+				recalculateTree {
+
+				}
+			}
+		}
+		sequencer {
+			callTree {
+				treeName:t = "move.updateWishPos"
+			}
+			setDebugSym {
+				r:i = 5
+			}
+			recalculateTree {
+
+			}
+		}
+	}
+}
+sequencer {
+	name:t = "react.onHit"
+	getTime {
+		to:t = "lastAttackedTime"
+	}
+	orderedSelector {
+		acceptActiveDanger {
+			fromReaction:t = "onHit"
+			time:r = 10
+			chanceMakeTraceable:r = 0.9
+			makeTraceableDanger:r = 5
+			ignoreFarDangerousTargets:b = true
+		}
+		sequencer {
+			ignoreChance {
+				chance:r = 0.3
+			}
+			orderedSelector {
+				sequencer {
+					isVarsIntEqual {
+						lhs:t = "farPain"
+						rhs_value:i = 0
+					}
+					setIntVar {
+						to:t = "farPain"
+						value:i = 2
+					}
+				}
+				sequencer {
+					acceptActiveDanger {
+						fromReaction:t = "onHit"
+						time:r = 10
+						chanceMakeTraceable:r = 0.9
+						makeTraceableDanger:r = 5
+					}
+					setIntVar {
+						to:t = "farPain"
+						value:i = 0
+					}
+					setIntVar {
+						to:t = "farReply"
+						value:i = 1
+					}
+				}
+			}
+		}
+	}
+	checkAtTime {
+		moreThan:b = true
+		timeParam:t = "waitBeforeReactToEnemyTime"
+	}
+	isReadyForAction {
+		checkFence:b = true
+	}
+	setDebugSym {
+		r:i = 17
+	}
+	recalculateTree {
+
+	}
+}
+sequencer {
+	name:t = "react.onBulletNearby"
+	getTime {
+		to:t = "lastAttackedTime"
+	}
+	orderedSelector {
+		acceptActiveDanger {
+			fromReaction:t = "onBulletNearby"
+			time:r = 10
+			chanceMakeTraceable:r = 0.7
+			makeTraceableDanger:r = 1
+			ignoreFarDangerousTargets:b = true
+		}
+		sequencer {
+			ignoreChance {
+				chance:r = 0.5
+			}
+			orderedSelector {
+				sequencer {
+					isVarsIntEqual {
+						lhs:t = "farPain"
+						rhs_value:i = 0
+					}
+					setIntVar {
+						to:t = "farPain"
+						value:i = 1
+					}
+				}
+				sequencer {
+					isVarsIntEqual {
+						lhs:t = "farPain"
+						rhs_value:i = 1
+					}
+					setIntVar {
+						to:t = "farPain"
+						value:i = 2
+					}
+				}
+				sequencer {
+					acceptActiveDanger {
+						fromReaction:t = "onBulletNearby"
+						time:r = 10
+						chanceMakeTraceable:r = 0.7
+						makeTraceableDanger:r = 1
+					}
+					setIntVar {
+						to:t = "farPain"
+						value:i = 0
+					}
+					setIntVar {
+						to:t = "farReply"
+						value:i = 1
+					}
+				}
+			}
+		}
+	}
+	checkAtTime {
+		moreThan:b = true
+		timeParam:t = "waitBeforeReactToEnemyTime"
+	}
+	isReadyForAction {
+		checkFence:b = true
+	}
+	setDebugSym {
+		r:i = 1
+	}
+	recalculateTree {
+
+	}
+}
+sequencer {
+	name:t = "react.isHurt"
+	isHurt {
+		hpMinRatioThreshold:r = 0.5
+		dotThreshold:r = 0.15
+	}
+	not {
+		checkAtTime {
+			timeParam:t = "lastAttackedTime"
+			range:p2 = 0, 5
+		}
+	}
+	not {
+		checkAtTime {
+			timeParam:t = "rememberEnemyTime"
+			range:p2 = 0, 4.5
+		}
+	}
+	not {
+		checkAtTime {
+			timeParam:t = "beginAttackEnemyTime"
+			range:p2 = 0, 3.5
+		}
+	}
+	not {
+		findDanger {
+			paramName:t = "testEnemy"
+			radiusParamName:t = "enemyRadius"
+			minDanger:r = 0.1
+			tag:t = "human"
+		}
+	}
+	recalculateTree {
+
+	}
+}
+sequencer {
+	name:t = "try.selfHealing"
+	isHurt {
+		hpMinRatioThreshold:r = 0.5
+		dotThreshold:r = 0.15
+	}
+	not {
+		checkAtTime {
+			timeParam:t = "rememberEnemyTime"
+			range:p2 = 0, 4.5
+		}
+	}
+	not {
+		checkAtTime {
+			timeParam:t = "beginAttackEnemyTime"
+			range:p2 = 0, 3.5
+		}
+	}
+	not {
+		findDanger {
+			paramName:t = "testEnemy"
+			radiusParamName:t = "enemyRadius"
+			minDanger:r = 0.1
+			tag:t = "human"
+		}
+	}
+	setCurrentAiAction {
+		state:t = "heal"
+	}
+	stopSpeed {
+
+	}
+	wait {
+		range:p2 = 0.2, 0.5
+		resetable:b = true
+	}
+	changeStance {
+		stanceName:t = "crouch"
+		wait:b = true
+	}
+	getAgentAIPos {
+		outPosParam:t = "moveFromPos"
+	}
+	parallel {
+		useMedkit {
+
+		}
+		sequencer {
+			wait {
+				range:p2 = 0.5, 1
+				resetable:b = true
+			}
+			success {
+				sequencer {
+					orderedSelector {
+						traceMoveToHideFromEnemies {
+							stepLocalDir:p3 = 1, 0, -0.61
+							outMoveToPosParam:t = "safePos"
+							mainEnemyEidParam:t = "shootEnemy"
+						}
+						findCoverAroundPoint {
+							centerParam:t = "moveFromPos"
+							radius:r = 5
+							coverPosParam:t = "safePos"
+							minDist:r = 0
+						}
+					}
+					moveToPos {
+						posParam:t = "safePos"
+						sprintTimerRange:p2 = 20, 20
+						minDistToSprint:r = 1000
+						distThreshold:r = 0.5
+						minStanceParam:t = "minStance"
+						maxStanceParam:t = "crouchStance"
+						incLadders:b = false
+						restTimerRange:p2 = 3, 5
+						avoidAiObstacles:b = true
+						timeToStuck:r = 0.25
+						jumpDownTraceCheck:p3 = 0.4, 1, 0.15
+						incLadders:b = false
+						strafeNearDist:r = 7
+						maxAroundCoef:r = 1.33
+						useTeamCustomNav:b = true
+					}
+				}
+			}
+			wait {
+				range:p2 = 0.5, 1
+				resetable:b = true
+			}
+			success {
+				sequencer {
+					orderedSelector {
+						traceMoveToHideFromEnemies {
+							stepLocalDir:p3 = 1, 0, -0.61
+							outMoveToPosParam:t = "safePos"
+							mainEnemyEidParam:t = "shootEnemy"
+						}
+						findCoverAroundPoint {
+							centerParam:t = "moveFromPos"
+							radius:r = 5
+							coverPosParam:t = "safePos"
+							minDist:r = 0
+						}
+					}
+					moveToPos {
+						posParam:t = "safePos"
+						sprintTimerRange:p2 = 20, 20
+						minDistToSprint:r = 1000
+						distThreshold:r = 0.5
+						minStanceParam:t = "minStance"
+						maxStanceParam:t = "crouchStance"
+						incLadders:b = false
+						restTimerRange:p2 = 3, 5
+						avoidAiObstacles:b = true
+						timeToStuck:r = 0.25
+						jumpDownTraceCheck:p3 = 0.4, 1, 0.15
+						incLadders:b = false
+						strafeNearDist:r = 7
+						maxAroundCoef:r = 1.33
+						useTeamCustomNav:b = true
+					}
+				}
+			}
+		}
+		wait {
+			range:p2 = 3, 4
+			resetable:b = true
+		}
+	}
+}
+sequencer {
+	name:t = "react.isBurning"
+	isBurning {
+
+	}
+	recalculateTree {
+
+	}
+}
+sequencer {
+	name:t = "try.selfExtinguish"
+	isBurning {
+
+	}
+	setCurrentAiAction {
+		state:t = "heal"
+	}
+	setDebugSym {
+		act:t = "h1"
+	}
+	repeat {
+		count:i = 1
+		sequencer {
+			not {
+				checkAtTime {
+					timeParam:t = "dmgZoneEscapeTimer"
+					range:p2 = 0, 5
+				}
+			}
+			findActiveDamageZone {
+				safePosParam:t = "dmgZoneEscapePos"
+			}
+			exitHandler {
+				sequencer {
+					reaction {
+						event:t = "regularCheck"
+						findObstaclesAlongsidePath {
+							dist:r = 3
+						}
+					}
+					getTime {
+						to:t = "dmgZoneEscapeTimer"
+					}
+					orderedSelector {
+						checkDistance {
+							posParam:t = "dmgZoneEscapePos"
+							radius:r = 2.5
+							yRadius:r = 1
+						}
+						isLookingToPos {
+							posParam:t = "dmgZoneEscapePos"
+							offAngle:r = 10
+						}
+						rotateToPoint {
+							posParam:t = "dmgZoneEscapePos"
+							aimSpeedCoef:r = 0.5
+							maxSimAngle:p2 = 60, 80
+							pitchRange:p2 = -5, 5
+							minSimAngle:r = 15
+							minSimSpeedCoef:r = 0.33
+						}
+					}
+					join {
+						moveToPos {
+							posParam:t = "dmgZoneEscapePos"
+							sprintTimerRange:p2 = 10, 20
+							minDistToSprint:r = 2
+							rotateDistThreshold:r = 0.7
+							rotateFactors:p4 = 0.7, 0.5, 0.5, 0.25
+							rotateStartTime:r = 0.5
+							tryClimbing:b = false
+							distThreshold:r = 1
+							avoidAiObstacles:b = false
+							jumpDownTraceCheck:p3 = 0.4, 1, 0.15
+							useTeamCustomNav:b = true
+						}
+						extinguish {
+
+						}
+					}
+				}
+			}
+		}
+		sequencer {
+			reaction {
+				event:t = "regularCheck"
+				subTree {
+					treeName:t = "react.nearDamageZone"
+				}
+			}
+			extinguish {
+
+			}
+		}
+	}
+}
+sequencer {
+	name:t = "react.needSwimUp"
+	isUnderwater {
+
+	}
+	hasBreath {
+		ratio:r = 0.5
+	}
+	recalculateTree {
+
+	}
+}
+sequencer {
+	name:t = "try.swimUp"
+	reaction {
+		event:t = "regularCheck"
+		findObstaclesAlongsidePath {
+			dist:r = 3
+		}
+	}
+	isUnderwater {
+
+	}
+	hasBreath {
+		ratio:r = 0.5
+	}
+	orderedSelector {
+		findSwimUpPos {
+			posParam:t = "swimUpPos"
+			swimUpDirParam:t = "swimUpDir"
+			radius:r = 5
+			tries:i = 1
+		}
+		findSwimUpPos {
+			posParam:t = "swimUpPos"
+			swimUpDirParam:t = "swimUpDir"
+			radius:r = 5
+			tries:i = 10
+		}
+	}
+	setCurrentAiAction {
+		state:t = "move"
+	}
+	setDebugSym {
+		act:t = "h2"
+	}
+	parallel {
+		moveToPos {
+			posParam:t = "swimUpPos"
+			sprintTimerRange:p2 = 10, 20
+			minDistToSprint:r = 10
+			restTimerRange:p2 = 3, 5
+			rotateDistThreshold:r = 0.7
+			rotateFactors:p4 = 0.7, 0.5, 0.5, 0.25
+			rotateStartTime:r = 0.5
+			distThreshold:r = 1.5
+			avoidAiObstacles:b = true
+			jumpDownTraceCheck:p3 = 0.4, 1, 0.15
+			useTeamCustomNav:b = true
+		}
+		waitSwimUpPos {
+			delay:r = 0.1
+			maxTime:r = 4
+			swimUpDirParam:t = "swimUpDir"
+		}
+	}
+	swimUp {
+		swimUpDirParam:t = "swimUpDir"
+	}
+}
+sequencer {
+	name:t = "force.openDoorsByPath"
+	findObstaclesAlongsidePath {
+		lockedDoorEidOutParam:t = "lockedDoor"
+		dist:r = 3
+	}
+	not {
+		isVarsIntEqual {
+			lhs:t = "lockedDoor"
+			rhs_value:i = 0
+		}
+	}
+	recalculateTree {
+
+	}
+}
+sequencer {
+	name:t = "react.nearDangerGrenade"
+	findDangerGrenade {
+		grenTargetParam:t = "dangerLookAt"
+		radius:r = 20
+		grenExplTime:t = "grenExplTime"
+		lethalOutParam:t = "dangerLethal"
+	}
+	orderedSelector {
+		sequencer {
+			isVarsIntEqual {
+				lhs:t = "dangerLethal"
+				rhs_value:i = 1
+			}
+			speak {
+				phrase:t = "grenadeAware"
+				aboutParam:t = "dangerLookAt"
+				timeMinMax:p2 = 1, 2
+			}
+		}
+		sequencer {
+			periodicTimer {
+				timeParam:t = "nonLethalGrenadeSpeakTimer"
+				timePeriod:p2 = 2, 3
+			}
+			speak {
+				phrase:t = "grenadeAware"
+				aboutParam:t = "dangerLookAt"
+				timeMinMax:p2 = 4, 10
+			}
+		}
+	}
+	recalculateTree {
+
+	}
+}
+sequencer {
+	name:t = "react.nearDangerGrenadeNearby"
+	findDangerGrenade {
+		grenTargetParam:t = "dangerLookAt"
+		radius:r = 10
+		grenExplTime:t = "grenExplTime"
+	}
+	recalculateTree {
+
+	}
+}
+sequencer {
+	name:t = "try.grenadeEscape"
+	reaction {
+		event:t = "regularCheck"
+		repeat {
+			count:i = 1
+			subTree {
+				treeName:t = "prep.chooseMaxStance"
+			}
+			findObstaclesAlongsidePath {
+				dist:r = 3
+			}
+			sequencer {
+				findDanger {
+					paramName:t = "otherEnemy"
+					outSeeTimeParam:t = "otherEnemyTime"
+					radiusParamName:t = "enemyRadius"
+					minDanger:r = 0.2
+					tag:t = "human"
+				}
+				copyIntVar {
+					to:t = "escapeEnemy"
+					from:t = "otherEnemy"
+				}
+			}
+			subTree {
+				treeName:t = "react.isHurt"
+			}
+			subTree {
+				treeName:t = "react.isBurning"
+			}
+		}
+	}
+	findDangerGrenade {
+		grenTargetParam:t = "dangerLookAt"
+		radius:r = 20
+		grenExplTime:t = "grenExplTime"
+	}
+	success {
+		speak {
+			phrase:t = "grenadeAware"
+			aboutParam:t = "dangerLookAt"
+			timeMinMax:p2 = 4, 10
+		}
+	}
+	checkTeamLimiter {
+		kind:t = "LOCAL_ESCAPE"
+		limit:i = 1
+		wait:b = true
+	}
+	findSafeFromGrenadePos {
+		posParam:t = "grenadeSafePos"
+		grenTargetParam:t = "dangerLookAt"
+		grenRadius:r = 15
+		radius:r = 25
+	}
+	setCurrentAiAction {
+		state:t = "hide"
+	}
+	setDebugSym {
+		act:t = "h3"
+	}
+	wait {
+		range:p2 = 0.3, 0.5
+		resetable:b = true
+	}
+	checkTeamLimiter {
+		kind:t = "LOCAL_ESCAPE"
+		limit:i = 1
+		wait:b = true
+	}
+	findSafeFromGrenadePos {
+		posParam:t = "grenadeSafePos"
+		grenTargetParam:t = "dangerLookAt"
+		grenRadius:r = 15
+		radius:r = 25
+	}
+	changeStance {
+		stanceName:t = "stand"
+		maxStanceParamt:t = "standStance"
+		wait:b = false
+	}
+	moveShoot {
+		noTargetMovement:b = true
+		doSprint:b = true
+		posParam:t = "grenadeSafePos"
+		distThreshold:r = 0.4
+		angleThreshold:r = 180
+		keepCrouch:b = false
+		onlyAliveTarget:b = false
+		distOfAimingFade:r = 7
+		accuracyForceShot:p2 = 0.75, 0.5
+		failOnNotReady:b = false
+		forceStanceLimit:b = true
+		chooseStance:b = true
+		tryToSaveCurrentStance:b = true
+		minStanceChance:r = 0
+		targetUnitParam:t = "escapeEnemy"
+		minStanceParam:t = "standStance"
+		shootCyclesRange:ip2 = 1, 2
+		incLadders:b = false
+		shootTime:p2 = 1.5, 2.1
+		cooldownTime:p2 = 0.1, 0.1
+		minAimTime:p2 = 0.15, 0.25
+		maxStanceParam:t = "standStance"
+		alwaysAiming:b = false
+		cyclesSuccess:b = true
+		lostTargetCooldownRange:p2 = 1, 1.5
+		closeShootRange:p2 = 1, 50
+		closeShootAngles:p2 = 45, 30
+		criticalShotTime:r = 0.7
+		criticalShotAngle:r = 60
+		checkFriendlyFireRadius:r = 0.05
+		useTeamCustomNav:b = true
+	}
+	wait {
+		range:p2 = 0.2, 0.4
+		resetable:b = true
+	}
+	waitTo {
+		timeParam:t = "grenExplTime"
+	}
+}
+sequencer {
+	name:t = "react.nearDamageZone"
+	not {
+		checkAtTime {
+			timeParam:t = "dmgZoneEscapeTimer"
+			range:p2 = 0, 5
+		}
+	}
+	periodicTimer {
+		timeParam:t = "onDmgZoneDetectTimer"
+		timePeriod:p2 = 2, 4
+	}
+	findActiveDamageZone {
+		safePosParam:t = "dmgZoneEscapePos"
+		findAny:b = true
+	}
+	periodicTimer {
+		timeParam:t = "onDmgZoneAlarmTimer"
+		timePeriod:p2 = 2, 3
+	}
+	recalculateTree {
+
+	}
+}
+sequencer {
+	name:t = "try.dmgZoneEscape"
+	reaction {
+		event:t = "regularCheck"
+		findObstaclesAlongsidePath {
+			dist:r = 3
+		}
+	}
+	findActiveDamageZone {
+		posParam:t = "dmgZonePos"
+		safePosParam:t = "tmpPos"
+		findAny:b = true
+	}
+	periodicTimer {
+		timeParam:t = "onDmgZoneEscapeTimer"
+		timePeriod:p2 = 3, 5
+	}
+	calcDistance {
+		startPosParam:t = "dmgZonePos"
+		endPosParam:t = "tmpPos"
+		distanceParam:t = "dmgZoneRadius"
+	}
+	checkTeamLimiter {
+		kind:t = "LOCAL_ESCAPE"
+		limit:i = 1
+		wait:b = true
+	}
+	findSafeFromGrenadePos {
+		posParam:t = "dmgZoneEscapePos"
+		grenPosParam:t = "dmgZonePos"
+		grenRadiusParam:t = "dmgZoneRadius"
+		radius:r = 100
+	}
+	sequencer {
+		reaction {
+			event:t = "regularCheck"
+			repeat {
+				count:i = 1
+				subTree {
+					treeName:t = "prep.chooseMaxStance"
+				}
+				findObstaclesAlongsidePath {
+					dist:r = 3
+				}
+				sequencer {
+					findDanger {
+						paramName:t = "otherEnemy"
+						outSeeTimeParam:t = "otherEnemyTime"
+						radiusParamName:t = "enemyRadius"
+						minDanger:r = 0.2
+						tag:t = "human"
+					}
+					copyIntVar {
+						to:t = "escapeEnemy"
+						from:t = "otherEnemy"
+					}
+				}
+				subTree {
+					treeName:t = "react.needSwimUp"
+				}
+			}
+		}
+		setCurrentAiAction {
+			state:t = "move"
+		}
+		setDebugSym {
+			act:t = "h4"
+		}
+		getTime {
+			to:t = "dmgZoneEscapeTimer"
+		}
+		wait {
+			range:p2 = 0.2, 0.3
+			resetable:b = true
+		}
+		changeStance {
+			stanceName:t = "stand"
+			maxStanceParamt:t = "standStance"
+			wait:b = false
+		}
+		join {
+			moveShoot {
+				noTargetMovement:b = true
+				doSprint:b = true
+				posParam:t = "dmgZoneEscapePos"
+				distThreshold:r = 0.4
+				angleThreshold:r = 180
+				keepCrouch:b = false
+				onlyAliveTarget:b = false
+				distOfAimingFade:r = 7
+				accuracyForceShot:p2 = 0.75, 0.5
+				failOnNotReady:b = false
+				forceStanceLimit:b = true
+				chooseStance:b = true
+				tryToSaveCurrentStance:b = true
+				minStanceChance:r = 0
+				targetUnitParam:t = "escapeEnemy"
+				minStanceParam:t = "standStance"
+				shootCyclesRange:ip2 = 1, 2
+				incLadders:b = false
+				shootTime:p2 = 1.5, 2.1
+				cooldownTime:p2 = 0.1, 0.1
+				minAimTime:p2 = 0.15, 0.25
+				maxStanceParam:t = "standStance"
+				alwaysAiming:b = false
+				cyclesSuccess:b = true
+				lostTargetCooldownRange:p2 = 1, 1.5
+				closeShootRange:p2 = 1, 50
+				closeShootAngles:p2 = 45, 30
+				criticalShotTime:r = 0.7
+				criticalShotAngle:r = 60
+				checkFriendlyFireRadius:r = 0.05
+				useTeamCustomNav:b = true
+			}
+			extinguish {
+
+			}
+		}
+	}
+}
+sequencer {
+	name:t = "try.bombEscape"
+	reaction {
+		event:t = "regularCheck"
+		repeat {
+			count:i = 1
+			findObstaclesAlongsidePath {
+				dist:r = 3
+			}
+			subTree {
+				treeName:t = "prep.chooseMaxStance"
+			}
+			subTree {
+				treeName:t = "react.isHurt"
+			}
+			subTree {
+				treeName:t = "react.isBurning"
+			}
+		}
+	}
+	findDangerousBomb {
+		dangerPosParam:t = "bombDangerousPos"
+	}
+	findSafeFromBombPos {
+		dangerPosParam:t = "bombDangerousPos"
+		safePosParam:t = "currentSafePos"
+	}
+	setCurrentAiAction {
+		state:t = "hide"
+	}
+	setDebugSym {
+		act:t = "h5"
+	}
+	wait {
+		range:p2 = 0.1, 0.3
+		resetable:b = true
+	}
+	orderedSelector {
+		checkDistance {
+			posParam:t = "currentSafePos"
+			radius:r = 2.5
+			yRadius:r = 1
+		}
+		isLookingToPos {
+			posParam:t = "currentSafePos"
+			offAngle:r = 90
+		}
+		rotateToPoint {
+			posParam:t = "currentSafePos"
+			aimSpeedCoef:r = 0.5
+			maxSimAngle:p2 = 60, 80
+			pitchRange:p2 = -5, 5
+			minSimAngle:r = 15
+			minSimSpeedCoef:r = 0.33
+		}
+	}
+	moveToPos {
+		posParam:t = "currentSafePos"
+		sprintTimerRange:p2 = 10, 20
+		minDistToSprint:r = 2
+		tryClimbing:b = true
+		maxClimbWalkSpeed:r = 0.25
+		jumpClimbTime:r = 1
+		rotateDistThreshold:r = 0.7
+		rotateFactors:p4 = 0.7, 0.5, 0.5, 0.25
+		rotateStartTime:r = 0.5
+		maxStanceParam:t = "maxStance"
+		avoidAiObstacles:b = false
+		strafeNearDist:r = 1
+		jumpDownTraceCheck:p3 = 0.4, 1, 0.15
+		useTeamCustomNav:b = true
+	}
+	wait {
+		range:p2 = 0.8, 1.2
+		resetable:b = true
+	}
+}
+sequencer {
+	name:t = "try.rethrowGrenade"
+	reaction {
+		event:t = "regularCheck"
+		findObstaclesAlongsidePath {
+			dist:r = 3
+		}
+	}
+	isReadyForAction {
+
+	}
+	findDangerGrenade {
+		grenTargetParam:t = "dangerLookAt"
+		radius:r = 2.5
+		yRadius:r = 1
+		allowUnderWater:b = false
+		maxWaterDepth:r = 0.1
+		grenExplTime:t = "grenExplTime"
+	}
+	periodicTimer {
+		timeParam:t = "onRethrowGrenade"
+		timePeriod:p2 = 5, 10
+	}
+	setCurrentAiAction {
+		state:t = "attack"
+	}
+	setDebugSym {
+		act:t = "h6"
+	}
+	parallel {
+		throwGrenadeBack {
+			grenTargetParam:t = "dangerLookAt"
+			posParam:t = "grenadeThrowPos"
+			radius:r = 10
+			minThrowDistance:r = 20
+		}
+		sequencer {
+			orderedSelector {
+				checkDistance {
+					posParam:t = "grenadeThrowPos"
+					radius:r = 2.5
+					yRadius:r = 1
+				}
+				isLookingToPos {
+					posParam:t = "grenadeThrowPos"
+					offAngle:r = 90
+				}
+				rotateToPoint {
+					posParam:t = "grenadeThrowPos"
+					aimSpeedCoef:r = 0.5
+					maxSimAngle:p2 = 60, 80
+					pitchRange:p2 = -5, 5
+					minSimAngle:r = 15
+					minSimSpeedCoef:r = 0.33
+				}
+			}
+			moveToPos {
+				posParam:t = "grenadeThrowPos"
+				sprintTimerRange:p2 = 10, 20
+				minDistToSprint:r = 2
+				tryClimbing:b = true
+				distThreshold:r = 1
+				rotateDistThreshold:r = 0.7
+				rotateFactors:p4 = 0.7, 0.5, 0.5, 0.25
+				rotateStartTime:r = 0.5
+				maxClimbWalkSpeed:r = 0.25
+				jumpClimbTime:r = 1
+				avoidAiObstacles:b = false
+				jumpDownTraceCheck:p3 = 0.4, 1, 0.15
+				useTeamCustomNav:b = true
+			}
+			wait {
+				range:p2 = 2, 2
+				resetable:b = true
+			}
+		}
+	}
+	changeStance {
+		stanceName:t = "crawl"
+		maxStanceParam:t = "maxStance"
+		wait:b = true
+	}
+	wait {
+		range:p2 = 0.5, 1
+		resetable:b = true
+	}
+}
+sequencer {
+	name:t = "react.unblockLeader"
+	isReadyForAction {
+
+	}
+	periodicTimer {
+		timeParam:t = "onUnblockLeader"
+		timePeriod:p2 = 0.1, 0.2
+	}
+	not {
+		checkAtTime {
+			timeParam:t = "unblockLeaderPosTime"
+			range:p2 = 0, 1
+		}
+	}
+	checkBlockLeader {
+
+	}
+	recalculateTree {
+
+	}
+}
+sequencer {
+	name:t = "try.unblockLeader"
+	isReadyForAction {
+
+	}
+	not {
+		checkAtTime {
+			timeParam:t = "unblockLeaderPosTime"
+			range:p2 = 0, 1
+		}
+	}
+	checkBlockLeader {
+		outPosParam:t = "tempPos"
+	}
+	setDebugSym {
+		act:t = "w3"
+	}
+	moveByDir {
+		lookLocked:b = true
+		endPos:t = "tempPos"
+		duration:r = 1
+		distThreshold:r = 0.1
+	}
+	getTime {
+		to:t = "unblockLeaderPosTime"
+	}
+}
+sequencer {
+	name:t = "react.enemySeen"
+	checkAtTime {
+		moreThan:b = true
+		timeParam:t = "waitBeforeReactToEnemyTime"
+	}
+	findDanger {
+		paramName:t = "shootEnemy"
+		outSeeTimeParam:t = "shootEnemyTime"
+		radiusParamName:t = "enemyRadius"
+		minDanger:r = 0.1
+		tag:t = "human"
+	}
+	setDebugSym {
+		r:i = 10
+	}
+	recalculateTree {
+
+	}
+}
+sequencer {
+	name:t = "react.enemySeenAndReadyToAttack"
+	checkAtTime {
+		moreThan:b = true
+		timeParam:t = "waitBeforeReactToEnemyTime"
+	}
+	orderedSelector {
+		sequencer {
+			findDanger {
+				paramName:t = "meleeEnemy"
+				radiusParamName:t = "enemyMoveFindRadius"
+				minDanger:r = 0.5
+				tag:t = "human"
+			}
+			setDebugSym {
+				r:i = 11
+			}
+			recalculateTree {
+
+			}
+		}
+		sequencer {
+			findDanger {
+				paramName:t = "shootEnemy"
+				outSeeTimeParam:t = "shootEnemyTime"
+				radiusParamName:t = "enemyRadius"
+				minDanger:r = 0.1
+				tag:t = "human"
+			}
+			decideOnAttackTarget {
+				targetParam:t = "shootEnemy"
+				targetSeeTimeParam:t = "shootEnemyTime"
+				stillTimeOutParam:t = "attackStillTime"
+				turnAngleOutParam:t = "attackTurnAngle"
+				focusTimeOutParam:t = "attackFocusTime"
+				checkOnly:b = true
+				forceAlwaysInstant:b = true
+				instantSpotChances:p4 = 0.95, 0.7, 0.2, 0.7
+			}
+			setDebugSym {
+				r:i = 12
+			}
+			recalculateTree {
+
+			}
+		}
+	}
+}
+sequencer {
+	name:t = "react.decideToAttackEnemy"
+	isReadyForAction {
+		checkFence:b = true
+	}
+	checkAtTime {
+		moreThan:b = true
+		timeParam:t = "waitBeforeReactToEnemyTime"
+	}
+	findDanger {
+		paramName:t = "shootEnemy"
+		outSeeTimeParam:t = "shootEnemyTime"
+		radiusParamName:t = "enemyFarRadius"
+		minDanger:r = 0.1
+		tag:t = "human"
+	}
+	increaseDangerLevel {
+		paramName:t = "dangerLevel"
+		targetParam:t = "shootEnemy"
+	}
+	decreaseDangerLevel {
+		paramName:t = "dangerLevel"
+		decreaseCoef:r = 0.75
+	}
+	decideOnAttackTarget {
+		targetParam:t = "shootEnemy"
+		targetSeeTimeParam:t = "shootEnemyTime"
+		stillTimeOutParam:t = "attackStillTime"
+		turnAngleOutParam:t = "attackTurnAngle"
+		focusTimeOutParam:t = "attackFocusTime"
+		checkOnly:b = true
+		forceAlwaysInstant:b = true
+		instantSpotChances:p4 = 1, 0.8, 0.4, 0.8
+	}
+	setDebugSym {
+		r:i = 2
+	}
+	recalculateTree {
+
+	}
+}
+sequencer {
+	name:t = "react.decideToAttackEnemyNear"
+	isReadyForAction {
+		checkFence:b = true
+	}
+	checkAtTime {
+		moreThan:b = true
+		timeParam:t = "waitBeforeReactToEnemyTime"
+	}
+	findDanger {
+		paramName:t = "shootEnemy"
+		outSeeTimeParam:t = "shootEnemyTime"
+		radiusParamName:t = "enemyNearRadius"
+		minDanger:r = 0.1
+		tag:t = "human"
+	}
+	increaseDangerLevel {
+		paramName:t = "dangerLevel"
+		targetParam:t = "shootEnemy"
+	}
+	decreaseDangerLevel {
+		paramName:t = "dangerLevel"
+		decreaseCoef:r = 0.75
+	}
+	decideOnAttackTarget {
+		targetParam:t = "shootEnemy"
+		targetSeeTimeParam:t = "shootEnemyTime"
+		stillTimeOutParam:t = "attackStillTime"
+		turnAngleOutParam:t = "attackTurnAngle"
+		focusTimeOutParam:t = "attackFocusTime"
+		checkOnly:b = true
+		forceAlwaysInstant:b = true
+		instantSpotChances:p4 = 1, 0.9, 0.5, 0.9
+	}
+	setDebugSym {
+		r:i = 3
+	}
+	recalculateTree {
+
+	}
+}
+sequencer {
+	name:t = "react.dangerousVehicleEscape"
+	periodicTimer {
+		timeParam:t = "onDangerousVehicleDetectTimer"
+		timePeriod:p2 = 1, 2
+	}
+	not {
+		isOrderOverwatch {
+
+		}
+	}
+	findDangerHostileVehicle {
+
+	}
+	setIntVar {
+		to:t = "dangerousVehicleEscape"
+		value:i = 1
+	}
+	recalculateTree {
+
+	}
+}
+sequencer {
+	name:t = "try.dangerousVehicleEscape"
+	reaction {
+		event:t = "regularCheck"
+		findObstaclesAlongsidePath {
+			dist:r = 3
+		}
+	}
+	isVarsIntEqual {
+		lhs:t = "dangerousVehicleEscape"
+		rhs_value:i = 1
+	}
+	setIntVar {
+		to:t = "dangerousVehicleEscape"
+		value:i = 0
+	}
+	repeatUntilFail {
+		count:i = 3
+		findDangerHostileVehicle {
+			outSafePosParam:t = "vehicleEscapePos"
+			wishPosParam:t = "wishPosition"
+			outEscapeTypeParam:t = "vehicleEscapeType"
+		}
+		orderedSelector {
+			checkDistance {
+				posParam:t = "vehicleEscapePos"
+				radius:r = 2.5
+				yRadius:r = 1
+			}
+			isLookingToPos {
+				posParam:t = "vehicleEscapePos"
+				offAngle:r = 90
+			}
+			rotateToPoint {
+				posParam:t = "vehicleEscapePos"
+				aimSpeedCoef:r = 0.5
+				maxSimAngle:p2 = 60, 80
+				pitchRange:p2 = -5, 5
+				minSimAngle:r = 15
+				minSimSpeedCoef:r = 0.33
+			}
+		}
+		orderedSelector {
+			sequencer {
+				isVarsIntEqual {
+					lhs:t = "vehicleEscapeType"
+					rhs_value:i = 0
+				}
+				setDebugSym {
+					act:t = "h7"
+				}
+				parallel {
+					success {
+						moveToPos {
+							posParam:t = "vehicleEscapePos"
+							sprintTimerRange:p2 = 10, 20
+							minDistToSprint:r = 1
+							rotateDistThreshold:r = 0.7
+							rotateFactors:p4 = 0.7, 0.5, 0.5, 0.25
+							rotateStartTime:r = 0.5
+							tryClimbing:b = true
+							maxStanceParam:t = "maxStance"
+							avoidAiObstacles:b = false
+							strafeNearDist:r = 1
+							jumpDownTraceCheck:p3 = 0.4, 1, 0.15
+							useTeamCustomNav:b = true
+						}
+					}
+					wait {
+						range:p2 = 2, 3
+						resetable:b = true
+					}
+				}
+				setIntVar {
+					to:t = "defReact"
+					value:i = 400
+				}
+				exitHandler {
+					parallel {
+						sequencer {
+							setDebugSym {
+								act:t = "h8"
+							}
+							success {
+								moveToPos {
+									posParam:t = "vehicleEscapePos"
+									sprintTimerRange:p2 = 10, 20
+									minDistToSprint:r = 1
+									rotateDistThreshold:r = 0.7
+									rotateFactors:p4 = 0.7, 0.5, 0.5, 0.25
+									rotateStartTime:r = 0.5
+									tryClimbing:b = true
+									maxStanceParam:t = "maxStance"
+									avoidAiObstacles:b = false
+									strafeNearDist:r = 1
+									jumpDownTraceCheck:p3 = 0.4, 1, 0.15
+									useTeamCustomNav:b = true
+								}
+							}
+							orderedSelector {
+								isLookingToPos {
+									posParam:t = "wishPosition"
+									offAngle:r = 90
+								}
+								rotateToPoint {
+									posParam:t = "wishPosition"
+									aimSpeedCoef:r = 0.5
+									maxSimAngle:p2 = 60, 80
+									pitchRange:p2 = -5, 5
+									minSimAngle:r = 15
+									minSimSpeedCoef:r = 0.33
+								}
+							}
+							wanderLook {
+								posParam:t = "wishPosition"
+								range:p2 = 0.2, 0.1
+								timerMult:p2 = 0.25, 0.15
+							}
+						}
+						repeatUntilFail {
+							wait {
+								range:p2 = 1, 2
+								resetable:b = true
+							}
+							not {
+								findDangerHostileVehicle {
+
+								}
+							}
+						}
+						wait {
+							range:p2 = 4, 5
+							resetable:b = true
+						}
+					}
+					setIntVar {
+						to:t = "defReact"
+						value:i = 0
+					}
+				}
+			}
+			sequencer {
+				isVarsIntEqual {
+					lhs:t = "vehicleEscapeType"
+					rhs_value:i = 1
+				}
+				setDebugSym {
+					act:t = "h9"
+				}
+				parallel {
+					success {
+						moveToPos {
+							posParam:t = "vehicleEscapePos"
+							sprintTimerRange:p2 = 10, 20
+							minDistToSprint:r = 1
+							rotateDistThreshold:r = 0.7
+							rotateFactors:p4 = 0.7, 0.5, 0.5, 0.25
+							rotateStartTime:r = 0.5
+							tryClimbing:b = true
+							maxStanceParam:t = "maxStance"
+							avoidAiObstacles:b = false
+							strafeNearDist:r = 1
+							jumpDownTraceCheck:p3 = 0.4, 1, 0.15
+							useTeamCustomNav:b = true
+						}
+					}
+					wait {
+						range:p2 = 2, 3
+						resetable:b = true
+					}
+				}
+				exitHandler {
+					sequencer {
+						setIntVar {
+							to:t = "defReact"
+							value:i = 400
+						}
+						setDebugSym {
+							act:t = "h10"
+						}
+						parallel {
+							success {
+								moveToPos {
+									posParam:t = "vehicleEscapePos"
+									sprintTimerRange:p2 = 10, 20
+									minDistToSprint:r = 1
+									rotateDistThreshold:r = 0.7
+									rotateFactors:p4 = 0.7, 0.5, 0.5, 0.25
+									rotateStartTime:r = 0.5
+									tryClimbing:b = true
+									maxStanceParam:t = "maxStance"
+									avoidAiObstacles:b = false
+									strafeNearDist:r = 1
+									jumpDownTraceCheck:p3 = 0.4, 1, 0.15
+									useTeamCustomNav:b = true
+								}
+							}
+							wait {
+								range:p2 = 5, 6
+								resetable:b = true
+							}
+						}
+						orderedSelector {
+							findDangerHostileVehicle {
+
+							}
+							recalculateTree {
+
+							}
+						}
+					}
+					setIntVar {
+						to:t = "defReact"
+						value:i = 0
+					}
+				}
+			}
+		}
+	}
+	initPeriodicTimer {
+		timeParam:t = "onDangerousVehicleDetectTimer"
+		timePeriod:p2 = 8, 15
+	}
+}
+orderedSelector {
+	name:t = "try.forcePeekLook"
+	isZeroPoint3 {
+		var:t = "movePeekLook"
+	}
+	sequencer {
+		not {
+			checkAtTime {
+				timeParam:t = "movePeekTime"
+				range:p2 = 0, 3
+			}
+		}
+		copyPoint3Var {
+			to:t = "lookPos"
+			from:t = "movePeekLook"
+		}
+		zeroPoint3 {
+			var:t = "movePeekLook"
+		}
+		getTime {
+			to:t = "movePeekTime"
+		}
+		setIntVar {
+			to:t = "defReact"
+			value:i = 202
+		}
+		checkReloadWeapon {
+			waitReloadFinish:b = false
+			enoughAmmoRatio:r = 0.75
+		}
+		moveToPos {
+			startRestTimerRange:p2 = 0.465, 0.47
+			posParam:t = "movePeekFrom"
+			sprintTimerRange:p2 = 10, 20
+			minDistToSprint:r = 5
+			lookVisc:r = 0.1
+			tryClimbing:b = false
+			maxStanceParam:t = "maxStance"
+			stuckDirParam:t = "stuckDir"
+			strafeNearDist:r = 1
+			maxAroundCoef:r = 1.1
+			rotateDistThreshold:r = 0.7
+			rotateFactors:p4 = 0.7, 0.5, 0.5, 0.25
+			rotateStartTime:r = 0.5
+			timeToStuck:r = 0.5
+			incObstacles:b = true
+			avoidAiObstacles:b = false
+			distThreshold:r = 1
+			jumpDownTraceCheck:p3 = 0.4, 1, 0.15
+			useTeamCustomNav:b = true
+		}
+		orderedSelector {
+			isLookingToPos {
+				posParam:t = "lookPos"
+				offAngle:r = 10
+			}
+			rotateToPoint {
+				posParam:t = "lookPos"
+				aimSpeedCoef:r = 0.5
+				maxSimAngle:p2 = 60, 80
+				pitchRange:p2 = -5, 5
+				minSimAngle:r = 30
+				minSimSpeedCoef:r = 0.33
+			}
+			continue {
+
+			}
+		}
+		success {
+			sequencer {
+				reaction {
+					event:t = "regularCheck"
+					repeat {
+						count:i = 1
+						subTree {
+							treeName:t = "prep.chooseMaxStance"
+						}
+						findObstaclesAlongsidePath {
+							dist:r = 3
+						}
+						sequencer {
+							findDanger {
+								paramName:t = "otherEnemy"
+								outSeeTimeParam:t = "otherEnemyTime"
+								radiusParamName:t = "enemyRadius"
+								minDanger:r = 0.2
+								tag:t = "human"
+							}
+							copyIntVar {
+								to:t = "shootEnemy"
+								from:t = "otherEnemy"
+							}
+						}
+					}
+				}
+				setIntVar {
+					to:t = "defReact"
+					value:i = 202
+				}
+				changeLean {
+					leanTo:r = 0
+				}
+				success {
+					sequencer {
+						ignoreChance {
+							chance:r = 0.5
+						}
+						changeLean {
+							leanToParam:t = "movePeekLean"
+						}
+						wait {
+							range:p2 = 0.2, 0.3
+							resetable:b = true
+						}
+					}
+				}
+				checkReloadWeapon {
+					waitReloadFinish:b = true
+					enoughAmmoRatio:r = 0.75
+				}
+				parallel {
+					moveToPos {
+						startRestTimerRange:p2 = 0.465, 0.47
+						posParam:t = "movePeekMove"
+						sprintTimerRange:p2 = 10, 20
+						minDistToSprint:r = 5
+						lookVisc:r = 0.1
+						tryClimbing:b = false
+						maxStanceParam:t = "maxStance"
+						stuckDirParam:t = "stuckDir"
+						strafeNearDist:r = 10
+						keepLean:b = true
+						rotateDistThreshold:r = 0.7
+						rotateFactors:p4 = 0.7, 0.5, 0.5, 0.25
+						rotateStartTime:r = 0.5
+						timeToStuck:r = 0.9
+						incObstacles:b = true
+						avoidAiObstacles:b = false
+						distThreshold:r = 0.15
+						jumpDownTraceCheck:p3 = 0.4, 1, 0.15
+						useTeamCustomNav:b = true
+					}
+					wait {
+						range:p2 = 2, 3
+						resetable:b = true
+					}
+				}
+			}
+		}
+		acceptTeamPeekLookPoint {
+			posParam:t = "lookPos"
+		}
+		success {
+			sequencer {
+				findDanger {
+					paramName:t = "shootEnemy"
+					radiusParamName:t = "enemyFarRadius"
+					minDanger:r = 0.1
+					tag:t = "human"
+				}
+				recalculateTree {
+
+				}
+			}
+		}
+		wait {
+			range:p2 = 0.2, 0.3
+			resetable:b = true
+		}
+		changeLean {
+			leanTo:r = 0
+		}
+		setIntVar {
+			to:t = "defReact"
+			value:i = 0
+		}
+	}
+}
+orderedSelector {
+	name:t = "try.forceMove"
+	not {
+		isVarsIntEqual {
+			lhs:t = "forceMove"
+			rhs_value:i = 1
+		}
+	}
+	sequencer {
+		not {
+			isVarsIntEqual {
+				lhs:t = "coverAttack"
+				rhs_value:i = 0
+			}
+		}
+		setIntVar {
+			to:t = "forceMove"
+			value:i = 0
+		}
+	}
+	sequencer {
+		not {
+			checkAtTime {
+				timeParam:t = "forceMoveEnemyTime"
+				range:p2 = 0, 3
+			}
+		}
+		setIntVar {
+			to:t = "forceMove"
+			value:i = 0
+		}
+	}
+	success {
+		sequencer {
+			reaction {
+				event:t = "regularCheck"
+				findObstaclesAlongsidePath {
+					dist:r = 3
+				}
+			}
+			setIntVar {
+				to:t = "forceMove"
+				value:i = 0
+			}
+			orderedSelector {
+				not {
+					isAtStance {
+						stanceParam:t = "standStance"
+					}
+				}
+				success {
+					changeStance {
+						stanceToParam:t = "crouchStance"
+						maxStanceParam:t = "maxStance"
+						wait:b = true
+					}
+				}
+			}
+			orderedSelector {
+				isLookingToPos {
+					posParam:t = "forceMovePos"
+					offAngle:r = 10
+				}
+				checkDistance {
+					posParam:t = "forceMovePos"
+					radius:r = 5
+					yRadius:r = 3
+				}
+				findDanger {
+					paramName:t = "nearEnemy"
+					radiusParamName:t = "enemyCloseRadius"
+					minDanger:r = 0.1
+					tag:t = "human"
+				}
+				ignoreChance {
+					chance:r = 0.2
+				}
+				rotateToPoint {
+					posParam:t = "forceMovePos"
+					pitchRange:p2 = -15, 15
+					aimSpeedCoef:r = 0.75
+					maxSimAngle:p2 = 90, 100
+					minSimAngle:r = 30
+					minSimSpeedCoef:r = 0.5
+					forwBackChance:r = 0.9
+				}
+			}
+			wait {
+				range:p2 = 0.5, 1
+				resetable:b = true
+			}
+			orderedSelector {
+				checkDistance {
+					posParam:t = "forceMoveEnemyPos"
+					radius:r = 2.5
+					yRadius:r = 1
+				}
+				isLookingToPos {
+					posParam:t = "forceMoveEnemyPos"
+					offAngle:r = 10
+				}
+				rotateToPoint {
+					posParam:t = "forceMoveEnemyPos"
+					aimSpeedCoef:r = 0.5
+					maxSimAngle:p2 = 60, 80
+					pitchRange:p2 = -5, 5
+					minSimAngle:r = 30
+					minSimSpeedCoef:r = 0.33
+				}
+			}
+			setDebugSym {
+				act:t = "h11"
+			}
+			parallel {
+				moveToPos {
+					startRestTimerRange:p2 = 0.465, 0.47
+					posParam:t = "forceMoveEnemyPos"
+					sprintTimerRange:p2 = 10, 20
+					minDistToSprint:r = 5
+					lookVisc:r = 0.1
+					tryClimbing:b = false
+					maxStanceParam:t = "maxStance"
+					stuckDirParam:t = "stuckDir"
+					rotateDistThreshold:r = 0.7
+					rotateFactors:p4 = 0.7, 0.5, 0.5, 0.25
+					rotateStartTime:r = 0.5
+					timeToStuck:r = 0.5
+					incObstacles:b = true
+					avoidAiObstacles:b = false
+					distThreshold:r = 1
+					jumpDownTraceCheck:p3 = 0.4, 1, 0.15
+					useTeamCustomNav:b = true
+				}
+				wait {
+					range:p2 = 0.3, 0.4
+					resetable:b = true
+				}
+			}
+			wait {
+				range:p2 = 0.2, 0.3
+				resetable:b = true
+			}
+			copyIntVar {
+				to:t = "shootEnemy"
+				from:t = "forceMoveEnemy"
+			}
+			success {
+				sequencer {
+					isAgentPlayerBot {
+
+					}
+					not {
+						isSquadLeaderFollowingAutoRoute {
+
+						}
+					}
+					getTime {
+						to:t = "fastReactTime"
+					}
+					subTree {
+						treeName:t = "coverattack.tryBegin"
+					}
+				}
+			}
+		}
+	}
+}
+orderedSelector {
+	name:t = "try.forceDoor"
+	isVarsIntEqual {
+		lhs:t = "lockedDoor"
+		rhs_value:i = 0
+	}
+	success {
+		sequencer {
+			lookAtTarget {
+				targetUnitParam:t = "lockedDoor"
+				rotateBody:b = true
+				allowDead:b = false
+			}
+			forceDoor {
+				lockedDoorEidOutParam:t = "lockedDoor"
+				forceDoorTimeout:r = 5
+			}
+			setIntVar {
+				to:t = "lockedDoor"
+				value:i = 0
+			}
+			wait {
+				range:p2 = 0.1, 0.5
+				resetable:b = true
+			}
+		}
+	}
+}
+orderedSelector {
+	name:t = "defReact.for.regularCheck"
+	isVarsIntEqual {
+		lhs:t = "defReact"
+		rhs_value:i = 0
+	}
+	repeat {
+		count:i = 1
+		sequencer {
+			isDigitIntVar {
+				var:t = "defReact"
+				code:i = 21
+			}
+			success {
+				findObstaclesAlongsidePath {
+					dist:r = 3
+				}
+			}
+		}
+		sequencer {
+			isDigitIntVar {
+				var:t = "defReact"
+				code:i = 11
+			}
+			subTree {
+				treeName:t = "react.defaultRegularCheck"
+			}
+		}
+		sequencer {
+			isDigitIntVar {
+				var:t = "defReact"
+				code:i = 12
+			}
+			subTree {
+				treeName:t = "soldier.move.regularCheck"
+			}
+		}
+		sequencer {
+			isDigitIntVar {
+				var:t = "defReact"
+				code:i = 13
+			}
+			subTree {
+				treeName:t = "soldier.stay.regularCheck"
+			}
+		}
+	}
+}
+orderedSelector {
+	name:t = "defReact.for.onHit"
+	isVarsIntEqual {
+		lhs:t = "defReact"
+		rhs_value:i = 0
+	}
+	repeat {
+		count:i = 1
+		setIntVar {
+			to:t = "defCall"
+			value:i = 0
+		}
+		sequencer {
+			isDigitIntVar {
+				var:t = "defReact"
+				code:i = 31
+			}
+			periodicTimer {
+				timeParam:t = "onHitTimer"
+				timePeriod:p2 = 0.2, 0.3
+			}
+			setIntVar {
+				to:t = "defCall"
+				value:i = 1
+			}
+		}
+		sequencer {
+			isDigitIntVar {
+				var:t = "defReact"
+				code:i = 32
+			}
+			periodicTimer {
+				timeParam:t = "onHitTimer"
+				timePeriod:p2 = 0.1, 0.1
+			}
+			setIntVar {
+				to:t = "defCall"
+				value:i = 1
+			}
+		}
+		sequencer {
+			isDigitIntVar {
+				var:t = "defReact"
+				code:i = 33
+			}
+			periodicTimer {
+				timeParam:t = "onHitTimer"
+				timePeriod:p2 = 1, 2
+			}
+			setIntVar {
+				to:t = "defCall"
+				value:i = 1
+			}
+		}
+		sequencer {
+			isDigitIntVar {
+				var:t = "defReact"
+				code:i = 34
+			}
+			periodicTimer {
+				timeParam:t = "onHitTimer"
+				timePeriod:p2 = 0.9, 1.1
+			}
+			setIntVar {
+				to:t = "defCall"
+				value:i = 1
+			}
+		}
+		sequencer {
+			isDigitIntVar {
+				var:t = "defReact"
+				code:i = 35
+			}
+			periodicTimer {
+				timeParam:t = "onHitTimer"
+				timePeriod:p2 = 0.9, 1.1
+			}
+			setIntVar {
+				to:t = "defCall"
+				value:i = 1
+			}
+		}
+		sequencer {
+			isDigitIntVar {
+				var:t = "defReact"
+				code:i = 36
+			}
+			setIntVar {
+				to:t = "defCall"
+				value:i = 1
+			}
+		}
+		sequencer {
+			isDigitIntVar {
+				var:t = "defReact"
+				code:i = 37
+			}
+			setIntVar {
+				to:t = "defCall"
+				value:i = 1
+			}
+		}
+		sequencer {
+			isDigitIntVar {
+				var:t = "defReact"
+				code:i = 38
+			}
+			setIntVar {
+				to:t = "defCall"
+				value:i = 1
+			}
+		}
+		sequencer {
+			isVarsIntEqual {
+				lhs:t = "defCall"
+				rhs_value:i = 1
+			}
+			subTree {
+				treeName:t = "react.onHit"
+			}
+		}
+	}
+}
+orderedSelector {
+	name:t = "defReact.for.onBulletNearby"
+	isVarsIntEqual {
+		lhs:t = "defReact"
+		rhs_value:i = 0
+	}
+	repeat {
+		count:i = 1
+		setIntVar {
+			to:t = "defCall"
+			value:i = 0
+		}
+		sequencer {
+			isDigitIntVar {
+				var:t = "defReact"
+				code:i = 31
+			}
+			periodicTimer {
+				timeParam:t = "onBulletNearbyTimer"
+				timePeriod:p2 = 0.3, 0.4
+			}
+			setIntVar {
+				to:t = "defCall"
+				value:i = 1
+			}
+		}
+		sequencer {
+			isDigitIntVar {
+				var:t = "defReact"
+				code:i = 32
+			}
+			periodicTimer {
+				timeParam:t = "onBulletNearbyTimer"
+				timePeriod:p2 = 0.2, 0.3
+			}
+			setIntVar {
+				to:t = "defCall"
+				value:i = 1
+			}
+		}
+		sequencer {
+			isDigitIntVar {
+				var:t = "defReact"
+				code:i = 33
+			}
+			periodicTimer {
+				timeParam:t = "onBulletNearbyTimer"
+				timePeriod:p2 = 1, 2
+			}
+			setIntVar {
+				to:t = "defCall"
+				value:i = 1
+			}
+		}
+		sequencer {
+			isDigitIntVar {
+				var:t = "defReact"
+				code:i = 34
+			}
+			periodicTimer {
+				timeParam:t = "onBulletNearbyTimer"
+				timePeriod:p2 = 0.9, 1.1
+			}
+			setIntVar {
+				to:t = "defCall"
+				value:i = 1
+			}
+		}
+		sequencer {
+			isDigitIntVar {
+				var:t = "defReact"
+				code:i = 35
+			}
+			periodicTimer {
+				timeParam:t = "onBulletNearbyTimer"
+				timePeriod:p2 = 0.9, 1.1
+			}
+			setIntVar {
+				to:t = "defCall"
+				value:i = 1
+			}
+		}
+		sequencer {
+			isDigitIntVar {
+				var:t = "defReact"
+				code:i = 36
+			}
+			setIntVar {
+				to:t = "defCall"
+				value:i = 1
+			}
+		}
+		sequencer {
+			isDigitIntVar {
+				var:t = "defReact"
+				code:i = 37
+			}
+			setIntVar {
+				to:t = "defCall"
+				value:i = 1
+			}
+		}
+		sequencer {
+			isDigitIntVar {
+				var:t = "defReact"
+				code:i = 38
+			}
+			setIntVar {
+				to:t = "defCall"
+				value:i = 1
+			}
+		}
+		sequencer {
+			isVarsIntEqual {
+				lhs:t = "defCall"
+				rhs_value:i = 1
+			}
+			subTree {
+				treeName:t = "react.onBulletNearby"
+			}
+		}
+	}
+}
+orderedSelector {
+	name:t = "defReact.for.onTraceableDanger"
+	isVarsIntEqual {
+		lhs:t = "defReact"
+		rhs_value:i = 0
+	}
+	repeat {
+		count:i = 1
+		setIntVar {
+			to:t = "defCall"
+			value:i = 0
+		}
+		sequencer {
+			isDigitIntVar {
+				var:t = "defReact"
+				code:i = 31
+			}
+			periodicTimer {
+				timeParam:t = "onTraceableDangerTimer"
+				timePeriod:p2 = 0.2, 0.3
+			}
+			setIntVar {
+				to:t = "defCall"
+				value:i = 1
+			}
+		}
+		sequencer {
+			isDigitIntVar {
+				var:t = "defReact"
+				code:i = 32
+			}
+			periodicTimer {
+				timeParam:t = "onTraceableDangerTimer"
+				timePeriod:p2 = 0.1, 0.1
+			}
+			setIntVar {
+				to:t = "defCall"
+				value:i = 1
+			}
+		}
+		sequencer {
+			isDigitIntVar {
+				var:t = "defReact"
+				code:i = 33
+			}
+			periodicTimer {
+				timeParam:t = "onTraceableDangerTimer"
+				timePeriod:p2 = 1, 2
+			}
+			setIntVar {
+				to:t = "defCall"
+				value:i = 1
+			}
+		}
+		sequencer {
+			isDigitIntVar {
+				var:t = "defReact"
+				code:i = 34
+			}
+			periodicTimer {
+				timeParam:t = "onTraceableDangerTimer"
+				timePeriod:p2 = 0.3, 0.5
+			}
+			setIntVar {
+				to:t = "defCall"
+				value:i = 1
+			}
+		}
+		sequencer {
+			isDigitIntVar {
+				var:t = "defReact"
+				code:i = 35
+			}
+			periodicTimer {
+				timeParam:t = "onTraceableDangerTimer"
+				timePeriod:p2 = 0.3, 0.5
+			}
+			setIntVar {
+				to:t = "defCall"
+				value:i = 1
+			}
+		}
+		sequencer {
+			isDigitIntVar {
+				var:t = "defReact"
+				code:i = 36
+			}
+			periodicTimer {
+				timeParam:t = "onTraceableDangerTimer"
+				timePeriod:p2 = 0.3, 0.6
+			}
+			setIntVar {
+				to:t = "defCall"
+				value:i = 1
+			}
+		}
+		sequencer {
+			isDigitIntVar {
+				var:t = "defReact"
+				code:i = 38
+			}
+			setIntVar {
+				to:t = "defCall"
+				value:i = 1
+			}
+		}
+		sequencer {
+			isVarsIntEqual {
+				lhs:t = "defCall"
+				rhs_value:i = 1
+			}
+			subTree {
+				treeName:t = "react.decideToAttackEnemy"
+			}
+		}
+	}
+}
+orderedSelector {
+	name:t = "defReact.for.onEnemyPlayerNear"
+	isVarsIntEqual {
+		lhs:t = "defReact"
+		rhs_value:i = 0
+	}
+	repeat {
+		count:i = 1
+		setIntVar {
+			to:t = "defCall"
+			value:i = 0
+		}
+		sequencer {
+			isDigitIntVar {
+				var:t = "defReact"
+				code:i = 31
+			}
+			periodicTimer {
+				timeParam:t = "onEnemyPlayerNearTimer"
+				timePeriod:p2 = 0.2, 0.3
+			}
+			setIntVar {
+				to:t = "defCall"
+				value:i = 1
+			}
+		}
+		sequencer {
+			isDigitIntVar {
+				var:t = "defReact"
+				code:i = 32
+			}
+			periodicTimer {
+				timeParam:t = "onEnemyPlayerNearTimer"
+				timePeriod:p2 = 0.2, 0.3
+			}
+			setIntVar {
+				to:t = "defCall"
+				value:i = 1
+			}
+		}
+		sequencer {
+			isDigitIntVar {
+				var:t = "defReact"
+				code:i = 33
+			}
+			periodicTimer {
+				timeParam:t = "onEnemyPlayerNearTimer"
+				timePeriod:p2 = 1, 2
+			}
+			setIntVar {
+				to:t = "defCall"
+				value:i = 1
+			}
+		}
+		sequencer {
+			isDigitIntVar {
+				var:t = "defReact"
+				code:i = 34
+			}
+			periodicTimer {
+				timeParam:t = "onEnemyPlayerNearTimer"
+				timePeriod:p2 = 0.3, 0.5
+			}
+			setIntVar {
+				to:t = "defCall"
+				value:i = 1
+			}
+		}
+		sequencer {
+			isDigitIntVar {
+				var:t = "defReact"
+				code:i = 35
+			}
+			periodicTimer {
+				timeParam:t = "onEnemyPlayerNearTimer"
+				timePeriod:p2 = 0.2, 0.3
+			}
+			setIntVar {
+				to:t = "defCall"
+				value:i = 1
+			}
+		}
+		sequencer {
+			isDigitIntVar {
+				var:t = "defReact"
+				code:i = 36
+			}
+			periodicTimer {
+				timeParam:t = "onEnemyPlayerNearTimer"
+				timePeriod:p2 = 0.2, 0.3
+			}
+			setIntVar {
+				to:t = "defCall"
+				value:i = 1
+			}
+		}
+		sequencer {
+			isDigitIntVar {
+				var:t = "defReact"
+				code:i = 38
+			}
+			setIntVar {
+				to:t = "defCall"
+				value:i = 1
+			}
+		}
+		sequencer {
+			isVarsIntEqual {
+				lhs:t = "defCall"
+				rhs_value:i = 1
+			}
+			subTree {
+				treeName:t = "react.decideToAttackEnemyNear"
+			}
+		}
+	}
+}
+orderedSelector {
+	name:t = "defReact.for.onTeamMateTrouble"
+	repeat {
+		count:i = 1
+		sequencer {
+			isDigitIntVar {
+				var:t = "defReact"
+				code:i = 41
+			}
+			subTree {
+				treeName:t = "soldier.react.teamMateTrouble"
+			}
+		}
+	}
+}

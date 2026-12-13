@@ -1,0 +1,91 @@
+model:t = "assembly_area_ammo_storage_a"
+locName:t = "structures/ammo_storage"
+expClass:t = "exp_bombtarget_building"
+subclass:t = "fortification"
+hasExpl:b = true
+hasDmg:b = false
+hasDmg2:b = true
+hasDmg2Collision:b = true
+partDamageFx:t = "part_damage"
+explosionFx:t = "tank_explosion"
+fireFx:t = "ground_model_fire"
+explosionFx:t = "explosion_ammunition_depot"
+fireFx:t = "fire_ground_big_building"
+timeToFire:r = 90
+timeToSmoke:r = 90
+onRadarAs:t = "ammo_storage"
+DamageParts {
+	formatVersion:i = 2
+	body {
+		armorClass:t = "RHA_tank"
+		body_dm {
+			hp:r = 5000
+			armorThickness:r = 30
+			genericDamageMult:r = 0
+			secondaryShatterDamageMult:r = 0
+			shatterDamageMult:r = 0
+			napalmDamageMult:r = 1
+			cumulativeDamageMult:r = 0
+		}
+	}
+}
+unitFx {
+	event {
+		name:t = "big_bang"
+		lifetime:r = 20
+		fx {
+			name:t = "explosion_ammunition_depot"
+			emitter:t = "emtr_explosion_center"
+		}
+		fx {
+			extraFx:t = "fuelLeakFx"
+			emitter:t = "emtr_explosion_center"
+		}
+		wreckages {
+			count:i = 30
+			speed:p2 = 20, 100
+			angle:r = 35
+			dragMult:r = 0.8
+			addAccel:p3 = 0, 4, 0
+			turbulence:r = 30
+			spiralForce:r = 12
+			spiralSpeed:r = 5
+			fxName:t = "fire_trails_explosion_huge_white"
+		}
+		wreckages {
+			count:i = 30
+			speed:p2 = 20, 80
+			angle:r = 60
+			dragMult:r = 0.8
+			addAccel:p3 = 0, 3, 0
+			turbulence:r = 35
+			spiralForce:r = 15
+			spiralSpeed:r = 6
+			fxName:t = "fire_trails_explosion_big_white"
+		}
+		wreckages {
+			count:i = 15
+			speed:p2 = 30, 70
+			angle:r = 80
+			dragMult:r = 0.5
+			addAccel:p3 = 0, 2, 0
+			turbulence:r = 45
+			spiralForce:r = 45
+			spiralSpeed:r = 15
+			fxName:t = "fire_trails_explosion_big_white"
+		}
+	}
+}
+DamageEffects {
+	part {
+		name:t = "body_dm"
+		onKill {
+			expl:r = 1
+			fire:r = 1
+			action {
+				type:t = "fxEvent"
+				fxEventName:t = "big_bang"
+			}
+		}
+	}
+}

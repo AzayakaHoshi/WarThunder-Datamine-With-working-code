@@ -1,0 +1,120 @@
+orderedSelector {
+	name:t = "vehicle.act"
+	reaction {
+		event:t = "onSquadLeaderChangedVehicle"
+		recalculateTree {
+
+		}
+	}
+	reaction {
+		event:t = "onSquadLeaderChanged"
+		recalculateTree {
+
+		}
+	}
+	sequencer {
+		isInVehicle {
+
+		}
+		orderedSelector {
+			repeatUntilFail {
+				not {
+					hasOrder {
+						outsideOfCurrentVehicle:b = true
+					}
+				}
+				isSquadLeaderInVehicle {
+					checkIsInSameVehicle:b = true
+				}
+				success {
+					checkVehicleSeats {
+
+					}
+				}
+				wait {
+					range:p2 = 0.5, 0.5
+					resetable:b = true
+				}
+			}
+			exitVehicle {
+
+			}
+		}
+	}
+	repeatUntilFail {
+		not {
+			isInVehicle {
+
+			}
+		}
+		not {
+			hasOrder {
+
+			}
+		}
+		isSquadLeaderInVehicle {
+			vehicleEidOutParam:t = "vehicleEid"
+		}
+		orderedSelector {
+			sequencer {
+				reaction {
+					event:t = "regularCheck"
+					findObstaclesAlongsidePath {
+						dist:r = 3
+					}
+				}
+				setPosFromEntity {
+					to:t = "wishPos"
+					from:t = "vehicleEid"
+				}
+				wait {
+					range:p2 = 0.1, 0.3
+					resetable:b = true
+				}
+				updateGroupMask {
+					customNavUsageMaskParam:t = "groupMask"
+				}
+				moveToPos {
+					posParam:t = "wishPos"
+					sprintTimerRange:p2 = 10, 20
+					minDistToSprint:r = 5
+					tryClimbing:b = true
+					maxClimbWalkSpeed:r = 0.25
+					jumpClimbTime:r = 1
+					distThreshold:r = 2.5
+					avoidAiObstacles:b = false
+					incLadders:b = true
+					jumpDownTraceCheck:p3 = 0.4, 1, 0.15
+					useTeamCustomNav:b = true
+					restTimerRange:p2 = 3, 5
+					customNavUsageMaskParam:t = "groupMask"
+				}
+				useVehicle {
+					targetUnitParam:t = "vehicleEid"
+				}
+			}
+			sequencer {
+				setTransformPosFromEntity {
+					to:t = "wishPos"
+					from:t = "vehicleEid"
+				}
+				changeStance {
+					stanceName:t = "stand"
+					maxStanceParam:t = "maxStance"
+				}
+				changeStance {
+					stanceName:t = "stand"
+					maxStanceParam:t = "maxStanceOrder"
+				}
+				moveByDir {
+					endPos:t = "wishPos"
+					duration:r = 1.5
+					distThresholsd:r = 2.5
+				}
+				useVehicle {
+					targetUnitParam:t = "vehicleEid"
+				}
+			}
+		}
+	}
+}

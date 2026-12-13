@@ -1,0 +1,176 @@
+sequencer {
+	name:t = "team_heal.react.foundWounded"
+	isReadyForAction {
+		checkFence:b = true
+	}
+	checkAtTime {
+		timeParam:t = "enemyNearTime"
+		range:p2 = 5, 1000000
+	}
+	periodicTimer {
+		timeParam:t = "onCheckHealMatesTimer"
+		timePeriod:p2 = 2, 3
+	}
+	checkHealTeammatesAround {
+		healMateEidParam:t = "healMateEid"
+		checkAroundDistance:r = 20
+	}
+	setIntVar {
+		to:t = "tryHealMate"
+		value:i = 1
+	}
+	recalculateTree {
+
+	}
+}
+sequencer {
+	name:t = "team_heal.tryHealWounded"
+	isReadyForAction {
+
+	}
+	isVarsIntEqual {
+		lhs:t = "tryHealMate"
+		rhs_value:i = 1
+	}
+	setIntVar {
+		to:t = "tryHealMate"
+		value:i = 0
+	}
+	checkTarget {
+		targetUnitParam:t = "healMateEid"
+	}
+	copyIntVar {
+		to:t = "healRequester"
+		from:t = "healMateEid"
+	}
+	subTree {
+		treeName:t = "team_heal.healReq"
+	}
+}
+orderedSelector {
+	name:t = "team_heal.healReq"
+	sequencer {
+		reaction {
+			event:t = "onEnemyPlayerNear"
+			sequencer {
+				findDanger {
+					paramName:t = "shootEnemy"
+					outSeeTimeParam:t = "shootEnemyTime"
+					radiusParamName:t = "enemyNearRadius"
+					minDanger:r = 0.1
+					tag:t = "human"
+				}
+				recalculateTree {
+
+				}
+			}
+		}
+		reaction {
+			event:t = "regularCheck"
+			callTree {
+				treeName:t = "react.defaultRegularCheck"
+			}
+		}
+		setCurrentAiAction {
+			state:t = "move"
+		}
+		orderedSelector {
+			moveToTarget {
+				targetUnitParam:t = "healRequester"
+				stopDistRange:p2 = 1.5, 1.5
+				aimToTarget:b = true
+				maxStanceParam:t = "maxStance"
+				jumpOver:b = false
+				useTeamCustomNav:b = true
+			}
+			sequencer {
+				setPosFromEntity {
+					to:t = "tempPos"
+					from:t = "healRequester"
+				}
+				moveToPos {
+					startRestTimerRange:p2 = 0.465, 0.47
+					restTimerRange:p2 = 3, 5
+					posParam:t = "tempPos"
+					sprintTimerRange:p2 = 10, 20
+					minDistToSprint:r = 10
+					distThreshold:r = 1.5
+					avoidAiObstacles:b = false
+					incObstacles:b = false
+					tryClimbing:b = false
+					maxStanceParam:t = "maxStance"
+					timeToStuck:r = 5
+					jumpDownTraceCheck:p3 = 0.4, 1, 0.15
+					useTeamCustomNav:b = true
+				}
+			}
+			sequencer {
+				setPosFromEntity {
+					to:t = "tempPos"
+					from:t = "healRequester"
+				}
+				moveToPos {
+					startRestTimerRange:p2 = 0.465, 0.47
+					restTimerRange:p2 = 3, 5
+					posParam:t = "tempPos"
+					sprintTimerRange:p2 = 10, 20
+					minDistToSprint:r = 10
+					distThreshold:r = 2
+					avoidAiObstacles:b = true
+					incObstacles:b = false
+					tryClimbing:b = true
+					maxClimbWalkSpeed:r = 0.25
+					jumpClimbTime:r = 1
+					timeToStuck:r = 7
+					jumpDownTraceCheck:p3 = 0.4, 1, 0.15
+					useTeamCustomNav:b = true
+				}
+			}
+		}
+		wait {
+			range:p2 = 0.2, 0.4
+			resetable:b = true
+		}
+		parallel {
+			reaction {
+				event:t = "regularCheck"
+				repeat {
+					count:i = 1
+					callTree {
+						treeName:t = "react.defaultRegularCheck"
+					}
+					sequencer {
+						setPosFromEntity {
+							to:t = "healRequesterPos"
+							from:t = "healRequester"
+						}
+						not {
+							checkDistance {
+								posParam:t = "healRequesterPos"
+								radius:r = 2
+								yRadius:r = 1
+							}
+						}
+						recalculateTree {
+
+						}
+					}
+				}
+			}
+			lookAtTarget {
+				targetUnitParam:t = "healRequester"
+			}
+			healTarget {
+				targetUnitParam:t = "healRequester"
+			}
+		}
+		setIntVar {
+			to:t = "healRequester"
+			value:i = 0
+		}
+	}
+	setIntVar {
+		to:t = "healRequester"
+		value:i = 0
+	}
+}

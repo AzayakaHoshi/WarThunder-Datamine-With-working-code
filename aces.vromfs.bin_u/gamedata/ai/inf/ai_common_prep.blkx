@@ -1,0 +1,511 @@
+sequencer {
+	name:t = "prep.once.readyForAction"
+	onceUntilReset {
+
+	}
+	orderedSelector {
+		isVarsIntEqual {
+			lhs:t = "persInit"
+			rhs_value:i = 1
+		}
+		sequencer {
+			setIntVar {
+				to:t = "persInit"
+				value:i = 1
+			}
+			setRealVar {
+				to:t = "persLeanMaxWallDist"
+				value:r = 3.5
+			}
+			setIntVar {
+				to:t = "persKeepLeans"
+				value:i = 1
+			}
+			setIntVar {
+				to:t = "persHuntAround"
+				value:i = 0
+			}
+			sequencer {
+				ignoreChance {
+					chance:r = 0.25
+				}
+				setIntVar {
+					to:t = "persKeepLeans"
+					value:i = 1
+				}
+			}
+			sequencer {
+				ignoreChance {
+					chance:r = 0.25
+				}
+				setIntVar {
+					to:t = "persKeepLeans"
+					value:i = 1
+				}
+				setIntVar {
+					to:t = "persHuntAround"
+					value:i = 1
+				}
+			}
+			sequencer {
+				setRealVar {
+					to:t = "persLeanMaxWallDist"
+					value:r = -1
+				}
+				setIntVar {
+					to:t = "persKeepLeans"
+					value:i = 1
+				}
+			}
+		}
+	}
+	setIntVar {
+		to:t = "standStance"
+		value:i = 2
+	}
+	setIntVar {
+		to:t = "crouchStance"
+		value:i = 1
+	}
+	setIntVar {
+		to:t = "crawlStance"
+		value:i = 0
+	}
+	sequencer {
+		checkAndResetForceReposition {
+
+		}
+		getRegroupPos {
+			posParam:t = "regroupPosition"
+			runParam:t = "regroupRun"
+		}
+		copyPoint3Var {
+			to:t = "storedRegroupPosition"
+			from:t = "regroupPosition"
+		}
+		copyPoint3Var {
+			to:t = "wishPosition"
+			from:t = "regroupPosition"
+		}
+	}
+	repeat {
+		count:i = 1
+		stopAim {
+
+		}
+		fixAiming {
+
+		}
+		unblockReload {
+
+		}
+		detachFromStationaryGun {
+
+		}
+		changeLean {
+			leanTo:r = 0
+		}
+		forceWeaponReady {
+			forceReady:b = false
+		}
+		stopSpeed {
+
+		}
+		setIntVar {
+			to:t = "doNotStop"
+			value:i = 0
+		}
+		setIntVar {
+			to:t = "activeFollowing"
+			value:i = 0
+		}
+		sequencer {
+			findWeaponSlotWithTag {
+				tag:t = "buildingTool"
+				toParam:t = "weaponSlot"
+			}
+			isWeaponSlotSelected {
+				slotParam:t = "weaponSlot"
+			}
+			subTree {
+				treeName:t = "prep.readyBestWeapon"
+			}
+			wait {
+				range:p2 = 1, 1
+				resetable:b = true
+			}
+		}
+		sequencer {
+			findWeaponSlotWithTag {
+				tag:t = "mortar"
+				toParam:t = "weaponSlot"
+			}
+			isWeaponSlotSelected {
+				slotParam:t = "weaponSlot"
+			}
+			subTree {
+				treeName:t = "prep.readyBestWeapon"
+			}
+			wait {
+				range:p2 = 0.6, 1.2
+				resetable:b = true
+			}
+		}
+		sequencer {
+			isGrenadeSelected {
+
+			}
+			subTree {
+				treeName:t = "prep.readyBestWeapon"
+			}
+			wait {
+				range:p2 = 1, 1
+				resetable:b = true
+			}
+		}
+	}
+}
+sequencer {
+	name:t = "prep.readyBestWeapon"
+	success {
+		chooseBestWeapon {
+			targetParam:t = "shootEnemy"
+		}
+	}
+}
+sequencer {
+	name:t = "prep.chooseMaxStance"
+	orderedSelector {
+		chooseMinMaxStancesForCoverAttack {
+
+		}
+		sequencer {
+			chooseMaxStance {
+
+			}
+			orderedSelector {
+				sequencer {
+					isAgentPlayerBot {
+
+					}
+					setIntVar {
+						to:t = "minStance"
+						value:i = 1
+					}
+				}
+				setIntVar {
+					to:t = "minStance"
+					value:i = 0
+				}
+			}
+		}
+	}
+}
+sequencer {
+	name:t = "prep.limitMinStanceByOrder"
+	getRegroupPos {
+		posParam:t = "tmpPos"
+		dirPosParam:t = "tmpDir"
+		stanceParam:t = "lookStance"
+	}
+	orderedSelector {
+		sequencer {
+			ignoreChance {
+				chance:r = 0.7
+			}
+			isVarsIntEqual {
+				lhs:t = "lastStayCrawl"
+				rhs_value:i = 1
+			}
+			checkAtTime {
+				timeParam:t = "lastStayCrawlTime"
+				range:p2 = -10, 7
+			}
+			setIntVar {
+				to:t = "minStance"
+				value:i = 0
+			}
+		}
+		sequencer {
+			ignoreChance {
+				chance:r = 0.5
+			}
+			isVarsIntEqual {
+				lhs:t = "lastStayCrawl"
+				rhs_value:i = 1
+			}
+			checkAtTime {
+				timeParam:t = "lastStayCrawlTime"
+				range:p2 = -10, 6
+			}
+			setIntVar {
+				to:t = "minStance"
+				value:i = 0
+			}
+		}
+		sequencer {
+			isVarsIntEqual {
+				lhs:t = "lastStayCrawl"
+				rhs_value:i = 1
+			}
+			checkAtTime {
+				timeParam:t = "lastStayCrawlTime"
+				range:p2 = -10, 5
+			}
+			setIntVar {
+				to:t = "minStance"
+				value:i = 0
+			}
+		}
+		not {
+			checkDistance {
+				posParam:t = "tmpPos"
+				radius:r = 1
+				yRadius:r = 1
+			}
+		}
+		sequencer {
+			isVarsIntEqual {
+				lhs:t = "lookStance"
+				rhs_value:i = 2
+			}
+			setIntVar {
+				to:t = "minStance"
+				value:i = 2
+			}
+		}
+		sequencer {
+			isVarsIntEqual {
+				lhs:t = "lookStance"
+				rhs_value:i = 1
+			}
+			setIntVar {
+				to:t = "minStance"
+				value:i = 1
+			}
+		}
+		sequencer {
+			isVarsIntEqual {
+				lhs:t = "lookStance"
+				rhs_value:i = 0
+			}
+			setIntVar {
+				to:t = "minStance"
+				value:i = 0
+			}
+		}
+		continue {
+
+		}
+	}
+}
+sequencer {
+	name:t = "prep.limitMaxStanceByOrder"
+	getRegroupPos {
+		posParam:t = "tmpPos"
+		dirPosParam:t = "tmpDir"
+		stanceParam:t = "lookStance"
+	}
+	orderedSelector {
+		sequencer {
+			ignoreChance {
+				chance:r = 0.7
+			}
+			isVarsIntEqual {
+				lhs:t = "lastStayCrawl"
+				rhs_value:i = 1
+			}
+			checkAtTime {
+				timeParam:t = "lastStayCrawlTime"
+				range:p2 = -10, 7
+			}
+			setIntVar {
+				to:t = "maxStance"
+				value:i = 0
+			}
+			setIntVar {
+				to:t = "maxStanceInAttack"
+				value:i = 0
+			}
+		}
+		sequencer {
+			ignoreChance {
+				chance:r = 0.5
+			}
+			isVarsIntEqual {
+				lhs:t = "lastStayCrawl"
+				rhs_value:i = 1
+			}
+			checkAtTime {
+				timeParam:t = "lastStayCrawlTime"
+				range:p2 = -10, 6
+			}
+			setIntVar {
+				to:t = "maxStance"
+				value:i = 0
+			}
+			setIntVar {
+				to:t = "maxStanceInAttack"
+				value:i = 0
+			}
+		}
+		sequencer {
+			isVarsIntEqual {
+				lhs:t = "lastStayCrawl"
+				rhs_value:i = 1
+			}
+			checkAtTime {
+				timeParam:t = "lastStayCrawlTime"
+				range:p2 = -10, 5
+			}
+			setIntVar {
+				to:t = "maxStance"
+				value:i = 0
+			}
+			setIntVar {
+				to:t = "maxStanceInAttack"
+				value:i = 0
+			}
+		}
+		not {
+			checkDistance {
+				posParam:t = "tmpPos"
+				radius:r = 1
+				yRadius:r = 1
+			}
+		}
+		isVarsIntEqual {
+			lhs:t = "lookStance"
+			rhs_value:i = 2
+		}
+		sequencer {
+			isVarsIntEqual {
+				lhs:t = "lookStance"
+				rhs_value:i = 1
+			}
+			isVarsIntEqual {
+				lhs:t = "maxStance"
+				rhs_value:i = 2
+			}
+			setIntVar {
+				to:t = "maxStance"
+				value:i = 1
+			}
+		}
+		sequencer {
+			isVarsIntEqual {
+				lhs:t = "lookStance"
+				rhs_value:i = 0
+			}
+			isVarsIntEqual {
+				lhs:t = "maxStance"
+				rhs_value:i = 2
+			}
+			setIntVar {
+				to:t = "maxStance"
+				value:i = 0
+			}
+		}
+		sequencer {
+			isVarsIntEqual {
+				lhs:t = "lookStance"
+				rhs_value:i = 0
+			}
+			isVarsIntEqual {
+				lhs:t = "maxStance"
+				rhs_value:i = 1
+			}
+			setIntVar {
+				to:t = "maxStance"
+				value:i = 0
+			}
+		}
+		continue {
+
+		}
+	}
+}
+sequencer {
+	name:t = "prep.forceLimitStanceByOrder"
+	subTree {
+		treeName:t = "prep.limitMinStanceByOrder"
+	}
+	subTree {
+		treeName:t = "prep.limitMaxStanceByOrder"
+	}
+	orderedSelector {
+		isAtStance {
+			stanceParam:t = "lookStance"
+		}
+		isVarsIntEqual {
+			lhs:t = "lookStance"
+			rhs_value:i = -1
+		}
+		checkAtTime {
+			timeParam:t = "lastFollowMoveEndTime"
+			range:p2 = -100, 10
+		}
+		sequencer {
+			isVarsIntEqual {
+				lhs:t = "lastStayCrawl"
+				rhs_value:i = 1
+			}
+			checkAtTime {
+				timeParam:t = "lastStayCrawlTime"
+				range:p2 = -10, 7
+			}
+		}
+		sequencer {
+			changeStance {
+				stanceToParam:t = "lookStance"
+				maxStanceParam:t = "maxStance"
+				wait:b = true
+			}
+		}
+	}
+}
+sequencer {
+	name:t = "prep.forceLimitStanceByOrderNoWait"
+	subTree {
+		treeName:t = "prep.limitMinStanceByOrder"
+	}
+	subTree {
+		treeName:t = "prep.limitMaxStanceByOrder"
+	}
+	orderedSelector {
+		isAtStance {
+			stanceParam:t = "lookStance"
+		}
+		isVarsIntEqual {
+			lhs:t = "lookStance"
+			rhs_value:i = -1
+		}
+		checkAtTime {
+			timeParam:t = "lastFollowMoveEndTime"
+			range:p2 = -100, 10
+		}
+		sequencer {
+			isVarsIntEqual {
+				lhs:t = "lastStayCrawl"
+				rhs_value:i = 1
+			}
+			checkAtTime {
+				timeParam:t = "lastStayCrawlTime"
+				range:p2 = -10, 7
+			}
+		}
+		sequencer {
+			changeStance {
+				stanceToParam:t = "lookStance"
+				maxStanceParam:t = "maxStance"
+				wait:b = false
+			}
+		}
+	}
+}
+sequencer {
+	name:t = "prep.deactivateWeapMod"
+	deactivateWeapMod {
+
+	}
+}

@@ -1,0 +1,126 @@
+sequencer {
+	name:t = "cover.check"
+	isAgentPlayerBot {
+
+	}
+	not {
+		isSquadLeaderFollowingAutoRoute {
+
+		}
+	}
+	not {
+		isZeroPoint3 {
+			var:t = "regroupPosition"
+		}
+	}
+	checkCover {
+		dangerRadius:r = 0
+		dangerMinNoiseLevel:r = 0.5
+	}
+	getCoverPosition {
+		coverPosParam:t = "coverPos"
+	}
+	setRealVar {
+		to:t = "regroupDistance"
+		value:r = 12
+	}
+	checkDistance {
+		posParam:t = "regroupPosition"
+		otherPosParam:t = "coverPos"
+		radiusParam:t = "regroupDistance"
+		yRadius:r = 3.5
+	}
+	calcDistance {
+		startPosParam:t = "coverPos"
+		endPosParam:t = "regroupPosition"
+		distanceParam:t = "coverRegroupDistance"
+	}
+	checkDistance {
+		posParam:t = "coverPos"
+		radiusParam:t = "coverRegroupDistance"
+		yRadius:r = 2.5
+	}
+	copyPoint3Var {
+		from:t = "coverPos"
+		to:t = "wishPosition"
+	}
+}
+sequencer {
+	name:t = "cover.findCoverAround"
+	isAgentPlayerBot {
+
+	}
+	not {
+		isSquadLeaderFollowingAutoRoute {
+
+		}
+	}
+	not {
+		isZeroPoint3 {
+			var:t = "regroupPosition"
+		}
+	}
+	setRealVar {
+		to:t = "possibleAngle"
+		value:r = 170
+	}
+	orderedSelector {
+		sequencer {
+			isTestPerfAI {
+
+			}
+			findCoverAroundPoint {
+				centerParam:t = "regroupPosition"
+				radius:r = 6
+				coverPosParam:t = "coverPos"
+				minDist:r = 0
+				maxOccupied:i = 2
+				traceVisible:b = true
+			}
+		}
+		sequencer {
+			not {
+				isTestPerfAI {
+
+				}
+			}
+			orderedSelector {
+				findCoverAroundPoint {
+					centerParam:t = "regroupPosition"
+					radius:r = 7
+					coverPosParam:t = "coverPos"
+					minDist:r = 0
+					maxOccupied:i = 1
+					traceVisible:b = true
+				}
+				findCoverAroundPoint {
+					centerParam:t = "regroupPosition"
+					radius:r = 6
+					coverPosParam:t = "coverPos"
+					minDist:r = 0
+					maxOccupied:i = 2
+					traceVisible:b = true
+				}
+				findCoverAroundPoint {
+					centerParam:t = "regroupPosition"
+					radius:r = 5
+					possibleAngle:r = 180
+					coverPosParam:t = "coverPos"
+					minDist:r = 2
+					traceVisible:b = true
+				}
+				findCoverAroundPoint {
+					centerParam:t = "regroupPosition"
+					radius:r = 3
+					possibleAngle:r = 180
+					coverPosParam:t = "coverPos"
+					minDist:r = 2
+				}
+			}
+		}
+	}
+	copyPoint3Var {
+		from:t = "coverPos"
+		to:t = "wishPosition"
+	}
+}

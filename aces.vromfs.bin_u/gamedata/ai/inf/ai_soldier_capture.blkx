@@ -1,0 +1,147 @@
+repeat {
+	name:t = "soldier_capture"
+	reaction {
+		event:t = "regularCheck"
+		subTree {
+			treeName:t = "defReact.for.regularCheck"
+		}
+	}
+	reaction {
+		event:t = "onHit"
+		subTree {
+			treeName:t = "defReact.for.onHit"
+		}
+	}
+	reaction {
+		event:t = "onBulletNearby"
+		subTree {
+			treeName:t = "defReact.for.onBulletNearby"
+		}
+	}
+	reaction {
+		event:t = "onTraceableDanger"
+		subTree {
+			treeName:t = "defReact.for.onTraceableDanger"
+		}
+	}
+	reaction {
+		event:t = "onEnemyPlayerNear"
+		subTree {
+			treeName:t = "defReact.for.onEnemyPlayerNear"
+		}
+	}
+	reaction {
+		event:t = "onTeamMateTrouble"
+		subTree {
+			treeName:t = "defReact.for.onTeamMateTrouble"
+		}
+	}
+	setIntVar {
+		to:t = "defReact"
+		value:i = 0
+	}
+	setDebugSym {
+		beh:t = "C0"
+	}
+	subTree {
+		treeName:t = "prep.once.readyForAction"
+	}
+	subTree {
+		treeName:t = "action.performReactions_01"
+	}
+	subTree {
+		treeName:t = "action.prepareForActions"
+	}
+	subTree {
+		treeName:t = "action.executeOrdersPrepare_01"
+	}
+	subTree {
+		treeName:t = "action.executeAttacksBegin"
+	}
+	orderedSelector {
+		name:t = "attack"
+		subTree {
+			treeName:t = "action.findMeleeEnemyAndPerformMeleeAttack"
+		}
+		hasOrder {
+			actionOrder:b = true
+		}
+		sequencer {
+			hasOrder {
+				positionalOrder:b = true
+			}
+			getRegroupPos {
+				posParam:t = "tmpPos"
+			}
+			not {
+				or {
+					checkAtTime {
+						timeParam:t = "lastAttackedTime"
+						range:p2 = 0, 5
+					}
+					checkDistance {
+						posParam:t = "tmpPos"
+						radius:r = 7
+					}
+				}
+			}
+		}
+		subTree {
+			treeName:t = "action.botSquadPeriodical_findVehicleAndShootWithAntiTankWeapon"
+		}
+		subTree {
+			treeName:t = "action.botSquadPeriodical_findVehicleAndThrowGrenade"
+		}
+		subTree {
+			treeName:t = "action.continueCoverAttack"
+		}
+		sequencer {
+			subTree {
+				treeName:t = "action.attackNearTarget"
+			}
+			success {
+				sequencer {
+					periodicTimer {
+						timeParam:t = "onAfterAttackFindSaferPlace"
+						timePeriod:p2 = 2, 3
+					}
+					callTree {
+						treeName:t = "soldier.find_safe_pos_to_reload_and_get_there2"
+					}
+				}
+			}
+		}
+		subTree {
+			treeName:t = "action.attackFarTarget"
+		}
+	}
+	subTree {
+		treeName:t = "action.executeAttacksEnd"
+	}
+	subTree {
+		treeName:t = "action.onShootState_checkContinueAttack"
+	}
+	subTree {
+		treeName:t = "action.onFailedGrenadeAttack_sometimesRestart"
+	}
+	subTree {
+		treeName:t = "action.inShootState_delayReactions_01"
+	}
+	subTree {
+		treeName:t = "action.botSquadLeaderActions"
+	}
+	orderedSelector {
+		hasOrder {
+			actionOrder:b = true
+		}
+		subTree {
+			treeName:t = "action.tryBuildIfSafeNearby"
+		}
+		continue {
+
+		}
+	}
+	subTree {
+		treeName:t = "action.executeOrdersAction_01"
+	}
+}

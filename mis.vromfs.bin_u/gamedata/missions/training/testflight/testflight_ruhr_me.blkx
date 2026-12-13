@@ -1,467 +1,415 @@
-selected_tag:t=""
-bin_dump_file:t=""
-
-mission_settings{
-
-  player{
-    army:i=1
-    wing:t="armada_01"
-  }
-
-  player_teamB{
-    army:i=2
-  }
-
-  mission{
-    level:t="levels/ruhr.bin"
-    type:t="testFlight"
-    environment:t="Day"
-    weather:t="good"
-    windDirection:p3=1.0, 0.0, 0.0
-    locName:t="missions/testFlight"
-    restoreType:t="manual"
-    optionalTakeOff:b=no
-  }
-
-  briefing{
-    place_loc:t=""
-    date_loc:t=""
-    objective_loc:t=""
-    music:t="action_01"
-
-    part{
-      event:t=""
-      minTime:i=0
-
-      slide{
-        map:b=yes
-        minTime:i=4
-        picture:t=""
-        showAirMap:b=no
-
-        icon{
-          icontype:t="fighter"
-          side:t="player"
-          target:t="armada_01"
-          lookAt:t="airfield01"
-        }
-
-        icon{
-          icontype:t="artillery"
-          side:t="ally"
-          target:t="structures_01"
-        }
-
-        icon{
-          icontype:t="artillery"
-          side:t="ally"
-          target:t="structures_02"
-        }
-
-        icon{
-          icontype:t="artillery"
-          side:t="ally"
-          target:t="structures_03"
-        }
-      }
-    }
-  }
+selected_tag:t = ""
+bin_dump_file:t = ""
+mission_settings {
+	player {
+		army:i = 1
+		wing:t = "armada_01"
+	}
+	player_teamB {
+		army:i = 2
+	}
+	mission {
+		level:t = "levels/ruhr.bin"
+		type:t = "testFlight"
+		environment:t = "Day"
+		weather:t = "good"
+		windDirection:p3 = 1, 0, 0
+		locName:t = "missions/testFlight"
+		restoreType:t = "manual"
+		optionalTakeOff:b = false
+	}
+	briefing {
+		place_loc:t = ""
+		date_loc:t = ""
+		objective_loc:t = ""
+		music:t = "action_01"
+		part {
+			event:t = ""
+			minTime:i = 0
+			slide {
+				map:b = true
+				minTime:i = 4
+				picture:t = ""
+				showAirMap:b = false
+				icon {
+					icontype:t = "fighter"
+					side:t = "player"
+					target:t = "armada_01"
+					lookAt:t = "airfield01"
+				}
+				icon {
+					icontype:t = "artillery"
+					side:t = "ally"
+					target:t = "structures_01"
+				}
+				icon {
+					icontype:t = "artillery"
+					side:t = "ally"
+					target:t = "structures_02"
+				}
+				icon {
+					icontype:t = "artillery"
+					side:t = "ally"
+					target:t = "structures_03"
+				}
+			}
+		}
+	}
 }
+imports {
+	import_record {
+		file:t = "gamedata/missions/bridges/ruhr_bridges.blk"
+		importAreas:b = true
+		importUnits:b = true
+		importTriggers:b = true
+		importMissionObjectives:b = true
+		importWayPoints:b = true
+		importDialogs:b = true
+		showAreas:b = true
+		showUnits:b = true
+		showTriggers:b = true
+		showMissionObjectives:b = true
+		showWayPoints:b = true
+		showDialogs:b = true
+		excludes {
 
-imports{
-
-  import_record{
-    file:t="gameData/missions/bridges/ruhr_bridges.blk"
-    importAreas:b=yes
-    importUnits:b=yes
-    importTriggers:b=yes
-    importMissionObjectives:b=yes
-    importWayPoints:b=yes
-    importDialogs:b=yes
-    showAreas:b=yes
-    showUnits:b=yes
-    showTriggers:b=yes
-    showMissionObjectives:b=yes
-    showWayPoints:b=yes
-    showDialogs:b=yes
-
-    excludes{
-    }
-  }
+		}
+	}
 }
+triggers {
+	isCategory:b = true
+	is_enabled:b = true
+	init {
+		is_enabled:b = true
+		comments:t = ""
+		props {
+			actionsType:t = "PERFORM_ONE_BY_ONE"
+			conditionsType:t = "ALL"
+			enableAfterComplete:b = false
+		}
+		events {
+			initMission {
 
-triggers{
-  isCategory:b=yes
-  is_enabled:b=yes
+			}
+		}
+		conditions {
 
-  init{
-    is_enabled:b=yes
-    comments:t=""
+		}
+		actions {
+			addAirfield {
+				runwayStart:t = "airfield00"
+				runwayEnd:t = "airfield01"
+				runwayWidth:r = 100
+				army:i = 1
+				spawnPoint:t = "spawnpoint"
+			}
+			unitMoveTo {
+				target:t = "spawn"
+				follow_target:b = false
+				teleportHeightType:t = "target"
+				useUnitHeightForTele:b = false
+				shouldKeepFormation:b = true
+				teleportHeightValue:r = 1000
+				horizontalDirectionForTeleport:b = true
+				object_marking:i = 0
+				object_var_name:t = ""
+				object_var_comp_op:t = "equal"
+				object_var_value:i = 0
+				target_var_name:t = ""
+				target_var_comp_op:t = "equal"
+				target_var_value:i = 0
+				target_marking:i = 0
+				waypointReachedDist:r = 10
+				recalculatePathDist:r = -1
+				fastClimb:b = false
+				destTimeMode:b = false
+				shouldKeepAirFormation:b = true
+				object:t = "armada_01"
+				move_type:t = "teleport"
+				lookat:t = "airfield01"
+				velocity:r = 400
+			}
+			unitSetIndication {
+				set:b = true
+				target:t = "structures_00"
+			}
+			comment {
+				value:t = "restoring enemy units upon death"
+			}
+			unitRespawnAfterTime {
+				time_to_respawn:r = 120
+				object_name:t = "enemies_squad"
+				just_restore:b = true
+				cycle_respawn:b = true
+			}
+		}
+		else_actions {
 
-    props{
-      actionsType:t="PERFORM_ONE_BY_ONE"
-      conditionsType:t="ALL"
-      enableAfterComplete:b=no
-    }
+		}
+	}
+	end {
+		is_enabled:b = true
+		comments:t = ""
+		props {
+			actionsType:t = "PERFORM_ONE_BY_ONE"
+			conditionsType:t = "ALL"
+			enableAfterComplete:b = true
+		}
+		events {
+			periodicEvent {
+				time:r = 1
+			}
+		}
+		conditions {
+			playersWhenStatus {
+				players:t = "isKilled"
+				check_players:t = "any"
+			}
+		}
+		actions {
+			wait {
+				time:r = 3
+			}
+			spawnOnAirfield {
+				runwayName:t = "airfield00"
+				objects:t = "armada_01"
+			}
+		}
+		else_actions {
 
-    events{
-
-      initMission{
-      }
-    }
-
-    conditions{
-    }
-
-    actions{
-
-      addAirfield{
-        runwayStart:t="airfield00"
-        runwayEnd:t="airfield01"
-        runwayWidth:r=100.0
-        army:i=1
-        spawnPoint:t="spawnpoint"
-      }
-
-      unitMoveTo{
-        target:t="spawn"
-        follow_target:b=no
-        teleportHeightType:t="target"
-        useUnitHeightForTele:b=no
-        shouldKeepFormation:b=yes
-        teleportHeightValue:r=1000.0
-        horizontalDirectionForTeleport:b=yes
-        object_marking:i=0
-        object_var_name:t=""
-        object_var_comp_op:t="equal"
-        object_var_value:i=0
-        target_var_name:t=""
-        target_var_comp_op:t="equal"
-        target_var_value:i=0
-        target_marking:i=0
-        waypointReachedDist:r=10.0
-        recalculatePathDist:r=-1.0
-        fastClimb:b=no
-        destTimeMode:b=no
-        shouldKeepAirFormation:b=yes
-        object:t="armada_01"
-        move_type:t="teleport"
-        lookat:t="airfield01"
-        velocity:r=400.0
-      }
-
-      unitSetIndication{
-        set:b=yes
-        target:t="structures_00"
-      }
-
-      comment{
-        value:t="restoring enemy units upon death"
-      }
-
-      unitRespawnAfterTime{
-        time_to_respawn:r=120.0
-        object_name:t="enemies_squad"
-        just_restore:b=yes
-        cycle_respawn:b=yes
-      }
-    }
-
-    else_actions{
-    }
-  }
-
-  end{
-    is_enabled:b=yes
-    comments:t=""
-
-    props{
-      actionsType:t="PERFORM_ONE_BY_ONE"
-      conditionsType:t="ALL"
-      enableAfterComplete:b=yes
-    }
-
-    events{
-
-      periodicEvent{
-        time:r=1.0
-      }
-    }
-
-    conditions{
-
-      playersWhenStatus{
-        players:t="isKilled"
-        check_players:t="any"
-      }
-    }
-
-    actions{
-
-      wait{
-        time:r=3.0
-      }
-
-      spawnOnAirfield{
-        runwayName:t="airfield00"
-        objects:t="armada_01"
-      }
-    }
-
-    else_actions{
-    }
-  }
+		}
+	}
 }
-
-mission_objectives{
-  isCategory:b=yes
-  is_enabled:b=yes
+mission_objectives {
+	isCategory:b = true
+	is_enabled:b = true
 }
+variables {
 
-variables{
 }
+dialogs {
 
-dialogs{
 }
+airfields {
 
-airfields{
 }
+effects {
 
-effects{
 }
+units {
+	armada {
+		name:t = "armada_01"
+		tm:m = [[0.67559, 0.0, 0.737277] [0.0, 1.0, 0.0] [-0.737277, 0.0, 0.67559] [830.9, 1476.5, -1784.25]]
+		unit_class:t = "me-163b"
+		closed_waypoints:b = false
+		isShipSpline:b = false
+		shipTurnRadius:r = 100
+		weapons:t = "ME_163B_default"
+		bullets0:t = ""
+		bullets1:t = ""
+		bullets2:t = ""
+		bullets3:t = ""
+		bulletsCount0:i = 0
+		bulletsCount1:i = 0
+		bulletsCount2:i = 0
+		bulletsCount3:i = 0
+		crewSkillK:r = 0
+		applyAllMods:b = false
+		props {
+			army:i = 1
+			free_distance:r = 70
+			floating_distance:r = 50
+			minimum_distance_to_earth:r = 20
+			altLimit:r = 6000
+			attack_type:t = "fire_at_will"
+			skill:i = 4
+			count:i = 1
+			uniqueName:t = ""
+			plane {
+				wing_formation:t = "Diamond"
+				row_distances:r = 1.5
+				col_distances:r = 1.5
+				super_formation:t = "Diamond"
+				super_row_distances:r = 1.5
+				super_col_distances:r = 1.5
+				ai_skill:t = "NORMAL"
+				task:t = "FLY_WAYPOINT"
+			}
+		}
+		way {
 
-units{
+		}
+	}
+	structures {
+		name:t = "structures_01"
+		tm:m = [[0.737277, 0.0, -0.67559] [0.0, 1.0, 0.0] [0.67559, 0.0, 0.737277] [1350.7, 59.5, -771.95]]
+		unit_class:t = "germ_50mm_pak38"
+		closed_waypoints:b = false
+		isShipSpline:b = false
+		shipTurnRadius:r = 100
+		weapons:t = ""
+		bullets0:t = ""
+		bullets1:t = ""
+		bullets2:t = ""
+		bullets3:t = ""
+		bulletsCount0:i = 0
+		bulletsCount1:i = 0
+		bulletsCount2:i = 0
+		bulletsCount3:i = 0
+		crewSkillK:r = 0
+		applyAllMods:b = false
+		props {
+			army:i = 1
+			count:i = 3
+			formation_type:t = "rows"
+			formation_div:i = 1
+			formation_step:p2 = 2.5, 2
+			formation_noise:p2 = 0.1, 0.1
+			uniqueName:t = ""
+			attack_type:t = "fire_at_will"
+		}
+		way {
 
-  armada{
-    name:t="armada_01"
-    tm:m=[[0.67559, 0.0, 0.737277] [0.0, 1.0, 0.0] [-0.737277, 0.0, 0.67559] [830.9, 1476.5, -1784.25]]
-    unit_class:t="me-163b"
-    closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
-    weapons:t="ME_163B_default"
-    bullets0:t=""
-    bullets1:t=""
-    bullets2:t=""
-    bullets3:t=""
-    bulletsCount0:i=0
-    bulletsCount1:i=0
-    bulletsCount2:i=0
-    bulletsCount3:i=0
-    crewSkillK:r=0.0
-    applyAllMods:b=no
+		}
+	}
+	structures {
+		name:t = "structures_02"
+		tm:m = [[-0.766044, 0.0, 0.642788] [0.0, 1.0, 0.0] [-0.642788, 0.0, -0.766044] [1314.85, 76.1, -1987.55]]
+		unit_class:t = "germ_50mm_pak38"
+		closed_waypoints:b = false
+		isShipSpline:b = false
+		shipTurnRadius:r = 100
+		weapons:t = ""
+		bullets0:t = ""
+		bullets1:t = ""
+		bullets2:t = ""
+		bullets3:t = ""
+		bulletsCount0:i = 0
+		bulletsCount1:i = 0
+		bulletsCount2:i = 0
+		bulletsCount3:i = 0
+		crewSkillK:r = 0
+		applyAllMods:b = false
+		props {
+			army:i = 1
+			count:i = 3
+			formation_type:t = "rows"
+			formation_div:i = 1
+			formation_step:p2 = 2.5, 2
+			formation_noise:p2 = 0.1, 0.1
+			uniqueName:t = ""
+			attack_type:t = "fire_at_will"
+		}
+		way {
 
-    props{
-      army:i=1
-      free_distance:r=70.0
-      floating_distance:r=50.0
-      minimum_distance_to_earth:r=20.0
-      altLimit:r=6000.0
-      attack_type:t="fire_at_will"
-      skill:i=4
-      count:i=1
-      uniqueName:t=""
+		}
+	}
+	structures {
+		name:t = "structures_03"
+		tm:m = [[-0.766044, 0.0, 0.642788] [0.0, 1.0, 0.0] [-0.642788, 0.0, -0.766044] [2109.15, 76.1, -364.55]]
+		unit_class:t = "germ_50mm_pak38"
+		closed_waypoints:b = false
+		isShipSpline:b = false
+		shipTurnRadius:r = 100
+		weapons:t = ""
+		bullets0:t = ""
+		bullets1:t = ""
+		bullets2:t = ""
+		bullets3:t = ""
+		bulletsCount0:i = 0
+		bulletsCount1:i = 0
+		bulletsCount2:i = 0
+		bulletsCount3:i = 0
+		crewSkillK:r = 0
+		applyAllMods:b = false
+		props {
+			army:i = 1
+			count:i = 1
+			formation_type:t = "rows"
+			formation_div:i = 1
+			formation_step:p2 = 2.5, 2
+			formation_noise:p2 = 0.1, 0.1
+			uniqueName:t = ""
+			attack_type:t = "fire_at_will"
+		}
+		way {
 
-      plane{
-        wing_formation:t="Diamond"
-        row_distances:r=1.5
-        col_distances:r=1.5
-        super_formation:t="Diamond"
-        super_row_distances:r=1.5
-        super_col_distances:r=1.5
-        ai_skill:t="NORMAL"
-        task:t="FLY_WAYPOINT"
-      }
-    }
+		}
+	}
+	wheeled_vehicles {
+		name:t = "structures_00"
+		tm:m = [[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [-1601.35, 37.5765, 300.65]]
+		unit_class:t = "ussr_zis5_cargo"
+		closed_waypoints:b = false
+		isShipSpline:b = false
+		shipTurnRadius:r = 100
+		weapons:t = ""
+		bullets0:t = ""
+		bullets1:t = ""
+		bullets2:t = ""
+		bullets3:t = ""
+		bulletsCount0:i = 0
+		bulletsCount1:i = 0
+		bulletsCount2:i = 0
+		bulletsCount3:i = 0
+		crewSkillK:r = 0
+		applyAllMods:b = false
+		props {
+			army:i = 2
+			count:i = 1
+			formation_type:t = "rows"
+			formation_div:i = 3
+			formation_step:p2 = 2.5, 2
+			formation_noise:p2 = 0.1, 0.1
+			uniqueName:t = ""
+			attack_type:t = "fire_at_will"
+			targetableByAi:b = false
+		}
+		way {
 
-    way{
-    }
-  }
-
-  structures{
-    name:t="structures_01"
-    tm:m=[[0.737277, 0.0, -0.67559] [0.0, 1.0, 0.0] [0.67559, 0.0, 0.737277] [1350.7, 59.5, -771.95]]
-    unit_class:t="germ_50mm_pak38"
-    closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
-    weapons:t=""
-    bullets0:t=""
-    bullets1:t=""
-    bullets2:t=""
-    bullets3:t=""
-    bulletsCount0:i=0
-    bulletsCount1:i=0
-    bulletsCount2:i=0
-    bulletsCount3:i=0
-    crewSkillK:r=0.0
-    applyAllMods:b=no
-
-    props{
-      army:i=1
-      count:i=3
-      formation_type:t="rows"
-      formation_div:i=1
-      formation_step:p2=2.5, 2.0
-      formation_noise:p2=0.1, 0.1
-      uniqueName:t=""
-      attack_type:t="fire_at_will"
-    }
-
-    way{
-    }
-  }
-
-  structures{
-    name:t="structures_02"
-    tm:m=[[-0.766044, 0.0, 0.642788] [0.0, 1.0, 0.0] [-0.642788, 0.0, -0.766044] [1314.85, 76.1, -1987.55]]
-    unit_class:t="germ_50mm_pak38"
-    closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
-    weapons:t=""
-    bullets0:t=""
-    bullets1:t=""
-    bullets2:t=""
-    bullets3:t=""
-    bulletsCount0:i=0
-    bulletsCount1:i=0
-    bulletsCount2:i=0
-    bulletsCount3:i=0
-    crewSkillK:r=0.0
-    applyAllMods:b=no
-
-    props{
-      army:i=1
-      count:i=3
-      formation_type:t="rows"
-      formation_div:i=1
-      formation_step:p2=2.5, 2.0
-      formation_noise:p2=0.1, 0.1
-      uniqueName:t=""
-      attack_type:t="fire_at_will"
-    }
-
-    way{
-    }
-  }
-
-  structures{
-    name:t="structures_03"
-    tm:m=[[-0.766044, 0.0, 0.642788] [0.0, 1.0, 0.0] [-0.642788, 0.0, -0.766044] [2109.15, 76.1, -364.55]]
-    unit_class:t="germ_50mm_pak38"
-    closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
-    weapons:t=""
-    bullets0:t=""
-    bullets1:t=""
-    bullets2:t=""
-    bullets3:t=""
-    bulletsCount0:i=0
-    bulletsCount1:i=0
-    bulletsCount2:i=0
-    bulletsCount3:i=0
-    crewSkillK:r=0.0
-    applyAllMods:b=no
-
-    props{
-      army:i=1
-      count:i=1
-      formation_type:t="rows"
-      formation_div:i=1
-      formation_step:p2=2.5, 2.0
-      formation_noise:p2=0.1, 0.1
-      uniqueName:t=""
-      attack_type:t="fire_at_will"
-    }
-
-    way{
-    }
-  }
-
-  wheeled_vehicles{
-    name:t="structures_00"
-    tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [-1601.35, 37.5765, 300.65]]
-    unit_class:t="ussr_zis5_cargo"
-    closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
-    weapons:t=""
-    bullets0:t=""
-    bullets1:t=""
-    bullets2:t=""
-    bullets3:t=""
-    bulletsCount0:i=0
-    bulletsCount1:i=0
-    bulletsCount2:i=0
-    bulletsCount3:i=0
-    crewSkillK:r=0.0
-    applyAllMods:b=no
-
-    props{
-      army:i=2
-      count:i=1
-      formation_type:t="rows"
-      formation_div:i=3
-      formation_step:p2=2.5, 2.0
-      formation_noise:p2=0.1, 0.1
-      uniqueName:t=""
-      attack_type:t="fire_at_will"
-      targetableByAi:b=no
-    }
-
-    way{
-    }
-  }
-
-  squad{
-    name:t="enemies_squad"
-    tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [-2885.89, 37.5776, -2740.68]]
-
-    props{
-      squad_members:t="structures_00"
-    }
-  }
+		}
+	}
+	squad {
+		name:t = "enemies_squad"
+		tm:m = [[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [-2885.89, 37.5776, -2740.68]]
+		props {
+			squad_members:t = "structures_00"
+		}
+	}
 }
+areas {
+	airfield00 {
+		type:t = "Sphere"
+		tm:m = [[148.034, 0.0, 176.42] [0.0, 230.3, 0.0] [-176.42, 0.0, 148.034] [910.25, 19.0, -1916.75]]
+		props {
 
-areas{
+		}
+	}
+	airfield01 {
+		type:t = "Sphere"
+		tm:m = [[148.034, 0.0, 176.42] [0.0, 230.3, 0.0] [-176.42, 0.0, 148.034] [1699.45, 19.0, -997.05]]
+		props {
 
-  airfield00{
-    type:t="Sphere"
-    tm:m=[[148.034, 0.0, 176.42] [0.0, 230.3, 0.0] [-176.42, 0.0, 148.034] [910.25, 19.0, -1916.75]]
+		}
+	}
+	spawnpoint {
+		type:t = "Sphere"
+		tm:m = [[49.1733, 0.0, 58.6024] [0.0, 76.5, 0.0] [-58.6024, 0.0, 49.1733] [937.45, 56.55, -1881.2]]
+		props {
 
-    props{
-    }
-  }
+		}
+	}
+	spawn {
+		type:t = "Sphere"
+		tm:m = [[155.588, 0.0, 169.795] [0.0, 230.3, 0.0] [-169.795, 0.0, 155.588] [980.0, 821.75, -1605.25]]
+		props {
 
-  airfield01{
-    type:t="Sphere"
-    tm:m=[[148.034, 0.0, 176.42] [0.0, 230.3, 0.0] [-176.42, 0.0, 148.034] [1699.45, 19.0, -997.05]]
-
-    props{
-    }
-  }
-
-  spawnpoint{
-    type:t="Sphere"
-    tm:m=[[49.1733, 0.0, 58.6024] [0.0, 76.5, 0.0] [-58.6024, 0.0, 49.1733] [937.45, 56.55, -1881.2]]
-
-    props{
-    }
-  }
-
-  spawn{
-    type:t="Sphere"
-    tm:m=[[155.588, 0.0, 169.795] [0.0, 230.3, 0.0] [-169.795, 0.0, 155.588] [980.0, 821.75, -1605.25]]
-
-    props{
-    }
-  }
+		}
+	}
 }
+objLayers {
 
-objLayers{
 }
+wayPoints {
 
-wayPoints{
 }

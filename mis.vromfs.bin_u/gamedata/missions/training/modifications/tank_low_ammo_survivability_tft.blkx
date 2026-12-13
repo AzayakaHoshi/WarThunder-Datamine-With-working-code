@@ -1,1362 +1,1140 @@
-selected_tag:t=""
-bin_dump_file:t=""
-
-mission_settings{
-
-  player{
-    army:i=1
-    wing:t="player"
-  }
-
-  player_teamB{
-    army:i=2
-  }
-
-  mission{
-    type:t="training"
-    gt_training:b=no
-    level:t="levels/avg_netherlands.bin"
-    environment:t="Day"
-    weather:t="cloudy"
-    forbiddenDifficulty:t="hardcore"
-    gt_reload_explosives:b=no
-    isLimitedFuel:b=no
-    isLimitedAmmo:b=no
-    timeLimit:i=30
-  }
-
-  briefing{
-    place_loc:t=""
-    date_loc:t=""
-    objective_loc:t=""
-    music:t="action_01"
-    viewAreaScale:r=1.0
-
-    part{
-      event:t=""
-      minTime:i=0
-
-      slide{
-        map:b=yes
-        minTime:i=4
-        picture:t=""
-        showAirMap:b=no
-
-        icon{
-          icontype:t="tank"
-          side:t="player"
-          target:t="player"
-          lookAt:t="player_look"
-        }
-
-        icon{
-          icontype:t="tank"
-          side:t="enemy"
-          target:t="target_tank01"
-          lookAt:t="player"
-        }
-
-        icon{
-          icontype:t="tank"
-          side:t="enemy"
-          target:t="target_respawn2"
-        }
-
-        battleArea{
-          target:t="area_01"
-        }
-      }
-    }
-  }
+selected_tag:t = ""
+bin_dump_file:t = ""
+mission_settings {
+	player {
+		army:i = 1
+		wing:t = "player"
+	}
+	player_teamB {
+		army:i = 2
+	}
+	mission {
+		type:t = "training"
+		gt_training:b = false
+		level:t = "levels/avg_netherlands.bin"
+		environment:t = "Day"
+		weather:t = "cloudy"
+		forbiddenDifficulty:t = "hardcore"
+		gt_reload_explosives:b = false
+		isLimitedFuel:b = false
+		isLimitedAmmo:b = false
+		timeLimit:i = 30
+	}
+	briefing {
+		place_loc:t = ""
+		date_loc:t = ""
+		objective_loc:t = ""
+		music:t = "action_01"
+		viewAreaScale:r = 1
+		part {
+			event:t = ""
+			minTime:i = 0
+			slide {
+				map:b = true
+				minTime:i = 4
+				picture:t = ""
+				showAirMap:b = false
+				icon {
+					icontype:t = "tank"
+					side:t = "player"
+					target:t = "player"
+					lookAt:t = "player_look"
+				}
+				icon {
+					icontype:t = "tank"
+					side:t = "enemy"
+					target:t = "target_tank01"
+					lookAt:t = "player"
+				}
+				icon {
+					icontype:t = "tank"
+					side:t = "enemy"
+					target:t = "target_respawn2"
+				}
+				battleArea {
+					target:t = "area_01"
+				}
+			}
+		}
+	}
 }
+imports {
 
-imports{
 }
-
-triggers{
-  isCategory:b=yes
-  is_enabled:b=yes
-
-  start_init{
-    is_enabled:b=yes
-    comments:t=""
-
-    props{
-      actionsType:t="PERFORM_ONE_BY_ONE"
-      conditionsType:t="ALL"
-      enableAfterComplete:b=no
-    }
-
-    events{
-
-      initMission{
-      }
-    }
-
-    conditions{
-    }
-
-    actions{
-
-      unitMoveTo{
-        object_marking:i=0
-        object_var_name:t=""
-        object_var_comp_op:t="equal"
-        object_var_value:i=0
-        target:t="player_respawn"
-        target_var_name:t=""
-        target_var_comp_op:t="equal"
-        target_var_value:i=0
-        target_marking:i=0
-        waypointReachedDist:r=10.0
-        recalculatePathDist:r=-1.0
-        follow_target:b=no
-        fastClimb:b=no
-        destTimeMode:b=no
-        teleportHeightType:t="target"
-        useUnitHeightForTele:b=yes
-        shouldKeepFormation:b=no
-        teleportHeightValue:r=1000.0
-        horizontalDirectionForTeleport:b=yes
-        shouldKeepAirFormation:b=yes
-        object:t="player"
-        move_type:t="teleport"
-        lookat:t="player_look"
-      }
-
-      wait{
-        time:r=0.2
-      }
-
-      unitSetProperties{
-        object:t="player"
-        cannotShoot:b=yes
-      }
-
-      unitSetProperties{
-        object:t="target_tank01"
-        object:t="target_tank02"
-        isImmortal:b=yes
-        isDelayed:b=yes
-      }
-
-      unitSetProperties{
-        object:t="@target_name"
-        isDelayed:b=no
-      }
-
-      playerOptions{
-        allowBailout:b=no
-      }
-
-      playerControls{
-        setStatus:t="disable"
-        control:t="ALL"
-      }
-
-      playerControls{
-        setStatus:t="enable"
-        control:t="ID_COLLAPSE_ACTION_BAR"
-      }
-
-      playerSetMouseAim{
-        lookat:t="player_look"
-      }
-
-      playHint{
-        hintType:t="standard"
-        name:t="hints/tank_low_ammo_survivability_tft/info_msg"
-        action:t="show"
-        shouldFadeOut:b=no
-        isOverFade:b=no
-        time:r=-1.0
-        priority:i=0
-        target_marking:i=0
-        object_var_name:t=""
-        object_var_comp_op:t="equal"
-        object_var_value:i=0
-        item:t="ID_CONTINUE"
-      }
-
-      varAddString{
-        value:t=""
-        digits:i=0
-        var:t="target_name"
-        input_var:t="target_numder"
-      }
-
-      varAddString{
-        value:t=""
-        digits:i=0
-        var:t="target_msg"
-        input_var:t="target_numder"
-      }
-
-      triggerEnable{
-        target:t="start_msg"
-      }
-
-      missionDestroyArea{
-        target_type:t="ALL"
-        area:t="area_02"
-      }
-    }
-
-    else_actions{
-    }
-  }
-
-  start_msg{
-    is_enabled:b=no
-    comments:t=""
-
-    props{
-      actionsType:t="PERFORM_ONE_BY_ONE"
-      conditionsType:t="ALL"
-      enableAfterComplete:b=no
-    }
-
-    events{
-
-      periodicEvent{
-        time:r=0.01
-      }
-    }
-
-    conditions{
-
-      playerShortcutPressed{
-        control:t="ID_CONTINUE"
-      }
-    }
-
-    actions{
-
-      playerControls{
-        setStatus:t="enable"
-        control:t="AXIS_THROTTLE"
-        control:t="AXIS_RUDDER"
-        control:t="AXIS_TURRET_X"
-        control:t="AXIS_TURRET_Y"
-        control:t="AXIS_GM_MOUSE_AIM_X"
-        control:t="AXIS_GM_MOUSE_AIM_Y"
-        control:t="ID_ZOOM_TOGGLE"
-      }
-
-      wait{
-        time:r=0.1
-      }
-
-      triggerActivate{
-        target:t="target_check"
-        activate_type:t="ignoreConditions"
-        check_trigger_status:b=no
-        after_activation:t="disable"
-      }
-    }
-
-    else_actions{
-    }
-  }
-
-  target_change_unit{
-    is_enabled:b=no
-    comments:t=""
-
-    props{
-      actionsType:t="PERFORM_ONE_BY_ONE"
-      conditionsType:t="ALL"
-      enableAfterComplete:b=no
-    }
-
-    events{
-
-      periodicEvent{
-        time:r=0.01
-      }
-    }
-
-    conditions{
-    }
-
-    actions{
-
-      triggerEnable{
-        target:t="target_xray_off"
-      }
-
-      triggerEnable{
-        target:t="target_xray_on"
-      }
-
-      wait{
-        time:r=0.01
-      }
-
-      varModify{
-        operator:t="add"
-        value:r=1.0
-        var:t="target_numder"
-      }
-
-      varSetString{
-        value:t="target_tank0"
-        var:t="target_name"
-      }
-
-      varSetString{
-        value:t="hints/tank_low_ammo_survivability_tft/info_target_msg_0"
-        var:t="target_msg"
-      }
-
-      varAddString{
-        value:t=""
-        digits:i=0
-        var:t="target_name"
-        input_var:t="target_numder"
-      }
-
-      varAddString{
-        value:t=""
-        digits:i=0
-        var:t="target_msg"
-        input_var:t="target_numder"
-      }
-
-      unitMoveTo{
-        object_marking:i=0
-        object_var_name:t=""
-        object_var_comp_op:t="equal"
-        object_var_value:i=0
-        target:t="target_respawn2"
-        target_var_name:t=""
-        target_var_comp_op:t="equal"
-        target_var_value:i=0
-        target_marking:i=0
-        waypointReachedDist:r=10.0
-        recalculatePathDist:r=-1.0
-        follow_target:b=no
-        fastClimb:b=no
-        destTimeMode:b=no
-        teleportHeightType:t="absolute"
-        useUnitHeightForTele:b=yes
-        shouldKeepFormation:b=no
-        teleportHeightValue:r=1000.0
-        horizontalDirectionForTeleport:b=yes
-        shouldKeepAirFormation:b=yes
-        object:t="target_tank02"
-        move_type:t="teleport"
-      }
-
-      unitSetProperties{
-        object:t="target_tank02"
-        isImmortal:b=yes
-        engineFire:b=no
-      }
-    }
-
-    else_actions{
-    }
-  }
-
-  target_xray_on{
-    is_enabled:b=no
-    comments:t=""
-
-    props{
-      actionsType:t="PERFORM_ONE_BY_ONE"
-      conditionsType:t="ALL"
-      enableAfterComplete:b=no
-    }
-
-    events{
-
-      periodicEvent{
-        time:r=0.01
-      }
-    }
-
-    conditions{
-    }
-
-    actions{
-
-      unitShowXray{
-        show:b=yes
-        object:t="@target_name"
-        part:t="ammo_body_17_dm"
-        part:t="ammo_body_18_dm"
-        part:t="ammo_body_19_dm"
-        part:t="ammo_body_20_dm"
-        part:t="ammo_body_21_dm"
-        part:t="ammo_body_22_dm"
-        part:t="ammo_body_23_dm"
-        part:t="ammo_body_24_dm"
-        part:t="ammo_body_25_dm"
-        part:t="ammo_body_26_dm"
-        part:t="ammo_body_27_dm"
-      }
-
-      unitShowXray{
-        show:b=yes
-        object:t="@target_name"
-        part:t="ammo_turret_15_dm"
-        part:t="ammo_turret_14_dm"
-        part:t="ammo_turret_13_dm"
-        part:t="ammo_turret_12_dm"
-        part:t="ammo_turret_11_dm"
-      }
-    }
-
-    else_actions{
-    }
-  }
-
-  target_xray_off{
-    is_enabled:b=no
-    comments:t=""
-
-    props{
-      actionsType:t="PERFORM_ONE_BY_ONE"
-      conditionsType:t="ALL"
-      enableAfterComplete:b=no
-    }
-
-    events{
-
-      periodicEvent{
-        time:r=0.01
-      }
-    }
-
-    conditions{
-    }
-
-    actions{
-
-      unitShowXray{
-        show:b=no
-        object:t="@target_name"
-        part:t="ammo_body_17_dm"
-        part:t="ammo_body_18_dm"
-        part:t="ammo_body_19_dm"
-        part:t="ammo_body_20_dm"
-        part:t="ammo_body_21_dm"
-        part:t="ammo_body_22_dm"
-        part:t="ammo_body_23_dm"
-        part:t="ammo_body_24_dm"
-        part:t="ammo_body_25_dm"
-        part:t="ammo_body_26_dm"
-        part:t="ammo_body_27_dm"
-        part:t="ammo_turret_15_dm"
-      }
-    }
-
-    else_actions{
-    }
-  }
-
-  target_check{
-    is_enabled:b=no
-    comments:t=""
-
-    props{
-      actionsType:t="PERFORM_ONE_BY_ONE"
-      conditionsType:t="ALL"
-      enableAfterComplete:b=no
-    }
-
-    events{
-
-      periodicEvent{
-        time:r=0.01
-      }
-    }
-
-    conditions{
-
-      playerShortcutPressed{
-        control:t="ID_TOGGLE_VIEW_GM"
-      }
-    }
-
-    actions{
-
-      unitSetProperties{
-        object:t="@target_name"
-        isImmortal:b=no
-        isDelayed:b=no
-      }
-
-      missionSetTimeSpeed{
-        speed:r=1.0
-        realtimeTriggers:b=yes
-      }
-
-      wait{
-        time:r=0.5
-      }
-
-      playHint{
-        hintType:t="standard"
-        name:t="hints/tank_modifications/find_target"
-        action:t="show"
-        shouldFadeOut:b=no
-        isOverFade:b=no
-        time:r=-1.0
-        priority:i=0
-        target_marking:i=0
-        object_var_name:t=""
-        object_var_comp_op:t="equal"
-        object_var_value:i=0
-      }
-
-      triggerEnable{
-        target:t="target_look_at_1"
-        target:t="target_look_at_2"
-        target:t="target_hud"
-      }
-    }
-
-    else_actions{
-    }
-  }
-
-  target_hud{
-    is_enabled:b=no
-    comments:t=""
-
-    props{
-      actionsType:t="PERFORM_ONE_BY_ONE"
-      conditionsType:t="ALL"
-      enableAfterComplete:b=no
-    }
-
-    events{
-
-      periodicEvent{
-        time:r=0.01
-      }
-    }
-
-    conditions{
-
-      varCompareInt{
-        var_value:t="target_numder"
-        value:i=1
-        comparasion_func:t="equal"
-      }
-    }
-
-    actions{
-
-      hudElementSelectionShade{
-        element:t="curTarget"
-        targetName:t="target_tank01"
-      }
-    }
-
-    else_actions{
-
-      hudElementSelectionShade{
-        element:t="curTarget"
-        targetName:t="target_tank02"
-      }
-    }
-  }
-
-  target_look_at_1{
-    is_enabled:b=no
-    comments:t=""
-
-    props{
-      actionsType:t="PERFORM_ONE_BY_ONE"
-      conditionsType:t="ALL"
-      enableAfterComplete:b=no
-    }
-
-    events{
-
-      periodicEvent{
-        time:r=0.01
-      }
-    }
-
-    conditions{
-
-      playerWhenCursorIn{
-        cursor:t="crosshair"
-        element:t="curTarget"
-        targetName:t="target_tank01"
-      }
-
-      varCompareInt{
-        var_value:t="target_numder"
-        value:i=1
-        comparasion_func:t="equal"
-      }
-    }
-
-    actions{
-
-      hudElementSelectionShade{
-        element:t=""
-      }
-
-      triggerDisable{
-        target:t="target_look_at_2"
-      }
-
-      playHint{
-        hintType:t="standard"
-        name:t="@target_msg"
-        action:t="show"
-        shouldFadeOut:b=no
-        isOverFade:b=no
-        time:r=-1.0
-        priority:i=0
-        target_marking:i=0
-        object_var_name:t=""
-        object_var_comp_op:t="equal"
-        object_var_value:i=0
-        item:t="ID_TOGGLE_VIEW_GM"
-      }
-
-      playerControls{
-        setStatus:t="enable"
-        control:t="ID_TOGGLE_VIEW_GM"
-      }
-
-      triggerEnable{
-        target:t="shoot_aim_zoom"
-        target:t="mission_restore_unit"
-      }
-    }
-
-    else_actions{
-    }
-  }
-
-  target_look_at_2{
-    is_enabled:b=no
-    comments:t=""
-
-    props{
-      actionsType:t="PERFORM_ONE_BY_ONE"
-      conditionsType:t="ALL"
-      enableAfterComplete:b=no
-    }
-
-    events{
-
-      periodicEvent{
-        time:r=0.01
-      }
-    }
-
-    conditions{
-
-      playerWhenCursorIn{
-        cursor:t="crosshair"
-        element:t="curTarget"
-        targetName:t="target_tank02"
-      }
-
-      varCompareInt{
-        var_value:t="target_numder"
-        value:i=2
-        comparasion_func:t="equal"
-      }
-    }
-
-    actions{
-
-      hudElementSelectionShade{
-        element:t=""
-      }
-
-      triggerDisable{
-        target:t="target_look_at_1"
-      }
-
-      playHint{
-        hintType:t="standard"
-        name:t="@target_msg"
-        action:t="show"
-        shouldFadeOut:b=no
-        isOverFade:b=no
-        time:r=-1.0
-        priority:i=0
-        target_marking:i=0
-        object_var_name:t=""
-        object_var_comp_op:t="equal"
-        object_var_value:i=0
-        item:t="ID_TOGGLE_VIEW_GM"
-      }
-
-      playerControls{
-        setStatus:t="enable"
-        control:t="ID_TOGGLE_VIEW_GM"
-      }
-
-      triggerEnable{
-        target:t="shoot_aim_zoom"
-        target:t="mission_restore_unit"
-      }
-    }
-
-    else_actions{
-    }
-  }
-
-  shoot_aim_zoom{
-    is_enabled:b=no
-    comments:t=""
-
-    props{
-      actionsType:t="PERFORM_ONE_BY_ONE"
-      conditionsType:t="ALL"
-      enableAfterComplete:b=no
-    }
-
-    events{
-
-      periodicEvent{
-        time:r=0.01
-      }
-    }
-
-    conditions{
-
-      playerShortcutPressed{
-        control:t="ID_TOGGLE_VIEW_GM"
-      }
-    }
-
-    actions{
-
-      playerControls{
-        setStatus:t="disable"
-        control:t="ID_TOGGLE_VIEW_GM"
-      }
-
-      playHint{
-        hintType:t="standard"
-        name:t="hints/tank_modifications/zoom"
-        action:t="show"
-        shouldFadeOut:b=no
-        isOverFade:b=no
-        time:r=-1.0
-        priority:i=0
-        target_marking:i=0
-        object_var_name:t=""
-        object_var_comp_op:t="equal"
-        object_var_value:i=0
-        item:t="ID_ZOOM_TOGGLE"
-      }
-
-      triggerEnable{
-        target:t="shoot_aim_button"
-      }
-    }
-
-    else_actions{
-    }
-  }
-
-  shoot_aim_button{
-    is_enabled:b=no
-    comments:t=""
-
-    props{
-      actionsType:t="PERFORM_ONE_BY_ONE"
-      conditionsType:t="ALL"
-      enableAfterComplete:b=no
-    }
-
-    events{
-
-      periodicEvent{
-        time:r=0.01
-      }
-    }
-
-    conditions{
-
-      playerWhenOptions{
-        isZoom:b=yes
-      }
-    }
-
-    actions{
-
-      varAddString{
-        value:t="_extra"
-        digits:i=0
-        var:t="target_msg"
-      }
-
-      playHint{
-        hintType:t="standard"
-        name:t="@target_msg"
-        action:t="show"
-        shouldFadeOut:b=no
-        isOverFade:b=no
-        time:r=-1.0
-        priority:i=0
-        target_marking:i=0
-        object_var_name:t=""
-        object_var_comp_op:t="equal"
-        object_var_value:i=0
-        item:t="ID_FIRE_GM"
-      }
-
-      playerControls{
-        setStatus:t="enable"
-        control:t="ID_FIRE_GM"
-      }
-
-      unitSetProperties{
-        object:t="player"
-        cannotShoot:b=no
-      }
-
-      triggerEnable{
-        target:t="mission_check_status"
-        target:t="shoot_hit"
-        target:t="target_xray_on"
-      }
-
-      triggerActivate{
-        target:t="shoot_restore"
-        activate_type:t="ignoreConditions"
-        check_trigger_status:b=no
-        after_activation:t="enable"
-      }
-    }
-
-    else_actions{
-    }
-  }
-
-  shoot_restore{
-    is_enabled:b=no
-    comments:t=""
-
-    props{
-      actionsType:t="PERFORM_ONE_BY_ONE"
-      conditionsType:t="ALL"
-      enableAfterComplete:b=yes
-    }
-
-    events{
-
-      periodicEvent{
-        time:r=0.01
-      }
-    }
-
-    conditions{
-
-      playerShortcutPressed{
-        control:t="ID_FIRE_GM"
-      }
-    }
-
-    actions{
-
-      wait{
-        time:r=1.0
-      }
-
-      unitRestore{
-        target_marking:i=0
-        ressurectIfDead:b=no
-        fullRestore:b=yes
-        target:t="player"
-      }
-    }
-
-    else_actions{
-    }
-  }
-
-  shoot_hit{
-    is_enabled:b=no
-    comments:t=""
-
-    props{
-      actionsType:t="PERFORM_ONE_BY_ONE"
-      conditionsType:t="ALL"
-      enableAfterComplete:b=yes
-    }
-
-    events{
-
-      periodicEvent{
-        time:r=0.01
-      }
-    }
-
-    conditions{
-
-      unitWhenKilled{
-        target:t="target_tank01"
-      }
-
-      varCompareInt{
-        var_value:t="target_numder"
-        value:i=1
-        comparasion_func:t="equal"
-      }
-    }
-
-    actions{
-
-      playHint{
-        hintType:t="standard"
-        name:t=""
-        action:t="show"
-        shouldFadeOut:b=no
-        isOverFade:b=no
-        time:r=-1.0
-        priority:i=0
-        target_marking:i=0
-        object_var_name:t=""
-        object_var_comp_op:t="equal"
-        object_var_value:i=0
-      }
-
-      playHint{
-        hintType:t="standard"
-        name:t="hints/tank_low_ammo_survivability_tft/change_target"
-        action:t="show"
-        shouldFadeOut:b=no
-        isOverFade:b=no
-        time:r=-1.0
-        priority:i=0
-        target_marking:i=0
-        object_var_name:t=""
-        object_var_comp_op:t="equal"
-        object_var_value:i=0
-        item:t="ID_TOGGLE_VIEW_GM"
-      }
-
-      triggerDisable{
-        target:t="shoot_restore"
-        target:t="mission_check_status"
-        target:t="mission_restore_unit"
-      }
-
-      triggerDisable{
-        target:t="shoot_hit"
-      }
-
-      unitSetProperties{
-        object:t="player"
-        cannotShoot:b=yes
-      }
-
-      triggerEnable{
-        target:t="target_change_unit"
-      }
-
-      triggerEnable{
-        target:t="target_check"
-      }
-
-      wait{
-        time:r=3.0
-      }
-
-      missionSetTimeSpeed{
-        speed:r=0.0
-        realtimeTriggers:b=yes
-      }
-
-      playerControls{
-        setStatus:t="enable"
-        control:t="ID_TOGGLE_VIEW_GM"
-      }
-    }
-
-    else_actions{
-    }
-  }
-
-  mission_check_status{
-    is_enabled:b=no
-    comments:t=""
-
-    props{
-      actionsType:t="PERFORM_ONE_BY_ONE"
-      conditionsType:t="ALL"
-      enableAfterComplete:b=no
-    }
-
-    events{
-
-      periodicEvent{
-        time:r=0.01
-      }
-    }
-
-    conditions{
-
-      varCompareInt{
-        var_value:t="target_numder"
-        value:i=2
-        comparasion_func:t="equal"
-      }
-
-      unitWhenHit{
-        target:t="@target_name"
-      }
-    }
-
-    actions{
-
-      wait{
-        time:r=0.5
-      }
-
-      playHint{
-        hintType:t="standard"
-        name:t="hints/tank_low_ammo_survivability_tft/end_msg"
-        action:t="show"
-        shouldFadeOut:b=no
-        isOverFade:b=no
-        time:r=-1.0
-        priority:i=0
-        target_marking:i=0
-        object_var_name:t=""
-        object_var_comp_op:t="equal"
-        object_var_value:i=0
-        item:t="ID_CONTINUE"
-      }
-
-      triggerEnable{
-        target:t="mission_completed"
-      }
-
-      triggerDisable{
-        target:t="shoot_hit"
-      }
-    }
-
-    else_actions{
-    }
-  }
-
-  mission_restore_unit{
-    is_enabled:b=no
-    comments:t=""
-
-    props{
-      actionsType:t="PERFORM_ONE_BY_ONE"
-      conditionsType:t="ALL"
-      enableAfterComplete:b=yes
-    }
-
-    events{
-
-      periodicEvent{
-        time:r=0.01
-      }
-    }
-
-    conditions{
-
-      unitWhenHit{
-        target:t="target_tank02"
-      }
-    }
-
-    actions{
-
-      unitRestore{
-        target_marking:i=0
-        ressurectIfDead:b=no
-        fullRestore:b=yes
-        target:t="@target_name"
-      }
-
-      unitSetProperties{
-        object:t="@target_name"
-        enginesEnabled:b=no
-      }
-    }
-
-    else_actions{
-    }
-  }
-
-  mission_completed{
-    is_enabled:b=no
-    comments:t=""
-
-    props{
-      actionsType:t="PERFORM_ONE_BY_ONE"
-      conditionsType:t="ALL"
-      enableAfterComplete:b=no
-    }
-
-    events{
-
-      periodicEvent{
-        time:r=0.01
-      }
-    }
-
-    conditions{
-
-      playerShortcutPressed{
-        control:t="ID_CONTINUE"
-      }
-    }
-
-    actions{
-
-      playHint{
-        hintType:t="standard"
-        name:t=""
-        action:t="hide"
-        shouldFadeOut:b=no
-        isOverFade:b=no
-        time:r=-1.0
-        priority:i=0
-        target_marking:i=0
-        object_var_name:t=""
-        object_var_comp_op:t="equal"
-        object_var_value:i=0
-      }
-
-      missionCompleted{
-        timer:b=no
-        debriefingTimer:i=5
-      }
-    }
-
-    else_actions{
-    }
-  }
-
-  debug{
-    isCategory:b=yes
-    is_enabled:b=yes
-  }
+triggers {
+	isCategory:b = true
+	is_enabled:b = true
+	start_init {
+		is_enabled:b = true
+		comments:t = ""
+		props {
+			actionsType:t = "PERFORM_ONE_BY_ONE"
+			conditionsType:t = "ALL"
+			enableAfterComplete:b = false
+		}
+		events {
+			initMission {
+
+			}
+		}
+		conditions {
+
+		}
+		actions {
+			unitMoveTo {
+				object_marking:i = 0
+				object_var_name:t = ""
+				object_var_comp_op:t = "equal"
+				object_var_value:i = 0
+				target:t = "player_respawn"
+				target_var_name:t = ""
+				target_var_comp_op:t = "equal"
+				target_var_value:i = 0
+				target_marking:i = 0
+				waypointReachedDist:r = 10
+				recalculatePathDist:r = -1
+				follow_target:b = false
+				fastClimb:b = false
+				destTimeMode:b = false
+				teleportHeightType:t = "target"
+				useUnitHeightForTele:b = true
+				shouldKeepFormation:b = false
+				teleportHeightValue:r = 1000
+				horizontalDirectionForTeleport:b = true
+				shouldKeepAirFormation:b = true
+				object:t = "player"
+				move_type:t = "teleport"
+				lookat:t = "player_look"
+			}
+			wait {
+				time:r = 0.2
+			}
+			unitSetProperties {
+				object:t = "player"
+				cannotShoot:b = true
+			}
+			playerOptions {
+				allowBailout:b = false
+			}
+			playerControls {
+				setStatus:t = "disable"
+				control:t = "ALL"
+			}
+			playerControls {
+				setStatus:t = "enable"
+				control:t = "ID_COLLAPSE_ACTION_BAR"
+			}
+			playerSetMouseAim {
+				lookat:t = "player_look"
+			}
+			playHint {
+				hintType:t = "standard"
+				name:t = "hints/tank_low_ammo_survivability_tft/info_msg"
+				action:t = "show"
+				shouldFadeOut:b = false
+				isOverFade:b = false
+				time:r = -1
+				priority:i = 0
+				target_marking:i = 0
+				object_var_name:t = ""
+				object_var_comp_op:t = "equal"
+				object_var_value:i = 0
+				item:t = "ID_CONTINUE"
+			}
+			unitSetProperties {
+				object:t = "target_tank01"
+				object:t = "target_tank02"
+				isImmortal:b = true
+				isDelayed:b = true
+			}
+			varAddString {
+				value:t = ""
+				digits:i = 0
+				var:t = "target_name"
+				input_var:t = "target_numder"
+			}
+			unitSetProperties {
+				object:t = "@target_name"
+				isDelayed:b = false
+			}
+			varAddString {
+				value:t = ""
+				digits:i = 0
+				var:t = "target_msg"
+				input_var:t = "target_numder"
+			}
+			triggerEnable {
+				target:t = "start_msg"
+			}
+			missionDestroyArea {
+				target_type:t = "ALL"
+				area:t = "area_02"
+			}
+		}
+		else_actions {
+
+		}
+	}
+	start_msg {
+		is_enabled:b = false
+		comments:t = ""
+		props {
+			actionsType:t = "PERFORM_ONE_BY_ONE"
+			conditionsType:t = "ALL"
+			enableAfterComplete:b = false
+		}
+		events {
+			periodicEvent {
+				time:r = 0.01
+			}
+		}
+		conditions {
+			playerShortcutPressed {
+				control:t = "ID_CONTINUE"
+			}
+		}
+		actions {
+			playerControls {
+				setStatus:t = "enable"
+				control:t = "AXIS_THROTTLE"
+				control:t = "AXIS_RUDDER"
+				control:t = "AXIS_TURRET_X"
+				control:t = "AXIS_TURRET_Y"
+				control:t = "AXIS_GM_MOUSE_AIM_X"
+				control:t = "AXIS_GM_MOUSE_AIM_Y"
+				control:t = "ID_ZOOM_TOGGLE"
+			}
+			wait {
+				time:r = 0.1
+			}
+			triggerActivate {
+				target:t = "target_check"
+				activate_type:t = "ignoreConditions"
+				check_trigger_status:b = false
+				after_activation:t = "disable"
+			}
+		}
+		else_actions {
+
+		}
+	}
+	target_change_unit {
+		is_enabled:b = false
+		comments:t = ""
+		props {
+			actionsType:t = "PERFORM_ONE_BY_ONE"
+			conditionsType:t = "ALL"
+			enableAfterComplete:b = false
+		}
+		events {
+			periodicEvent {
+				time:r = 0.01
+			}
+		}
+		conditions {
+
+		}
+		actions {
+			triggerEnable {
+				target:t = "target_xray_off"
+			}
+			wait {
+				time:r = 0.01
+			}
+			varModify {
+				operator:t = "add"
+				value:r = 1
+				var:t = "target_numder"
+			}
+			varSetString {
+				value:t = "target_tank0"
+				var:t = "target_name"
+			}
+			varAddString {
+				value:t = ""
+				digits:i = 0
+				var:t = "target_name"
+				input_var:t = "target_numder"
+			}
+			varSetString {
+				value:t = "hints/tank_low_ammo_survivability_tft/info_target_msg_0"
+				var:t = "target_msg"
+			}
+			varAddString {
+				value:t = ""
+				digits:i = 0
+				var:t = "target_msg"
+				input_var:t = "target_numder"
+			}
+			unitMoveTo {
+				object_marking:i = 0
+				object_var_name:t = ""
+				object_var_comp_op:t = "equal"
+				object_var_value:i = 0
+				target:t = "target_respawn2"
+				target_var_name:t = ""
+				target_var_comp_op:t = "equal"
+				target_var_value:i = 0
+				target_marking:i = 0
+				waypointReachedDist:r = 10
+				recalculatePathDist:r = -1
+				follow_target:b = false
+				fastClimb:b = false
+				destTimeMode:b = false
+				teleportHeightType:t = "absolute"
+				useUnitHeightForTele:b = true
+				shouldKeepFormation:b = false
+				teleportHeightValue:r = 1000
+				horizontalDirectionForTeleport:b = true
+				shouldKeepAirFormation:b = true
+				object:t = "target_tank02"
+				move_type:t = "teleport"
+			}
+			unitSetProperties {
+				object:t = "target_tank02"
+				isImmortal:b = true
+				engineFire:b = false
+			}
+			triggerEnable {
+				target:t = "target_xray_on"
+			}
+		}
+		else_actions {
+
+		}
+	}
+	target_xray_on {
+		is_enabled:b = false
+		comments:t = ""
+		props {
+			actionsType:t = "PERFORM_ONE_BY_ONE"
+			conditionsType:t = "ALL"
+			enableAfterComplete:b = false
+		}
+		events {
+			periodicEvent {
+				time:r = 0.01
+			}
+		}
+		conditions {
+
+		}
+		actions {
+			unitShowXray {
+				show:b = true
+				object:t = "@target_name"
+				part:t = "ammo_body_17_dm"
+				part:t = "ammo_body_18_dm"
+				part:t = "ammo_body_19_dm"
+				part:t = "ammo_body_20_dm"
+				part:t = "ammo_body_21_dm"
+				part:t = "ammo_body_22_dm"
+				part:t = "ammo_body_23_dm"
+				part:t = "ammo_body_24_dm"
+				part:t = "ammo_body_25_dm"
+				part:t = "ammo_body_26_dm"
+				part:t = "ammo_body_27_dm"
+			}
+			unitShowXray {
+				show:b = true
+				object:t = "@target_name"
+				part:t = "ammo_turret_15_dm"
+				part:t = "ammo_turret_14_dm"
+				part:t = "ammo_turret_13_dm"
+				part:t = "ammo_turret_12_dm"
+				part:t = "ammo_turret_11_dm"
+			}
+		}
+		else_actions {
+
+		}
+	}
+	target_xray_off {
+		is_enabled:b = false
+		comments:t = ""
+		props {
+			actionsType:t = "PERFORM_ONE_BY_ONE"
+			conditionsType:t = "ALL"
+			enableAfterComplete:b = false
+		}
+		events {
+			periodicEvent {
+				time:r = 0.01
+			}
+		}
+		conditions {
+
+		}
+		actions {
+			unitShowXray {
+				show:b = false
+				object:t = "@target_name"
+				part:t = "ammo_body_17_dm"
+				part:t = "ammo_body_18_dm"
+				part:t = "ammo_body_19_dm"
+				part:t = "ammo_body_20_dm"
+				part:t = "ammo_body_21_dm"
+				part:t = "ammo_body_22_dm"
+				part:t = "ammo_body_23_dm"
+				part:t = "ammo_body_24_dm"
+				part:t = "ammo_body_25_dm"
+				part:t = "ammo_body_26_dm"
+				part:t = "ammo_body_27_dm"
+				part:t = "ammo_turret_15_dm"
+			}
+		}
+		else_actions {
+
+		}
+	}
+	target_check {
+		is_enabled:b = false
+		comments:t = ""
+		props {
+			actionsType:t = "PERFORM_ONE_BY_ONE"
+			conditionsType:t = "ALL"
+			enableAfterComplete:b = false
+		}
+		events {
+			periodicEvent {
+				time:r = 0.01
+			}
+		}
+		conditions {
+			playerShortcutPressed {
+				control:t = "ID_TOGGLE_VIEW_GM"
+			}
+		}
+		actions {
+			unitSetProperties {
+				object:t = "@target_name"
+				isImmortal:b = false
+				isDelayed:b = false
+			}
+			missionSetTimeSpeed {
+				speed:r = 1
+				realtimeTriggers:b = true
+			}
+			wait {
+				time:r = 0.5
+			}
+			playHint {
+				hintType:t = "standard"
+				name:t = "hints/tank_modifications/find_target"
+				action:t = "show"
+				shouldFadeOut:b = false
+				isOverFade:b = false
+				time:r = -1
+				priority:i = 0
+				target_marking:i = 0
+				object_var_name:t = ""
+				object_var_comp_op:t = "equal"
+				object_var_value:i = 0
+			}
+			triggerEnable {
+				target:t = "target_look_at_1"
+				target:t = "target_look_at_2"
+				target:t = "target_hud"
+			}
+		}
+		else_actions {
+
+		}
+	}
+	target_hud {
+		is_enabled:b = false
+		comments:t = ""
+		props {
+			actionsType:t = "PERFORM_ONE_BY_ONE"
+			conditionsType:t = "ALL"
+			enableAfterComplete:b = false
+		}
+		events {
+			periodicEvent {
+				time:r = 0.01
+			}
+		}
+		conditions {
+			varCompareInt {
+				var_value:t = "target_numder"
+				value:i = 1
+				comparasion_func:t = "equal"
+			}
+		}
+		actions {
+			hudElementSelectionShade {
+				element:t = "curTarget"
+				targetName:t = "target_tank01"
+			}
+		}
+		else_actions {
+			hudElementSelectionShade {
+				element:t = "curTarget"
+				targetName:t = "target_tank02"
+			}
+		}
+	}
+	target_look_at_1 {
+		is_enabled:b = false
+		comments:t = ""
+		props {
+			actionsType:t = "PERFORM_ONE_BY_ONE"
+			conditionsType:t = "ALL"
+			enableAfterComplete:b = false
+		}
+		events {
+			periodicEvent {
+				time:r = 0.01
+			}
+		}
+		conditions {
+			playerWhenCursorIn {
+				cursor:t = "crosshair"
+				element:t = "curTarget"
+				targetName:t = "target_tank01"
+			}
+			varCompareInt {
+				var_value:t = "target_numder"
+				value:i = 1
+				comparasion_func:t = "equal"
+			}
+		}
+		actions {
+			hudElementSelectionShade {
+				element:t = ""
+			}
+			triggerDisable {
+				target:t = "target_look_at_2"
+			}
+			playHint {
+				hintType:t = "standard"
+				name:t = "@target_msg"
+				action:t = "show"
+				shouldFadeOut:b = false
+				isOverFade:b = false
+				time:r = -1
+				priority:i = 0
+				target_marking:i = 0
+				object_var_name:t = ""
+				object_var_comp_op:t = "equal"
+				object_var_value:i = 0
+				item:t = "ID_TOGGLE_VIEW_GM"
+			}
+			playerControls {
+				setStatus:t = "enable"
+				control:t = "ID_TOGGLE_VIEW_GM"
+			}
+			triggerEnable {
+				target:t = "shoot_aim_zoom"
+				target:t = "mission_restore_unit"
+			}
+		}
+		else_actions {
+
+		}
+	}
+	target_look_at_2 {
+		is_enabled:b = false
+		comments:t = ""
+		props {
+			actionsType:t = "PERFORM_ONE_BY_ONE"
+			conditionsType:t = "ALL"
+			enableAfterComplete:b = false
+		}
+		events {
+			periodicEvent {
+				time:r = 0.01
+			}
+		}
+		conditions {
+			playerWhenCursorIn {
+				cursor:t = "crosshair"
+				element:t = "curTarget"
+				targetName:t = "target_tank02"
+			}
+			varCompareInt {
+				var_value:t = "target_numder"
+				value:i = 2
+				comparasion_func:t = "equal"
+			}
+		}
+		actions {
+			hudElementSelectionShade {
+				element:t = ""
+			}
+			triggerDisable {
+				target:t = "target_look_at_1"
+			}
+			playHint {
+				hintType:t = "standard"
+				name:t = "@target_msg"
+				action:t = "show"
+				shouldFadeOut:b = false
+				isOverFade:b = false
+				time:r = -1
+				priority:i = 0
+				target_marking:i = 0
+				object_var_name:t = ""
+				object_var_comp_op:t = "equal"
+				object_var_value:i = 0
+				item:t = "ID_TOGGLE_VIEW_GM"
+			}
+			playerControls {
+				setStatus:t = "enable"
+				control:t = "ID_TOGGLE_VIEW_GM"
+			}
+			triggerEnable {
+				target:t = "shoot_aim_zoom"
+				target:t = "mission_restore_unit"
+			}
+		}
+		else_actions {
+
+		}
+	}
+	shoot_aim_zoom {
+		is_enabled:b = false
+		comments:t = ""
+		props {
+			actionsType:t = "PERFORM_ONE_BY_ONE"
+			conditionsType:t = "ALL"
+			enableAfterComplete:b = false
+		}
+		events {
+			periodicEvent {
+				time:r = 0.01
+			}
+		}
+		conditions {
+			playerShortcutPressed {
+				control:t = "ID_TOGGLE_VIEW_GM"
+			}
+		}
+		actions {
+			playerControls {
+				setStatus:t = "disable"
+				control:t = "ID_TOGGLE_VIEW_GM"
+			}
+			playHint {
+				hintType:t = "standard"
+				name:t = "hints/tank_modifications/zoom"
+				action:t = "show"
+				shouldFadeOut:b = false
+				isOverFade:b = false
+				time:r = -1
+				priority:i = 0
+				target_marking:i = 0
+				object_var_name:t = ""
+				object_var_comp_op:t = "equal"
+				object_var_value:i = 0
+				item:t = "ID_ZOOM_TOGGLE"
+			}
+			triggerEnable {
+				target:t = "shoot_aim_button"
+			}
+		}
+		else_actions {
+
+		}
+	}
+	shoot_aim_button {
+		is_enabled:b = false
+		comments:t = ""
+		props {
+			actionsType:t = "PERFORM_ONE_BY_ONE"
+			conditionsType:t = "ALL"
+			enableAfterComplete:b = false
+		}
+		events {
+			periodicEvent {
+				time:r = 0.01
+			}
+		}
+		conditions {
+			playerWhenOptions {
+				isZoom:b = true
+			}
+		}
+		actions {
+			varAddString {
+				value:t = "_extra"
+				digits:i = 0
+				var:t = "target_msg"
+			}
+			playHint {
+				hintType:t = "standard"
+				name:t = "@target_msg"
+				action:t = "show"
+				shouldFadeOut:b = false
+				isOverFade:b = false
+				time:r = -1
+				priority:i = 0
+				target_marking:i = 0
+				object_var_name:t = ""
+				object_var_comp_op:t = "equal"
+				object_var_value:i = 0
+				item:t = "ID_FIRE_GM"
+			}
+			playerControls {
+				setStatus:t = "enable"
+				control:t = "ID_FIRE_GM"
+			}
+			unitSetProperties {
+				object:t = "player"
+				cannotShoot:b = false
+			}
+			triggerEnable {
+				target:t = "mission_check_status"
+				target:t = "shoot_hit"
+				target:t = "target_xray_on"
+			}
+			triggerActivate {
+				target:t = "shoot_restore"
+				activate_type:t = "ignoreConditions"
+				check_trigger_status:b = false
+				after_activation:t = "enable"
+			}
+		}
+		else_actions {
+
+		}
+	}
+	shoot_restore {
+		is_enabled:b = false
+		comments:t = ""
+		props {
+			actionsType:t = "PERFORM_ONE_BY_ONE"
+			conditionsType:t = "ALL"
+			enableAfterComplete:b = true
+		}
+		events {
+			periodicEvent {
+				time:r = 0.01
+			}
+		}
+		conditions {
+			playerShortcutPressed {
+				control:t = "ID_FIRE_GM"
+			}
+		}
+		actions {
+			wait {
+				time:r = 1
+			}
+			unitRestore {
+				target_marking:i = 0
+				ressurectIfDead:b = false
+				fullRestore:b = true
+				target:t = "player"
+			}
+		}
+		else_actions {
+
+		}
+	}
+	shoot_hit {
+		is_enabled:b = false
+		comments:t = ""
+		props {
+			actionsType:t = "PERFORM_ONE_BY_ONE"
+			conditionsType:t = "ALL"
+			enableAfterComplete:b = true
+		}
+		events {
+			periodicEvent {
+				time:r = 0.01
+			}
+		}
+		conditions {
+			unitWhenKilled {
+				target:t = "target_tank01"
+			}
+			varCompareInt {
+				var_value:t = "target_numder"
+				value:i = 1
+				comparasion_func:t = "equal"
+			}
+		}
+		actions {
+			playHint {
+				hintType:t = "standard"
+				name:t = ""
+				action:t = "show"
+				shouldFadeOut:b = false
+				isOverFade:b = false
+				time:r = -1
+				priority:i = 0
+				target_marking:i = 0
+				object_var_name:t = ""
+				object_var_comp_op:t = "equal"
+				object_var_value:i = 0
+			}
+			triggerDisable {
+				target:t = "shoot_restore"
+				target:t = "mission_check_status"
+				target:t = "mission_restore_unit"
+			}
+			unitSetProperties {
+				object:t = "player"
+				cannotShoot:b = true
+			}
+			triggerEnable {
+				target:t = "target_change_unit"
+			}
+			wait {
+				time:r = 3
+			}
+			missionSetTimeSpeed {
+				speed:r = 0
+				realtimeTriggers:b = true
+			}
+			playerControls {
+				setStatus:t = "enable"
+				control:t = "ID_TOGGLE_VIEW_GM"
+			}
+			playHint {
+				hintType:t = "standard"
+				name:t = "hints/tank_low_ammo_survivability_tft/change_target"
+				action:t = "show"
+				shouldFadeOut:b = false
+				isOverFade:b = false
+				time:r = -1
+				priority:i = 0
+				target_marking:i = 0
+				object_var_name:t = ""
+				object_var_comp_op:t = "equal"
+				object_var_value:i = 0
+				item:t = "ID_TOGGLE_VIEW_GM"
+			}
+			triggerEnable {
+				target:t = "target_check"
+			}
+			triggerDisable {
+				target:t = "shoot_hit"
+			}
+		}
+		else_actions {
+
+		}
+	}
+	mission_check_status {
+		is_enabled:b = false
+		comments:t = ""
+		props {
+			actionsType:t = "PERFORM_ONE_BY_ONE"
+			conditionsType:t = "ALL"
+			enableAfterComplete:b = false
+		}
+		events {
+			periodicEvent {
+				time:r = 0.01
+			}
+		}
+		conditions {
+			varCompareInt {
+				var_value:t = "target_numder"
+				value:i = 2
+				comparasion_func:t = "equal"
+			}
+			unitWhenHit {
+				target:t = "@target_name"
+			}
+		}
+		actions {
+			wait {
+				time:r = 0.5
+			}
+			playHint {
+				hintType:t = "standard"
+				name:t = "hints/tank_low_ammo_survivability_tft/end_msg"
+				action:t = "show"
+				shouldFadeOut:b = false
+				isOverFade:b = false
+				time:r = -1
+				priority:i = 0
+				target_marking:i = 0
+				object_var_name:t = ""
+				object_var_comp_op:t = "equal"
+				object_var_value:i = 0
+				item:t = "ID_CONTINUE"
+			}
+			triggerEnable {
+				target:t = "mission_completed"
+			}
+			triggerDisable {
+				target:t = "shoot_hit"
+			}
+		}
+		else_actions {
+
+		}
+	}
+	mission_restore_unit {
+		is_enabled:b = false
+		comments:t = ""
+		props {
+			actionsType:t = "PERFORM_ONE_BY_ONE"
+			conditionsType:t = "ALL"
+			enableAfterComplete:b = true
+		}
+		events {
+			periodicEvent {
+				time:r = 0.01
+			}
+		}
+		conditions {
+			unitWhenHit {
+				target:t = "target_tank02"
+			}
+		}
+		actions {
+			unitRestore {
+				target_marking:i = 0
+				ressurectIfDead:b = false
+				fullRestore:b = true
+				target:t = "@target_name"
+			}
+			unitSetProperties {
+				object:t = "@target_name"
+				enginesEnabled:b = false
+			}
+		}
+		else_actions {
+
+		}
+	}
+	mission_completed {
+		is_enabled:b = false
+		comments:t = ""
+		props {
+			actionsType:t = "PERFORM_ONE_BY_ONE"
+			conditionsType:t = "ALL"
+			enableAfterComplete:b = false
+		}
+		events {
+			periodicEvent {
+				time:r = 0.01
+			}
+		}
+		conditions {
+			playerShortcutPressed {
+				control:t = "ID_CONTINUE"
+			}
+		}
+		actions {
+			playHint {
+				hintType:t = "standard"
+				name:t = ""
+				action:t = "hide"
+				shouldFadeOut:b = false
+				isOverFade:b = false
+				time:r = -1
+				priority:i = 0
+				target_marking:i = 0
+				object_var_name:t = ""
+				object_var_comp_op:t = "equal"
+				object_var_value:i = 0
+			}
+			missionCompleted {
+				timer:b = false
+				debriefingTimer:i = 5
+			}
+		}
+		else_actions {
+
+		}
+	}
+	debug {
+		isCategory:b = true
+		is_enabled:b = true
+	}
 }
-
-mission_objectives{
-  isCategory:b=yes
-  is_enabled:b=yes
+mission_objectives {
+	isCategory:b = true
+	is_enabled:b = true
 }
-
-variables{
-  is_skip:b=no
-  target_name:t="target_tank0"
-  target_numder:i=1
-  target_msg:t="hints/tank_low_ammo_survivability_tft/info_target_msg_0"
+variables {
+	is_skip:b = false
+	target_name:t = "target_tank0"
+	target_numder:i = 1
+	target_msg:t = "hints/tank_low_ammo_survivability_tft/info_target_msg_0"
 }
+dialogs {
 
-dialogs{
 }
+airfields {
 
-airfields{
 }
+effects {
 
-effects{
 }
+units {
+	tankModels {
+		name:t = "target_tank01"
+		tm:m = [[0.998972, 0.0, -0.045363] [0.0, 1.0, 0.0] [0.045363, 0.0, 0.998972] [104.2, 15.7, 20.1]]
+		unit_class:t = "germ_leopard_2a4_pzbtl_123"
+		objLayer:i = 1
+		closed_waypoints:b = false
+		isShipSpline:b = false
+		shipTurnRadius:r = 100
+		weapons:t = ""
+		bullets0:t = ""
+		bullets1:t = ""
+		bullets2:t = ""
+		bullets3:t = ""
+		bulletsCount0:i = 42
+		bulletsCount1:i = 0
+		bulletsCount2:i = 0
+		bulletsCount3:i = 0
+		modification:t = "camouflage_net"
+		modification:t = "tank_smoke_screen_system_mod"
+		crewSkillK:r = 0
+		applyAllMods:b = false
+		props {
+			army:i = 2
+			count:i = 1
+			formation_type:t = "rows"
+			formation_div:i = 3
+			formation_step:p2 = 2.5, 2
+			formation_noise:p2 = 0.1, 0.1
+			attack_type:t = "dont_aim"
+			skin:t = "ger_camo_modern_threecolor"
+		}
+		way {
 
-units{
+		}
+	}
+	tankModels {
+		name:t = "player"
+		tm:m = [[-1.379, 0.000451323, 9.90446] [1.36075, 9.90518, 0.189008] [-9.81054, 1.37381, -1.36599] [201.639, 5.83697, 18.9]]
+		unit_class:t = "us_hstv_l"
+		objLayer:i = 1
+		closed_waypoints:b = false
+		isShipSpline:b = false
+		shipTurnRadius:r = 100
+		weapons:t = "us_hstv_l_default"
+		bullets0:t = "75mm_usa_APDSFS"
+		bullets1:t = ""
+		bullets2:t = ""
+		bullets3:t = ""
+		bulletsCount0:i = 50
+		bulletsCount1:i = 0
+		bulletsCount2:i = 0
+		bulletsCount3:i = 0
+		crewSkillK:r = 0
+		applyAllMods:b = false
+		props {
+			army:i = 1
+			count:i = 1
+			formation_type:t = "rows"
+			formation_div:i = 3
+			formation_step:p2 = 2.5, 2
+			formation_noise:p2 = 0.1, 0.1
+		}
+		way {
 
-  tankModels{
-    name:t="target_tank01"
-    tm:m=[[0.998972, 0.0, -0.045363] [0.0, 1.0, 0.0] [0.045363, 0.0, 0.998972] [104.2, 15.7, 20.1]]
-    unit_class:t="germ_leopard_2a4_pzbtl_123"
-    objLayer:i=1
-    closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
-    weapons:t=""
-    bullets0:t=""
-    bullets1:t=""
-    bullets2:t=""
-    bullets3:t=""
-    bulletsCount0:i=42
-    bulletsCount1:i=0
-    bulletsCount2:i=0
-    bulletsCount3:i=0
-    modification:t="camouflage_net"
-    modification:t="tank_smoke_screen_system_mod"
-    crewSkillK:r=0.0
-    applyAllMods:b=no
+		}
+	}
+	tankModels {
+		name:t = "target_tank02"
+		tm:m = [[0.99897, 0.0, -0.045363] [0.0, 1.0, 0.0] [0.045363, 0.0, 0.99897] [733.722, 11.05, 195.437]]
+		unit_class:t = "germ_leopard_2a4_pzbtl_123"
+		objLayer:i = 1
+		closed_waypoints:b = false
+		isShipSpline:b = false
+		shipTurnRadius:r = 100
+		weapons:t = ""
+		bullets0:t = ""
+		bullets1:t = ""
+		bullets2:t = ""
+		bullets3:t = ""
+		bulletsCount0:i = 6
+		bulletsCount1:i = 0
+		bulletsCount2:i = 0
+		bulletsCount3:i = 0
+		modification:t = "camouflage_net"
+		modification:t = "tank_smoke_screen_system_mod"
+		crewSkillK:r = 0
+		applyAllMods:b = true
+		props {
+			army:i = 2
+			count:i = 1
+			formation_type:t = "rows"
+			formation_div:i = 3
+			formation_step:p2 = 2.5, 2
+			formation_noise:p2 = 0.1, 0.1
+			attack_type:t = "dont_aim"
+			skin:t = "ger_camo_modern_threecolor"
+		}
+		way {
 
-    props{
-      army:i=2
-      count:i=1
-      formation_type:t="rows"
-      formation_div:i=3
-      formation_step:p2=2.5, 2.0
-      formation_noise:p2=0.1, 0.1
-      attack_type:t="dont_aim"
-      skin:t="ger_camo_modern_threecolor"
-    }
-
-    way{
-    }
-  }
-
-  tankModels{
-    name:t="player"
-    tm:m=[[-1.379, 0.000451323, 9.90446] [1.36075, 9.90518, 0.189008] [-9.81054, 1.37381, -1.36599] [201.639, 5.83697, 18.9]]
-    unit_class:t="us_hstv_l"
-    objLayer:i=1
-    closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
-    weapons:t="us_hstv_l_default"
-    bullets0:t="75mm_usa_APDSFS"
-    bullets1:t=""
-    bullets2:t=""
-    bullets3:t=""
-    bulletsCount0:i=50
-    bulletsCount1:i=0
-    bulletsCount2:i=0
-    bulletsCount3:i=0
-    crewSkillK:r=0.0
-    applyAllMods:b=no
-
-    props{
-      army:i=1
-      count:i=1
-      formation_type:t="rows"
-      formation_div:i=3
-      formation_step:p2=2.5, 2.0
-      formation_noise:p2=0.1, 0.1
-    }
-
-    way{
-    }
-  }
-
-  tankModels{
-    name:t="target_tank02"
-    tm:m=[[0.99897, 0.0, -0.045363] [0.0, 1.0, 0.0] [0.045363, 0.0, 0.99897] [733.722, 11.05, 195.437]]
-    unit_class:t="germ_leopard_2a4_pzbtl_123"
-    objLayer:i=1
-    closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
-    weapons:t=""
-    bullets0:t=""
-    bullets1:t=""
-    bullets2:t=""
-    bullets3:t=""
-    bulletsCount0:i=6
-    bulletsCount1:i=0
-    bulletsCount2:i=0
-    bulletsCount3:i=0
-    modification:t="camouflage_net"
-    modification:t="tank_smoke_screen_system_mod"
-    crewSkillK:r=0.0
-    applyAllMods:b=yes
-
-    props{
-      army:i=2
-      count:i=1
-      formation_type:t="rows"
-      formation_div:i=3
-      formation_step:p2=2.5, 2.0
-      formation_noise:p2=0.1, 0.1
-      attack_type:t="dont_aim"
-      skin:t="ger_camo_modern_threecolor"
-    }
-
-    way{
-    }
-  }
+		}
+	}
 }
+areas {
+	player_respawn {
+		type:t = "Sphere"
+		tm:m = [[0.712353, 0.0, -0.701822] [0.0, 1.0, 0.0] [0.701822, 0.0, 0.712353] [201.5, 5.70279, 18.35]]
+		objLayer:i = 0
+		props {
+			forceReplication:b = true
+		}
+	}
+	player_look {
+		type:t = "Sphere"
+		tm:m = [[0.712353, 0.0, -0.701822] [0.0, 1.0, 0.0] [0.701822, 0.0, 0.712353] [85.4, 17.5, 8.95]]
+		objLayer:i = 0
+		props {
+			forceReplication:b = true
+		}
+	}
+	player_look01 {
+		type:t = "Sphere"
+		tm:m = [[0.712353, 0.0, -0.701822] [0.0, 1.0, 0.0] [0.701822, 0.0, 0.712353] [750.994, -0.199997, 186.781]]
+		objLayer:i = 0
+		props {
+			forceReplication:b = true
+		}
+	}
+	target_respawn2 {
+		type:t = "Sphere"
+		tm:m = [[0.998975, -1.06086e-5, -0.0452942] [1.17188e-5, 1.0, 2.42458e-5] [0.0452942, -2.47517e-5, 0.998975] [110.016, 18.05, 5.24399]]
+		objLayer:i = 0
+		props {
+			forceReplication:b = true
+		}
+	}
+	area_01 {
+		type:t = "Box"
+		tm:m = [[451.848, 3.01196, 64.2284] [-0.175309, 26.2994, 0.0] [-75.2528, -0.501626, 529.428] [244.723, 0.5, -48.7]]
+		objLayer:i = 0
+		props {
 
-areas{
+		}
+	}
+	area_02 {
+		type:t = "Box"
+		tm:m = [[19.5439, 0.0, 0.0] [0.0, 2.31398, 0.0] [0.0, 1.90735e-6, 20.4649] [210.816, 5.67708, 24.7871]]
+		objLayer:i = 0
+		props {
 
-  player_respawn{
-    type:t="Sphere"
-    tm:m=[[0.712353, 0.0, -0.701822] [0.0, 1.0, 0.0] [0.701822, 0.0, 0.712353] [201.5, 5.70279, 18.35]]
-    objLayer:i=0
-
-    props{
-      forceReplication:b=yes
-    }
-  }
-
-  player_look{
-    type:t="Sphere"
-    tm:m=[[0.712353, 0.0, -0.701822] [0.0, 1.0, 0.0] [0.701822, 0.0, 0.712353] [85.4, 17.5, 8.95]]
-    objLayer:i=0
-
-    props{
-      forceReplication:b=yes
-    }
-  }
-
-  player_look01{
-    type:t="Sphere"
-    tm:m=[[0.712353, 0.0, -0.701822] [0.0, 1.0, 0.0] [0.701822, 0.0, 0.712353] [750.994, -0.199997, 186.781]]
-    objLayer:i=0
-
-    props{
-      forceReplication:b=yes
-    }
-  }
-
-  target_respawn2{
-    type:t="Sphere"
-    tm:m=[[0.998975, -1.06086e-05, -0.0452942] [1.17188e-05, 1.0, 2.42458e-05] [0.0452942, -2.47517e-05, 0.998975] [110.016, 18.05, 5.24399]]
-    objLayer:i=0
-
-    props{
-      forceReplication:b=yes
-    }
-  }
-
-  area_01{
-    type:t="Box"
-    tm:m=[[451.848, 3.01196, 64.2284] [-0.175309, 26.2994, 0.0] [-75.2528, -0.501626, 529.428] [244.723, 0.5, -48.7]]
-    objLayer:i=0
-
-    props{
-    }
-  }
-
-  area_02{
-    type:t="Box"
-    tm:m=[[19.5439, 0.0, 0.0] [0.0, 2.31398, 0.0] [0.0, 1.90735e-06, 20.4649] [210.816, 5.67708, 24.7871]]
-    objLayer:i=0
-
-    props{
-    }
-  }
+		}
+	}
 }
-
-objLayers{
-
-  layer{
-    enabled:b=yes
-  }
-
-  layer{
-    enabled:b=yes
-  }
-
-  layer{
-    enabled:b=yes
-  }
-
-  layer{
-    enabled:b=no
-  }
+objLayers {
+	layer {
+		enabled:b = true
+	}
+	layer {
+		enabled:b = true
+	}
+	layer {
+		enabled:b = true
+	}
+	layer {
+		enabled:b = false
+	}
 }
+wayPoints {
 
-wayPoints{
 }

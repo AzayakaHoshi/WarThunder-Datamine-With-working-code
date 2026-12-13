@@ -1,0 +1,394 @@
+sequencer {
+	name:t = "buildplace.react.shouldDeploy"
+	checkAtTime {
+		timeParam:t = "enemyNearTime"
+		range:p2 = 5, 1000000
+	}
+	isReadyForAction {
+
+	}
+	isVarsIntEqual {
+		lhs:t = "tryBuild"
+		rhs_value:i = 0
+	}
+	periodicTimer {
+		timeParam:t = "onCheckBuildTimer"
+		timePeriod:p2 = 3, 7
+	}
+	ignoreChance {
+		chance:r = 0.1
+	}
+	orderedSelector {
+		sequencer {
+			isEngineer {
+
+			}
+			orderedSelector {
+				sequencer {
+					break {
+
+					}
+					checkBuildCustomRespawnPoint {
+						buildPosParam:t = "buildPos"
+					}
+					setIntVar {
+						to:t = "tryBuild"
+						value:i = 1
+					}
+					setIntVar {
+						to:t = "buildWhat"
+						value:i = 1
+					}
+					initPeriodicTimer {
+						timeParam:t = "onForceBuildTimer"
+						timePeriod:p2 = 5, 7
+					}
+					recalculateTree {
+
+					}
+				}
+				sequencer {
+					checkBuildAmmoBox {
+						buildPosParam:t = "buildPos"
+					}
+					setIntVar {
+						to:t = "tryBuild"
+						value:i = 1
+					}
+					setIntVar {
+						to:t = "buildWhat"
+						value:i = 2
+					}
+					initPeriodicTimer {
+						timeParam:t = "onForceBuildTimer"
+						timePeriod:p2 = 5, 7
+					}
+					recalculateTree {
+
+					}
+				}
+			}
+		}
+		sequencer {
+			findWeaponSlotWithTag {
+				tag:t = "medBox"
+				toParam:t = "buildToolSlot"
+			}
+			orderedSelector {
+				sequencer {
+					checkPlaceMedBox {
+						buildPosParam:t = "buildPos"
+					}
+					setIntVar {
+						to:t = "tryBuild"
+						value:i = 1
+					}
+					setIntVar {
+						to:t = "buildWhat"
+						value:i = 3
+					}
+					initPeriodicTimer {
+						timeParam:t = "onForceBuildTimer"
+						timePeriod:p2 = 5, 7
+					}
+					recalculateTree {
+
+					}
+				}
+			}
+		}
+	}
+}
+sequencer {
+	name:t = "buildplace.tryDeploy"
+	checkAtTime {
+		timeParam:t = "enemyNearTime"
+		range:p2 = 5, 1000000
+	}
+	isReadyForAction {
+
+	}
+	exitHandler {
+		sequencer {
+			reaction {
+				event:t = "onHit"
+				subTree {
+					treeName:t = "react.onHit"
+				}
+			}
+			reaction {
+				event:t = "onBulletNearby"
+				sequencer {
+					periodicTimer {
+						timeParam:t = "onForceBuildTimer"
+						timePeriod:p2 = 3, 5
+					}
+					recalculateTree {
+
+					}
+				}
+			}
+			reaction {
+				event:t = "onTraceableDanger"
+				continue {
+
+				}
+			}
+			reaction {
+				event:t = "onEnemyPlayerNear"
+				sequencer {
+					periodicTimer {
+						timeParam:t = "onForceBuildTimer"
+						timePeriod:p2 = 3, 5
+					}
+					findDanger {
+						paramName:t = "shootEnemy"
+						outSeeTimeParam:t = "shootEnemyTime"
+						radiusParamName:t = "enemyNearRadius"
+						minDanger:r = 0.1
+						tag:t = "human"
+					}
+					recalculateTree {
+
+					}
+				}
+			}
+			reaction {
+				event:t = "regularCheck"
+				repeat {
+					count:i = 1
+					subTree {
+						treeName:t = "react.isHurt"
+					}
+					subTree {
+						treeName:t = "react.isBurning"
+					}
+					subTree {
+						treeName:t = "react.needSwimUp"
+					}
+					subTree {
+						treeName:t = "force.openDoorsByPath"
+					}
+					subTree {
+						treeName:t = "react.nearDangerGrenadeNearby"
+					}
+				}
+			}
+			setCurrentAiAction {
+				state:t = "move"
+			}
+			orderedSelector {
+				sequencer {
+					isVarsIntEqual {
+						lhs:t = "buildWhat"
+						rhs_value:i = 1
+					}
+					isEngineer {
+
+					}
+					findWeaponSlotWithTag {
+						tag:t = "buildingTool"
+						toParam:t = "buildToolSlot"
+					}
+					sequencer {
+						reaction {
+							event:t = "regularCheck"
+							findObstaclesAlongsidePath {
+								dist:r = 3
+							}
+						}
+						moveToPos {
+							posParam:t = "buildPos"
+							sprintTimerRange:p2 = 10, 20
+							minDistToSprint:r = 4
+							distThreshold:r = 5
+							avoidAiObstacles:b = false
+							timeToStuck:r = 5
+							incLadders:b = true
+							jumpDownTraceCheck:p3 = 0.4, 1, 0.15
+							useTeamCustomNav:b = true
+						}
+						changeWeapon {
+							param:t = "buildToolSlot"
+						}
+						moveToPos {
+							posParam:t = "buildPos"
+							sprintTimerRange:p2 = 10, 20
+							minDistToSprint:r = 4
+							distThreshold:r = 1.5
+							avoidAiObstacles:b = false
+							timeToStuck:r = 5
+							incLadders:b = true
+							jumpDownTraceCheck:p3 = 0.4, 1, 0.15
+							useTeamCustomNav:b = true
+						}
+					}
+					wait {
+						range:p2 = 0.5, 1
+						resetable:b = true
+					}
+					startBuildCustomRespawnPoint {
+						buildPosParam:t = "buildPos"
+						buildTargetEidParam:t = "buildTarget"
+						waitStartBuildMaxTime:r = 2
+					}
+					subTree {
+						treeName:t = "buildplace.tryDeploy.finish"
+					}
+				}
+				sequencer {
+					isVarsIntEqual {
+						lhs:t = "buildWhat"
+						rhs_value:i = 2
+					}
+					isEngineer {
+
+					}
+					findWeaponSlotWithTag {
+						tag:t = "buildingTool"
+						toParam:t = "buildToolSlot"
+					}
+					changeWeapon {
+						param:t = "buildToolSlot"
+					}
+					wait {
+						range:p2 = 0.5, 1.5
+						resetable:b = true
+					}
+					sequencer {
+						reaction {
+							event:t = "regularCheck"
+							findObstaclesAlongsidePath {
+								dist:r = 3
+							}
+						}
+						moveToPos {
+							posParam:t = "buildPos"
+							sprintTimerRange:p2 = 10, 20
+							minDistToSprint:r = 4
+							distThreshold:r = 1.1
+							avoidAiObstacles:b = false
+							timeToStuck:r = 5
+							incLadders:b = true
+							jumpDownTraceCheck:p3 = 0.4, 1, 0.15
+							useTeamCustomNav:b = true
+						}
+					}
+					startBuildAmmoBox {
+						buildPosParam:t = "buildPos"
+						buildTargetEidParam:t = "buildTarget"
+						waitStartBuildMaxTime:r = 2
+					}
+					subTree {
+						treeName:t = "buildplace.tryDeploy.finish"
+					}
+				}
+				sequencer {
+					isVarsIntEqual {
+						lhs:t = "buildWhat"
+						rhs_value:i = 3
+					}
+					findWeaponSlotWithTag {
+						tag:t = "medBox"
+						toParam:t = "buildToolSlot"
+					}
+					changeWeapon {
+						param:t = "buildToolSlot"
+					}
+					wait {
+						range:p2 = 0.5, 1.5
+						resetable:b = true
+					}
+					sequencer {
+						reaction {
+							event:t = "regularCheck"
+							findObstaclesAlongsidePath {
+								dist:r = 3
+							}
+						}
+						moveToPos {
+							posParam:t = "buildPos"
+							sprintTimerRange:p2 = 10, 20
+							minDistToSprint:r = 4
+							distThreshold:r = 1.1
+							avoidAiObstacles:b = false
+							timeToStuck:r = 5
+							incLadders:b = true
+							jumpDownTraceCheck:p3 = 0.4, 1, 0.15
+							useTeamCustomNav:b = true
+						}
+					}
+					placeMedBox {
+						buildPosParam:t = "buildPos"
+					}
+				}
+			}
+			wait {
+				range:p2 = 0.5, 1.5
+				resetable:b = true
+			}
+			subTree {
+				treeName:t = "prep.readyBestWeapon"
+			}
+			wait {
+				range:p2 = 1, 2
+				resetable:b = true
+			}
+		}
+		subTree {
+			treeName:t = "prep.readyBestWeapon"
+		}
+	}
+}
+repeatUntilFail {
+	name:t = "buildplace.tryDeploy.finish"
+	count:i = 1
+	checkTarget {
+		targetUnitParam:t = "buildTarget"
+		ignoreDead:b = false
+	}
+	findPointNearTarget {
+		posParam:t = "buildPosition"
+		dist:p2 = 2, 2.5
+		targetParam:t = "buildTarget"
+		traceTarget:b = false
+		reusePrevPos:b = false
+	}
+	sequencer {
+		reaction {
+			event:t = "regularCheck"
+			findObstaclesAlongsidePath {
+				dist:r = 3
+			}
+		}
+		moveToPos {
+			posParam:t = "buildPosition"
+			sprintTimerRange:p2 = 10, 20
+			minDistToSprint:r = 4
+			distThreshold:r = 0.5
+			avoidAiObstacles:b = false
+			incLadders:b = true
+			jumpDownTraceCheck:p3 = 0.4, 1, 0.15
+			useTeamCustomNav:b = true
+		}
+	}
+	changeStance {
+		stanceName:t = "crouch"
+		maxStanceParam:t = "maxStance"
+		wait:b = true
+	}
+	wait {
+		range:p2 = 1, 1
+		resetable:b = true
+	}
+	parallel {
+		lookAtTarget {
+			targetUnitParam:t = "buildTarget"
+			rotateBody:b = true
+			allowDead:b = true
+		}
+		interactWithBuildingTarget {
+			targetUnitParam:t = "buildTarget"
+		}
+	}
+}

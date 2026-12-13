@@ -1,0 +1,834 @@
+orderedSelector {
+	name:t = "coverattack.checkEnd"
+	isVarsIntEqual {
+		lhs:t = "coverAttack"
+		rhs_value:i = 0
+	}
+	sequencer {
+		checkCoverForCoverAttack {
+
+		}
+		checkAtTime {
+			timeParam:t = "coverAttackEnemyTime"
+			range:p2 = 0, 5
+		}
+		success {
+			sequencer {
+				checkTargetTraceable {
+					targetParam:t = "coverAttackEnemy"
+				}
+				getTime {
+					to:t = "coverAttackEnemyTime"
+				}
+			}
+		}
+	}
+	sequencer {
+		success {
+			ignoreCover {
+				coverIndexParam:t = "coverAttackCover"
+				coverSlotParam:t = "coverAttackCoverSlot"
+				timeIgnore:p2 = 8, 16
+			}
+		}
+		setIntVar {
+			to:t = "coverAttack"
+			value:i = 0
+		}
+		setIntVar {
+			to:t = "coverAttackType"
+			value:i = 0
+		}
+		setIntVar {
+			to:t = "coverAttackCover"
+			value:i = -1
+		}
+		setIntVar {
+			to:t = "coverAttackCoverSlot"
+			value:i = 0
+		}
+		setIntVar {
+			to:t = "coverAttackEnemy"
+			value:i = 0
+		}
+		setRealVar {
+			to:t = "coverAttackEnemyTime"
+			value:r = 0
+		}
+		wait {
+			range:p2 = 0.1, 0.2
+			resetable:b = true
+		}
+	}
+}
+orderedSelector {
+	name:t = "coverattack.tryBegin"
+	not {
+		isAgentPlayerBot {
+
+		}
+	}
+	isSquadLeaderFollowingAutoRoute {
+
+	}
+	isZeroPoint3 {
+		var:t = "regroupPosition"
+	}
+	not {
+		isVarsIntEqual {
+			lhs:t = "coverAttack"
+			rhs_value:i = 0
+		}
+	}
+	isVarsRealLess {
+		lhs:t = "dangerLevel"
+		rhs_value:r = 0.9
+	}
+	setDebugSym {
+		act:t = "c1"
+	}
+	not {
+		sequencer {
+			reaction {
+				event:t = "regularCheck"
+				findObstaclesAlongsidePath {
+					dist:r = 3
+				}
+			}
+			reaction {
+				event:t = "onEnemyPlayerNear"
+				orderedSelector {
+					sequencer {
+						findDanger {
+							paramName:t = "meleeEnemy"
+							radiusParamName:t = "enemyBySideRadius"
+							minDanger:r = 0.5
+							tag:t = "human"
+						}
+						decreaseDangerLevel {
+							paramName:t = "dangerLevel"
+							decreaseCoef:r = 0.1
+						}
+						setIntVar {
+							to:t = "coverAttack"
+							value:i = 0
+						}
+						setDebugSym {
+							r:i = 30
+						}
+						recalculateTree {
+
+						}
+					}
+					sequencer {
+						findDanger {
+							paramName:t = "reactShootEnemy"
+							radiusParamName:t = "enemyNearRadius"
+							minDanger:r = 0.5
+							tag:t = "human"
+						}
+						orderedSelector {
+							sequencer {
+								isVarsIntEqual {
+									lhs:t = "reactShootEnemy"
+									rhs:t = "shootEnemy"
+								}
+								not {
+									findDanger {
+										paramName:t = "closeEnemy"
+										radiusParamName:t = "enemyCloseRadius"
+										minDanger:r = 0.5
+										tag:t = "human"
+									}
+								}
+							}
+							sequencer {
+								decreaseDangerLevel {
+									paramName:t = "dangerLevel"
+									decreaseCoef:r = 0.1
+								}
+								setIntVar {
+									to:t = "coverAttack"
+									value:i = 0
+								}
+								setDebugSym {
+									r:i = 31
+								}
+								recalculateTree {
+
+								}
+							}
+						}
+					}
+				}
+			}
+			reaction {
+				event:t = "onTraceableDanger"
+				continue {
+
+				}
+			}
+			reaction {
+				event:t = "onBulletNearby"
+				continue {
+
+				}
+			}
+			reaction {
+				event:t = "onHit"
+				subTree {
+					treeName:t = "react.onHit"
+				}
+			}
+			setDebugSym {
+				act:t = "c2"
+			}
+			findCoverForCoverAttack {
+				targetParam:t = "shootEnemy"
+				approachPosParam:t = "regroupPosition"
+			}
+			setDebugSym {
+				act:t = "c3"
+			}
+			wait {
+				range:p2 = 0.1, 0.2
+				resetable:b = true
+			}
+			getCoverPosAndDir {
+				coverIndexParam:t = "coverAttackCover"
+				coverSlotParam:t = "coverAttackCoverSlot"
+				outPosParam:t = "coverPos"
+			}
+			orderedSelector {
+				ignoreChance {
+					chance:r = 0.9
+				}
+				checkSafeMove {
+					posParam:t = "coverPos"
+				}
+			}
+			setIntVar {
+				to:t = "minStance"
+				value:i = 2
+			}
+			setIntVar {
+				to:t = "maxStance"
+				value:i = 2
+			}
+			setDebugSym {
+				act:t = "c4"
+			}
+			changeStance {
+				stanceName:t = "stand"
+				maxStanceParam:t = "maxStance"
+			}
+			setDebugSym {
+				act:t = "c5"
+			}
+			orderedSelector {
+				not {
+					passedTimeSinceControlledByPlayer {
+						time:r = 15
+					}
+				}
+				checkReloadWeapon {
+					waitReloadFinish:b = false
+				}
+			}
+			setDebugSym {
+				act:t = "c6"
+			}
+			updateGroupMask {
+				customNavUsageMaskParam:t = "groupMask"
+			}
+			orderedSelector {
+				moveToPos {
+					startRestTimerRange:p2 = 0.465, 0.47
+					restTimerRange:p2 = 3, 5
+					minStanceParam:t = "minStance"
+					maxStanceParam:t = "maxStance"
+					posParam:t = "coverPos"
+					sprintTimerRange:p2 = 10, 20
+					minDistToSprint:r = 3.5
+					distThreshold:r = 0.3
+					rotateDistThreshold:r = 1
+					rotateFactors:p4 = 0.1, 0.25, 1, 0.25
+					rotateStartTime:r = 0.5
+					avoidAiObstacles:b = false
+					timeToStuck:r = 0.3
+					strafeNearDist:r = 2.5
+					jumpDownTraceCheck:p3 = 0.4, 1, 0.15
+					useTeamCustomNav:b = true
+					customNavUsageMaskParam:t = "groupMask"
+				}
+				continue {
+
+				}
+			}
+			setDebugSym {
+				act:t = "c7"
+			}
+			setPosFromEntity {
+				to:t = "coverLookPos"
+				from:t = "shootEnemy"
+			}
+			orderedSelector {
+				checkDistance {
+					posParam:t = "coverLookPos"
+					radius:r = 2.5
+					yRadius:r = 1
+				}
+				isLookingToPos {
+					posParam:t = "coverLookPos"
+					offAngle:r = 10
+				}
+				rotateToPoint {
+					posParam:t = "coverLookPos"
+					aimSpeedCoef:r = 0.25
+					maxSimAngle:p2 = 60, 80
+				}
+			}
+			setDebugSym {
+				act:t = "c8"
+			}
+			setIntVar {
+				to:t = "coverAttack"
+				value:i = 1
+			}
+			copyIntVar {
+				to:t = "coverAttackEnemy"
+				from:t = "shootEnemy"
+			}
+			getTime {
+				to:t = "coverAttackEnemyTime"
+			}
+			chooseMinMaxStancesForCoverAttack {
+
+			}
+			changeStanceForCoverAttack {
+				hide:b = true
+			}
+			setDebugSym {
+				act:t = "c9"
+			}
+			wait {
+				range:p2 = 0.1, 0.2
+				resetable:b = true
+			}
+			setDebugSym {
+				act:t = "c10"
+			}
+			orderedSelector {
+				not {
+					isAtStance {
+						stanceParam:t = "crawlStance"
+					}
+				}
+				sequencer {
+					setIntVar {
+						to:t = "minStance"
+						value:i = 0
+					}
+					setIntVar {
+						to:t = "maxStance"
+						value:i = 0
+					}
+					setIntVar {
+						to:t = "maxStanceInAttack"
+						value:i = 0
+					}
+					setIntVar {
+						to:t = "lastStayCrawl"
+						value:i = 1
+					}
+					getTime {
+						to:t = "lastStayCrawlTime"
+						addRange:p2 = 2, 3
+					}
+					getTime {
+						to:t = "lastFollowMoveEndTime"
+					}
+				}
+			}
+			decreaseDangerLevel {
+				paramName:t = "dangerLevel"
+				decreaseCoef:r = 0.1
+			}
+			initPeriodicTimer {
+				timeParam:t = "onHitTimer"
+				timePeriod:p2 = 5, 8
+			}
+			initPeriodicTimer {
+				timeParam:t = "onBulletNearbyTimer"
+				timePeriod:p2 = 5, 8
+			}
+			initPeriodicTimer {
+				timeParam:t = "onTraceableDangerTimer"
+				timePeriod:p2 = 5, 8
+			}
+			initPeriodicTimer {
+				timeParam:t = "onFollowPosFindDangerTimer"
+				timePeriod:p2 = 5, 8
+			}
+			setIntVar {
+				to:t = "dangerNearbyBeware"
+				value:i = 1
+			}
+			setDebugSym {
+				act:t = "c100"
+			}
+		}
+	}
+}
+orderedSelector {
+	name:t = "coverattack.perform"
+	sequencer {
+		isVarsIntEqual {
+			lhs:t = "coverAttack"
+			rhs_value:i = 1
+		}
+		wait {
+			range:p2 = 0.1, 0.3
+			resetable:b = true
+		}
+		orderedSelector {
+			sequencer {
+				reaction {
+					event:t = "regularCheck"
+					findObstaclesAlongsidePath {
+						dist:r = 3
+					}
+				}
+				reaction {
+					event:t = "onEnemyPlayerNear"
+					continue {
+
+					}
+				}
+				reaction {
+					event:t = "onTraceableDanger"
+					continue {
+
+					}
+				}
+				reaction {
+					event:t = "onBulletNearby"
+					continue {
+
+					}
+				}
+				reaction {
+					event:t = "onHit"
+					continue {
+
+					}
+				}
+				getCoverPosAndDir {
+					coverIndexParam:t = "coverAttackCover"
+					coverSlotParam:t = "coverAttackCoverSlot"
+					outPosParam:t = "coverPos"
+				}
+				orderedSelector {
+					checkDistance {
+						posParam:t = "coverPos"
+						radius:r = 1
+						yRadius:r = 1
+					}
+					subTree {
+						treeName:t = "coverattack.perform.hide"
+					}
+				}
+				checkReloadWeapon {
+
+				}
+				wait {
+					range:p2 = 0.3, 0.5
+					resetable:b = true
+				}
+				orderedSelector {
+					ignoreChance {
+						chance:r = 0.3
+					}
+					wait {
+						range:p2 = 0.1, 0.5
+						resetable:b = true
+					}
+				}
+				not {
+					checkTargetTraceable {
+						targetParam:t = "coverAttackEnemy"
+					}
+				}
+				subTree {
+					treeName:t = "coverattack.perform.pop"
+				}
+				success {
+					sequencer {
+						and {
+							checkTooManyEnemiesWatching {
+
+							}
+							ignoreChance {
+								chance:r = 0.5
+							}
+						}
+						increaseDangerLevel {
+							paramName:t = "dangerLevel"
+							targetParam:t = "coverAttackEnemy"
+						}
+						subTree {
+							treeName:t = "coverattack.perform.hide"
+						}
+						wait {
+							range:p2 = 0.5, 1
+							resetable:b = true
+						}
+						recalculateTree {
+
+						}
+					}
+				}
+				orderedSelector {
+					checkTargetTraceable {
+						targetParam:t = "coverAttackEnemy"
+					}
+					ignoreChance {
+						chance:r = 0.5
+					}
+					failed {
+						sequencer {
+							increaseDangerLevel {
+								paramName:t = "dangerLevel"
+								targetParam:t = "coverAttackEnemy"
+							}
+							increaseDangerLevel {
+								paramName:t = "dangerLevel"
+								targetParam:t = "coverAttackEnemy"
+							}
+						}
+					}
+				}
+				checkTarget {
+					targetUnitParam:t = "coverAttackEnemy"
+				}
+				setPosFromEntity {
+					to:t = "coverLookPos"
+					from:t = "coverAttackEnemy"
+				}
+				setIntVar {
+					to:t = "coverAttack"
+					value:i = 2
+				}
+				getTime {
+					to:t = "coverAttackEnemyTime"
+				}
+				setIntVar {
+					to:t = "dangerNearbyBeware"
+					value:i = 1
+				}
+			}
+			sequencer {
+				ignoreCover {
+					coverIndexParam:t = "coverAttackCover"
+					coverSlotParam:t = "coverAttackCoverSlot"
+					timeIgnore:p2 = 8, 16
+				}
+				decreaseDangerLevel {
+					paramName:t = "dangerLevel"
+					decreaseCoef:r = 0.1
+				}
+				setIntVar {
+					to:t = "dangerNearbyBeware"
+					value:i = 1
+				}
+				setIntVar {
+					to:t = "coverAttack"
+					value:i = 0
+				}
+			}
+		}
+	}
+	sequencer {
+		isVarsIntEqual {
+			lhs:t = "coverAttack"
+			rhs_value:i = 2
+		}
+		orderedSelector {
+			checkTarget {
+				targetUnitParam:t = "coverAttackEnemy"
+			}
+			not {
+				sequencer {
+					not {
+						ignoreChance {
+							chance:r = 0.1
+						}
+					}
+					ignoreCover {
+						coverIndexParam:t = "coverAttackCover"
+						coverSlotParam:t = "coverAttackCoverSlot"
+						timeIgnore:p2 = 8, 16
+					}
+				}
+			}
+			failed {
+				sequencer {
+					setIntVar {
+						to:t = "coverAttack"
+						value:i = 0
+					}
+					decreaseDangerLevel {
+						paramName:t = "dangerLevel"
+						decreaseCoef:r = 0.1
+					}
+				}
+			}
+		}
+		orderedSelector {
+			not {
+				orderedSelector {
+					checkReloadWeapon {
+						checkOnly:b = true
+					}
+					not {
+						isVarsRealLess {
+							lhs:t = "dangerLevel"
+							rhs_value:r = 0.9
+						}
+					}
+				}
+			}
+			sequencer {
+				subTree {
+					treeName:t = "coverattack.perform.hide"
+				}
+				wait {
+					range:p2 = 0.1, 0.2
+					resetable:b = true
+				}
+				break {
+
+				}
+			}
+		}
+		getTime {
+			to:t = "coverAttackEnemyTime"
+		}
+		setIntVar {
+			to:t = "dangerNearbyBeware"
+			value:i = 1
+		}
+	}
+	continue {
+
+	}
+}
+sequencer {
+	name:t = "coverattack.perform.pop"
+	getTime {
+		to:t = "fastReactTime"
+	}
+	getCoverPosAndDir {
+		coverIndexParam:t = "coverAttackCover"
+		coverSlotParam:t = "coverAttackCoverSlot"
+	}
+	orderedSelector {
+		checkDistance {
+			posParam:t = "coverLookPos"
+			radius:r = 2.5
+			yRadius:r = 1
+		}
+		isLookingToPos {
+			posParam:t = "coverLookPos"
+			offAngle:r = 10
+		}
+		rotateToPoint {
+			posParam:t = "coverLookPos"
+			aimSpeedCoef:r = 0.25
+			maxSimAngle:p2 = 60, 80
+		}
+	}
+	setIntVar {
+		to:t = "coverAttack"
+		value:i = 2
+	}
+	chooseMinMaxStancesForCoverAttack {
+
+	}
+	changeStanceForCoverAttack {
+		hide:b = false
+	}
+	orderedSelector {
+		sequencer {
+			isVarsIntEqual {
+				lhs:t = "coverAttackType"
+				rhs_value:i = 4
+			}
+			getCoverPosAndDir {
+				coverIndexParam:t = "coverAttackCover"
+				coverSlotParam:t = "coverAttackCoverSlot"
+				outLeftPosParam:t = "coverWalkPos"
+			}
+			moveByDir {
+				lookLocked:b = true
+				endPos:t = "coverWalkPos"
+				duration:r = 2.5
+				distThresholsd:r = 0.1
+				lookPosParam:t = "coverLookPos"
+			}
+			rotateToPoint {
+				posParam:t = "coverLookPos"
+				aimSpeedCoef:r = 0.25
+				maxSimAngle:p2 = 60, 80
+			}
+		}
+		sequencer {
+			isVarsIntEqual {
+				lhs:t = "coverAttackType"
+				rhs_value:i = 5
+			}
+			getCoverPosAndDir {
+				coverIndexParam:t = "coverAttackCover"
+				coverSlotParam:t = "coverAttackCoverSlot"
+				outRightPosParam:t = "coverWalkPos"
+			}
+			moveByDir {
+				lookLocked:b = true
+				endPos:t = "coverWalkPos"
+				duration:r = 2.5
+				distThresholsd:r = 0.1
+				lookPosParam:t = "coverLookPos"
+			}
+			rotateToPoint {
+				posParam:t = "coverLookPos"
+				aimSpeedCoef:r = 0.25
+				maxSimAngle:p2 = 60, 80
+			}
+		}
+		continue {
+
+		}
+	}
+	wait {
+		range:p2 = 0.1, 0.2
+		resetable:b = true
+	}
+}
+sequencer {
+	name:t = "coverattack.perform.hide"
+	setIntVar {
+		to:t = "minStance"
+		value:i = 2
+	}
+	setIntVar {
+		to:t = "maxStance"
+		value:i = 2
+	}
+	getTime {
+		to:t = "fastReactTime"
+	}
+	changeStance {
+		stanceName:t = "stand"
+		maxStanceParam:t = "maxStance"
+	}
+	sequencer {
+		reaction {
+			event:t = "regularCheck"
+			findObstaclesAlongsidePath {
+				dist:r = 3
+			}
+		}
+		updateGroupMask {
+			customNavUsageMaskParam:t = "groupMask"
+		}
+		orderedSelector {
+			moveToPos {
+				startRestTimerRange:p2 = 0.465, 0.47
+				restTimerRange:p2 = 3, 5
+				minStanceParam:t = "minStance"
+				maxStanceParam:t = "maxStance"
+				posParam:t = "coverPos"
+				sprintTimerRange:p2 = 10, 20
+				minDistToSprint:r = 3.5
+				distThreshold:r = 0.3
+				avoidAiObstacles:b = false
+				timeToStuck:r = 0.3
+				strafeNearDist:r = 1.5
+				jumpDownTraceCheck:p3 = 0.4, 1, 0.15
+				useTeamCustomNav:b = true
+				customNavUsageMaskParam:t = "groupMask"
+			}
+			moveByDir {
+				lookLocked:b = true
+				endPos:t = "coverPos"
+				duration:r = 1.5
+				distThreshold:r = 0.3
+			}
+		}
+	}
+	orderedSelector {
+		isLookingToPos {
+			posParam:t = "coverLookPos"
+			offAngle:r = 10
+		}
+		rotateToPoint {
+			posParam:t = "coverLookPos"
+			aimSpeedCoef:r = 0.25
+			maxSimAngle:p2 = 50, 70
+		}
+	}
+	setIntVar {
+		to:t = "coverAttack"
+		value:i = 1
+	}
+	chooseMinMaxStancesForCoverAttack {
+
+	}
+	changeStanceForCoverAttack {
+		hide:b = true
+	}
+	wait {
+		range:p2 = 0.5, 0.7
+		resetable:b = true
+	}
+	orderedSelector {
+		not {
+			isAtStance {
+				stanceParam:t = "crawlStance"
+			}
+		}
+		sequencer {
+			setIntVar {
+				to:t = "minStance"
+				value:i = 0
+			}
+			setIntVar {
+				to:t = "maxStance"
+				value:i = 0
+			}
+			setIntVar {
+				to:t = "maxStanceInAttack"
+				value:i = 0
+			}
+			setIntVar {
+				to:t = "lastStayCrawl"
+				value:i = 1
+			}
+			getTime {
+				to:t = "lastStayCrawlTime"
+				addRange:p2 = 2, 3
+			}
+			getTime {
+				to:t = "lastFollowMoveEndTime"
+			}
+		}
+	}
+	wait {
+		range:p2 = 0.1, 0.2
+		resetable:b = true
+	}
+	decreaseDangerLevel {
+		paramName:t = "dangerLevel"
+		decreaseCoef:r = 0.1
+	}
+}

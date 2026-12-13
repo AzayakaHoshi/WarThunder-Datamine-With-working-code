@@ -1,0 +1,1154 @@
+common_human_sound_components {
+	_use:t = "watched_sound"
+	_use:t = "sound_event_group"
+	_use:t = "sound_control"
+	_use:t = "sound_player_components"
+	_group {
+		_tags:t = "sound"
+		sound_control__range:r = 100
+	}
+	human_animchar_sound:HumanAnimcharSound {
+		_tags:t = "sound"
+	}
+	humanSound:tag {
+		_tags:t = "sound"
+	}
+}
+base_human_steps_sound_generator {
+	_group {
+		_tags:t = "sound"
+		human_steps_sound_generator__lastStepAt_cooldown:p2 = -1, 0
+		human_steps_sound_generator__walkRunSprint_stand_intervals:p3 = 10, 10, 10
+		human_steps_sound_generator__walkRunSprint_crouch_intervals:p3 = 10, 10, 10
+		human_steps_sound_generator__enableForVisible:b = false
+		human_steps_sound_generator__enableForInvisible:b = false
+		human_steps_sound_generator__enableAlways:b = false
+	}
+}
+base_human_steps_sound {
+	_use:t = "sound_biome_puddle_queries"
+	_use:t = "base_human_steps_sound_generator"
+	_group {
+		_tags:t = "sound"
+		human_steps_sound__lastTimeOnGround:r = 0
+		human_steps_sound__smid:i = -1
+		human_steps_sound__waterDepth:r = 0
+		human_steps_sound__physStates:i = -1
+		human_steps_sound__irqObjIdx:i = -1
+		human_steps_sound__moveState:i = 0
+		human_steps_sound__animSpeed:r = 0
+		human_steps_sound__ministepsIsMoving:b = false
+		human_steps_sound__animSpeedMul:r = 1
+		human_steps_sound__traceStepOffsetLen:p2 = 1, 2
+		human_steps_sound__distanceToVolumeFriendly:p4 = 0, 0, 0.6, 0.6
+		human_steps_sound__distanceToVolumeEnemy:p4 = 0, 0, 1, 1
+		human_steps_sound__farawayThresholdSq:r = 2500
+		human_steps_sound__fallSpeedCollThreshold:r = 10
+		human_steps_sound__ministepsWalkIrq:t = "right_crouchWalk"
+		human_steps_sound__ministepsCrawlIrq:t = "right_crawl"
+		human_steps_sound__ministepsCooldown:r = 1
+		human_steps_sound__tag:t = ""
+		human_steps_sound__puddleWetnessToDepth:p4 = 0.7, 1, 0, 0.05
+		human_steps_sound__stepIdx:u32 {
+			value:i = 0
+		}
+		human_steps_sound__path:shared:object {
+
+		}
+		human_steps_sound__descs:shared:object {
+
+		}
+		human_steps_sound__irqs:shared:array {
+
+		}
+		human_steps_sound__jumpFx:shared:object {
+
+		}
+		human_steps_sound__stepFx:shared:object {
+
+		}
+	}
+}
+base_human_sound {
+	_use:t = "human_sound_geomtree_nodes"
+	_use:t = "common_human_sound_components"
+	_use:t = "base_human_steps_sound"
+	_use:t = "base_human_voice_sound"
+	_use:t = "human_voice_effects"
+	_use:t = "human_melee_sound"
+	_use:t = "human_hit_net_sound"
+	_use:t = "human_death_sound"
+	_use:t = "human_hit_cry_sound"
+	_use:t = "sound_preset"
+	_use:t = "human_step_sound_grains"
+	_use:t = "managed_sound_human_steps"
+	_use:t = "human_bleeding_sound"
+	_use:t = "wt_enemy_reverb_sound"
+	_use:t = "base_human_collision_scrape_sound"
+	human_voice_effect__allOrderedEffects:shared:list<t> {
+		_tags:t = "sound"
+		id:t = "dead"
+		id:t = "underwater"
+		id:t = "holdBreath"
+		id:t = "downed"
+		id:t = "burn"
+		id:t = "fallcry"
+		id:t = "cough"
+	}
+	_group {
+		_tags:t = "sound"
+		human_steps_sound_generator__walkRunSprint_stand_intervals:p3 = 1.15, 1.15, 1.9
+		human_steps_sound_generator__walkRunSprint_crouch_intervals:p3 = 0.4, 0.9, 1.3
+		human_steps_sound_generator__enableForVisible:b = true
+		human_steps_sound_generator__enableForInvisible:b = true
+	}
+	_group {
+		_tags:t = "sound"
+		human_gun_sounds_preload:SoundEventsPreload {
+
+		}
+	}
+}
+human_death_sound {
+	_group {
+		_tags:t = "sound"
+		human_suicide_sound__path:t = "walker/ww2_soldier/hit/bullet_body"
+		human_death_sound__event:SoundEvent {
+
+		}
+	}
+}
+human_melee_sound {
+	_group {
+		_tags:t = "sound"
+		human_melee_sound__cooldown:r = 0.1
+		human_melee_sound__nextTime:r = 0
+		human_melee_sound__irqs:shared:object {
+
+		}
+	}
+}
+human_hit_net_sound {
+	_group {
+		_tags:t = "server"
+		human_hit_net_sound__nextSoundAt:r = 0
+		human_hit_net_sound__cooldown:r = 1
+		human_hit_net_sound__range:r = 40
+	}
+	_group {
+		_tags:t = "sound"
+		human_hit_sound__headshotSoundEnabled:b = true
+		human_hit_sound__shattersDelayFirstNextLast:p3 = 0.3, 0.4, 0.45
+		humanHitSound:tag {
+
+		}
+		human_hit_sound__paths:shared:object {
+
+		}
+	}
+}
+human_voice_effect_burning {
+	humanVoiceEffectBurning:tag {
+		_tags:t = "sound"
+	}
+}
+human_voice_effect_hold_breath {
+	_group {
+		_tags:t = "sound"
+		human_voice_effect_hold_breath__effect:t = "holdBreath"
+		human_voice_effect_hold_breath__endEffect:t = "holdBreathEnd"
+	}
+}
+human_voice_effect_fallcry {
+	_tracked:t = "human_voice_effect_fallcry__isFalling"
+	_tracked:t = "human_voice_effect_fallcry__enabled"
+	_group {
+		_tags:t = "sound"
+		human_voice_effect_fallcry__isFalling:b = false
+		human_voice_effect_fallcry__prevHTVel:p3 = 0, 0, 0
+		human_voice_effect_fallcry__enabled:b = true
+		human_voice_effect_fallcry__threshold:r = 13.5
+	}
+}
+human_hit_cry_sound {
+	_group {
+		_tags:t = "sound"
+		human_hit_cry_sound__nextTime:r = 0
+		human_hit_cry_sound__cooldown:r = 0.5
+	}
+}
+human_fall_wind_sound {
+	_group {
+		_tags:t = "sound"
+		human_fall_wind_sound__path:t = "infantry/player/effects/fall_wind"
+		human_fall_wind_sound__startSpeed:r = 5
+		human_fall_wind_sound__event:SoundEvent {
+
+		}
+	}
+}
+base_human_voice_sound {
+	_group {
+		_tags:t = "sound"
+		human_voice_sound__voiceTag:t = ""
+		human_voice_sound__path:shared:object {
+
+		}
+		human_voice_sound__descs:shared:object {
+
+		}
+		human_voice_sound__irqs:shared:object {
+
+		}
+	}
+}
+human_breath_sound {
+	_group {
+		_tags:t = "sound"
+		human_breath_sound__isBreath:b = false
+		human_breath_sound__prevBreathShortness:r = 0
+		human_breath_sound__goodBreathNextTime:r = 0
+		human_breath_sound__breathShortness:r = 0
+		human_breath_sound__goodBreathDelay:r = 0.5
+		human_breath_sound__jumpDelay:r = 1.5
+		human_breath_sound__loHealthRel:r = 0.2
+		human_breath_sound__breathShortnessStart:r = 0.75
+		human_breath_sound__breathoutThreshold:r = 0.7
+		human_breath_sound__inhaleThreshold:r = 0.4
+		human_breath_sound__baseBreathShortness:r = 0
+	}
+}
+base_human_collision_hit_sound {
+	_group {
+		_tags:t = "sound"
+		human_collision_hit_sound__forceMax:r = 0
+		human_collision_hit_sound__spdSummaryToForce:p4 = 0.2, 2, 0, 1
+		human_collision_hit_sound__vertSpeedThreshold:r = 0.5
+		human_collision_hit_sound__path:shared:object {
+			path:t = "/walker/ww2_soldier/collision/generic"
+		}
+	}
+}
+human_collision_hit_sound {
+	_use:t = "base_human_collision_hit_sound"
+}
+possessable_human_sound {
+	_use:t = "human_breath_sound"
+	_use:t = "human_collision_hit_sound"
+	_use:t = "human_fall_wind_sound"
+}
+human_sound_paths {
+	sound_paths:shared:object {
+		_tags:t = "sound"
+		suicide:object {
+			path:t = "/walker/ww2_soldier/hit/melee"
+		}
+		climb:object {
+			path:t = "/walker/mc_soldier/foley_mov/common/climb"
+		}
+		repair:object {
+			path:t = "/vehicle/common/repair"
+		}
+		extinguish:object {
+			path:t = "/vehicle/common/extinguish"
+		}
+		collision_fall:object {
+			path:t = "/walker/ww2_soldier/collision/fall"
+		}
+		installWeapMod:object {
+			watched:t = "ui/weapon_mods/install_common"
+		}
+		uninstallWeapMod:object {
+			watched:t = "ui/weapon_mods/deinstall_common"
+		}
+		burningPuttingOut:object {
+			watched:t = "player/walker/ww2_soldier/items/fire_extinguish/activate"
+		}
+		burning:object {
+			path:t = "env_effects/fire/fire_character"
+		}
+		help_teammates:object {
+			path:t = "vo/enemy/mc/soldier03/en/help"
+		}
+		help_self:object {
+			path:t = "vo/player/mc/player/en/help"
+		}
+	}
+	sound_irqs:shared:object {
+		_tags:t = "sound"
+		grenade_take:object {
+			type:t = "grenadeActivate"
+		}
+		rm_40_fire:object {
+			path:t = "/weapon/antivehicle/mortar_2b25/reload_shell_in"
+		}
+		climb_ladder:object {
+			path:t = "/walker/mc_soldier/foley_mov/common/climb_stair"
+			direction:i = 0
+		}
+		swim_onwater:object {
+			path:t = "/walker/mc_soldier/foley_mov/swim/hand"
+		}
+		swim_still:object {
+			path:t = "/walker/mc_soldier/foley_mov/swim/leg"
+		}
+	}
+}
+human_intersected_with_projectile_sound_paths {
+	entity_intersected_with_projectile_sound__paths:shared:object {
+		_tags:t = "sound"
+		bullet:object {
+			watched:t = "player/walker/ww2_soldier/hit/bullet_body"
+			other:t = "enemy/walker/ww2_soldier/hit/bullet_body"
+		}
+		bullet_big:object {
+			watched:t = "player/walker/ww2_soldier/hit/bullet_body_big"
+			other:t = "enemy/walker/ww2_soldier/hit/bullet_body_big"
+		}
+		shell:object {
+			watched:t = "impact/shell"
+			other:t = "impact/shell"
+		}
+	}
+	_group {
+		_tags:t = "sound"
+		projectile_sound__shellCaliberThreshold:r = 0.025
+		projectile_sound__bigCaliberThreshold:r = 0.0125
+		projectile_sound__bigCaliberDamageThreshold:r = 15
+	}
+}
+human_steps_sound_paths {
+	human_steps_sound__prefix:t = "infantry/"
+	human_steps_sound__path:shared:object {
+		_tags:t = "sound"
+		path:t = "/walker/mc_soldier/foley_mov"
+	}
+	human_steps_sound__descs:shared:object {
+		_tags:t = "sound"
+		jump:object {
+			name:t = "jump_start"
+		}
+		land:object {
+			name:t = "jump_landing"
+		}
+		downKnee:object {
+			name:t = "down_knee"
+		}
+		upKnee:object {
+			name:t = "up_knee"
+		}
+		downGround:object {
+			name:t = "down_ground"
+		}
+		upGround:object {
+			name:t = "up_ground"
+		}
+	}
+	human_steps_sound__irqs:shared:array {
+		_tags:t = "sound"
+		irq:object {
+			irq:t = "left_sprint"
+			name:t = "sprint"
+		}
+		irq:object {
+			irq:t = "right_sprint"
+			name:t = "sprint"
+		}
+		irq:object {
+			irq:t = "left_run"
+			name:t = "run"
+		}
+		irq:object {
+			irq:t = "right_run"
+			name:t = "run"
+		}
+		irq:object {
+			irq:t = "left_walk"
+			name:t = "step"
+		}
+		irq:object {
+			irq:t = "right_walk"
+			name:t = "step"
+		}
+		irq:object {
+			irq:t = "left_turnOnSpot"
+			name:t = "step"
+		}
+		irq:object {
+			irq:t = "right_turnOnSpot"
+			name:t = "step"
+		}
+		irq:object {
+			irq:t = "left_crawl"
+			name:t = "crawl"
+		}
+		irq:object {
+			irq:t = "right_crawl"
+			name:t = "crawl"
+		}
+		irq:object {
+			irq:t = "left_crouchWalk"
+			name:t = "step"
+		}
+		irq:object {
+			irq:t = "right_crouchWalk"
+			name:t = "step"
+		}
+		irq:object {
+			irq:t = "left_crouchTurnOnSpot"
+			name:t = "step"
+		}
+		irq:object {
+			irq:t = "right_crouchTurnOnSpot"
+			name:t = "step"
+		}
+	}
+}
+human_voice_sound_paths {
+	human_voice_sound__path:shared:object {
+		_tags:t = "sound"
+		options:array {
+			asphyxiation:object {
+				headIsUnderwater:b = true
+			}
+			female:object {
+				femaleVoice:b = true
+				voice2:b = true
+				watched:t = "infantry/player/walker/ww2_female_soldier/voice_fx"
+				other:t = "infantry/enemy/walker/ww2_female_soldier02/voice_fx"
+			}
+			female:object {
+				femaleVoice:b = true
+				voice3:b = true
+				watched:t = "infantry/player/walker/ww2_female_soldier/voice_fx"
+				other:t = "infantry/enemy/walker/ww2_female_soldier03/voice_fx"
+			}
+			female:object {
+				femaleVoice:b = true
+				watched:t = "infantry/player/walker/ww2_female_soldier/voice_fx"
+				other:t = "infantry/enemy/walker/ww2_female_soldier01/voice_fx"
+			}
+			male:object {
+				voice2:b = true
+				watched:t = "infantry/player/walker/mc_soldier/voice_fx"
+				other:t = "infantry/enemy/walker/mc_soldier02/voice_fx"
+			}
+			male:object {
+				voice3:b = true
+				watched:t = "infantry/player/walker/mc_soldier/voice_fx"
+				other:t = "infantry/enemy/walker/mc_soldier03/voice_fx"
+			}
+			male:object {
+				watched:t = "infantry/player/walker/mc_soldier/voice_fx"
+				other:t = "infantry/enemy/walker/mc_soldier01/voice_fx"
+			}
+		}
+	}
+	human_voice_sound__descs:shared:object {
+		_tags:t = "sound"
+		death:object {
+			name:t = "death"
+		}
+		downed:object {
+			name:t = "downed"
+		}
+		concussed:object {
+			name:t = "contused"
+		}
+		melee:object {
+			name:t = "melee"
+		}
+		sprintBreath:object {
+			name:t = "breath/sprint"
+		}
+		sprintBreathOut:object {
+			name:t = "breath/stamina_out"
+		}
+		inhale:object {
+			name:t = "breath/inhale"
+		}
+		holdBreath:object {
+			watched:t = "breath/aim_on"
+		}
+		holdBreathEnd:object {
+			watched:t = "breath/aim_off"
+			heavyBreath:object {
+
+			}
+			holdBreath:object {
+
+			}
+		}
+		underwater:object {
+			watched:t = "breath/in"
+		}
+		underwaterEnd:object {
+			watched:t = "breath/out"
+			underwater:object {
+
+			}
+		}
+		burn:object {
+			name:t = "burning"
+		}
+		cough:object {
+			name:t = "cough"
+		}
+		fallcry:object {
+			name:t = "fall"
+		}
+		hitCry:object {
+			name:t = "hit"
+			replaceAnyOneshot:object {
+
+			}
+			downed:object {
+
+			}
+			concussed:object {
+
+			}
+			heavyBreath:object {
+
+			}
+		}
+	}
+}
+human_melee_sound_paths {
+	human_melee_sound__irqs:shared:object {
+		_tags:t = "sound"
+		melee_sound:object {
+			weapons:object {
+				buildingTool:object {
+					options:array {
+						buildCannon:object {
+							build_cannon:b = true
+							path:t = "/walker/ww2_soldier/items/build_cannon/activate"
+						}
+						default:object {
+							path:t = "/walker/ww2_soldier/items/build_fortification/activate"
+						}
+					}
+				}
+				rifle:object {
+					path:t = "/weapon/melee/rifle/whoosh"
+					delay:i = 150
+				}
+				mgun:object {
+					path:t = "/weapon/melee/mgun/whoosh"
+					delay:i = 150
+				}
+				pistol:object {
+					path:t = "/weapon/melee/pistol/whoosh"
+				}
+				knife:object {
+					path:t = "/weapon/melee/knife/whoosh"
+				}
+				axe:object {
+					path:t = "/weapon/melee/axe/whoosh"
+				}
+				lungeMine:object {
+					path:t = "/weapon/melee/lunge_mine/whoosh"
+				}
+				sword:object {
+					name:t = "sword/whoosh"
+					path:t = "/weapon/melee/sword/whoosh"
+				}
+				hands:object {
+					path:t = "/weapon/melee/hands/whoosh"
+				}
+				shovel:object {
+					path:t = "/weapon/melee/shovel/whoosh"
+				}
+			}
+		}
+	}
+}
+low_ammo_human_net_speech {
+	_group {
+		_tags:t = "server"
+		low_ammo_human_net_speech__shouldSpeak:b = false
+		low_ammo_human_net_speech__holders:i = 0
+		low_ammo_human_net_speech__shells:i = 0
+		low_ammo_human_net_speech__oneMagazineLeftPhrase:t = "oneMagazineLeft"
+		low_ammo_human_net_speech__oneShellLeftPhrase:t = "oneShellLeft"
+		low_ammo_human_net_speech__noShellsLeftPhrase:t = ""
+	}
+}
+squad_member_see_danger_human_net_speech_ai {
+	_group {
+		_tags:t = "server"
+		squad_member_see_danger_human_net_speech_ai__nextLookupAfter:r = 0
+		squad_member_see_danger_human_net_speech_ai__lookupInterval:r = 1
+		squad_member_see_danger_human_net_speech_ai__traceableDangerThreshold:r = 1
+	}
+}
+squad_member_see_danger_human_net_speech {
+	_use:t = "squad_member_see_danger_human_net_speech_ai"
+	_group {
+		_tags:t = "server"
+		squad_member_see_danger_human_net_speech__nextUpdateAt:r = 0
+		squad_member_see_danger_human_net_speech__localDirNextTime:p4 = -1, -1, -1, -1
+		squad_member_see_danger_human_net_speech__updateInterval:r = 3
+		squad_member_see_danger_human_net_speech__ignoreIfNearDangerDistThreshold:r = 5
+		squad_member_see_danger_human_net_speech__localDirCooldown:r = 5
+		squad_member_see_danger_human_net_speech__dangersRememberTime:r = 10
+		squad_member_see_danger_human_net_speech__similarDangersDotThreshold:r = 0.7
+		squad_member_see_danger_human_net_speech__dangers:list<eid> {
+
+		}
+		squad_member_see_danger_human_net_speech__forgetAfter:list<r> {
+
+		}
+	}
+}
+net_sound_descs {
+	net_sound__descs:shared:object {
+
+	}
+}
+human_loot_sound {
+	_group {
+		_tags:t = "sound"
+		loot_sound__time:r = 0
+	}
+}
+human_net_sound {
+	_use:t = "net_sound_descs"
+	net_sound__descs:shared:object {
+		tinnitus:object {
+			watched:t = "infantry/player/effects/tinnitus"
+			var:t = "pow"
+		}
+		pick_healing:object {
+			watched:t = "infantry/player/walker/ww2_soldier/items/healing/pick"
+			other:t = "infantry/enemy/walker/ww2_soldier/items/healing/pick"
+		}
+		pick_ammo:object {
+			watched:t = "infantry/player/walker/ww2_soldier/items/ammo/pick"
+			other:t = "infantry/enemy/walker/ww2_soldier/items/ammo/pick"
+		}
+		pick_armor:object {
+			watched:t = "infantry/player/walker/ww2_soldier/items/armor/pick"
+			other:t = "infantry/enemy/walker/ww2_soldier/items/armor/pick"
+		}
+		pick_grenade:object {
+			watched:t = "infantry/player/walker/ww2_soldier/items/grenade/pick"
+			other:t = "infantry/enemy/walker/ww2_soldier/items/grenade/pick"
+		}
+		pick_weapon:object {
+			watched:t = "infantry/player/walker/ww2_soldier/items/gun/pick"
+			other:t = "infantry/enemy/walker/ww2_soldier/items/gun/pick"
+		}
+		pick_other:object {
+			watched:t = "infantry/player/walker/ww2_soldier/items/other/pick"
+			other:t = "infantry/enemy/walker/ww2_soldier/items/other/pick"
+		}
+		drop_healing:object {
+			watched:t = "infantry/player/walker/ww2_soldier/items/other/drop"
+		}
+		drop_ammo:object {
+			watched:t = "infantry/player/walker/ww2_soldier/items/other/drop"
+		}
+		drop_armor:object {
+			watched:t = "infantry/player/walker/ww2_soldier/items/other/drop"
+		}
+		drop_grenade:object {
+			watched:t = "infantry/player/walker/ww2_soldier/items/grenade/drop"
+		}
+		drop_weapon:object {
+			watched:t = "infantry/player/walker/ww2_soldier/items/other/drop"
+		}
+		drop_other:object {
+			watched:t = "infantry/player/walker/ww2_soldier/items/other/drop"
+		}
+		use_healing:object {
+			watched:t = "infantry/player/walker/ww2_soldier/items/healing/use"
+			other:t = "infantry/enemy/walker/ww2_soldier/items/healing/use"
+		}
+		use_ammo:object {
+			watched:t = "infantry/player/walker/ww2_soldier/items/ammo/use"
+			other:t = "infantry/enemy/walker/ww2_soldier/items/ammo/use"
+		}
+		use_armor:object {
+			watched:t = "infantry/player/walker/ww2_soldier/items/armor/use"
+			other:t = "infantry/enemy/walker/ww2_soldier/items/armor/use"
+		}
+		use_grenade:object {
+			watched:t = "infantry/player/walker/ww2_soldier/items/grenade/use"
+			other:t = "infantry/enemy/walker/ww2_soldier/items/grenade/use"
+		}
+		use_weapon:object {
+			watched:t = "infantry/player/walker/ww2_soldier/items/gun/use"
+			other:t = "infantry/enemy/walker/ww2_soldier/items/gun/use"
+		}
+		use_other:object {
+			watched:t = "infantry/player/walker/ww2_soldier/items/other/use"
+			other:t = "infantry/enemy/walker/ww2_soldier/items/other/use"
+		}
+	}
+}
+mc_human_speech {
+	_use:t = "human_speech"
+	_use:t = "low_ammo_human_net_speech"
+	_use:t = "squad_member_see_danger_human_net_speech"
+	human_speech__voices:array {
+		_tags:t = "sound"
+		voice:object {
+			watched:t = "infantry/vo/player/mc/player"
+			other:t = "infantry/vo/enemy/mc/soldier01"
+		}
+		voice:object {
+			watched:t = "infantry/vo/player/mc/player"
+			other:t = "infantry/vo/enemy/mc/soldier02"
+		}
+		voice:object {
+			watched:t = "infantry/vo/player/mc/player"
+			other:t = "infantry/vo/enemy/mc/soldier03"
+		}
+	}
+	_group {
+		_tags:t = "server"
+		human_net_speech__defaultRcptFRangeEnemy:r = 40
+		human_net_speech__defaultRcptFRange:r = 0
+	}
+	human_speech__speeches:shared:array {
+		speech:object {
+			id:t = "wounded"
+			watched:t = "hit"
+			teamRange:r = 15
+			rcptFilter:t = "player"
+			minMaxCooldown:p2 = 10, 15
+		}
+		speech:object {
+			id:t = "enemyHit"
+			watched:t = "enemy_hit"
+			rcptFilter:t = "player"
+			minMaxCooldown:p2 = 10, 30
+		}
+		speech:object {
+			id:t = "enemyKill"
+			watched:t = "enemy_kill"
+			chance:i = 50
+			rcptFilter:t = "player"
+			minMaxCooldown:p2 = 5, 10
+		}
+		speech:object {
+			id:t = "enemyKillExplode"
+			watched:t = "kill_grenade"
+			chance:i = 75
+			rcptFilter:t = "player"
+			minMaxCooldown:p2 = 5, 10
+		}
+		speech:object {
+			id:t = "friendlyFireHit"
+			other:t = "friendly_fire"
+			chance:i = 100
+			rcptFilter:t = "posRangeTeam"
+			minMaxCooldown:p2 = 5, 5
+		}
+		speech:object {
+			id:t = "squadMemberKilled"
+			other:t = "squad_member_killed"
+			rcptFilter:t = "posRangeSquad"
+			minMaxCooldown:p2 = 5, 5
+			delay:r = 2
+		}
+		speech:object {
+			id:t = "leftAloneInSquad"
+			watched:t = "left_alone"
+			rcptFilter:t = "player"
+			minMaxCooldown:p2 = 5, 5
+			delay:r = 3
+		}
+		speech:object {
+			id:t = "squadMemberEnemyWarningAhead"
+			other:t = "enemy_warning_ahead"
+			rcptFilter:t = ""
+			minMaxCooldown:p2 = 5, 5
+		}
+		speech:object {
+			id:t = "squadMemberEnemyWarningBehind"
+			other:t = "enemy_warning_behind"
+			rcptFilter:t = ""
+			minMaxCooldown:p2 = 5, 5
+		}
+		speech:object {
+			id:t = "squadMemberEnemyWarningLeft"
+			other:t = "enemy_warning_left"
+			rcptFilter:t = ""
+			minMaxCooldown:p2 = 5, 5
+		}
+		speech:object {
+			id:t = "squadMemberEnemyWarningRight"
+			other:t = "enemy_warning_right"
+			rcptFilter:t = ""
+			minMaxCooldown:p2 = 5, 5
+		}
+		speech:object {
+			id:t = "reload"
+			watched:t = "reloading"
+			teamRange:r = 15
+			rcptFilter:t = "player"
+			chance:i = 80
+			minMaxCooldown:p2 = 5, 10
+			skipAfterSpeech:array {
+				speech:object {
+					name:t = "squadBringAmmoOrder"
+					time:r = 15
+				}
+			}
+		}
+		speech:object {
+			id:t = "oneMagazineLeft"
+			watched:t = "low_ammo"
+			teamRange:r = 0
+			rcptFilter:t = "player"
+			chance:i = 100
+			minMaxCooldown:p2 = 3, 3
+		}
+		speech:object {
+			id:t = "oneShellLeft"
+			watched:t = "last_shot"
+			teamRange:r = 0
+			rcptFilter:t = "player"
+			chance:i = 100
+			minMaxCooldown:p2 = 3, 3
+		}
+		speech:object {
+			id:t = "startCapture"
+			watched:t = "capturing_ally"
+			teamRange:r = 15
+			rcptFilter:t = "player"
+			minMaxCooldown:p2 = 10, 10
+		}
+		speech:object {
+			id:t = "enemyStartCapture"
+			watched:t = "capturing_enemy"
+			teamRange:r = 15
+			rcptFilter:t = "player"
+			minMaxCooldown:p2 = 10, 10
+		}
+		speech:object {
+			id:t = "artStrikeOrder"
+			watched:t = "art_command"
+			replace:b = true
+			rcptFilter:t = "player"
+		}
+		speech:object {
+			id:t = "artStrikeRespond"
+			watched:t = "art_shoot"
+			abandon:b = true
+			queueable:b = true
+			rcptFilter:t = "player"
+		}
+		speech:object {
+			id:t = "hooray"
+			name:t = "hooray"
+			rcptFilter:t = "posRangeTeam"
+			replace:b = true
+		}
+		speech:object {
+			id:t = "qm_sorry"
+			name:t = "qm_sorry"
+			rcptFilter:t = "team"
+			replace:b = true
+		}
+		speech:object {
+			id:t = "qm_accept"
+			name:t = "qm_accept"
+			rcptFilter:t = "team"
+			replace:b = true
+		}
+		speech:object {
+			id:t = "qm_thanks"
+			name:t = "qm_thanks"
+			rcptFilter:t = "team"
+			replace:b = true
+		}
+		speech:object {
+			id:t = "qm_decline"
+			name:t = "qm_decline"
+			rcptFilter:t = "team"
+			replace:b = true
+		}
+		speech:object {
+			id:t = "qm_cover_me"
+			watched:t = "qm_cover_me"
+			rcptFilter:t = "player"
+			replace:b = true
+		}
+		speech:object {
+			id:t = "qm_well_done"
+			name:t = "qm_well_done"
+			rcptFilter:t = "team"
+			replace:b = true
+		}
+		speech:object {
+			id:t = "vehicleHit"
+			name:t = "tank_crew_player_tank_hit"
+			rcptFilter:t = "posRangeFriendlyEnemy"
+			type:t = "vehicle"
+			replace:b = true
+		}
+		speech:object {
+			id:t = "wizAware"
+			name:t = "fire_warning"
+			rcptFilter:t = "posRangeTeam"
+			teamRange:r = 30
+			minMaxCooldown:p2 = 20, 25
+			chance:i = 75
+			replace:b = false
+		}
+		speech:object {
+			id:t = "molotovThrow"
+			name:t = "molotov_throw"
+			rcptFilter:t = "posRangeTeam"
+			teamRange:r = 30
+			minMaxCooldown:p2 = 10, 20
+			chance:i = 75
+			replace:b = false
+		}
+		speech:object {
+			id:t = "smokeGrenadeThrow"
+			watched:t = "smoke_grenade_throw"
+			rcptFilter:t = "player"
+			teamRange:r = 30
+			minMaxCooldown:p2 = 10, 20
+			chance:i = 75
+			replace:b = false
+		}
+		speech:object {
+			id:t = "flashGrenadeThrow"
+			watched:t = "flash_grenade_throw"
+			rcptFilter:t = "player"
+			teamRange:r = 30
+			minMaxCooldown:p2 = 10, 20
+			chance:i = 75
+			replace:b = false
+		}
+		speech:object {
+			id:t = "explosionThrow"
+			name:t = "explosion_throw"
+			rcptFilter:t = "posRangeTeam"
+			teamRange:r = 30
+			minMaxCooldown:p2 = 10, 20
+			chance:i = 75
+			replace:b = false
+		}
+		speech:object {
+			id:t = "grenadeThrow"
+			name:t = "grenade_throw"
+			rcptFilter:t = "squad"
+			teamRange:r = 30
+			minMaxCooldown:p2 = 10, 20
+			chance:i = 75
+			replace:b = false
+		}
+		speech:object {
+			id:t = "confirmResponse"
+			other:t = "order_accept"
+			rcptFilter:t = "squad"
+			replace:b = true
+		}
+		speech:object {
+			id:t = "rejectResponse"
+			other:t = "order_reject"
+			rcptFilter:t = "squad"
+			replace:b = true
+		}
+		speech:object {
+			id:t = "grenadeAware"
+			watched:t = "grenade_warning"
+			teamRange:r = 25
+			minMaxCooldown:p2 = 10, 10
+			rcptFilter:t = "player"
+		}
+		speech:object {
+			id:t = "smokeGrenadeAware"
+			watched:t = "smoke_grenade_warning"
+			teamRange:r = 25
+			minMaxCooldown:p2 = 40, 40
+			rcptFilter:t = "player"
+		}
+		speech:object {
+			id:t = "flashGrenadeAware"
+			watched:t = "flash_grenade_warning"
+			teamRange:r = 25
+			minMaxCooldown:p2 = 10, 10
+			rcptFilter:t = "player"
+		}
+	}
+}
+dead_soldier_sound {
+	_use:t = "sound_preset"
+	_use:t = "watched_sound"
+	_use:t = "base_human_voice_sound"
+	_use:t = "sound_tags"
+	_use:t = "human_death_sound"
+	_use:t = "dead_human_snapshot_sound"
+	_use:t = "dead_camera_sound"
+	deadSoldierSound:tag {
+
+	}
+}
+dead_human_snapshot_sound {
+	_group {
+		_tags:t = "sound"
+		dead_human_snapshot_sound__path:t = "infantry/player/effects/death_cam"
+		dead_human_snapshot_sound__colorGradingItem:t = "deathHitHead"
+		dead_human_snapshot_sound__event:SoundEvent {
+
+		}
+	}
+}
+dead_camera_sound {
+	_group {
+		_tags:t = "sound"
+		dead_camera_sound__bodyfallPath:t = "infantry/player/walker/mc_soldier/foley_mov/bodyfall"
+		dead_camera_sound__tinnitusPath:t = "infantry/player/effects/death_tinnitus"
+		dead_camera_sound__tinnitusEvent:SoundEvent {
+
+		}
+	}
+}
+human_step_sound_grains {
+	_group {
+		_tags:t = "sound"
+		human_step_sound_grains__isEnemy:b = false
+		human_step_sound_grains__ttl:r = 3
+		human_step_sound_grains__type:i = -1
+		human_step_sound_grains__event:SoundEvent {
+
+		}
+		human_step_sound_grains__types:shared:object {
+			run:i = 0
+			sprint:i = 1
+			step:i = 2
+			crawl:i = 3
+		}
+	}
+}
+base_human_collision_scrape_sound {
+	human_collision_scrape_sound__descIdx:i = -1
+	_replicated:t = "human_collision_scrape_sound__descIdx"
+	_group {
+		_tags:t = "server"
+		human_collision_scrape_net_sound__physmatIds:list<i> {
+
+		}
+		human_collision_scrape_net_sound__physmatNames:shared:list<t> {
+			name:t = "bushes"
+			name:t = "bushes_fall"
+			name:t = "bushes_palm"
+			name:t = "bushes_dead"
+			name:t = "bushes_snow"
+			name:t = "bushes_no_slow"
+			name:t = "wood"
+			name:t = "wood_solid"
+			name:t = "wood_aim_transparent"
+		}
+	}
+	_group {
+		_tags:t = "sound"
+		human_collision_scrape_sound__speedToForce:p4 = 0.04, 3, 0, 1
+		human_collision_scrape_sound__cooldown:r = 0.1
+		human_collision_scrape_sound__nextTime:r = 0
+		human_collision_scrape_sound__descs:shared:array {
+			bush:object {
+				path:t = "/walker/ww2_soldier/collision/bush"
+			}
+			bushesFall:object {
+				path:t = "/walker/ww2_soldier/collision/bush"
+			}
+			bushesPalm:object {
+				path:t = "/walker/ww2_soldier/collision/bush"
+			}
+			bushesDead:object {
+				path:t = "/walker/ww2_soldier/collision/bush"
+			}
+			bushesSnow:object {
+				path:t = "/walker/ww2_soldier/collision/bush"
+			}
+			bushesNoSlow:object {
+				path:t = "/walker/ww2_soldier/collision/bush"
+			}
+			wood:object {
+				watched:t = "/walker/ww2_soldier/collision/generic"
+			}
+			woodSolid:object {
+				watched:t = "/walker/ww2_soldier/collision/generic"
+			}
+			woodAimTransparent:object {
+				watched:t = "/walker/ww2_soldier/collision/generic"
+			}
+		}
+	}
+}
+mannequin_sound_operations {
+	_group {
+		_tags:t = "sound"
+		state_mannequin_sound__downPath:t = "infantry/object_crash/mannequin_down"
+		state_mannequin_sound__upPath:t = "infantry/object_crash/mannequin_up"
+	}
+}
+human_bleeding_sound {
+	_group {
+		_tags:t = "sound"
+		human_bleeding_sound__name:t = "infantry/player/walker/mc_soldier/voice_fx/bleed_out"
+		human_bleeding_sound__event:SoundEvent {
+
+		}
+	}
+}
+managed_sound {
+	_group {
+		_tags:t = "sound"
+		managed_sound__pos:p3 = 0, 0, 0
+		managed_sound__isStealed:b = false
+	}
+}
+managed_sound_human_steps {
+	_use:t = "managed_sound"
+	humanSteps:tag {
+
+	}
+}
+managed_sound_human_gun {
+	_use:t = "managed_sound"
+	managed_sound_human_gun__team:i = -1
+	_group {
+		_tags:t = "sound"
+		managed_sound_human_gun__isOneshot:b = false
+	}
+	humanGun:tag {
+
+	}
+}
+managed_sound_group {
+	_group {
+		_tags:t = "sound"
+		managed_sound_group__type:t = ""
+		managed_sound_group__isEnemy:b = false
+		managed_sound_group__maxRadiusSq:r = 0
+		managed_sound_group__debugCloseLodCount:i = 0
+		managed_sound_group__debugSectorCounts:ip4 = 0, 0, 0 0
+		managed_sound_group__debugEnabled:b = false
+		managed_sound_group__lodRadiusSq:list<r> {
+
+		}
+		managed_sound_group__lodMaxSounds:list<i> {
+
+		}
+	}
+}
+managed_sound_group_processing {
+	_singleton:b = true
+	_group {
+		_tags:t = "sound"
+		managed_sound_group__updateTimer:r = 0
+		managed_sound_group_processing__list:list<eid> {
+
+		}
+	}
+}

@@ -1,0 +1,1041 @@
+sequencer {
+	name:t = "statgun.trySkipMove"
+	not {
+		callTree {
+			treeName:t = "move.updateWishPos"
+		}
+	}
+	hasStationaryGunAssigned {
+		gunEidParam:t = "lastStGunEid"
+	}
+}
+sequencer {
+	name:t = "statgun.tryAttach"
+	assignStationaryGun {
+		gunEidParam:t = "lastStGunEid"
+		assignForTime:r = 5
+	}
+	orderedSelector {
+		attachToStationaryGun {
+			gunEidParam:t = "lastStGunEid"
+		}
+		sequencer {
+			blacklistStationaryGun {
+				gunEidParam:t = "lastStGunEid"
+			}
+			break {
+
+			}
+		}
+	}
+	wait {
+		range:p2 = 0.2, 0.2
+		resetable:b = true
+	}
+	orderedSelector {
+		isAttachedToStationaryGun {
+			gunEidParam:t = "lastStGunEid"
+		}
+		sequencer {
+			blacklistStationaryGun {
+				gunEidParam:t = "lastStGunEid"
+			}
+			break {
+
+			}
+		}
+	}
+}
+sequencer {
+	name:t = "statgun.tryAttachAndWatch"
+	checkAtTime {
+		timeParam:t = "lastStGunTimeWait"
+		range:p2 = 5, 1000000
+	}
+	getTime {
+		to:t = "lastStGunTimeWait"
+	}
+	isAgentPlayerBot {
+
+	}
+	not {
+		isLeader {
+
+		}
+	}
+	isReadyForAction {
+
+	}
+	isVarsIntEqual {
+		lhs:t = "coverAttack"
+		rhs_value:i = 0
+	}
+	orderedSelector {
+		hasStationaryGunAssigned {
+			gunEidParam:t = "lastStGunEid"
+		}
+		findStationaryGun {
+			radius:r = 10
+			posOffset:p3 = 0, -0.5, 0.5
+			gunEidOutParam:t = "lastStGunEid"
+			extraChecks:b = true
+			rangeAITypes:ip2 = 1, 1
+			requireTargets:i = 0
+			requireEnemySide:b = true
+		}
+	}
+	not {
+		isAllyPlayerNear {
+
+		}
+	}
+	getStationaryGunInfo {
+		gunEidParam:t = "lastStGunEid"
+		posOffset:p3 = 0, -0.5, 0.5
+		posOutParam:t = "lastStGunPos"
+		lookPosOutParam:t = "lastStGunLookPos"
+		lookRandYawRange:p2 = 0, 0
+		lookRandPitchRange:p2 = 0, 0
+	}
+	orderedSelector {
+		isAttachedToStationaryGun {
+			gunEidParam:t = "lastStGunEid"
+		}
+		sequencer {
+			assignStationaryGun {
+				gunEidParam:t = "lastStGunEid"
+				assignForTime:r = 5
+			}
+			moveToPos {
+				posParam:t = "lastStGunPos"
+				sprintTimerRange:p2 = 5, 10
+				strafeNearDist:r = 1
+				jumpDownTraceCheck:p3 = 0.4, 1, 0.15
+				useTeamCustomNav:b = true
+			}
+			rotateToPoint {
+				posParam:t = "lastStGunLookPos"
+				aimSpeedCoef:r = 0.5
+				maxSimAngle:p2 = 50, 70
+			}
+			subTree {
+				treeName:t = "statgun.tryAttach"
+			}
+		}
+	}
+	assignStationaryGun {
+		gunEidParam:t = "lastStGunEid"
+		assignForTime:r = 5
+	}
+	wait {
+		range:p2 = 1, 2
+		resetable:b = true
+	}
+	assignStationaryGun {
+		gunEidParam:t = "lastStGunEid"
+		assignForTime:r = 5
+	}
+	getStationaryGunInfo {
+		gunEidParam:t = "lastStGunEid"
+		posOffset:p3 = 0, -0.5, 0.5
+		lookPosOutParam:t = "lastStGunLookPos"
+		lookRandYawRange:p2 = -0.7, -0.3
+		lookRandPitchRange:p2 = -0.2, 0
+	}
+	rotateToPoint {
+		posParam:t = "lastStGunLookPos"
+		aimSpeedCoef:r = 0.07
+		aimViscosityCoef:r = 0.5
+	}
+	wait {
+		range:p2 = 1, 2
+		resetable:b = true
+	}
+	orderedSelector {
+		not {
+			isAllyPlayerNear {
+
+			}
+		}
+		sequencer {
+			detachFromStationaryGun {
+
+			}
+			wait {
+				range:p2 = 0.2, 0.2
+				resetable:b = true
+			}
+			break {
+
+			}
+		}
+	}
+	assignStationaryGun {
+		gunEidParam:t = "lastStGunEid"
+		assignForTime:r = 5
+	}
+	getStationaryGunInfo {
+		gunEidParam:t = "lastStGunEid"
+		posOffset:p3 = 0, -0.5, 0.5
+		lookPosOutParam:t = "lastStGunLookPos"
+		lookRandYawRange:p2 = -0.6, 0
+		lookRandPitchRange:p2 = -0.2, -0.05
+	}
+	rotateToPoint {
+		posParam:t = "lastStGunLookPos"
+		aimSpeedCoef:r = 0.06
+		aimViscosityCoef:r = 0.2
+	}
+	wait {
+		range:p2 = 1, 2
+		resetable:b = true
+	}
+	assignStationaryGun {
+		gunEidParam:t = "lastStGunEid"
+		assignForTime:r = 5
+	}
+	getStationaryGunInfo {
+		gunEidParam:t = "lastStGunEid"
+		posOffset:p3 = 0, -0.5, 0.5
+		lookPosOutParam:t = "lastStGunLookPos"
+		lookRandYawRange:p2 = -0.5, 0.5
+		lookRandPitchRange:p2 = -0.2, -0.05
+	}
+	rotateToPoint {
+		posParam:t = "lastStGunLookPos"
+		aimSpeedCoef:r = 0.05
+		aimViscosityCoef:r = 0.1
+	}
+	wait {
+		range:p2 = 1, 2
+		resetable:b = true
+	}
+	orderedSelector {
+		not {
+			isAllyPlayerNear {
+
+			}
+		}
+		sequencer {
+			detachFromStationaryGun {
+
+			}
+			wait {
+				range:p2 = 0.2, 0.2
+				resetable:b = true
+			}
+			break {
+
+			}
+		}
+	}
+	assignStationaryGun {
+		gunEidParam:t = "lastStGunEid"
+		assignForTime:r = 5
+	}
+	getStationaryGunInfo {
+		gunEidParam:t = "lastStGunEid"
+		posOffset:p3 = 0, -0.5, 0.5
+		lookPosOutParam:t = "lastStGunLookPos"
+		lookRandYawRange:p2 = 0, 0.6
+		lookRandPitchRange:p2 = -0.2, -0.05
+	}
+	rotateToPoint {
+		posParam:t = "lastStGunLookPos"
+		aimSpeedCoef:r = 0.06
+		aimViscosityCoef:r = 0.1
+	}
+	wait {
+		range:p2 = 1, 2
+		resetable:b = true
+	}
+	orderedSelector {
+		not {
+			isAllyPlayerNear {
+
+			}
+		}
+		sequencer {
+			detachFromStationaryGun {
+
+			}
+			wait {
+				range:p2 = 0.2, 0.2
+				resetable:b = true
+			}
+			break {
+
+			}
+		}
+	}
+	assignStationaryGun {
+		gunEidParam:t = "lastStGunEid"
+		assignForTime:r = 5
+	}
+	getStationaryGunInfo {
+		gunEidParam:t = "lastStGunEid"
+		posOffset:p3 = 0, -0.5, 0.5
+		lookPosOutParam:t = "lastStGunLookPos"
+		lookRandYawRange:p2 = 0.3, 0.7
+		lookRandPitchRange:p2 = -0.2, -0.05
+	}
+	rotateToPoint {
+		posParam:t = "lastStGunLookPos"
+		aimSpeedCoef:r = 0.05
+		aimViscosityCoef:r = 0.1
+	}
+	wait {
+		range:p2 = 1, 2
+		resetable:b = true
+	}
+	orderedSelector {
+		not {
+			isAllyPlayerNear {
+
+			}
+		}
+		sequencer {
+			detachFromStationaryGun {
+
+			}
+			wait {
+				range:p2 = 0.2, 0.2
+				resetable:b = true
+			}
+			break {
+
+			}
+		}
+	}
+	assignStationaryGun {
+		gunEidParam:t = "lastStGunEid"
+		assignForTime:r = 5
+	}
+	getStationaryGunInfo {
+		gunEidParam:t = "lastStGunEid"
+		posOffset:p3 = 0, -0.5, 0.5
+		lookPosOutParam:t = "lastStGunLookPos"
+		lookRandYawRange:p2 = -0.5, 0.5
+		lookRandPitchRange:p2 = -0.2, -0.05
+	}
+	rotateToPoint {
+		posParam:t = "lastStGunLookPos"
+		aimSpeedCoef:r = 0.06
+		aimViscosityCoef:r = 0.1
+	}
+	wait {
+		range:p2 = 2, 3
+		resetable:b = true
+	}
+	orderedSelector {
+		not {
+			isAllyPlayerNear {
+
+			}
+		}
+		sequencer {
+			detachFromStationaryGun {
+
+			}
+			wait {
+				range:p2 = 0.2, 0.2
+				resetable:b = true
+			}
+			break {
+
+			}
+		}
+	}
+	assignStationaryGun {
+		gunEidParam:t = "lastStGunEid"
+		assignForTime:r = 5
+	}
+	getStationaryGunInfo {
+		gunEidParam:t = "lastStGunEid"
+		posOffset:p3 = 0, -0.5, 0.5
+		lookPosOutParam:t = "lastStGunLookPos"
+		lookRandYawRange:p2 = -0.7, 0.7
+		lookRandPitchRange:p2 = -0.2, -0.05
+	}
+	rotateToPoint {
+		posParam:t = "lastStGunLookPos"
+		aimSpeedCoef:r = 0.07
+		aimViscosityCoef:r = 0.1
+	}
+	wait {
+		range:p2 = 1, 2
+		resetable:b = true
+	}
+	orderedSelector {
+		not {
+			isAllyPlayerNear {
+
+			}
+		}
+		sequencer {
+			detachFromStationaryGun {
+
+			}
+			wait {
+				range:p2 = 0.2, 0.2
+				resetable:b = true
+			}
+			break {
+
+			}
+		}
+	}
+	assignStationaryGun {
+		gunEidParam:t = "lastStGunEid"
+		assignForTime:r = 5
+	}
+	getStationaryGunInfo {
+		gunEidParam:t = "lastStGunEid"
+		posOffset:p3 = 0, -0.5, 0.5
+		lookPosOutParam:t = "lastStGunLookPos"
+		lookRandYawRange:p2 = -0.3, 0.3
+		lookRandPitchRange:p2 = -0.3, 0.1
+	}
+	rotateToPoint {
+		posParam:t = "lastStGunLookPos"
+		aimSpeedCoef:r = 0.1
+		aimViscosityCoef:r = 0.5
+	}
+	wait {
+		range:p2 = 1, 1
+		resetable:b = true
+	}
+	detachFromStationaryGun {
+
+	}
+	wait {
+		range:p2 = 0.2, 0.2
+		resetable:b = true
+	}
+	assignStationaryGun {
+		gunEidParam:t = "lastStGunEid"
+		assignForTime:r = 5
+	}
+}
+sequencer {
+	name:t = "statgun.tryBeginAttack"
+	checkAtTime {
+		timeParam:t = "lastStGunTimeAttack"
+		range:p2 = 2, 1000000
+	}
+	getTime {
+		to:t = "lastStGunTimeAttack"
+	}
+	isAgentPlayerBot {
+
+	}
+	not {
+		isLeader {
+
+		}
+	}
+	isReadyForAction {
+
+	}
+	isVarsIntEqual {
+		lhs:t = "coverAttack"
+		rhs_value:i = 0
+	}
+	not {
+		isAllyPlayerNear {
+
+		}
+	}
+	checkTarget {
+		targetUnitParam:t = "shootEnemy"
+	}
+	findStationaryGun {
+		radius:r = 10
+		posOffset:p3 = 0, -0.5, 0.5
+		gunEidOutParam:t = "lastStGunEid"
+		extraChecks:b = true
+		rangeAITypes:ip2 = 1, 2
+		targetEidParam:t = "shootEnemy"
+	}
+	setIntVar {
+		to:t = "dangerNearbyBeware"
+		value:i = 1
+	}
+	sequencer {
+		reaction {
+			event:t = "regularCheck"
+			findObstaclesAlongsidePath {
+				dist:r = 3
+			}
+		}
+		reaction {
+			event:t = "onEnemyPlayerNear"
+			continue {
+
+			}
+		}
+		reaction {
+			event:t = "onTraceableDanger"
+			continue {
+
+			}
+		}
+		reaction {
+			event:t = "onBulletNearby"
+			continue {
+
+			}
+		}
+		assignStationaryGun {
+			gunEidParam:t = "lastStGunEid"
+			assignForTime:r = 5
+		}
+		success {
+			checkReloadWeapon {
+
+			}
+		}
+		getStationaryGunInfo {
+			gunEidParam:t = "lastStGunEid"
+			posOffset:p3 = 0, -0.5, 0.5
+			posOutParam:t = "lastStGunPos"
+			lookPosOutParam:t = "lastStGunLookPos"
+			lookRandYawRange:p2 = 0, 0
+			lookRandPitchRange:p2 = 0, 0
+		}
+		orderedSelector {
+			isAttachedToStationaryGun {
+				gunEidParam:t = "lastStGunEid"
+			}
+			sequencer {
+				assignStationaryGun {
+					gunEidParam:t = "lastStGunEid"
+					assignForTime:r = 5
+				}
+				moveToPos {
+					posParam:t = "lastStGunPos"
+					sprintTimerRange:p2 = 1.5, 20
+					strafeNearDist:r = 1
+					jumpDownTraceCheck:p3 = 0.4, 1, 0.15
+					useTeamCustomNav:b = true
+				}
+				rotateToPoint {
+					posParam:t = "lastStGunLookPos"
+					aimSpeedCoef:r = 0.7
+					maxSimAngle:p2 = 50, 70
+				}
+				subTree {
+					treeName:t = "statgun.tryAttach"
+				}
+			}
+		}
+		assignStationaryGun {
+			gunEidParam:t = "lastStGunEid"
+			assignForTime:r = 5
+		}
+		copyIntVar {
+			to:t = "lastStGunEnemy"
+			from:t = "shootEnemy"
+		}
+		setPosFromEntity {
+			to:t = "lastStGunLookPos"
+			from:t = "lastStGunEnemy"
+		}
+		rotateToPoint {
+			posParam:t = "lastStGunLookPos"
+			aimSpeedCoef:r = 0.2
+		}
+		success {
+			shootAtUnit {
+				targetUnitParam:t = "lastStGunEnemy"
+				shootCycles:i = 3
+				minStance:i = 2
+				maxStanceParam:t = "maxStance"
+				time:p2 = 1.5, 2
+				cooldownTime:p2 = 0, 0.1
+				minAimTime:p2 = 0.2, 0.3
+				chooseStance:b = false
+			}
+		}
+		success {
+			assignStationaryGun {
+				gunEidParam:t = "lastStGunEid"
+				assignForTime:r = 5
+			}
+		}
+		wait {
+			range:p2 = 1, 2
+			resetable:b = true
+		}
+		orderedSelector {
+			not {
+				isAllyPlayerNear {
+
+				}
+			}
+			sequencer {
+				detachFromStationaryGun {
+
+				}
+				wait {
+					range:p2 = 0.2, 0.2
+					resetable:b = true
+				}
+				break {
+
+				}
+			}
+		}
+		orderedSelector {
+			and {
+				checkTarget {
+					targetUnitParam:t = "lastStGunEnemy"
+				}
+				checkStationaryGunTarget {
+					gunEidParam:t = "lastStGunEid"
+					targetEidParam:t = "lastStGunEnemy"
+				}
+			}
+			sequencer {
+				detachFromStationaryGun {
+
+				}
+				wait {
+					range:p2 = 0.2, 0.2
+					resetable:b = true
+				}
+				break {
+
+				}
+			}
+		}
+		setPosFromEntity {
+			to:t = "lastStGunLookPos"
+			from:t = "lastStGunEnemy"
+		}
+		rotateToPoint {
+			posParam:t = "lastStGunLookPos"
+			aimSpeedCoef:r = 0.3
+		}
+		success {
+			shootAtUnit {
+				targetUnitParam:t = "lastStGunEnemy"
+				shootCycles:i = 6
+				minStance:i = 2
+				maxStanceParam:t = "maxStance"
+				time:p2 = 1.5, 2
+				cooldownTime:p2 = 0.3, 0.5
+				minAimTime:p2 = 0.2, 0.3
+				chooseStance:b = false
+			}
+		}
+		success {
+			assignStationaryGun {
+				gunEidParam:t = "lastStGunEid"
+				assignForTime:r = 5
+			}
+		}
+		wait {
+			range:p2 = 1, 2
+			resetable:b = true
+		}
+		orderedSelector {
+			not {
+				isAllyPlayerNear {
+
+				}
+			}
+			sequencer {
+				detachFromStationaryGun {
+
+				}
+				wait {
+					range:p2 = 0.2, 0.2
+					resetable:b = true
+				}
+				break {
+
+				}
+			}
+		}
+		orderedSelector {
+			and {
+				checkTarget {
+					targetUnitParam:t = "lastStGunEnemy"
+				}
+				checkStationaryGunTarget {
+					gunEidParam:t = "lastStGunEid"
+					targetEidParam:t = "lastStGunEnemy"
+				}
+			}
+			sequencer {
+				detachFromStationaryGun {
+
+				}
+				wait {
+					range:p2 = 0.2, 0.2
+					resetable:b = true
+				}
+				break {
+
+				}
+			}
+		}
+		setPosFromEntity {
+			to:t = "lastStGunLookPos"
+			from:t = "lastStGunEnemy"
+		}
+		rotateToPoint {
+			posParam:t = "lastStGunLookPos"
+			aimSpeedCoef:r = 0.5
+		}
+		success {
+			shootAtUnit {
+				targetUnitParam:t = "lastStGunEnemy"
+				shootCycles:i = 5
+				minStance:i = 2
+				maxStanceParam:t = "maxStance"
+				time:p2 = 1.5, 2
+				cooldownTime:p2 = 0.3, 0.5
+				minAimTime:p2 = 0.2, 0.3
+				chooseStance:b = false
+			}
+		}
+		success {
+			assignStationaryGun {
+				gunEidParam:t = "lastStGunEid"
+				assignForTime:r = 5
+			}
+		}
+		wait {
+			range:p2 = 1, 1
+			resetable:b = true
+		}
+		detachFromStationaryGun {
+
+		}
+		wait {
+			range:p2 = 0.2, 0.2
+			resetable:b = true
+		}
+	}
+}
+sequencer {
+	name:t = "statgun.tryContinueAttack"
+	hasStationaryGunAssigned {
+		gunEidParam:t = "lastStGunEid"
+	}
+	checkAtTime {
+		timeParam:t = "lastStGunTimeAttack"
+		range:p2 = 3, 1000000
+	}
+	getTime {
+		to:t = "lastStGunTimeAttack"
+	}
+	isAgentPlayerBot {
+
+	}
+	not {
+		isLeader {
+
+		}
+	}
+	isReadyForAction {
+
+	}
+	isVarsIntEqual {
+		lhs:t = "coverAttack"
+		rhs_value:i = 0
+	}
+	not {
+		isAllyPlayerNear {
+
+		}
+	}
+	orderedSelector {
+		and {
+			ignoreChance {
+				chance:r = 0.9
+			}
+			checkTarget {
+				targetUnitParam:t = "lastStGunEnemy"
+			}
+			checkStationaryGunTarget {
+				gunEidParam:t = "lastStGunEid"
+				targetEidParam:t = "lastStGunEnemy"
+			}
+		}
+		findNextTargetForStationaryGun {
+			gunEidParam:t = "lastStGunEid"
+			targetEidOutParam:t = "lastStGunEnemy"
+		}
+	}
+	setIntVar {
+		to:t = "dangerNearbyBeware"
+		value:i = 1
+	}
+	sequencer {
+		reaction {
+			event:t = "regularCheck"
+			findObstaclesAlongsidePath {
+				dist:r = 3
+			}
+		}
+		reaction {
+			event:t = "onEnemyPlayerNear"
+			continue {
+
+			}
+		}
+		reaction {
+			event:t = "onTraceableDanger"
+			continue {
+
+			}
+		}
+		reaction {
+			event:t = "onBulletNearby"
+			continue {
+
+			}
+		}
+		assignStationaryGun {
+			gunEidParam:t = "lastStGunEid"
+			assignForTime:r = 5
+		}
+		success {
+			checkReloadWeapon {
+
+			}
+		}
+		getStationaryGunInfo {
+			gunEidParam:t = "lastStGunEid"
+			posOffset:p3 = 0, -0.5, 0.5
+			posOutParam:t = "lastStGunPos"
+			lookPosOutParam:t = "lastStGunLookPos"
+			lookRandYawRange:p2 = 0, 0
+			lookRandPitchRange:p2 = 0.3, 0.5
+		}
+		orderedSelector {
+			isAttachedToStationaryGun {
+				gunEidParam:t = "lastStGunEid"
+			}
+			sequencer {
+				assignStationaryGun {
+					gunEidParam:t = "lastStGunEid"
+					assignForTime:r = 5
+				}
+				moveToPos {
+					posParam:t = "lastStGunPos"
+					sprintTimerRange:p2 = 1, 20
+					strafeNearDist:r = 1
+					jumpDownTraceCheck:p3 = 0.4, 1, 0.15
+					useTeamCustomNav:b = true
+				}
+				rotateToPoint {
+					posParam:t = "lastStGunLookPos"
+					aimSpeedCoef:r = 0.2
+					maxSimAngle:p2 = 50, 70
+				}
+				subTree {
+					treeName:t = "statgun.tryAttach"
+				}
+			}
+		}
+		setPosFromEntity {
+			to:t = "lastStGunLookPos"
+			from:t = "lastStGunEnemy"
+		}
+		rotateToPoint {
+			posParam:t = "lastStGunLookPos"
+			aimSpeedCoef:r = 0.4
+		}
+		success {
+			shootAtUnit {
+				targetUnitParam:t = "lastStGunEnemy"
+				shootCycles:i = 4
+				minStance:i = 2
+				maxStanceParam:t = "maxStance"
+				time:p2 = 1.5, 2
+				cooldownTime:p2 = 0, 0.1
+				minAimTime:p2 = 0.2, 0.3
+				chooseStance:b = false
+			}
+		}
+		success {
+			assignStationaryGun {
+				gunEidParam:t = "lastStGunEid"
+				assignForTime:r = 5
+			}
+		}
+		wait {
+			range:p2 = 0.2, 0.9
+			resetable:b = true
+		}
+		orderedSelector {
+			not {
+				isAllyPlayerNear {
+
+				}
+			}
+			sequencer {
+				detachFromStationaryGun {
+
+				}
+				wait {
+					range:p2 = 0.2, 0.2
+					resetable:b = true
+				}
+				break {
+
+				}
+			}
+		}
+		orderedSelector {
+			and {
+				ignoreChance {
+					chance:r = 0.1
+				}
+				checkTarget {
+					targetUnitParam:t = "lastStGunEnemy"
+				}
+				checkStationaryGunTarget {
+					gunEidParam:t = "lastStGunEid"
+					targetEidParam:t = "lastStGunEnemy"
+				}
+			}
+			findNextTargetForStationaryGun {
+				gunEidParam:t = "lastStGunEid"
+				targetEidOutParam:t = "lastStGunEnemy"
+			}
+			sequencer {
+				detachFromStationaryGun {
+
+				}
+				wait {
+					range:p2 = 0.2, 0.2
+					resetable:b = true
+				}
+				break {
+
+				}
+			}
+		}
+		setPosFromEntity {
+			to:t = "lastStGunLookPos"
+			from:t = "lastStGunEnemy"
+		}
+		rotateToPoint {
+			posParam:t = "lastStGunLookPos"
+			aimSpeedCoef:r = 0.5
+		}
+		success {
+			shootAtUnit {
+				targetUnitParam:t = "lastStGunEnemy"
+				shootCycles:i = 5
+				minStance:i = 2
+				maxStanceParam:t = "maxStance"
+				time:p2 = 2, 3
+				cooldownTime:p2 = 0.3, 0.5
+				minAimTime:p2 = 0.2, 0.3
+				chooseStance:b = false
+			}
+		}
+		success {
+			assignStationaryGun {
+				gunEidParam:t = "lastStGunEid"
+				assignForTime:r = 5
+			}
+		}
+		wait {
+			range:p2 = 0.3, 1.1
+			resetable:b = true
+		}
+		orderedSelector {
+			not {
+				isAllyPlayerNear {
+
+				}
+			}
+			sequencer {
+				detachFromStationaryGun {
+
+				}
+				wait {
+					range:p2 = 0.2, 0.2
+					resetable:b = true
+				}
+				break {
+
+				}
+			}
+		}
+		orderedSelector {
+			and {
+				ignoreChance {
+					chance:r = 0.3
+				}
+				checkTarget {
+					targetUnitParam:t = "lastStGunEnemy"
+				}
+				checkStationaryGunTarget {
+					gunEidParam:t = "lastStGunEid"
+					targetEidParam:t = "lastStGunEnemy"
+				}
+			}
+			findNextTargetForStationaryGun {
+				gunEidParam:t = "lastStGunEid"
+				targetEidOutParam:t = "lastStGunEnemy"
+			}
+			sequencer {
+				detachFromStationaryGun {
+
+				}
+				wait {
+					range:p2 = 0.2, 0.2
+					resetable:b = true
+				}
+				break {
+
+				}
+			}
+		}
+		setPosFromEntity {
+			to:t = "lastStGunLookPos"
+			from:t = "lastStGunEnemy"
+		}
+		rotateToPoint {
+			posParam:t = "lastStGunLookPos"
+			aimSpeedCoef:r = 0.4
+		}
+		success {
+			shootAtUnit {
+				targetUnitParam:t = "lastStGunEnemy"
+				shootCycles:i = 6
+				minStance:i = 2
+				maxStanceParam:t = "maxStance"
+				time:p2 = 1.5, 2
+				cooldownTime:p2 = 0.3, 0.5
+				minAimTime:p2 = 0.2, 0.3
+				chooseStance:b = false
+			}
+		}
+		success {
+			assignStationaryGun {
+				gunEidParam:t = "lastStGunEid"
+				assignForTime:r = 5
+			}
+		}
+		wait {
+			range:p2 = 0.2, 0.9
+			resetable:b = true
+		}
+		detachFromStationaryGun {
+
+		}
+		wait {
+			range:p2 = 0.2, 0.2
+			resetable:b = true
+		}
+	}
+}

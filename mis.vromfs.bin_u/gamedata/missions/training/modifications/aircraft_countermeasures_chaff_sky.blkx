@@ -1,2181 +1,1806 @@
-selected_tag:t=""
-bin_dump_file:t=""
-
-mission_settings{
-
-  player{
-    army:i=1
-    wing:t="player"
-  }
-
-  player_teamB{
-    army:i=2
-  }
-
-  mission{
-    type:t="training"
-    gt_training:b=no
-    level:t="levels/air_grand_canyon.bin"
-    environment:t="16"
-    weather:t="clear"
-    gt_reload_explosives:b=no
-    isLimitedFuel:b=no
-    isLimitedAmmo:b=yes
-    timeLimit:i=30
-    restoreType:t="manual"
-    forceSkiesInitialRandomSeed:b=yes
-    skiesInitialRandomSeed:i=1
-  }
-
-  briefing{
-    place_loc:t=""
-    date_loc:t=""
-    objective_loc:t=""
-    music:t="action_01"
-    viewAreaScale:r=3.0
-
-    part{
-      event:t=""
-      minTime:i=0
-
-      slide{
-        map:b=yes
-        minTime:i=1
-        picture:t=""
-        showAirMap:b=yes
-
-        arrow{
-          width:i=1
-          side:t="enemy"
-          point:t="player_icon"
-          point:t="enemy_icon"
-        }
-
-        icon{
-          icontype:t="fighter"
-          side:t="player"
-          target:t="player_icon"
-          lookAt:t="enemy_icon"
-        }
-
-        icon{
-          icontype:t="fighter"
-          side:t="enemy"
-          target:t="enemy_icon"
-          lookAt:t="player_icon"
-        }
-      }
-    }
-  }
+selected_tag:t = ""
+bin_dump_file:t = ""
+mission_settings {
+	player {
+		army:i = 1
+		wing:t = "player"
+	}
+	player_teamB {
+		army:i = 2
+	}
+	mission {
+		type:t = "training"
+		gt_training:b = false
+		level:t = "levels/air_grand_canyon.bin"
+		environment:t = "16"
+		weather:t = "clear"
+		gt_reload_explosives:b = false
+		isLimitedFuel:b = false
+		isLimitedAmmo:b = true
+		timeLimit:i = 30
+		restoreType:t = "manual"
+		forceSkiesInitialRandomSeed:b = true
+		skiesInitialRandomSeed:i = 1
+	}
+	briefing {
+		place_loc:t = ""
+		date_loc:t = ""
+		objective_loc:t = ""
+		music:t = "action_01"
+		viewAreaScale:r = 3
+		part {
+			event:t = ""
+			minTime:i = 0
+			slide {
+				map:b = true
+				minTime:i = 1
+				picture:t = ""
+				showAirMap:b = true
+				arrow {
+					width:i = 1
+					side:t = "enemy"
+					point:t = "player_icon"
+					point:t = "enemy_icon"
+				}
+				icon {
+					icontype:t = "fighter"
+					side:t = "player"
+					target:t = "player_icon"
+					lookAt:t = "enemy_icon"
+				}
+				icon {
+					icontype:t = "fighter"
+					side:t = "enemy"
+					target:t = "enemy_icon"
+					lookAt:t = "player_icon"
+				}
+			}
+		}
+	}
 }
+imports {
 
-imports{
 }
-
-triggers{
-  isCategory:b=yes
-  is_enabled:b=yes
-
-  start_init{
-    is_enabled:b=yes
-    comments:t=""
-
-    props{
-      actionsType:t="PERFORM_ONE_BY_ONE"
-      conditionsType:t="ALL"
-      enableAfterComplete:b=no
-    }
-
-    events{
-
-      initMission{
-      }
-    }
-
-    conditions{
-    }
-
-    actions{
-
-      unitRespawn{
-        delay:r=0.0
-        offset:p3=0.0, 0.0, 0.0
-        unitsOrderType:t="any"
-        object:t="player"
-        target:t="player_respawn_pt"
-        lookAtTargetUponRespawn:t="target_point"
-        selectUnitsOrderForRespawn:t="last"
-      }
-
-      unitRespawn{
-        delay:r=0.0
-        offset:p3=0.0, 0.0, 0.0
-        object:t="target_air01"
-        target:t="target_respawn_01_pt"
-        lookAtTargetUponRespawn:t="player_respawn_pt"
-      }
-
-      unitSetProperties{
-        object:t="player"
-        speed:r=900.0
-        lockSpeed:b=yes
-        playerEnabled:b=yes
-        useSearchRadar:b=yes
-      }
-
-      unitSetProperties{
-        object:t="target_air01"
-        attack_type:t="fire_at_will_air"
-        cannotShoot:b=no
-        speed:r=400.0
-        useSearchRadar:b=yes
-      }
-
-      playerControls{
-        setStatus:t="disable"
-        control:t="ALL"
-      }
-
-      playerControls{
-        setStatus:t="enable"
-        control:t="ID_COLLAPSE_ACTION_BAR"
-        control:t="ID_LOCK_TARGETING_AT_POINT"
-      }
-
-      wait{
-        time:r=0.2
-      }
-    }
-
-    else_actions{
-    }
-  }
-
-  check_button{
-    is_enabled:b=yes
-    comments:t=""
-
-    props{
-      actionsType:t="PERFORM_ONE_BY_ONE"
-      conditionsType:t="ALL"
-      enableAfterComplete:b=no
-    }
-
-    events{
-
-      periodicEvent{
-        time:r=0.01
-      }
-    }
-
-    conditions{
-
-      playerShortcutBounded{
-        control:t="ID_COUNTERMEASURES_CHAFF"
-      }
-    }
-
-    actions{
-
-      varSetString{
-        value:t="ID_COUNTERMEASURES_CHAFF"
-        var:t="countermeasures_button"
-      }
-
-      varSetBool{
-        value:b=yes
-        var:t="is_button"
-      }
-
-      triggerEnable{
-        target:t="start_msg1"
-      }
-    }
-
-    else_actions{
-
-      triggerEnable{
-        target:t="check_button_alt"
-      }
-    }
-  }
-
-  check_button_alt{
-    is_enabled:b=no
-    comments:t=""
-
-    props{
-      actionsType:t="PERFORM_ONE_BY_ONE"
-      conditionsType:t="ANY"
-      enableAfterComplete:b=no
-    }
-
-    events{
-
-      periodicEvent{
-        time:r=1.0
-      }
-    }
-
-    conditions{
-
-      playerShortcutBounded{
-        control:t="ID_FLARES"
-      }
-    }
-
-    actions{
-
-      triggerEnable{
-        target:t="check_countermeasures"
-      }
-
-      varSetBool{
-        value:b=no
-        var:t="is_button"
-      }
-
-      varSetString{
-        value:t="ID_FLARES"
-        var:t="countermeasures_button"
-      }
-    }
-
-    else_actions{
-
-      triggerEnable{
-        target:t="change_countermeasures"
-      }
-    }
-  }
-
-  check_countermeasures{
-    is_enabled:b=no
-    comments:t=""
-
-    props{
-      actionsType:t="PERFORM_ONE_BY_ONE"
-      conditionsType:t="ANY"
-      enableAfterComplete:b=no
-    }
-
-    events{
-
-      periodicEvent{
-        time:r=1.0
-      }
-    }
-
-    conditions{
-
-      playerCurrentCountermeasuresTrigger{
-        type:t="chaff"
-      }
-
-      playerCurrentCountermeasuresTrigger{
-        type:t="both"
-      }
-    }
-
-    actions{
-
-      playerControls{
-        setStatus:t="disable"
-        control:t="ID_SWITCH_SHOOTING_CYCLE_COUNTER_MEASURE"
-      }
-
-      triggerEnable{
-        target:t="start_msg1"
-      }
-    }
-
-    else_actions{
-
-      triggerEnable{
-        target:t="change_countermeasures"
-      }
-    }
-  }
-
-  change_countermeasures{
-    is_enabled:b=no
-    comments:t=""
-
-    props{
-      actionsType:t="PERFORM_ONE_BY_ONE"
-      conditionsType:t="ALL"
-      enableAfterComplete:b=no
-    }
-
-    events{
-
-      periodicEvent{
-        time:r=0.1
-      }
-    }
-
-    conditions{
-
-      playerShortcutBounded{
-        control:t="ID_SWITCH_SHOOTING_CYCLE_COUNTER_MEASURE"
-      }
-
-      playerShortcutBounded{
-        control:t="ID_FLARES"
-      }
-    }
-
-    actions{
-
-      wait{
-        time:r=0.1
-      }
-
-      missionSetTimeSpeed{
-        speed:r=0.0
-        realtimeTriggers:b=yes
-      }
-
-      playHint{
-        hintType:t="standard"
-        name:t="hints/aircraft_modifications/need_to_choose_flares"
-        action:t="show"
-        shouldFadeOut:b=no
-        isOverFade:b=no
-        time:r=-1.0
-        priority:i=0
-        target_marking:i=0
-        object_var_name:t=""
-        object_var_comp_op:t="equal"
-        object_var_value:i=0
-        item:t="ID_SWITCH_SHOOTING_CYCLE_COUNTER_MEASURE"
-      }
-
-      playerControls{
-        setStatus:t="enable"
-        control:t="ID_SWITCH_SHOOTING_CYCLE_COUNTER_MEASURE"
-      }
-
-      triggerEnable{
-        target:t="check_countermeasures"
-      }
-    }
-
-    else_actions{
-
-      wait{
-        time:r=0.1
-      }
-
-      missionSetTimeSpeed{
-        speed:r=0.0
-        realtimeTriggers:b=yes
-      }
-
-      playHint{
-        hintType:t="standard"
-        name:t="hints/aircraft_modifications/need_to_bound_countermeasures"
-        action:t="show"
-        shouldFadeOut:b=no
-        isOverFade:b=no
-        time:r=-1.0
-        priority:i=0
-        target_marking:i=0
-        object_var_name:t=""
-        object_var_comp_op:t="equal"
-        object_var_value:i=0
-        item:t="ID_COUNTERMEASURES_CHAFF"
-      }
-
-      triggerEnable{
-        target:t="add_countermeasures"
-      }
-    }
-  }
-
-  add_countermeasures{
-    is_enabled:b=no
-    comments:t=""
-
-    props{
-      actionsType:t="PERFORM_ONE_BY_ONE"
-      conditionsType:t="ANY"
-      enableAfterComplete:b=no
-    }
-
-    events{
-
-      periodicEvent{
-        time:r=0.1
-      }
-    }
-
-    conditions{
-
-      playerShortcutBounded{
-        control:t="ID_FLARES"
-      }
-
-      playerShortcutBounded{
-        control:t="ID_COUNTERMEASURES_CHAFF"
-      }
-    }
-
-    actions{
-
-      triggerEnable{
-        target:t="check_button"
-      }
-    }
-
-    else_actions{
-    }
-  }
-
-  start_msg1{
-    is_enabled:b=no
-    comments:t=""
-
-    props{
-      actionsType:t="PERFORM_ONE_BY_ONE"
-      conditionsType:t="ALL"
-      enableAfterComplete:b=no
-    }
-
-    events{
-
-      periodicEvent{
-        time:r=0.01
-      }
-    }
-
-    conditions{
-    }
-
-    actions{
-
-      playHint{
-        hintType:t="standard"
-        name:t="hints/aircraft_countermeasures_chaff_sky/start1"
-        action:t="show"
-        shouldFadeOut:b=no
-        isOverFade:b=no
-        time:r=-1.0
-        priority:i=0
-        target_marking:i=0
-        object_var_name:t=""
-        object_var_comp_op:t="equal"
-        object_var_value:i=0
-        item:t="ID_CONTINUE"
-        showWithMap:b=no
-      }
-
-      wait{
-        time:r=0.1
-      }
-
-      missionSetTimeSpeed{
-        speed:r=0.0
-        realtimeTriggers:b=yes
-      }
-
-      triggerEnable{
-        target:t="start_msg2"
-      }
-    }
-
-    else_actions{
-    }
-  }
-
-  start_msg2{
-    is_enabled:b=no
-    comments:t=""
-
-    props{
-      actionsType:t="PERFORM_ONE_BY_ONE"
-      conditionsType:t="ALL"
-      enableAfterComplete:b=no
-    }
-
-    events{
-
-      periodicEvent{
-        time:r=0.01
-      }
-    }
-
-    conditions{
-
-      playerShortcutPressed{
-        control:t="ID_CONTINUE"
-      }
-    }
-
-    actions{
-
-      playHint{
-        hintType:t="standard"
-        name:t=""
-        action:t="show"
-        shouldFadeOut:b=no
-        isOverFade:b=no
-        time:r=-1.0
-        priority:i=0
-        target_marking:i=0
-        object_var_name:t=""
-        object_var_comp_op:t="equal"
-        object_var_value:i=0
-      }
-
-      playHint{
-        hintType:t="standard"
-        name:t="hints/aircraft_countermeasures_chaff_sky/start2"
-        action:t="show"
-        shouldFadeOut:b=no
-        isOverFade:b=no
-        time:r=-1.0
-        priority:i=0
-        target_marking:i=0
-        object_var_name:t=""
-        object_var_comp_op:t="equal"
-        object_var_value:i=0
-        item:t="ID_CONTINUE"
-        showWithMap:b=no
-      }
-
-      missionSetTimeSpeed{
-        speed:r=1.0
-        realtimeTriggers:b=yes
-      }
-
-      missionSetTimeSpeed{
-        speed:r=0.0
-        realtimeTriggers:b=yes
-      }
-
-      wait{
-        time:r=1.0
-      }
-
-      triggerEnable{
-        target:t="start_msg3"
-      }
-    }
-
-    else_actions{
-    }
-  }
-
-  start_msg3{
-    is_enabled:b=no
-    comments:t=""
-
-    props{
-      actionsType:t="PERFORM_ONE_BY_ONE"
-      conditionsType:t="ALL"
-      enableAfterComplete:b=no
-    }
-
-    events{
-
-      periodicEvent{
-        time:r=0.01
-      }
-    }
-
-    conditions{
-
-      playerShortcutPressed{
-        control:t="ID_CONTINUE"
-      }
-    }
-
-    actions{
-
-      missionSetTimeSpeed{
-        speed:r=1.0
-        realtimeTriggers:b=yes
-      }
-
-      missionSetTimeSpeed{
-        speed:r=0.0
-        realtimeTriggers:b=yes
-      }
-
-      playHint{
-        hintType:t="standard"
-        name:t=""
-        action:t="show"
-        shouldFadeOut:b=no
-        isOverFade:b=no
-        time:r=-1.0
-        priority:i=0
-        target_marking:i=0
-        object_var_name:t=""
-        object_var_comp_op:t="equal"
-        object_var_value:i=0
-        showWithMap:b=no
-      }
-
-      playHint{
-        hintType:t="standard"
-        name:t="hints/aircraft_countermeasures_chaff_sky/start3"
-        action:t="show"
-        shouldFadeOut:b=no
-        isOverFade:b=no
-        time:r=-1.0
-        priority:i=0
-        target_marking:i=0
-        object_var_name:t=""
-        object_var_comp_op:t="equal"
-        object_var_value:i=0
-        item:t="ID_CONTINUE"
-        showWithMap:b=no
-      }
-
-      wait{
-        time:r=1.0
-      }
-
-      triggerEnable{
-        target:t="fly_attack"
-        target:t="fly_check_missiles"
-      }
-    }
-
-    else_actions{
-    }
-  }
-
-  fly_attack{
-    is_enabled:b=no
-    comments:t=""
-
-    props{
-      actionsType:t="PERFORM_ONE_BY_ONE"
-      conditionsType:t="ALL"
-      enableAfterComplete:b=no
-    }
-
-    events{
-
-      periodicEvent{
-        time:r=0.01
-      }
-    }
-
-    conditions{
-
-      playerShortcutPressed{
-        control:t="ID_CONTINUE"
-      }
-    }
-
-    actions{
-
-      missionSetTimeSpeed{
-        speed:r=1.0
-        realtimeTriggers:b=yes
-      }
-
-      playHint{
-        hintType:t="standard"
-        name:t=""
-        action:t="show"
-        shouldFadeOut:b=no
-        isOverFade:b=no
-        time:r=-1.0
-        priority:i=0
-        target_marking:i=0
-        object_var_name:t=""
-        object_var_comp_op:t="equal"
-        object_var_value:i=0
-        showWithMap:b=no
-      }
-
-      unitAttackTarget{
-        playerAttracted:b=no
-        object:t="target_air01"
-        attack_type:t="attack_target"
-        target:t="player"
-      }
-
-      playerSetMouseAim{
-        lookat:t="target_air01"
-      }
-    }
-
-    else_actions{
-    }
-  }
-
-  fly_check_missiles{
-    is_enabled:b=no
-    comments:t=""
-
-    props{
-      actionsType:t="PERFORM_ONE_BY_ONE"
-      conditionsType:t="ALL"
-      enableAfterComplete:b=no
-    }
-
-    events{
-
-      periodicEvent{
-        time:r=0.01
-      }
-    }
-
-    conditions{
-
-      unitWhenStatus{
-        object_type:t="hasMissilesInWorld"
-        check_objects:t="any"
-        object_marking:i=0
-        object_var_name:t=""
-        object_var_comp_op:t="equal"
-        object_var_value:i=0
-        target_type:t="isAlive"
-        check_period:r=1.0
-        object:t="target_air01"
-      }
-    }
-
-    actions{
-
-      unitSetProperties{
-        object:t="target_air01"
-        cannotShoot:b=yes
-      }
-
-      triggerEnable{
-        target:t="countermeasures_rwr"
-        target:t="mission_check_failed"
-      }
-    }
-
-    else_actions{
-    }
-  }
-
-  countermeasures_rwr{
-    is_enabled:b=no
-    comments:t=""
-
-    props{
-      actionsType:t="PERFORM_ONE_BY_ONE"
-      conditionsType:t="ALL"
-      enableAfterComplete:b=no
-    }
-
-    events{
-
-      periodicEvent{
-        time:r=0.01
-      }
-    }
-
-    conditions{
-    }
-
-    actions{
-
-      missionSetTimeSpeed{
-        speed:r=0.0
-        realtimeTriggers:b=yes
-      }
-
-      hudElementSelectionShade{
-        element:t="rwr"
-      }
-
-      unitSetProperties{
-        object:t="player"
-        playerEnabled:b=yes
-      }
-
-      playHint{
-        hintType:t="standard"
-        name:t="hints/aircraft_countermeasures_chaff_sky/rwr"
-        action:t="show"
-        shouldFadeOut:b=no
-        isOverFade:b=no
-        time:r=-1.0
-        priority:i=0
-        target_marking:i=0
-        object_var_name:t=""
-        object_var_comp_op:t="equal"
-        object_var_value:i=0
-        item:t="ID_CONTINUE"
-        showWithMap:b=no
-      }
-
-      triggerEnable{
-        target:t="countermeasures_info"
-      }
-
-      triggerDisable{
-        target:t="power_for_player"
-      }
-    }
-
-    else_actions{
-    }
-  }
-
-  countermeasures_info{
-    is_enabled:b=no
-    comments:t=""
-
-    props{
-      actionsType:t="PERFORM_ONE_BY_ONE"
-      conditionsType:t="ALL"
-      enableAfterComplete:b=no
-    }
-
-    events{
-
-      periodicEvent{
-        time:r=0.01
-      }
-    }
-
-    conditions{
-
-      playerShortcutPressed{
-        control:t="ID_CONTINUE"
-      }
-    }
-
-    actions{
-
-      playHint{
-        hintType:t="standard"
-        name:t=""
-        action:t="show"
-        shouldFadeOut:b=no
-        isOverFade:b=no
-        time:r=-1.0
-        priority:i=0
-        target_marking:i=0
-        object_var_name:t=""
-        object_var_comp_op:t="equal"
-        object_var_value:i=0
-        showWithMap:b=no
-      }
-
-      missionSetTimeSpeed{
-        speed:r=1.0
-        realtimeTriggers:b=yes
-      }
-
-      missionSetTimeSpeed{
-        speed:r=0.0
-        realtimeTriggers:b=yes
-      }
-
-      hudElementSelectionShade{
-        element:t=""
-      }
-
-      wait{
-        time:r=1.5
-      }
-
-      playerControls{
-        setStatus:t="enable"
-        control:t="ID_FLARES"
-      }
-
-      playerControls{
-        setStatus:t="enable"
-        control:t="AXIS_THROTTLE"
-        control:t="AXIS_AILERONS"
-        control:t="AXIS_ELEVATOR"
-        control:t="AXIS_RUDDER"
-        control:t="AXIS_MOUSE_AIM_X"
-        control:t="AXIS_MOUSE_AIM_Y"
-      }
-
-      __playHint{
-        hintType:t="standard"
-        name:t="hints/aircraft_countermeasures_flares_irccm/wep"
-        action:t="show"
-        shouldFadeOut:b=no
-        isOverFade:b=no
-        time:r=-1.0
-        priority:i=0
-        target_marking:i=0
-        object_var_name:t=""
-        object_var_comp_op:t="equal"
-        object_var_value:i=0
-        item:t="throttle=min"
-        item:t="throttle_rangeMin"
-        showWithMap:b=no
-      }
-
-      triggerEnable{
-        target:t="countermeasures_notch"
-      }
-    }
-
-    else_actions{
-    }
-  }
-
-  countermeasures_notch{
-    is_enabled:b=no
-    comments:t=""
-
-    props{
-      actionsType:t="PERFORM_ONE_BY_ONE"
-      conditionsType:t="ALL"
-      enableAfterComplete:b=no
-    }
-
-    events{
-
-      periodicEvent{
-        time:r=0.01
-      }
-    }
-
-    conditions{
-    }
-
-    actions{
-
-      playHint{
-        hintType:t="standard"
-        name:t=""
-        action:t="show"
-        shouldFadeOut:b=no
-        isOverFade:b=no
-        time:r=-1.0
-        priority:i=0
-        target_marking:i=0
-        object_var_name:t=""
-        object_var_comp_op:t="equal"
-        object_var_value:i=0
-        showWithMap:b=no
-      }
-
-      playHint{
-        hintType:t="standard"
-        name:t="hints/aircraft_countermeasures_chaff_sky/notch"
-        action:t="show"
-        shouldFadeOut:b=no
-        isOverFade:b=no
-        time:r=-1.0
-        priority:i=0
-        target_marking:i=0
-        object_var_name:t=""
-        object_var_comp_op:t="equal"
-        object_var_value:i=0
-        item:t="ID_CONTINUE"
-        showWithMap:b=no
-      }
-
-      missionSetTimeSpeed{
-        speed:r=1.0
-        realtimeTriggers:b=yes
-      }
-
-      missionSetTimeSpeed{
-        speed:r=0.0
-        realtimeTriggers:b=yes
-      }
-
-      __unitSetControls{
-        controls:t="power"
-        value:r=0.8
-        force:b=yes
-        objects:t="player"
-      }
-
-      wait{
-        time:r=1.0
-      }
-
-      missionMarkAsWaypoint{
-        visible:b=yes
-        primary:b=yes
-        oriented:b=no
-        ignoreDifficulty:b=no
-        scale:r=1.0
-        target:t="waypoint01_01"
-        target:t="waypoint01_02"
-        target:t="waypoint02_01"
-        target:t="waypoint02_02"
-      }
-
-      triggerEnable{
-        target:t="countermeasures_fly_to"
-      }
-    }
-
-    else_actions{
-    }
-  }
-
-  countermeasures_fly_to{
-    is_enabled:b=no
-    comments:t=""
-
-    props{
-      actionsType:t="PERFORM_ONE_BY_ONE"
-      conditionsType:t="ALL"
-      enableAfterComplete:b=no
-    }
-
-    events{
-
-      periodicEvent{
-        time:r=0.01
-      }
-    }
-
-    conditions{
-
-      playerShortcutPressed{
-        control:t="ID_CONTINUE"
-      }
-    }
-
-    actions{
-
-      wait{
-        time:r=0.5
-      }
-
-      playHint{
-        hintType:t="standard"
-        name:t="hints/aircraft_countermeasures_chaff_sky/fly_to_the_point"
-        action:t="show"
-        shouldFadeOut:b=no
-        isOverFade:b=no
-        time:r=-1.0
-        priority:i=0
-        target_marking:i=0
-        object_var_name:t=""
-        object_var_comp_op:t="equal"
-        object_var_value:i=0
-        item:t="ID_CONTINUE"
-        showWithMap:b=no
-      }
-
-      triggerEnable{
-        target:t="countermeasures_fly_to_msg"
-      }
-    }
-
-    else_actions{
-    }
-  }
-
-  countermeasures_fly_to_msg{
-    is_enabled:b=no
-    comments:t=""
-
-    props{
-      actionsType:t="PERFORM_ONE_BY_ONE"
-      conditionsType:t="ALL"
-      enableAfterComplete:b=no
-    }
-
-    events{
-
-      periodicEvent{
-        time:r=0.01
-      }
-    }
-
-    conditions{
-
-      playerShortcutPressed{
-        control:t="ID_CONTINUE"
-      }
-    }
-
-    actions{
-
-      playHint{
-        hintType:t="standard"
-        name:t=""
-        action:t="show"
-        shouldFadeOut:b=no
-        isOverFade:b=no
-        time:r=-1.0
-        priority:i=0
-        target_marking:i=0
-        object_var_name:t=""
-        object_var_comp_op:t="equal"
-        object_var_value:i=0
-        showWithMap:b=no
-      }
-
-      missionSetTimeSpeed{
-        speed:r=1.0
-        realtimeTriggers:b=yes
-      }
-
-      triggerEnable{
-        target:t="countermeasures_wep_2"
-        target:t="countermeasures_ailerons"
-      }
-    }
-
-    else_actions{
-    }
-  }
-
-  countermeasures_ailerons{
-    is_enabled:b=no
-    comments:t=""
-
-    props{
-      actionsType:t="PERFORM_ONE_BY_ONE"
-      conditionsType:t="ANY"
-      enableAfterComplete:b=no
-    }
-
-    events{
-
-      periodicEvent{
-        time:r=0.1
-      }
-    }
-
-    conditions{
-
-      playerWhenOrientation{
-        value:r=45.0
-        orientation:t="roll"
-        comparasion_func:t="more"
-      }
-
-      playerWhenOrientation{
-        value:r=-45.0
-        orientation:t="roll"
-        comparasion_func:t="less"
-      }
-    }
-
-    actions{
-
-      missionSetTimeSpeed{
-        speed:r=0.0
-        realtimeTriggers:b=yes
-      }
-
-      playHint{
-        hintType:t="standard"
-        name:t="hints/aircraft_countermeasures_chaff_sky/ailerons"
-        action:t="show"
-        shouldFadeOut:b=no
-        isOverFade:b=no
-        time:r=-1.0
-        priority:i=0
-        target_marking:i=0
-        object_var_name:t=""
-        object_var_comp_op:t="equal"
-        object_var_value:i=0
-        item:t="ID_CONTINUE"
-      }
-
-      triggerEnable{
-        target:t="countermeasures_ailerons_button"
-      }
-    }
-
-    else_actions{
-    }
-  }
-
-  countermeasures_ailerons_button{
-    is_enabled:b=no
-    comments:t=""
-
-    props{
-      actionsType:t="PERFORM_ONE_BY_ONE"
-      conditionsType:t="ANY"
-      enableAfterComplete:b=no
-    }
-
-    events{
-
-      periodicEvent{
-        time:r=0.1
-      }
-    }
-
-    conditions{
-
-      playerShortcutPressed{
-        control:t="ID_CONTINUE"
-      }
-    }
-
-    actions{
-
-      missionSetTimeSpeed{
-        speed:r=1.0
-        realtimeTriggers:b=yes
-      }
-
-      playHint{
-        hintType:t="standard"
-        name:t=""
-        action:t="show"
-        shouldFadeOut:b=no
-        isOverFade:b=no
-        time:r=-1.0
-        priority:i=0
-        target_marking:i=0
-        object_var_name:t=""
-        object_var_comp_op:t="equal"
-        object_var_value:i=0
-      }
-    }
-
-    else_actions{
-    }
-  }
-
-  countermeasures_wep_2{
-    is_enabled:b=no
-    comments:t=""
-
-    props{
-      actionsType:t="PERFORM_ONE_BY_ONE"
-      conditionsType:t="ALL"
-      enableAfterComplete:b=no
-    }
-
-    events{
-
-      periodicEvent{
-        time:r=0.01
-      }
-    }
-
-    conditions{
-
-      playersDistanceBetween{
-        value:r=1000.0
-        math:t="3D"
-        players:t="isAlive"
-        target_type:t="isAlive"
-        check_players:t="any"
-        check_targets:t="any"
-        target:t="waypoint01_01"
-        target:t="waypoint01_02"
-      }
-    }
-
-    actions{
-
-      triggerEnable{
-        target:t="countermeasures_waypoint_off"
-        target:t="countermeasures_wep"
-      }
-
-      missionMarkAsWaypoint{
-        visible:b=no
-        primary:b=yes
-        oriented:b=no
-        ignoreDifficulty:b=no
-        scale:r=1.0
-        target:t="waypoint01_01"
-        target:t="waypoint01_02"
-      }
-    }
-
-    else_actions{
-    }
-  }
-
-  countermeasures_wep{
-    is_enabled:b=no
-    comments:t=""
-
-    props{
-      actionsType:t="PERFORM_ONE_BY_ONE"
-      conditionsType:t="ALL"
-      enableAfterComplete:b=no
-    }
-
-    events{
-
-      periodicEvent{
-        time:r=0.01
-      }
-    }
-
-    conditions{
-    }
-
-    actions{
-
-      playHint{
-        hintType:t="standard"
-        name:t=""
-        action:t="show"
-        shouldFadeOut:b=no
-        isOverFade:b=no
-        time:r=-1.0
-        priority:i=0
-        target_marking:i=0
-        object_var_name:t=""
-        object_var_comp_op:t="equal"
-        object_var_value:i=0
-        showWithMap:b=no
-      }
-
-      playHint{
-        hintType:t="standard"
-        name:t="hints/aircraft_countermeasures_chaff_sky/activate_chaff"
-        action:t="show"
-        shouldFadeOut:b=no
-        isOverFade:b=no
-        time:r=-1.0
-        priority:i=0
-        target_marking:i=0
-        object_var_name:t=""
-        object_var_comp_op:t="equal"
-        object_var_value:i=0
-        item:t="@countermeasures_button"
-        showWithMap:b=no
-      }
-
-      missionSetTimeSpeed{
-        speed:r=1.0
-        realtimeTriggers:b=yes
-      }
-
-      missionSetTimeSpeed{
-        speed:r=0.0
-        realtimeTriggers:b=yes
-      }
-
-      unitSetControls{
-        controls:t="power"
-        value:r=0.8
-        force:b=yes
-        objects:t="player"
-      }
-
-      wait{
-        time:r=1.0
-      }
-
-      triggerEnable{
-        target:t="countermeasures_check_button"
-      }
-    }
-
-    else_actions{
-    }
-  }
-
-  countermeasures_waypoint_off{
-    is_enabled:b=no
-    comments:t=""
-
-    props{
-      actionsType:t="PERFORM_ONE_BY_ONE"
-      conditionsType:t="ALL"
-      enableAfterComplete:b=no
-    }
-
-    events{
-
-      periodicEvent{
-        time:r=0.1
-      }
-    }
-
-    conditions{
-
-      playersDistanceBetween{
-        value:r=500.0
-        math:t="2D"
-        players:t="isAlive"
-        target_type:t="isAlive"
-        check_players:t="any"
-        check_targets:t="any"
-        target:t="waypoint02_01"
-        target:t="waypoint02_02"
-      }
-    }
-
-    actions{
-
-      missionMarkAsWaypoint{
-        visible:b=no
-        primary:b=yes
-        oriented:b=no
-        ignoreDifficulty:b=no
-        scale:r=1.0
-        target:t="waypoint02_01"
-        target:t="waypoint02_02"
-      }
-    }
-
-    else_actions{
-    }
-  }
-
-  countermeasures_check_button{
-    is_enabled:b=no
-    comments:t=""
-
-    props{
-      actionsType:t="PERFORM_ONE_BY_ONE"
-      conditionsType:t="ALL"
-      enableAfterComplete:b=no
-    }
-
-    events{
-
-      periodicEvent{
-        time:r=0.01
-      }
-    }
-
-    conditions{
-
-      varCompareBool{
-        var_value:t="is_button"
-        value:b=yes
-        comparasion_func:t="equal"
-      }
-    }
-
-    actions{
-
-      playerControls{
-        setStatus:t="enable"
-        control:t="ID_COUNTERMEASURES_CHAFF"
-      }
-
-      triggerEnable{
-        target:t="countermeasures_flares"
-      }
-    }
-
-    else_actions{
-
-      playerControls{
-        setStatus:t="enable"
-        control:t="ID_FLARES"
-      }
-
-      triggerEnable{
-        target:t="countermeasures_flares_alt"
-      }
-    }
-  }
-
-  countermeasures_flares{
-    is_enabled:b=no
-    comments:t=""
-
-    props{
-      actionsType:t="PERFORM_ONE_BY_ONE"
-      conditionsType:t="ALL"
-      enableAfterComplete:b=no
-    }
-
-    events{
-
-      periodicEvent{
-        time:r=0.01
-      }
-    }
-
-    conditions{
-
-      playerShortcutPressed{
-        control:t="ID_COUNTERMEASURES_CHAFF"
-      }
-    }
-
-    actions{
-
-      missionSetTimeSpeed{
-        speed:r=1.0
-        realtimeTriggers:b=yes
-      }
-
-      triggerEnable{
-        target:t="mission_check_completed"
-      }
-    }
-
-    else_actions{
-    }
-  }
-
-  countermeasures_flares_alt{
-    is_enabled:b=no
-    comments:t=""
-
-    props{
-      actionsType:t="PERFORM_ONE_BY_ONE"
-      conditionsType:t="ALL"
-      enableAfterComplete:b=no
-    }
-
-    events{
-
-      periodicEvent{
-        time:r=0.01
-      }
-    }
-
-    conditions{
-
-      playerShortcutPressed{
-        control:t="ID_FLARES"
-      }
-    }
-
-    actions{
-
-      missionSetTimeSpeed{
-        speed:r=1.0
-        realtimeTriggers:b=yes
-      }
-
-      triggerEnable{
-        target:t="mission_check_completed"
-      }
-    }
-
-    else_actions{
-    }
-  }
-
-  mission_check_completed{
-    is_enabled:b=no
-    comments:t=""
-
-    props{
-      actionsType:t="PERFORM_ONE_BY_ONE"
-      conditionsType:t="ALL"
-      enableAfterComplete:b=no
-    }
-
-    events{
-
-      periodicEvent{
-        time:r=0.01
-      }
-    }
-
-    conditions{
-
-      unitWhenStatus{
-        object_type:t="notDamaged"
-        check_objects:t="any"
-        object_marking:i=0
-        object_var_name:t=""
-        object_var_comp_op:t="equal"
-        object_var_value:i=0
-        target_type:t="isAlive"
-        check_period:r=1.0
-        object:t="player"
-      }
-    }
-
-    actions{
-
-      wait{
-        time:r=13.0
-      }
-
-      triggerActivate{
-        target:t="countermeasures_waypoint_off"
-        activate_type:t="ignoreConditions"
-        check_trigger_status:b=no
-        after_activation:t="disable"
-      }
-
-      triggerDisable{
-        target:t="mission_check_failed"
-      }
-
-      playHint{
-        hintType:t="standard"
-        name:t=""
-        action:t="show"
-        shouldFadeOut:b=no
-        isOverFade:b=no
-        time:r=-1.0
-        priority:i=0
-        target_marking:i=0
-        object_var_name:t=""
-        object_var_comp_op:t="equal"
-        object_var_value:i=0
-        showWithMap:b=no
-      }
-
-      missionCompleted{
-        timer:b=no
-        debriefingTimer:i=5
-      }
-    }
-
-    else_actions{
-    }
-  }
-
-  mission_check_failed{
-    is_enabled:b=no
-    comments:t=""
-
-    props{
-      actionsType:t="PERFORM_ONE_BY_ONE"
-      conditionsType:t="ALL"
-      enableAfterComplete:b=no
-    }
-
-    events{
-
-      periodicEvent{
-        time:r=0.01
-      }
-    }
-
-    conditions{
-
-      unitWhenStatus{
-        object_type:t="damaged"
-        check_objects:t="any"
-        object_marking:i=0
-        object_var_name:t=""
-        object_var_comp_op:t="equal"
-        object_var_value:i=0
-        target_type:t="isAlive"
-        check_period:r=1.0
-        object:t="player"
-      }
-    }
-
-    actions{
-
-      triggerDisable{
-        target:t="mission_check_completed"
-      }
-
-      wait{
-        time:r=2.0
-      }
-
-      hudElementSelectionShade{
-        element:t=""
-      }
-
-      varSetInt{
-        value:i=15
-        var:t="mission_end_time"
-      }
-
-      triggerEnable{
-        target:t="mission_end_timer"
-        target:t="mission_restart"
-      }
-
-      missionSetTimeSpeed{
-        speed:r=0.0
-        realtimeTriggers:b=yes
-      }
-    }
-
-    else_actions{
-    }
-  }
-
-  mission_end_timer{
-    is_enabled:b=no
-    comments:t=""
-
-    props{
-      actionsType:t="PERFORM_ONE_BY_ONE"
-      conditionsType:t="ALL"
-      enableAfterComplete:b=yes
-    }
-
-    events{
-
-      periodicEvent{
-        time:r=0.01
-      }
-    }
-
-    conditions{
-
-      varCompareInt{
-        var_value:t="mission_end_time"
-        value:i=0
-        comparasion_func:t="notMore"
-      }
-    }
-
-    actions{
-
-      triggerDisable{
-        target:t="mission_restart"
-      }
-
-      missionSetTimeSpeed{
-        speed:r=1.0
-        realtimeTriggers:b=yes
-      }
-
-      hudElementSelectionShade{
-        element:t=""
-      }
-
-      playHint{
-        hintType:t="standard"
-        name:t=""
-        action:t="hideCur"
-        shouldFadeOut:b=no
-        isOverFade:b=no
-        time:r=-1.0
-        priority:i=0
-        target_marking:i=0
-        object_var_name:t=""
-        object_var_comp_op:t="equal"
-        object_var_value:i=0
-        showWithMap:b=no
-      }
-
-      triggerEnable{
-        target:t="mission_failed"
-      }
-    }
-
-    else_actions{
-
-      playHint{
-        hintType:t="standard"
-        name:t="hints/aircraft_countermeasures_flares/try_again"
-        action:t="show"
-        shouldFadeOut:b=no
-        isOverFade:b=no
-        time:r=-1.0
-        priority:i=0
-        target_marking:i=0
-        object_var_name:t=""
-        object_var_comp_op:t="equal"
-        object_var_value:i=0
-        var_name:t="mission_end_time"
-        item:t="ID_CONTINUE"
-        isHideOnDeath:b=no
-      }
-
-      varModify{
-        operator:t="add"
-        value:r=-1.0
-        var:t="mission_end_time"
-      }
-
-      wait{
-        time:r=1.0
-      }
-    }
-  }
-
-  mission_restart{
-    is_enabled:b=no
-    comments:t=""
-
-    props{
-      actionsType:t="PERFORM_ONE_BY_ONE"
-      conditionsType:t="ALL"
-      enableAfterComplete:b=no
-    }
-
-    events{
-
-      periodicEvent{
-        time:r=0.01
-      }
-    }
-
-    conditions{
-
-      playerShortcutPressed{
-        control:t="ID_CONTINUE"
-      }
-    }
-
-    actions{
-
-      triggerDisable{
-        target:t="mission_end_timer"
-      }
-
-      missionSetFade{
-        mode:t="fadeOut"
-        color:p3=0.0, 0.0, 0.0
-        time:r=1.0
-      }
-
-      wait{
-        time:r=0.5
-      }
-
-      missionRestart{
-      }
-    }
-
-    else_actions{
-    }
-  }
-
-  mission_failed{
-    is_enabled:b=no
-    comments:t=""
-
-    props{
-      actionsType:t="PERFORM_ONE_BY_ONE"
-      conditionsType:t="ALL"
-      enableAfterComplete:b=no
-    }
-
-    events{
-
-      periodicEvent{
-        time:r=0.01
-      }
-    }
-
-    conditions{
-    }
-
-    actions{
-
-      missionFailed{
-        debriefingTimer:i=5
-        timer:b=no
-      }
-    }
-
-    else_actions{
-    }
-  }
-
-  power_for_player{
-    is_enabled:b=no
-    comments:t=""
-
-    props{
-      actionsType:t="PERFORM_ONE_BY_ONE"
-      conditionsType:t="ALL"
-      enableAfterComplete:b=no
-    }
-
-    events{
-
-      periodicEvent{
-        time:r=0.1
-      }
-    }
-
-    conditions{
-    }
-
-    actions{
-
-      changeOptionSetting{
-        guiSetting:t="USEROPT_HOLD_THROTTLE_FOR_WEP"
-        status:b=no
-      }
-
-      unitSetControls{
-        controls:t="power"
-        value:r=1.1
-        force:b=yes
-        objects:t="player"
-      }
-    }
-
-    else_actions{
-    }
-  }
+triggers {
+	isCategory:b = true
+	is_enabled:b = true
+	start_init {
+		is_enabled:b = true
+		comments:t = ""
+		props {
+			actionsType:t = "PERFORM_ONE_BY_ONE"
+			conditionsType:t = "ALL"
+			enableAfterComplete:b = false
+		}
+		events {
+			initMission {
+
+			}
+		}
+		conditions {
+
+		}
+		actions {
+			unitRespawn {
+				delay:r = 0
+				offset:p3 = 0, 0, 0
+				unitsOrderType:t = "any"
+				object:t = "player"
+				target:t = "player_respawn_pt"
+				lookAtTargetUponRespawn:t = "target_point"
+				selectUnitsOrderForRespawn:t = "last"
+			}
+			unitRespawn {
+				delay:r = 0
+				offset:p3 = 0, 0, 0
+				object:t = "target_air01"
+				target:t = "target_respawn_01_pt"
+				lookAtTargetUponRespawn:t = "player_respawn_pt"
+			}
+			unitSetProperties {
+				object:t = "player"
+				speed:r = 900
+				lockSpeed:b = true
+				playerEnabled:b = true
+				useSearchRadar:b = true
+			}
+			unitSetProperties {
+				object:t = "target_air01"
+				attack_type:t = "fire_at_will_air"
+				cannotShoot:b = false
+				speed:r = 400
+				useSearchRadar:b = true
+			}
+			playerControls {
+				setStatus:t = "disable"
+				control:t = "ALL"
+			}
+			wait {
+				time:r = 0.2
+			}
+			playerControls {
+				setStatus:t = "enable"
+				control:t = "ID_COLLAPSE_ACTION_BAR"
+				control:t = "ID_LOCK_TARGETING_AT_POINT"
+			}
+		}
+		else_actions {
+
+		}
+	}
+	check_button {
+		is_enabled:b = true
+		comments:t = ""
+		props {
+			actionsType:t = "PERFORM_ONE_BY_ONE"
+			conditionsType:t = "ALL"
+			enableAfterComplete:b = false
+		}
+		events {
+			periodicEvent {
+				time:r = 0.01
+			}
+		}
+		conditions {
+			playerShortcutBounded {
+				control:t = "ID_COUNTERMEASURES_CHAFF"
+			}
+		}
+		actions {
+			varSetString {
+				value:t = "ID_COUNTERMEASURES_CHAFF"
+				var:t = "countermeasures_button"
+			}
+			varSetBool {
+				value:b = true
+				var:t = "is_button"
+			}
+			triggerEnable {
+				target:t = "start_msg1"
+			}
+		}
+		else_actions {
+			triggerEnable {
+				target:t = "check_button_alt"
+			}
+		}
+	}
+	check_button_alt {
+		is_enabled:b = false
+		comments:t = ""
+		props {
+			actionsType:t = "PERFORM_ONE_BY_ONE"
+			conditionsType:t = "ANY"
+			enableAfterComplete:b = false
+		}
+		events {
+			periodicEvent {
+				time:r = 1
+			}
+		}
+		conditions {
+			playerShortcutBounded {
+				control:t = "ID_FLARES"
+			}
+		}
+		actions {
+			triggerEnable {
+				target:t = "check_countermeasures"
+			}
+			varSetBool {
+				value:b = false
+				var:t = "is_button"
+			}
+			varSetString {
+				value:t = "ID_FLARES"
+				var:t = "countermeasures_button"
+			}
+		}
+		else_actions {
+			triggerEnable {
+				target:t = "change_countermeasures"
+			}
+		}
+	}
+	check_countermeasures {
+		is_enabled:b = false
+		comments:t = ""
+		props {
+			actionsType:t = "PERFORM_ONE_BY_ONE"
+			conditionsType:t = "ANY"
+			enableAfterComplete:b = false
+		}
+		events {
+			periodicEvent {
+				time:r = 1
+			}
+		}
+		conditions {
+			playerCurrentCountermeasuresTrigger {
+				type:t = "chaff"
+			}
+			playerCurrentCountermeasuresTrigger {
+				type:t = "both"
+			}
+		}
+		actions {
+			playerControls {
+				setStatus:t = "disable"
+				control:t = "ID_SWITCH_SHOOTING_CYCLE_COUNTER_MEASURE"
+			}
+			triggerEnable {
+				target:t = "start_msg1"
+			}
+		}
+		else_actions {
+			triggerEnable {
+				target:t = "change_countermeasures"
+			}
+		}
+	}
+	change_countermeasures {
+		is_enabled:b = false
+		comments:t = ""
+		props {
+			actionsType:t = "PERFORM_ONE_BY_ONE"
+			conditionsType:t = "ALL"
+			enableAfterComplete:b = false
+		}
+		events {
+			periodicEvent {
+				time:r = 0.1
+			}
+		}
+		conditions {
+			playerShortcutBounded {
+				control:t = "ID_SWITCH_SHOOTING_CYCLE_COUNTER_MEASURE"
+			}
+			playerShortcutBounded {
+				control:t = "ID_FLARES"
+			}
+		}
+		actions {
+			wait {
+				time:r = 0.1
+			}
+			missionSetTimeSpeed {
+				speed:r = 0
+				realtimeTriggers:b = true
+			}
+			playHint {
+				hintType:t = "standard"
+				name:t = "hints/aircraft_modifications/need_to_choose_flares"
+				action:t = "show"
+				shouldFadeOut:b = false
+				isOverFade:b = false
+				time:r = -1
+				priority:i = 0
+				target_marking:i = 0
+				object_var_name:t = ""
+				object_var_comp_op:t = "equal"
+				object_var_value:i = 0
+				item:t = "ID_SWITCH_SHOOTING_CYCLE_COUNTER_MEASURE"
+			}
+			playerControls {
+				setStatus:t = "enable"
+				control:t = "ID_SWITCH_SHOOTING_CYCLE_COUNTER_MEASURE"
+			}
+			triggerEnable {
+				target:t = "check_countermeasures"
+			}
+		}
+		else_actions {
+			wait {
+				time:r = 0.1
+			}
+			missionSetTimeSpeed {
+				speed:r = 0
+				realtimeTriggers:b = true
+			}
+			playHint {
+				hintType:t = "standard"
+				name:t = "hints/aircraft_modifications/need_to_bound_countermeasures"
+				action:t = "show"
+				shouldFadeOut:b = false
+				isOverFade:b = false
+				time:r = -1
+				priority:i = 0
+				target_marking:i = 0
+				object_var_name:t = ""
+				object_var_comp_op:t = "equal"
+				object_var_value:i = 0
+				item:t = "ID_COUNTERMEASURES_CHAFF"
+			}
+			triggerEnable {
+				target:t = "add_countermeasures"
+			}
+		}
+	}
+	add_countermeasures {
+		is_enabled:b = false
+		comments:t = ""
+		props {
+			actionsType:t = "PERFORM_ONE_BY_ONE"
+			conditionsType:t = "ANY"
+			enableAfterComplete:b = false
+		}
+		events {
+			periodicEvent {
+				time:r = 0.1
+			}
+		}
+		conditions {
+			playerShortcutBounded {
+				control:t = "ID_FLARES"
+			}
+			playerShortcutBounded {
+				control:t = "ID_COUNTERMEASURES_CHAFF"
+			}
+		}
+		actions {
+			triggerEnable {
+				target:t = "check_button"
+			}
+		}
+		else_actions {
+
+		}
+	}
+	start_msg1 {
+		is_enabled:b = false
+		comments:t = ""
+		props {
+			actionsType:t = "PERFORM_ONE_BY_ONE"
+			conditionsType:t = "ALL"
+			enableAfterComplete:b = false
+		}
+		events {
+			periodicEvent {
+				time:r = 0.01
+			}
+		}
+		conditions {
+
+		}
+		actions {
+			playHint {
+				hintType:t = "standard"
+				name:t = "hints/aircraft_countermeasures_chaff_sky/start1"
+				action:t = "show"
+				shouldFadeOut:b = false
+				isOverFade:b = false
+				time:r = -1
+				priority:i = 0
+				target_marking:i = 0
+				object_var_name:t = ""
+				object_var_comp_op:t = "equal"
+				object_var_value:i = 0
+				item:t = "ID_CONTINUE"
+				showWithMap:b = false
+			}
+			wait {
+				time:r = 0.1
+			}
+			missionSetTimeSpeed {
+				speed:r = 0
+				realtimeTriggers:b = true
+			}
+			triggerEnable {
+				target:t = "start_msg2"
+			}
+		}
+		else_actions {
+
+		}
+	}
+	start_msg2 {
+		is_enabled:b = false
+		comments:t = ""
+		props {
+			actionsType:t = "PERFORM_ONE_BY_ONE"
+			conditionsType:t = "ALL"
+			enableAfterComplete:b = false
+		}
+		events {
+			periodicEvent {
+				time:r = 0.01
+			}
+		}
+		conditions {
+			playerShortcutPressed {
+				control:t = "ID_CONTINUE"
+			}
+		}
+		actions {
+			playHint {
+				hintType:t = "standard"
+				name:t = ""
+				action:t = "show"
+				shouldFadeOut:b = false
+				isOverFade:b = false
+				time:r = -1
+				priority:i = 0
+				target_marking:i = 0
+				object_var_name:t = ""
+				object_var_comp_op:t = "equal"
+				object_var_value:i = 0
+			}
+			missionSetTimeSpeed {
+				speed:r = 1
+				realtimeTriggers:b = true
+			}
+			wait {
+				time:r = 1
+			}
+			playHint {
+				hintType:t = "standard"
+				name:t = "hints/aircraft_countermeasures_chaff_sky/start2"
+				action:t = "show"
+				shouldFadeOut:b = false
+				isOverFade:b = false
+				time:r = -1
+				priority:i = 0
+				target_marking:i = 0
+				object_var_name:t = ""
+				object_var_comp_op:t = "equal"
+				object_var_value:i = 0
+				item:t = "ID_CONTINUE"
+				showWithMap:b = false
+			}
+			missionSetTimeSpeed {
+				speed:r = 0
+				realtimeTriggers:b = true
+			}
+			triggerEnable {
+				target:t = "start_msg3"
+			}
+		}
+		else_actions {
+
+		}
+	}
+	start_msg3 {
+		is_enabled:b = false
+		comments:t = ""
+		props {
+			actionsType:t = "PERFORM_ONE_BY_ONE"
+			conditionsType:t = "ALL"
+			enableAfterComplete:b = false
+		}
+		events {
+			periodicEvent {
+				time:r = 0.01
+			}
+		}
+		conditions {
+			playerShortcutPressed {
+				control:t = "ID_CONTINUE"
+			}
+		}
+		actions {
+			missionSetTimeSpeed {
+				speed:r = 1
+				realtimeTriggers:b = true
+			}
+			playHint {
+				hintType:t = "standard"
+				name:t = ""
+				action:t = "show"
+				shouldFadeOut:b = false
+				isOverFade:b = false
+				time:r = -1
+				priority:i = 0
+				target_marking:i = 0
+				object_var_name:t = ""
+				object_var_comp_op:t = "equal"
+				object_var_value:i = 0
+				showWithMap:b = false
+			}
+			wait {
+				time:r = 1
+			}
+			missionSetTimeSpeed {
+				speed:r = 0
+				realtimeTriggers:b = true
+			}
+			playHint {
+				hintType:t = "standard"
+				name:t = "hints/aircraft_countermeasures_chaff_sky/start3"
+				action:t = "show"
+				shouldFadeOut:b = false
+				isOverFade:b = false
+				time:r = -1
+				priority:i = 0
+				target_marking:i = 0
+				object_var_name:t = ""
+				object_var_comp_op:t = "equal"
+				object_var_value:i = 0
+				item:t = "ID_CONTINUE"
+				showWithMap:b = false
+			}
+			triggerEnable {
+				target:t = "fly_attack"
+				target:t = "fly_check_missiles"
+			}
+		}
+		else_actions {
+
+		}
+	}
+	fly_attack {
+		is_enabled:b = false
+		comments:t = ""
+		props {
+			actionsType:t = "PERFORM_ONE_BY_ONE"
+			conditionsType:t = "ALL"
+			enableAfterComplete:b = false
+		}
+		events {
+			periodicEvent {
+				time:r = 0.01
+			}
+		}
+		conditions {
+			playerShortcutPressed {
+				control:t = "ID_CONTINUE"
+			}
+		}
+		actions {
+			missionSetTimeSpeed {
+				speed:r = 1
+				realtimeTriggers:b = true
+			}
+			playHint {
+				hintType:t = "standard"
+				name:t = ""
+				action:t = "show"
+				shouldFadeOut:b = false
+				isOverFade:b = false
+				time:r = -1
+				priority:i = 0
+				target_marking:i = 0
+				object_var_name:t = ""
+				object_var_comp_op:t = "equal"
+				object_var_value:i = 0
+				showWithMap:b = false
+			}
+			unitAttackTarget {
+				playerAttracted:b = false
+				object:t = "target_air01"
+				attack_type:t = "attack_target"
+				target:t = "player"
+			}
+			playerSetMouseAim {
+				lookat:t = "target_air01"
+			}
+		}
+		else_actions {
+
+		}
+	}
+	fly_check_missiles {
+		is_enabled:b = false
+		comments:t = ""
+		props {
+			actionsType:t = "PERFORM_ONE_BY_ONE"
+			conditionsType:t = "ALL"
+			enableAfterComplete:b = false
+		}
+		events {
+			periodicEvent {
+				time:r = 0.01
+			}
+		}
+		conditions {
+			unitWhenStatus {
+				object_type:t = "hasMissilesInWorld"
+				check_objects:t = "any"
+				object_marking:i = 0
+				object_var_name:t = ""
+				object_var_comp_op:t = "equal"
+				object_var_value:i = 0
+				target_type:t = "isAlive"
+				check_period:r = 1
+				object:t = "target_air01"
+			}
+		}
+		actions {
+			unitSetProperties {
+				object:t = "target_air01"
+				cannotShoot:b = true
+			}
+			triggerEnable {
+				target:t = "countermeasures_rwr"
+				target:t = "mission_check_failed"
+			}
+		}
+		else_actions {
+
+		}
+	}
+	countermeasures_rwr {
+		is_enabled:b = false
+		comments:t = ""
+		props {
+			actionsType:t = "PERFORM_ONE_BY_ONE"
+			conditionsType:t = "ALL"
+			enableAfterComplete:b = false
+		}
+		events {
+			periodicEvent {
+				time:r = 0.01
+			}
+		}
+		conditions {
+
+		}
+		actions {
+			missionSetTimeSpeed {
+				speed:r = 0
+				realtimeTriggers:b = true
+			}
+			hudElementSelectionShade {
+				element:t = "rwr"
+			}
+			unitSetProperties {
+				object:t = "player"
+				playerEnabled:b = true
+			}
+			playHint {
+				hintType:t = "standard"
+				name:t = "hints/aircraft_countermeasures_chaff_sky/rwr"
+				action:t = "show"
+				shouldFadeOut:b = false
+				isOverFade:b = false
+				time:r = -1
+				priority:i = 0
+				target_marking:i = 0
+				object_var_name:t = ""
+				object_var_comp_op:t = "equal"
+				object_var_value:i = 0
+				item:t = "ID_CONTINUE"
+				showWithMap:b = false
+			}
+			triggerEnable {
+				target:t = "countermeasures_info"
+			}
+			triggerDisable {
+				target:t = "power_for_player"
+			}
+		}
+		else_actions {
+
+		}
+	}
+	countermeasures_info {
+		is_enabled:b = false
+		comments:t = ""
+		props {
+			actionsType:t = "PERFORM_ONE_BY_ONE"
+			conditionsType:t = "ALL"
+			enableAfterComplete:b = false
+		}
+		events {
+			periodicEvent {
+				time:r = 0.01
+			}
+		}
+		conditions {
+			playerShortcutPressed {
+				control:t = "ID_CONTINUE"
+			}
+		}
+		actions {
+			playHint {
+				hintType:t = "standard"
+				name:t = ""
+				action:t = "show"
+				shouldFadeOut:b = false
+				isOverFade:b = false
+				time:r = -1
+				priority:i = 0
+				target_marking:i = 0
+				object_var_name:t = ""
+				object_var_comp_op:t = "equal"
+				object_var_value:i = 0
+				showWithMap:b = false
+			}
+			missionSetTimeSpeed {
+				speed:r = 1
+				realtimeTriggers:b = true
+			}
+			hudElementSelectionShade {
+				element:t = ""
+			}
+			wait {
+				time:r = 1.5
+			}
+			missionSetTimeSpeed {
+				speed:r = 0
+				realtimeTriggers:b = true
+			}
+			playerControls {
+				setStatus:t = "enable"
+				control:t = "ID_FLARES"
+			}
+			__playHint {
+				hintType:t = "standard"
+				name:t = "hints/aircraft_countermeasures_flares_irccm/wep"
+				action:t = "show"
+				shouldFadeOut:b = false
+				isOverFade:b = false
+				time:r = -1
+				priority:i = 0
+				target_marking:i = 0
+				object_var_name:t = ""
+				object_var_comp_op:t = "equal"
+				object_var_value:i = 0
+				item:t = "throttle=min"
+				item:t = "throttle_rangeMin"
+				showWithMap:b = false
+			}
+			playerControls {
+				setStatus:t = "enable"
+				control:t = "AXIS_THROTTLE"
+				control:t = "AXIS_AILERONS"
+				control:t = "AXIS_ELEVATOR"
+				control:t = "AXIS_RUDDER"
+				control:t = "AXIS_MOUSE_AIM_X"
+				control:t = "AXIS_MOUSE_AIM_Y"
+			}
+			triggerEnable {
+				target:t = "countermeasures_notch"
+			}
+		}
+		else_actions {
+
+		}
+	}
+	countermeasures_notch {
+		is_enabled:b = false
+		comments:t = ""
+		props {
+			actionsType:t = "PERFORM_ONE_BY_ONE"
+			conditionsType:t = "ALL"
+			enableAfterComplete:b = false
+		}
+		events {
+			periodicEvent {
+				time:r = 0.01
+			}
+		}
+		conditions {
+
+		}
+		actions {
+			playHint {
+				hintType:t = "standard"
+				name:t = ""
+				action:t = "show"
+				shouldFadeOut:b = false
+				isOverFade:b = false
+				time:r = -1
+				priority:i = 0
+				target_marking:i = 0
+				object_var_name:t = ""
+				object_var_comp_op:t = "equal"
+				object_var_value:i = 0
+				showWithMap:b = false
+			}
+			missionSetTimeSpeed {
+				speed:r = 1
+				realtimeTriggers:b = true
+			}
+			__unitSetControls {
+				controls:t = "power"
+				value:r = 0.8
+				force:b = true
+				objects:t = "player"
+			}
+			wait {
+				time:r = 1
+			}
+			missionSetTimeSpeed {
+				speed:r = 0
+				realtimeTriggers:b = true
+			}
+			playHint {
+				hintType:t = "standard"
+				name:t = "hints/aircraft_countermeasures_chaff_sky/notch"
+				action:t = "show"
+				shouldFadeOut:b = false
+				isOverFade:b = false
+				time:r = -1
+				priority:i = 0
+				target_marking:i = 0
+				object_var_name:t = ""
+				object_var_comp_op:t = "equal"
+				object_var_value:i = 0
+				item:t = "ID_CONTINUE"
+				showWithMap:b = false
+			}
+			missionMarkAsWaypoint {
+				visible:b = true
+				primary:b = true
+				oriented:b = false
+				ignoreDifficulty:b = false
+				scale:r = 1
+				target:t = "waypoint01_01"
+				target:t = "waypoint01_02"
+				target:t = "waypoint02_01"
+				target:t = "waypoint02_02"
+			}
+			triggerEnable {
+				target:t = "countermeasures_fly_to"
+			}
+		}
+		else_actions {
+
+		}
+	}
+	countermeasures_fly_to {
+		is_enabled:b = false
+		comments:t = ""
+		props {
+			actionsType:t = "PERFORM_ONE_BY_ONE"
+			conditionsType:t = "ALL"
+			enableAfterComplete:b = false
+		}
+		events {
+			periodicEvent {
+				time:r = 0.01
+			}
+		}
+		conditions {
+			playerShortcutPressed {
+				control:t = "ID_CONTINUE"
+			}
+		}
+		actions {
+			wait {
+				time:r = 0.5
+			}
+			playHint {
+				hintType:t = "standard"
+				name:t = "hints/aircraft_countermeasures_chaff_sky/fly_to_the_point"
+				action:t = "show"
+				shouldFadeOut:b = false
+				isOverFade:b = false
+				time:r = -1
+				priority:i = 0
+				target_marking:i = 0
+				object_var_name:t = ""
+				object_var_comp_op:t = "equal"
+				object_var_value:i = 0
+				item:t = "ID_CONTINUE"
+				showWithMap:b = false
+			}
+			triggerEnable {
+				target:t = "countermeasures_fly_to_msg"
+			}
+		}
+		else_actions {
+
+		}
+	}
+	countermeasures_fly_to_msg {
+		is_enabled:b = false
+		comments:t = ""
+		props {
+			actionsType:t = "PERFORM_ONE_BY_ONE"
+			conditionsType:t = "ALL"
+			enableAfterComplete:b = false
+		}
+		events {
+			periodicEvent {
+				time:r = 0.01
+			}
+		}
+		conditions {
+			playerShortcutPressed {
+				control:t = "ID_CONTINUE"
+			}
+		}
+		actions {
+			playHint {
+				hintType:t = "standard"
+				name:t = ""
+				action:t = "show"
+				shouldFadeOut:b = false
+				isOverFade:b = false
+				time:r = -1
+				priority:i = 0
+				target_marking:i = 0
+				object_var_name:t = ""
+				object_var_comp_op:t = "equal"
+				object_var_value:i = 0
+				showWithMap:b = false
+			}
+			missionSetTimeSpeed {
+				speed:r = 1
+				realtimeTriggers:b = true
+			}
+			triggerEnable {
+				target:t = "countermeasures_wep_2"
+				target:t = "countermeasures_ailerons"
+			}
+		}
+		else_actions {
+
+		}
+	}
+	countermeasures_ailerons {
+		is_enabled:b = false
+		comments:t = ""
+		props {
+			actionsType:t = "PERFORM_ONE_BY_ONE"
+			conditionsType:t = "ANY"
+			enableAfterComplete:b = false
+		}
+		events {
+			periodicEvent {
+				time:r = 0.1
+			}
+		}
+		conditions {
+			playerWhenOrientation {
+				value:r = 45
+				orientation:t = "roll"
+				comparasion_func:t = "more"
+			}
+			playerWhenOrientation {
+				value:r = -45
+				orientation:t = "roll"
+				comparasion_func:t = "less"
+			}
+		}
+		actions {
+			missionSetTimeSpeed {
+				speed:r = 0
+				realtimeTriggers:b = true
+			}
+			playHint {
+				hintType:t = "standard"
+				name:t = "hints/aircraft_countermeasures_chaff_sky/ailerons"
+				action:t = "show"
+				shouldFadeOut:b = false
+				isOverFade:b = false
+				time:r = -1
+				priority:i = 0
+				target_marking:i = 0
+				object_var_name:t = ""
+				object_var_comp_op:t = "equal"
+				object_var_value:i = 0
+				item:t = "ID_CONTINUE"
+			}
+			triggerEnable {
+				target:t = "countermeasures_ailerons_button"
+			}
+		}
+		else_actions {
+
+		}
+	}
+	countermeasures_ailerons_button {
+		is_enabled:b = false
+		comments:t = ""
+		props {
+			actionsType:t = "PERFORM_ONE_BY_ONE"
+			conditionsType:t = "ANY"
+			enableAfterComplete:b = false
+		}
+		events {
+			periodicEvent {
+				time:r = 0.1
+			}
+		}
+		conditions {
+			playerShortcutPressed {
+				control:t = "ID_CONTINUE"
+			}
+		}
+		actions {
+			missionSetTimeSpeed {
+				speed:r = 1
+				realtimeTriggers:b = true
+			}
+			playHint {
+				hintType:t = "standard"
+				name:t = ""
+				action:t = "show"
+				shouldFadeOut:b = false
+				isOverFade:b = false
+				time:r = -1
+				priority:i = 0
+				target_marking:i = 0
+				object_var_name:t = ""
+				object_var_comp_op:t = "equal"
+				object_var_value:i = 0
+			}
+		}
+		else_actions {
+
+		}
+	}
+	countermeasures_wep_2 {
+		is_enabled:b = false
+		comments:t = ""
+		props {
+			actionsType:t = "PERFORM_ONE_BY_ONE"
+			conditionsType:t = "ALL"
+			enableAfterComplete:b = false
+		}
+		events {
+			periodicEvent {
+				time:r = 0.01
+			}
+		}
+		conditions {
+			playersDistanceBetween {
+				value:r = 1000
+				math:t = "3D"
+				players:t = "isAlive"
+				target_type:t = "isAlive"
+				check_players:t = "any"
+				check_targets:t = "any"
+				target:t = "waypoint01_01"
+				target:t = "waypoint01_02"
+			}
+		}
+		actions {
+			triggerEnable {
+				target:t = "countermeasures_waypoint_off"
+				target:t = "countermeasures_wep"
+			}
+			missionMarkAsWaypoint {
+				visible:b = false
+				primary:b = true
+				oriented:b = false
+				ignoreDifficulty:b = false
+				scale:r = 1
+				target:t = "waypoint01_01"
+				target:t = "waypoint01_02"
+			}
+		}
+		else_actions {
+
+		}
+	}
+	countermeasures_wep {
+		is_enabled:b = false
+		comments:t = ""
+		props {
+			actionsType:t = "PERFORM_ONE_BY_ONE"
+			conditionsType:t = "ALL"
+			enableAfterComplete:b = false
+		}
+		events {
+			periodicEvent {
+				time:r = 0.01
+			}
+		}
+		conditions {
+
+		}
+		actions {
+			playHint {
+				hintType:t = "standard"
+				name:t = ""
+				action:t = "show"
+				shouldFadeOut:b = false
+				isOverFade:b = false
+				time:r = -1
+				priority:i = 0
+				target_marking:i = 0
+				object_var_name:t = ""
+				object_var_comp_op:t = "equal"
+				object_var_value:i = 0
+				showWithMap:b = false
+			}
+			missionSetTimeSpeed {
+				speed:r = 1
+				realtimeTriggers:b = true
+			}
+			unitSetControls {
+				controls:t = "power"
+				value:r = 0.8
+				force:b = true
+				objects:t = "player"
+			}
+			wait {
+				time:r = 1
+			}
+			missionSetTimeSpeed {
+				speed:r = 0
+				realtimeTriggers:b = true
+			}
+			playHint {
+				hintType:t = "standard"
+				name:t = "hints/aircraft_countermeasures_chaff_sky/activate_chaff"
+				action:t = "show"
+				shouldFadeOut:b = false
+				isOverFade:b = false
+				time:r = -1
+				priority:i = 0
+				target_marking:i = 0
+				object_var_name:t = ""
+				object_var_comp_op:t = "equal"
+				object_var_value:i = 0
+				item:t = "@countermeasures_button"
+				showWithMap:b = false
+			}
+			triggerEnable {
+				target:t = "countermeasures_check_button"
+			}
+		}
+		else_actions {
+
+		}
+	}
+	countermeasures_waypoint_off {
+		is_enabled:b = false
+		comments:t = ""
+		props {
+			actionsType:t = "PERFORM_ONE_BY_ONE"
+			conditionsType:t = "ALL"
+			enableAfterComplete:b = false
+		}
+		events {
+			periodicEvent {
+				time:r = 0.1
+			}
+		}
+		conditions {
+			playersDistanceBetween {
+				value:r = 500
+				math:t = "2D"
+				players:t = "isAlive"
+				target_type:t = "isAlive"
+				check_players:t = "any"
+				check_targets:t = "any"
+				target:t = "waypoint02_01"
+				target:t = "waypoint02_02"
+			}
+		}
+		actions {
+			missionMarkAsWaypoint {
+				visible:b = false
+				primary:b = true
+				oriented:b = false
+				ignoreDifficulty:b = false
+				scale:r = 1
+				target:t = "waypoint02_01"
+				target:t = "waypoint02_02"
+			}
+		}
+		else_actions {
+
+		}
+	}
+	countermeasures_check_button {
+		is_enabled:b = false
+		comments:t = ""
+		props {
+			actionsType:t = "PERFORM_ONE_BY_ONE"
+			conditionsType:t = "ALL"
+			enableAfterComplete:b = false
+		}
+		events {
+			periodicEvent {
+				time:r = 0.01
+			}
+		}
+		conditions {
+			varCompareBool {
+				var_value:t = "is_button"
+				value:b = true
+				comparasion_func:t = "equal"
+			}
+		}
+		actions {
+			playerControls {
+				setStatus:t = "enable"
+				control:t = "ID_COUNTERMEASURES_CHAFF"
+			}
+			triggerEnable {
+				target:t = "countermeasures_flares"
+			}
+		}
+		else_actions {
+			playerControls {
+				setStatus:t = "enable"
+				control:t = "ID_FLARES"
+			}
+			triggerEnable {
+				target:t = "countermeasures_flares_alt"
+			}
+		}
+	}
+	countermeasures_flares {
+		is_enabled:b = false
+		comments:t = ""
+		props {
+			actionsType:t = "PERFORM_ONE_BY_ONE"
+			conditionsType:t = "ALL"
+			enableAfterComplete:b = false
+		}
+		events {
+			periodicEvent {
+				time:r = 0.01
+			}
+		}
+		conditions {
+			playerShortcutPressed {
+				control:t = "ID_COUNTERMEASURES_CHAFF"
+			}
+		}
+		actions {
+			missionSetTimeSpeed {
+				speed:r = 1
+				realtimeTriggers:b = true
+			}
+			triggerEnable {
+				target:t = "mission_check_completed"
+			}
+		}
+		else_actions {
+
+		}
+	}
+	countermeasures_flares_alt {
+		is_enabled:b = false
+		comments:t = ""
+		props {
+			actionsType:t = "PERFORM_ONE_BY_ONE"
+			conditionsType:t = "ALL"
+			enableAfterComplete:b = false
+		}
+		events {
+			periodicEvent {
+				time:r = 0.01
+			}
+		}
+		conditions {
+			playerShortcutPressed {
+				control:t = "ID_FLARES"
+			}
+		}
+		actions {
+			missionSetTimeSpeed {
+				speed:r = 1
+				realtimeTriggers:b = true
+			}
+			triggerEnable {
+				target:t = "mission_check_completed"
+			}
+		}
+		else_actions {
+
+		}
+	}
+	mission_check_completed {
+		is_enabled:b = false
+		comments:t = ""
+		props {
+			actionsType:t = "PERFORM_ONE_BY_ONE"
+			conditionsType:t = "ALL"
+			enableAfterComplete:b = false
+		}
+		events {
+			periodicEvent {
+				time:r = 0.01
+			}
+		}
+		conditions {
+			unitWhenStatus {
+				object_type:t = "notDamaged"
+				check_objects:t = "any"
+				object_marking:i = 0
+				object_var_name:t = ""
+				object_var_comp_op:t = "equal"
+				object_var_value:i = 0
+				target_type:t = "isAlive"
+				check_period:r = 1
+				object:t = "player"
+			}
+		}
+		actions {
+			wait {
+				time:r = 13
+			}
+			triggerActivate {
+				target:t = "countermeasures_waypoint_off"
+				activate_type:t = "ignoreConditions"
+				check_trigger_status:b = false
+				after_activation:t = "disable"
+			}
+			triggerDisable {
+				target:t = "mission_check_failed"
+			}
+			playHint {
+				hintType:t = "standard"
+				name:t = ""
+				action:t = "show"
+				shouldFadeOut:b = false
+				isOverFade:b = false
+				time:r = -1
+				priority:i = 0
+				target_marking:i = 0
+				object_var_name:t = ""
+				object_var_comp_op:t = "equal"
+				object_var_value:i = 0
+				showWithMap:b = false
+			}
+			missionCompleted {
+				timer:b = false
+				debriefingTimer:i = 5
+			}
+		}
+		else_actions {
+
+		}
+	}
+	mission_check_failed {
+		is_enabled:b = false
+		comments:t = ""
+		props {
+			actionsType:t = "PERFORM_ONE_BY_ONE"
+			conditionsType:t = "ALL"
+			enableAfterComplete:b = false
+		}
+		events {
+			periodicEvent {
+				time:r = 0.01
+			}
+		}
+		conditions {
+			unitWhenStatus {
+				object_type:t = "damaged"
+				check_objects:t = "any"
+				object_marking:i = 0
+				object_var_name:t = ""
+				object_var_comp_op:t = "equal"
+				object_var_value:i = 0
+				target_type:t = "isAlive"
+				check_period:r = 1
+				object:t = "player"
+			}
+		}
+		actions {
+			triggerDisable {
+				target:t = "mission_check_completed"
+			}
+			wait {
+				time:r = 2
+			}
+			hudElementSelectionShade {
+				element:t = ""
+			}
+			varSetInt {
+				value:i = 15
+				var:t = "mission_end_time"
+			}
+			triggerEnable {
+				target:t = "mission_end_timer"
+				target:t = "mission_restart"
+			}
+			missionSetTimeSpeed {
+				speed:r = 0
+				realtimeTriggers:b = true
+			}
+		}
+		else_actions {
+
+		}
+	}
+	mission_end_timer {
+		is_enabled:b = false
+		comments:t = ""
+		props {
+			actionsType:t = "PERFORM_ONE_BY_ONE"
+			conditionsType:t = "ALL"
+			enableAfterComplete:b = true
+		}
+		events {
+			periodicEvent {
+				time:r = 0.01
+			}
+		}
+		conditions {
+			varCompareInt {
+				var_value:t = "mission_end_time"
+				value:i = 0
+				comparasion_func:t = "notMore"
+			}
+		}
+		actions {
+			triggerDisable {
+				target:t = "mission_restart"
+			}
+			missionSetTimeSpeed {
+				speed:r = 1
+				realtimeTriggers:b = true
+			}
+			hudElementSelectionShade {
+				element:t = ""
+			}
+			playHint {
+				hintType:t = "standard"
+				name:t = ""
+				action:t = "hideCur"
+				shouldFadeOut:b = false
+				isOverFade:b = false
+				time:r = -1
+				priority:i = 0
+				target_marking:i = 0
+				object_var_name:t = ""
+				object_var_comp_op:t = "equal"
+				object_var_value:i = 0
+				showWithMap:b = false
+			}
+			triggerEnable {
+				target:t = "mission_failed"
+			}
+		}
+		else_actions {
+			playHint {
+				hintType:t = "standard"
+				name:t = "hints/aircraft_countermeasures_flares/try_again"
+				action:t = "show"
+				shouldFadeOut:b = false
+				isOverFade:b = false
+				time:r = -1
+				priority:i = 0
+				target_marking:i = 0
+				object_var_name:t = ""
+				object_var_comp_op:t = "equal"
+				object_var_value:i = 0
+				var_name:t = "mission_end_time"
+				item:t = "ID_CONTINUE"
+				isHideOnDeath:b = false
+			}
+			varModify {
+				operator:t = "add"
+				value:r = -1
+				var:t = "mission_end_time"
+			}
+			wait {
+				time:r = 1
+			}
+		}
+	}
+	mission_restart {
+		is_enabled:b = false
+		comments:t = ""
+		props {
+			actionsType:t = "PERFORM_ONE_BY_ONE"
+			conditionsType:t = "ALL"
+			enableAfterComplete:b = false
+		}
+		events {
+			periodicEvent {
+				time:r = 0.01
+			}
+		}
+		conditions {
+			playerShortcutPressed {
+				control:t = "ID_CONTINUE"
+			}
+		}
+		actions {
+			triggerDisable {
+				target:t = "mission_end_timer"
+			}
+			missionSetFade {
+				mode:t = "fadeOut"
+				color:p3 = 0, 0, 0
+				time:r = 1
+			}
+			wait {
+				time:r = 0.5
+			}
+			missionRestart {
+
+			}
+		}
+		else_actions {
+
+		}
+	}
+	mission_failed {
+		is_enabled:b = false
+		comments:t = ""
+		props {
+			actionsType:t = "PERFORM_ONE_BY_ONE"
+			conditionsType:t = "ALL"
+			enableAfterComplete:b = false
+		}
+		events {
+			periodicEvent {
+				time:r = 0.01
+			}
+		}
+		conditions {
+
+		}
+		actions {
+			missionFailed {
+				debriefingTimer:i = 5
+				timer:b = false
+			}
+		}
+		else_actions {
+
+		}
+	}
+	power_for_player {
+		is_enabled:b = false
+		comments:t = ""
+		props {
+			actionsType:t = "PERFORM_ONE_BY_ONE"
+			conditionsType:t = "ALL"
+			enableAfterComplete:b = false
+		}
+		events {
+			periodicEvent {
+				time:r = 0.1
+			}
+		}
+		conditions {
+
+		}
+		actions {
+			changeOptionSetting {
+				guiSetting:t = "USEROPT_HOLD_THROTTLE_FOR_WEP"
+				status:b = false
+			}
+			unitSetControls {
+				controls:t = "power"
+				value:r = 1.1
+				force:b = true
+				objects:t = "player"
+			}
+		}
+		else_actions {
+
+		}
+	}
 }
-
-mission_objectives{
-  isCategory:b=yes
-  is_enabled:b=yes
+mission_objectives {
+	isCategory:b = true
+	is_enabled:b = true
 }
-
-variables{
-  mission_end_time:i=0
-  countermeasures_button:t=""
-  is_button:b=no
+variables {
+	mission_end_time:i = 0
+	countermeasures_button:t = ""
+	is_button:b = false
 }
+dialogs {
 
-dialogs{
 }
+airfields {
 
-airfields{
 }
+effects {
 
-effects{
 }
+units {
+	armada {
+		name:t = "player"
+		tm:m = [[-9.92985, -2.69158e-27, 1.18235] [-5.10183e-7, 10.0, -8.31765e-6] [-1.18237, -5.68434e-13, -9.92984] [2404.44, 3091.65, -16953.2]]
+		unit_class:t = "mig_29smt_9_19"
+		objLayer:i = 1
+		closed_waypoints:b = false
+		isShipSpline:b = false
+		shipTurnRadius:r = 100
+		weapons:t = ""
+		bullets0:t = "countermeasures_launcher_chaff"
+		bullets1:t = ""
+		bullets2:t = ""
+		bullets3:t = ""
+		bulletsCount0:i = 0
+		bulletsCount1:i = 0
+		bulletsCount2:i = 0
+		bulletsCount3:i = 0
+		modification:t = "countermeasures_launcher_chaff"
+		crewSkillK:r = 1
+		applyAllMods:b = false
+		props {
+			army:i = 1
+			count:i = 1
+			free_distance:r = 70
+			floating_distance:r = 50
+			minimum_distance_to_earth:r = 20
+			altLimit:r = 6000
+			attack_type:t = "fire_at_will_air"
+			skill:i = 5
+			plane {
+				wing_formation:t = "Diamond"
+				row_distances:r = 3
+				col_distances:r = 3
+				super_formation:t = "Diamond"
+				super_row_distances:r = 1.5
+				super_col_distances:r = 1.5
+				ai_skill:t = "NORMAL"
+				task:t = "STAY_FROMATION"
+			}
+		}
+		way {
+			target_air01_wp_02 {
+				type:t = "normal"
+				tm:m = [[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [2145.05, 3086.95, -17540.7]]
+				props {
+					speed:r = 700
+					moveType:t = "MOVETO_STRAIGHT"
+				}
+			}
+			target_air01_wp_01 {
+				type:t = "normal"
+				tm:m = [[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [3284.95, 2625.06, -35581.7]]
+				props {
+					speed:r = 700
+					moveType:t = "MOVETO_STRAIGHT"
+				}
+			}
+		}
+	}
+	armada {
+		name:t = "target_air01"
+		tm:m = [[-9.99897, 3.61273e-19, -0.142875] [7.16127e-7, 10.0, -8.33432e-6] [0.142856, 1.11022e-16, -9.99897] [2441.64, 3134.1, -12124.7]]
+		unit_class:t = "f_15c_msip2"
+		objLayer:i = 1
+		closed_waypoints:b = false
+		isShipSpline:b = false
+		shipTurnRadius:r = 100
+		weapons:t = "f_15c_msip2_aim_120a"
+		bullets0:t = ""
+		bullets1:t = ""
+		bullets2:t = ""
+		bullets3:t = ""
+		bulletsCount0:i = 5
+		bulletsCount1:i = 0
+		bulletsCount2:i = 0
+		bulletsCount3:i = 0
+		crewSkillK:r = 0
+		applyAllMods:b = false
+		props {
+			army:i = 2
+			count:i = 1
+			free_distance:r = 70
+			floating_distance:r = 50
+			minimum_distance_to_earth:r = 20
+			altLimit:r = 6000
+			attack_type:t = "fire_at_will"
+			skill:i = 4
+			use_search_radar:b = true
+			plane {
+				wing_formation:t = "Diamond"
+				row_distances:r = 3
+				col_distances:r = 3
+				super_formation:t = "Diamond"
+				super_row_distances:r = 1.5
+				super_col_distances:r = 1.5
+				ai_skill:t = "NORMAL"
+				task:t = "FLY_WAYPOINT"
+			}
+		}
+		way {
 
-units{
-
-  armada{
-    name:t="player"
-    tm:m=[[-9.92985, -2.69158e-27, 1.18235] [-5.10183e-07, 10.0, -8.31765e-06] [-1.18237, -5.68434e-13, -9.92984] [2404.44, 3091.65, -16953.2]]
-    unit_class:t="mig_29smt_9_19"
-    objLayer:i=1
-    closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
-    weapons:t=""
-    bullets0:t="countermeasures_launcher_chaff"
-    bullets1:t=""
-    bullets2:t=""
-    bullets3:t=""
-    bulletsCount0:i=0
-    bulletsCount1:i=0
-    bulletsCount2:i=0
-    bulletsCount3:i=0
-    modification:t="countermeasures_launcher_chaff"
-    crewSkillK:r=1.0
-    applyAllMods:b=no
-
-    props{
-      army:i=1
-      count:i=1
-      free_distance:r=70.0
-      floating_distance:r=50.0
-      minimum_distance_to_earth:r=20.0
-      altLimit:r=6000.0
-      attack_type:t="fire_at_will_air"
-      skill:i=5
-
-      plane{
-        wing_formation:t="Diamond"
-        row_distances:r=3.0
-        col_distances:r=3.0
-        super_formation:t="Diamond"
-        super_row_distances:r=1.5
-        super_col_distances:r=1.5
-        ai_skill:t="NORMAL"
-        task:t="STAY_FROMATION"
-      }
-    }
-
-    way{
-
-      target_air01_wp_02{
-        type:t="normal"
-        tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [2145.05, 3086.95, -17540.7]]
-
-        props{
-          speed:r=700.0
-          moveType:t="MOVETO_STRAIGHT"
-        }
-      }
-
-      target_air01_wp_01{
-        type:t="normal"
-        tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [3284.95, 2625.06, -35581.7]]
-
-        props{
-          speed:r=700.0
-          moveType:t="MOVETO_STRAIGHT"
-        }
-      }
-    }
-  }
-
-  armada{
-    name:t="target_air01"
-    tm:m=[[-9.99897, 3.61273e-19, -0.142875] [7.16127e-07, 10.0, -8.33432e-06] [0.142856, 1.11022e-16, -9.99897] [2441.64, 3134.1, -12124.7]]
-    unit_class:t="f_15c_msip2"
-    objLayer:i=1
-    closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
-    weapons:t="f_15c_msip2_aim_120a"
-    bullets0:t=""
-    bullets1:t=""
-    bullets2:t=""
-    bullets3:t=""
-    bulletsCount0:i=5
-    bulletsCount1:i=0
-    bulletsCount2:i=0
-    bulletsCount3:i=0
-    crewSkillK:r=0.0
-    applyAllMods:b=no
-
-    props{
-      army:i=2
-      count:i=1
-      free_distance:r=70.0
-      floating_distance:r=50.0
-      minimum_distance_to_earth:r=20.0
-      altLimit:r=6000.0
-      attack_type:t="fire_at_will"
-      skill:i=4
-      use_search_radar:b=yes
-
-      plane{
-        wing_formation:t="Diamond"
-        row_distances:r=3.0
-        col_distances:r=3.0
-        super_formation:t="Diamond"
-        super_row_distances:r=1.5
-        super_col_distances:r=1.5
-        ai_skill:t="NORMAL"
-        task:t="FLY_WAYPOINT"
-      }
-    }
-
-    way{
-    }
-  }
+		}
+	}
 }
+areas {
+	player_respawn_pt {
+		type:t = "Sphere"
+		tm:m = [[9.66948, -1.46698, -2.08542] [1.55642, 9.87445, 0.270544] [2.01955, -0.586171, 9.77639] [2657.19, 6090.0, -14191.6]]
+		objLayer:i = 0
+		props {
 
-areas{
+		}
+	}
+	target_respawn_01_pt {
+		type:t = "Sphere"
+		tm:m = [[-1.59493, -0.238229, -9.869] [-0.0380044, 9.99702, -0.235177] [9.87185, 5.90052e-6, -1.5954] [1442.09, 4475.0, -27508.1]]
+		objLayer:i = 0
+		props {
 
-  player_respawn_pt{
-    type:t="Sphere"
-    tm:m=[[9.66948, -1.46698, -2.08542] [1.55642, 9.87445, 0.270544] [2.01955, -0.586171, 9.77639] [2657.19, 6090.0, -14191.6]]
-    objLayer:i=0
+		}
+	}
+	target_point {
+		type:t = "Sphere"
+		tm:m = [[-1.09191, -0.238229, -9.93724] [-0.0260175, 9.99702, -0.236803] [9.94011, 5.90052e-6, -1.09224] [2504.7, 6094.3, -16193.0]]
+		objLayer:i = 0
+		props {
 
-    props{
-    }
-  }
+		}
+	}
+	briefing_lookat_pt {
+		type:t = "Sphere"
+		tm:m = [[-1.09191, -0.238229, -9.93724] [-0.0260175, 9.99702, -0.236803] [9.94011, 5.90052e-6, -1.09224] [2097.28, 3087.6, -7322.68]]
+		objLayer:i = 0
+		props {
 
-  target_respawn_01_pt{
-    type:t="Sphere"
-    tm:m=[[-1.59493, -0.238229, -9.869] [-0.0380044, 9.99702, -0.235177] [9.87185, 5.90052e-06, -1.5954] [1442.09, 4475.0, -27508.1]]
-    objLayer:i=0
+		}
+	}
+	area_01 {
+		type:t = "Point"
+		tm:m = [[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [3284.94, 3342.23, -35581.7]]
+		objLayer:i = 0
+		props {
 
-    props{
-    }
-  }
+		}
+	}
+	area {
+		type:t = "Sphere"
+		tm:m = [[29941.2, -351.633, -1843.32] [405.406, 29984.8, 865.146] [1832.25, -888.335, 29930.9] [2657.19, 6090.0, -14358.3]]
+		objLayer:i = 0
+		props {
 
-  target_point{
-    type:t="Sphere"
-    tm:m=[[-1.09191, -0.238229, -9.93724] [-0.0260175, 9.99702, -0.236803] [9.94011, 5.90052e-06, -1.09224] [2504.7, 6094.3, -16193.0]]
-    objLayer:i=0
+		}
+	}
+	player_icon {
+		type:t = "Sphere"
+		tm:m = [[9.66948, -1.46698, -2.08542] [1.55642, 9.87445, 0.270544] [2.01955, -0.586171, 9.77639] [-20596.1, 3342.2, 3778.06]]
+		objLayer:i = 0
+		props {
 
-    props{
-    }
-  }
+		}
+	}
+	enemy_icon {
+		type:t = "Sphere"
+		tm:m = [[-1.59493, -0.238229, -9.869] [-0.0380044, 9.99702, -0.235177] [9.87185, 5.90052e-6, -1.5954] [-22097.0, 3342.2, -20786.0]]
+		objLayer:i = 0
+		props {
 
-  briefing_lookat_pt{
-    type:t="Sphere"
-    tm:m=[[-1.09191, -0.238229, -9.93724] [-0.0260175, 9.99702, -0.236803] [9.94011, 5.90052e-06, -1.09224] [2097.28, 3087.6, -7322.68]]
-    objLayer:i=0
+		}
+	}
+	waypoint01_01 {
+		type:t = "Sphere"
+		tm:m = [[-1.59493, -0.238229, -9.869] [-0.0380044, 9.99702, -0.235177] [9.87185, 5.90052e-6, -1.5954] [3663.2, 6110.0, -17484.8]]
+		objLayer:i = 0
+		props {
 
-    props{
-    }
-  }
+		}
+	}
+	waypoint01_02 {
+		type:t = "Sphere"
+		tm:m = [[-1.59493, -0.238229, -9.869] [-0.0380044, 9.99702, -0.235177] [9.87185, 5.90052e-6, -1.5954] [1022.55, 6110.0, -17403.1]]
+		objLayer:i = 0
+		props {
 
-  area_01{
-    type:t="Point"
-    tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [3284.94, 3342.23, -35581.7]]
-    objLayer:i=0
+		}
+	}
+	waypoint02_01 {
+		type:t = "Sphere"
+		tm:m = [[-1.59493, -0.238229, -9.869] [-0.0380044, 9.99702, -0.235177] [9.87185, 5.90052e-6, -1.5954] [5688.85, 6120.0, -17514.4]]
+		objLayer:i = 0
+		props {
 
-    props{
-    }
-  }
+		}
+	}
+	waypoint02_02 {
+		type:t = "Sphere"
+		tm:m = [[-1.59493, -0.238229, -9.869] [-0.0380044, 9.99702, -0.235177] [9.87185, 5.90052e-6, -1.5954] [-715.5, 6120.0, -17186.1]]
+		objLayer:i = 0
+		props {
 
-  area{
-    type:t="Sphere"
-    tm:m=[[29941.2, -351.633, -1843.32] [405.406, 29984.8, 865.146] [1832.25, -888.335, 29930.9] [2657.19, 6090.0, -14358.3]]
-    objLayer:i=0
-
-    props{
-    }
-  }
-
-  player_icon{
-    type:t="Sphere"
-    tm:m=[[9.66948, -1.46698, -2.08542] [1.55642, 9.87445, 0.270544] [2.01955, -0.586171, 9.77639] [-20596.1, 3342.2, 3778.06]]
-    objLayer:i=0
-
-    props{
-    }
-  }
-
-  enemy_icon{
-    type:t="Sphere"
-    tm:m=[[-1.59493, -0.238229, -9.869] [-0.0380044, 9.99702, -0.235177] [9.87185, 5.90052e-06, -1.5954] [-22097.0, 3342.2, -20786.0]]
-    objLayer:i=0
-
-    props{
-    }
-  }
-
-  waypoint01_01{
-    type:t="Sphere"
-    tm:m=[[-1.59493, -0.238229, -9.869] [-0.0380044, 9.99702, -0.235177] [9.87185, 5.90052e-06, -1.5954] [3663.2, 6110.0, -17484.8]]
-    objLayer:i=0
-
-    props{
-    }
-  }
-
-  waypoint01_02{
-    type:t="Sphere"
-    tm:m=[[-1.59493, -0.238229, -9.869] [-0.0380044, 9.99702, -0.235177] [9.87185, 5.90052e-06, -1.5954] [1022.55, 6110.0, -17403.1]]
-    objLayer:i=0
-
-    props{
-    }
-  }
-
-  waypoint02_01{
-    type:t="Sphere"
-    tm:m=[[-1.59493, -0.238229, -9.869] [-0.0380044, 9.99702, -0.235177] [9.87185, 5.90052e-06, -1.5954] [5688.85, 6120.0, -17514.4]]
-    objLayer:i=0
-
-    props{
-    }
-  }
-
-  waypoint02_02{
-    type:t="Sphere"
-    tm:m=[[-1.59493, -0.238229, -9.869] [-0.0380044, 9.99702, -0.235177] [9.87185, 5.90052e-06, -1.5954] [-715.5, 6120.0, -17186.1]]
-    objLayer:i=0
-
-    props{
-    }
-  }
+		}
+	}
 }
-
-objLayers{
-
-  layer{
-    enabled:b=yes
-  }
-
-  layer{
-    enabled:b=yes
-  }
-
-  layer{
-    enabled:b=yes
-  }
-
-  layer{
-    enabled:b=no
-  }
+objLayers {
+	layer {
+		enabled:b = true
+	}
+	layer {
+		enabled:b = true
+	}
+	layer {
+		enabled:b = true
+	}
+	layer {
+		enabled:b = false
+	}
 }
+wayPoints {
 
-wayPoints{
 }

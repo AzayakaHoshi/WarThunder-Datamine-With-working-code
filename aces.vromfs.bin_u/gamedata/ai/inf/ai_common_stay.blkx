@@ -1,0 +1,2021 @@
+sequencer {
+	name:t = "stay.lookAroundWithRecon"
+	setDebugSym {
+		act:t = "s50"
+	}
+	forceWeaponReady {
+		forceReady:b = false
+	}
+	chooseMaxStance {
+
+	}
+	subTree {
+		treeName:t = "prep.forceLimitStanceByOrder"
+	}
+	setIntVar {
+		to:t = "hasPotentialPos"
+		value:i = 0
+	}
+	orderedSelector {
+		sequencer {
+			isLeader {
+
+			}
+			findDanger {
+				paramName:t = "testEnemy"
+				radiusParamName:t = "enemyMoveFindRadius"
+				minDanger:r = -1
+				tag:t = "human"
+			}
+			setPosFromEntity {
+				to:t = "potentialEnemyPos"
+				from:t = "testEnemy"
+			}
+			setIntVar {
+				to:t = "hasPotentialPos"
+				value:i = 1
+			}
+		}
+		sequencer {
+			ignoreChance {
+				chance:r = 0.1
+			}
+			success {
+				sequencer {
+					not {
+						checkAtTime {
+							timeParam:t = "rememberEnemyTime"
+							range:p2 = 0, 15
+						}
+					}
+					findTacticalTarget {
+						outTargetPosParam:t = "tryShootEnemyPos"
+						outTargetEidParam:t = "tryShootEnemy"
+						maxActualTime:r = 10
+					}
+					copyPoint3Var {
+						to:t = "rememberEnemyPos"
+						from:t = "tryShootEnemyPos"
+					}
+					copyIntVar {
+						to:t = "rememberEnemy"
+						from:t = "tryShootEnemy"
+					}
+					getTime {
+						to:t = "rememberEnemyTime"
+						addRange:p2 = -2, -5
+					}
+				}
+			}
+			not {
+				isVarsIntEqual {
+					lhs:t = "rememberEnemy"
+					rhs_value:i = 0
+				}
+			}
+			checkAtTime {
+				timeParam:t = "rememberEnemyTime"
+				range:p2 = 0, 15
+			}
+			not {
+				checkDistance {
+					posParam:t = "rememberEnemyPos"
+					radius:r = 2
+					yRadius:r = 3
+				}
+			}
+			copyPoint3Var {
+				to:t = "potentialEnemyPos"
+				from:t = "rememberEnemyPos"
+			}
+			setIntVar {
+				to:t = "hasPotentialPos"
+				value:i = 2
+			}
+		}
+		sequencer {
+			isLeader {
+
+			}
+			findPotentialEnemyPos {
+				posParam:t = "potentialEnemyPos"
+				minNoiseLevel:r = 3
+			}
+			setIntVar {
+				to:t = "hasPotentialPos"
+				value:i = 3
+			}
+		}
+		sequencer {
+			isLeader {
+
+			}
+			not {
+				isZeroPoint3 {
+					var:t = "leaderTargetPos"
+				}
+			}
+			not {
+				checkDistance {
+					posParam:t = "leaderTargetPos"
+					radius:r = 5
+					yRadius:r = 5
+				}
+			}
+			not {
+				isAtCapzone {
+					zoneEidParam:t = "leaderTargetEid"
+				}
+			}
+			copyPoint3Var {
+				to:t = "potentialEnemyPos"
+				from:t = "leaderTargetPos"
+			}
+			setIntVar {
+				to:t = "hasPotentialPos"
+				value:i = 4
+			}
+		}
+		sequencer {
+			isLeader {
+
+			}
+			findEnemyAttackDirPos {
+				outPosParam:t = "potentialEnemyPos"
+			}
+			setIntVar {
+				to:t = "hasPotentialPos"
+				value:i = 5
+			}
+		}
+		sequencer {
+			findPotentialEnemyPos {
+				posParam:t = "potentialEnemyPos"
+				minNoiseLevel:r = 3
+			}
+			setIntVar {
+				to:t = "hasPotentialPos"
+				value:i = 6
+			}
+		}
+		sequencer {
+			findDangerPosAround {
+				posParam:t = "potentialEnemyPos"
+			}
+			setIntVar {
+				to:t = "hasPotentialPos"
+				value:i = 0
+			}
+		}
+		continue {
+
+		}
+	}
+	wait {
+		range:p2 = 0.1, 0.3
+		resetable:b = true
+	}
+	success {
+		sequencer {
+			periodicTimer {
+				timeParam:t = "onStayFindSaferPlace"
+				timePeriod:p2 = 3, 7
+			}
+			callTree {
+				treeName:t = "soldier.find_safe_pos_to_reload_and_get_there2"
+			}
+		}
+	}
+	fixLookDirPos {
+		posParam:t = "potentialEnemyPos"
+	}
+	orderedSelector {
+		isInCover {
+
+		}
+		isVarsIntEqual {
+			lhs:t = "hasPotentialPos"
+			rhs_value:i = 0
+		}
+		parallel {
+			validateStandPosition {
+
+			}
+			orderedSelector {
+				checkDistance {
+					posParam:t = "potentialEnemyPos"
+					radius:r = 2.5
+					yRadius:r = 1
+				}
+				isLookingToPos {
+					posParam:t = "potentialEnemyPos"
+					offAngle:r = 15
+				}
+				rotateToPoint {
+					posParam:t = "potentialEnemyPos"
+					aimSpeedCoef:r = 0.25
+					maxSimAngle:p2 = 60, 80
+					minSimAngle:r = 30
+					minSimSpeedCoef:r = 0.5
+					pitchRange:p2 = -5, 5
+				}
+			}
+		}
+	}
+	orderedSelector {
+		not {
+			isLeader {
+
+			}
+		}
+		not {
+			isAgentPlayerBot {
+
+			}
+		}
+		exitHandler {
+			sequencer {
+				copyIntVar {
+					to:t = "defReactPreStay"
+					from:t = "defReact"
+				}
+				setIntVar {
+					to:t = "defReact"
+					value:i = 801
+				}
+				orderedSelector {
+					isVarsIntEqual {
+						lhs:t = "hasPotentialPos"
+						rhs_value:i = 0
+					}
+					checkDistance {
+						posParam:t = "potentialEnemyPos"
+						radius:r = 2.5
+						yRadius:r = 1
+					}
+					isLookingToPos {
+						posParam:t = "potentialEnemyPos"
+						offAngle:r = 10
+					}
+					rotateToPoint {
+						posParam:t = "potentialEnemyPos"
+						aimSpeedCoef:r = 0.25
+						maxSimAngle:p2 = 60, 80
+						minSimAngle:r = 30
+						minSimSpeedCoef:r = 0.5
+						pitchRange:p2 = -5, 5
+					}
+					continue {
+
+					}
+				}
+				orderedSelector {
+					sequencer {
+						checkReloadWeapon {
+							checkOnly:b = true
+							enoughAmmoRatio:r = 0.1
+						}
+						callTree {
+							treeName:t = "soldier.find_safe_pos_to_reload_and_get_there2"
+						}
+						checkReloadWeapon {
+							waitReloadFinish:b = true
+							enoughAmmoRatio:r = 1
+						}
+					}
+					sequencer {
+						ignoreChance {
+							chance:r = 0.5
+						}
+						not {
+							checkAtTime {
+								timeParam:t = "rememberEnemyTime"
+								range:p2 = 0, 5
+							}
+						}
+						checkReloadWeapon {
+							checkOnly:b = true
+							enoughAmmoRatio:r = 0.25
+						}
+						callTree {
+							treeName:t = "soldier.find_safe_pos_to_reload_and_get_there2"
+						}
+						checkReloadWeapon {
+							waitReloadFinish:b = false
+							enoughAmmoRatio:r = 1
+							skipEnemyNearRadius:r = 7
+						}
+					}
+					sequencer {
+						ignoreChance {
+							chance:r = 0.5
+						}
+						not {
+							checkAtTime {
+								timeParam:t = "rememberEnemyTime"
+								range:p2 = 0, 8
+							}
+						}
+						checkReloadWeapon {
+							checkOnly:b = true
+							enoughAmmoRatio:r = 0.5
+						}
+						callTree {
+							treeName:t = "soldier.find_safe_pos_to_reload_and_get_there2"
+						}
+						checkReloadWeapon {
+							waitReloadFinish:b = false
+							enoughAmmoRatio:r = 1
+							skipEnemyNearRadius:r = 10
+						}
+					}
+					sequencer {
+						not {
+							checkAtTime {
+								timeParam:t = "rememberEnemyTime"
+								range:p2 = 0, 11
+							}
+						}
+						checkReloadWeapon {
+							checkOnly:b = true
+							enoughAmmoRatio:r = 0.7
+						}
+						callTree {
+							treeName:t = "soldier.find_safe_pos_to_reload_and_get_there2"
+						}
+						checkReloadWeapon {
+							waitReloadFinish:b = false
+							enoughAmmoRatio:r = 1
+							skipEnemyNearRadius:r = 15
+						}
+					}
+					continue {
+
+					}
+				}
+				orderedSelector {
+					ignoreChance {
+						chance:r = 0.55
+					}
+					not {
+						or {
+							findDanger {
+								paramName:t = "testEnemy"
+								radiusParamName:t = "enemyFarRadius"
+								minDanger:r = 0.1
+								tag:t = "human"
+							}
+							hasTacticalTargets {
+								maxActualTime:r = 10
+							}
+						}
+					}
+					changeStance {
+						stanceName:t = "crouch"
+						maxStanceParam:t = "maxStance"
+						wait:b = true
+					}
+					continue {
+
+					}
+				}
+				wait {
+					range:p2 = 0.2, 0.3
+					resetable:b = true
+				}
+				break {
+
+				}
+			}
+			copyIntVar {
+				to:t = "defReact"
+				from:t = "defReactPreStay"
+			}
+		}
+	}
+	orderedSelector {
+		sequencer {
+			isInCover {
+
+			}
+			setIntVar {
+				to:t = "tmp_stance1"
+				value:i = 1
+			}
+			setIntVar {
+				to:t = "tmp_stance2"
+				value:i = 1
+			}
+		}
+		sequencer {
+			validateStandPosition {
+
+			}
+			chooseRandomStance {
+				stanceParam:t = "standStance"
+				minStance:i = 1
+				maxStance:i = 2
+			}
+		}
+	}
+	setDebugSym {
+		act:t = "s51"
+	}
+	orderedSelector {
+		sequencer {
+			ignoreChance {
+				chance:r = 0.25
+			}
+			not {
+				isVarsIntEqual {
+					lhs:t = "rememberEnemy"
+					rhs_value:i = 0
+				}
+			}
+			checkAtTime {
+				timeParam:t = "rememberEnemyTime"
+				range:p2 = 0, 25
+			}
+			not {
+				checkDistance {
+					posParam:t = "rememberEnemyPos"
+					radius:r = 5
+					yRadius:r = 5
+				}
+			}
+			copyPoint3Var {
+				to:t = "potentialEnemyPos"
+				from:t = "rememberEnemyPos"
+			}
+			setIntVar {
+				to:t = "hasPotentialPos"
+				value:i = 8
+			}
+			fixLookDirPos {
+				posParam:t = "potentialEnemyPos"
+			}
+		}
+		continue {
+
+		}
+	}
+	copyIntVar {
+		to:t = "stayWithReconInit"
+		from:t = "stayWithReconMoved"
+	}
+	setIntVar {
+		to:t = "stayWithReconMoved"
+		value:i = 0
+	}
+	orderedSelector {
+		isVarsIntEqual {
+			lhs:t = "rememberEnemy"
+			rhs_value:i = 0
+		}
+		not {
+			checkAtTime {
+				timeParam:t = "rememberEnemyTime"
+				range:p2 = 0, 7
+			}
+		}
+		not {
+			sequencer {
+				ignoreChance {
+					chance:r = 0.5
+				}
+				checkAtTime {
+					timeParam:t = "rememberEnemyTime"
+					range:p2 = 0, 4
+				}
+			}
+		}
+		sequencer {
+			copyPoint3Var {
+				to:t = "potentialEnemyPos"
+				from:t = "rememberEnemyPos"
+			}
+			fixLookDirPos {
+				posParam:t = "potentialEnemyPos"
+			}
+			orderedSelector {
+				checkDistance {
+					posParam:t = "potentialEnemyPos"
+					radius:r = 2.5
+					yRadius:r = 1
+				}
+				isLookingToPos {
+					posParam:t = "potentialEnemyPos"
+					offAngle:r = 10
+				}
+				rotateToPoint {
+					posParam:t = "potentialEnemyPos"
+					aimSpeedCoef:r = 0.25
+					maxSimAngle:p2 = 60, 80
+					minSimAngle:r = 30
+					minSimSpeedCoef:r = 0.5
+					pitchRange:p2 = -5, 5
+				}
+			}
+			wait {
+				range:p2 = 0.5, 2.5
+				resetable:b = true
+			}
+			break {
+
+			}
+		}
+	}
+	setDebugSym {
+		act:t = "s52"
+	}
+	orderedSelector {
+		isVarsIntEqual {
+			lhs:t = "stayWithReconInit"
+			rhs_value:i = 0
+		}
+		sequencer {
+			break {
+
+			}
+			ignoreChance {
+				chance:r = 0.5
+			}
+			findReconLookPointsAroundAndBack {
+				outPosParam1:t = "tmp_pos1"
+				outPosParam2:t = "tmp_pos2"
+				outStanceParam1:t = "tmp_stance1"
+				outStanceParam2:t = "tmp_stance2"
+				outAmountParam:t = "tmp_amount"
+			}
+			orderedSelector {
+				sequencer {
+					isVarsIntEqual {
+						lhs:t = "tmp_amount"
+						rhs_value:i = 1
+					}
+					changeStance {
+						stanceToParam:t = "tmp_stance1"
+						maxStanceParam:t = "standStance"
+						wait:b = true
+					}
+					fixLookDirPos {
+						posParam:t = "tmp_pos1"
+					}
+					orderedSelector {
+						checkDistance {
+							posParam:t = "tmp_pos1"
+							radius:r = 2.5
+							yRadius:r = 1
+						}
+						isLookingToPos {
+							posParam:t = "tmp_pos1"
+							offAngle:r = 15
+						}
+						rotateToPoint {
+							posParam:t = "tmp_pos1"
+							aimSpeedCoef:r = 0.25
+							maxSimAngle:p2 = 60, 80
+							minSimAngle:r = 30
+							minSimSpeedCoef:r = 0.5
+							pitchRange:p2 = -5, 25
+						}
+					}
+					wait {
+						range:p2 = 1, 2
+						resetable:b = true
+					}
+				}
+				sequencer {
+					isVarsIntEqual {
+						lhs:t = "tmp_amount"
+						rhs_value:i = 2
+					}
+					changeStance {
+						stanceToParam:t = "tmp_stance1"
+						maxStanceParam:t = "standStance"
+						wait:b = true
+					}
+					fixLookDirPos {
+						posParam:t = "tmp_pos1"
+					}
+					orderedSelector {
+						checkDistance {
+							posParam:t = "tmp_pos1"
+							radius:r = 2.5
+							yRadius:r = 1
+						}
+						isLookingToPos {
+							posParam:t = "tmp_pos1"
+							offAngle:r = 15
+						}
+						rotateToPoint {
+							posParam:t = "tmp_pos1"
+							aimSpeedCoef:r = 0.25
+							maxSimAngle:p2 = 60, 80
+							minSimAngle:r = 30
+							minSimSpeedCoef:r = 0.5
+							pitchRange:p2 = -5, 35
+						}
+					}
+					wait {
+						range:p2 = 1, 2
+						resetable:b = true
+					}
+					changeStance {
+						stanceToParam:t = "tmp_stance2"
+						maxStanceParam:t = "standStance"
+						wait:b = true
+					}
+					fixLookDirPos {
+						posParam:t = "tmp_pos2"
+					}
+					orderedSelector {
+						checkDistance {
+							posParam:t = "tmp_pos2"
+							radius:r = 2.5
+							yRadius:r = 1
+						}
+						isLookingToPos {
+							posParam:t = "tmp_pos2"
+							offAngle:r = 15
+						}
+						rotateToPoint {
+							posParam:t = "tmp_pos2"
+							aimSpeedCoef:r = 0.25
+							maxSimAngle:p2 = 60, 80
+							minSimAngle:r = 30
+							minSimSpeedCoef:r = 0.5
+							pitchRange:p2 = -5, 30
+						}
+					}
+					wait {
+						range:p2 = 1, 2
+						resetable:b = true
+					}
+				}
+				wait {
+					range:p2 = 1, 3
+					resetable:b = true
+				}
+			}
+		}
+		continue {
+
+		}
+	}
+	setIntVar {
+		to:t = "tmp_threat"
+		value:i = -1
+	}
+	setIntVar {
+		to:t = "tmp_hide_move"
+		value:i = -1
+	}
+	setIntVar {
+		to:t = "tmp_hide_stance"
+		value:i = -1
+	}
+	setIntVar {
+		to:t = "tmp_look_stance"
+		value:i = -1
+	}
+	setDebugSym {
+		act:t = "s53"
+	}
+	randomizeIntVar {
+		from:i = 2
+		to:i = 4
+		param:t = "tmp_cycles"
+	}
+	repeatUntilFail {
+		count:i = 4
+		decrementNonZeroIntVar {
+			param:t = "tmp_cycles"
+		}
+		setNextReconFocusDist {
+
+		}
+		orderedSelector {
+			sequencer {
+				isVarsIntEqual {
+					lhs:t = "hasPotentialPos"
+					rhs_value:i = 0
+				}
+				findReconLookPointsFromTracing {
+					outPosParam1:t = "tmp_pos1"
+					outPosParam2:t = "tmp_pos2"
+					outPosParam3:t = "tmp_pos3"
+					outAmountParam:t = "tmp_amount"
+					outThreatParam:t = "tmp_threat"
+					minThreatToLook:r = 0.22
+					outLookStanceParam:t = "tmp_look_stance"
+					outHideStanceParam:t = "tmp_hide_stance"
+					outHideMoveParam:t = "tmp_hide_move"
+					outHideMoveToPosParam:t = "tmp_hide_pos"
+					outHideReturnPosParam:t = "tmp_hide_return_pos"
+				}
+			}
+			sequencer {
+				initPeriodicTimer {
+					timeParam:t = "onChangeLeaderFollowPos"
+					timePeriod:p2 = 0, 0
+				}
+				orderedSelector {
+					sequencer {
+						not {
+							isVarsIntEqual {
+								lhs:t = "hasPotentialPos"
+								rhs_value:i = 0
+							}
+						}
+						initPeriodicTimer {
+							timeParam:t = "onChangeLeaderFollowPos"
+							timePeriod:p2 = 0, 0
+						}
+					}
+					sequencer {
+						ignoreChance {
+							chance:r = 0.7
+						}
+						initPeriodicTimer {
+							timeParam:t = "onChangeLeaderFollowPos"
+							timePeriod:p2 = 0, 0
+						}
+					}
+				}
+				orderedSelector {
+					sequencer {
+						checkReloadWeapon {
+							checkOnly:b = true
+							enoughAmmoRatio:r = 0.1
+						}
+						callTree {
+							treeName:t = "soldier.find_safe_pos_to_reload_and_get_there2"
+						}
+						checkReloadWeapon {
+							waitReloadFinish:b = true
+							enoughAmmoRatio:r = 1
+						}
+					}
+					sequencer {
+						ignoreChance {
+							chance:r = 0.5
+						}
+						not {
+							checkAtTime {
+								timeParam:t = "rememberEnemyTime"
+								range:p2 = 0, 5
+							}
+						}
+						checkReloadWeapon {
+							checkOnly:b = true
+							enoughAmmoRatio:r = 0.25
+						}
+						callTree {
+							treeName:t = "soldier.find_safe_pos_to_reload_and_get_there2"
+						}
+						checkReloadWeapon {
+							waitReloadFinish:b = false
+							enoughAmmoRatio:r = 1
+							skipEnemyNearRadius:r = 7
+						}
+					}
+					sequencer {
+						ignoreChance {
+							chance:r = 0.5
+						}
+						not {
+							checkAtTime {
+								timeParam:t = "rememberEnemyTime"
+								range:p2 = 0, 8
+							}
+						}
+						checkReloadWeapon {
+							checkOnly:b = true
+							enoughAmmoRatio:r = 0.5
+						}
+						callTree {
+							treeName:t = "soldier.find_safe_pos_to_reload_and_get_there2"
+						}
+						checkReloadWeapon {
+							waitReloadFinish:b = false
+							enoughAmmoRatio:r = 1
+							skipEnemyNearRadius:r = 10
+						}
+					}
+					sequencer {
+						not {
+							checkAtTime {
+								timeParam:t = "rememberEnemyTime"
+								range:p2 = 0, 11
+							}
+						}
+						checkReloadWeapon {
+							checkOnly:b = true
+							enoughAmmoRatio:r = 0.7
+						}
+						callTree {
+							treeName:t = "soldier.find_safe_pos_to_reload_and_get_there2"
+						}
+						checkReloadWeapon {
+							waitReloadFinish:b = false
+							enoughAmmoRatio:r = 1
+							skipEnemyNearRadius:r = 15
+						}
+					}
+					continue {
+
+					}
+				}
+				parallel {
+					wait {
+						range:p2 = 3, 4
+						resetable:b = true
+					}
+					sequencer {
+						fixLookDirPos {
+							posParam:t = "potentialEnemyPos"
+						}
+						orderedSelector {
+							checkDistance {
+								posParam:t = "potentialEnemyPos"
+								radius:r = 2.5
+								yRadius:r = 1
+							}
+							isLookingToPos {
+								posParam:t = "potentialEnemyPos"
+								offAngle:r = 15
+							}
+							rotateToPoint {
+								posParam:t = "potentialEnemyPos"
+								aimSpeedCoef:r = 0.25
+								maxSimAngle:p2 = 60, 80
+								minSimAngle:r = 30
+								minSimSpeedCoef:r = 0.25
+								pitchRange:p2 = -5, 30
+							}
+						}
+						wait {
+							range:p2 = 2, 3
+							resetable:b = true
+						}
+						wanderLook {
+							posParam:t = "potentialEnemyPos"
+							range:p2 = 0.2, 0.1
+							maxStanceParam:t = "maxStance"
+							timerMult:p2 = 0.25, 0.15
+						}
+					}
+				}
+				break {
+
+				}
+			}
+		}
+		orderedSelector {
+			sequencer {
+				isVarsIntEqual {
+					lhs:t = "tmp_hide_move"
+					rhs_value:i = 0
+				}
+				isVarsIntEqual {
+					lhs:t = "tmp_threat"
+					rhs_value:i = 0
+				}
+				checkReloadWeapon {
+					checkOnly:b = true
+					enoughAmmoRatio:r = 0.5
+				}
+				changeStance {
+					stanceToParam:t = "tmp_hide_stance"
+					maxStanceParam:t = "standStance"
+					wait:b = true
+				}
+				callTree {
+					treeName:t = "soldier.find_safe_pos_to_reload_and_get_there2"
+				}
+				checkReloadWeapon {
+					waitReloadFinish:b = false
+					enoughAmmoRatio:r = 0.5
+					skipEnemyNearRadius:r = 10
+				}
+			}
+			sequencer {
+				isVarsIntEqual {
+					lhs:t = "tmp_hide_move"
+					rhs_value:i = 0
+				}
+				isVarsIntEqual {
+					lhs:t = "tmp_threat"
+					rhs_value:i = 1
+				}
+				checkReloadWeapon {
+					checkOnly:b = true
+					enoughAmmoRatio:r = 0.25
+				}
+				changeStance {
+					stanceToParam:t = "tmp_hide_stance"
+					maxStanceParam:t = "standStance"
+					wait:b = true
+				}
+				callTree {
+					treeName:t = "soldier.find_safe_pos_to_reload_and_get_there2"
+				}
+				checkReloadWeapon {
+					waitReloadFinish:b = false
+					enoughAmmoRatio:r = 0.25
+					skipEnemyNearRadius:r = 10
+				}
+			}
+			sequencer {
+				isVarsIntEqual {
+					lhs:t = "tmp_hide_move"
+					rhs_value:i = 0
+				}
+				isVarsIntEqual {
+					lhs:t = "tmp_threat"
+					rhs_value:i = 2
+				}
+				checkReloadWeapon {
+					checkOnly:b = true
+					enoughAmmoRatio:r = 0.15
+				}
+				changeStance {
+					stanceToParam:t = "tmp_hide_stance"
+					maxStanceParam:t = "standStance"
+					wait:b = true
+				}
+				callTree {
+					treeName:t = "soldier.find_safe_pos_to_reload_and_get_there2"
+				}
+				checkReloadWeapon {
+					waitReloadFinish:b = false
+					enoughAmmoRatio:r = 0.15
+					skipEnemyNearRadius:r = 10
+				}
+			}
+			sequencer {
+				isVarsIntEqual {
+					lhs:t = "tmp_hide_move"
+					rhs_value:i = 1
+				}
+				checkReloadWeapon {
+					checkOnly:b = true
+					enoughAmmoRatio:r = 0.5
+				}
+				changeStance {
+					stanceToParam:t = "tmp_hide_stance"
+					maxStanceParam:t = "standStance"
+					wait:b = true
+				}
+				callTree {
+					treeName:t = "soldier.find_safe_pos_to_reload_and_get_there2"
+				}
+				checkReloadWeapon {
+					waitReloadFinish:b = false
+					enoughAmmoRatio:r = 0.5
+					skipEnemyNearRadius:r = 10
+				}
+			}
+			continue {
+
+			}
+		}
+		orderedSelector {
+			isVarsIntEqual {
+				lhs:t = "tmp_look_stance"
+				rhs_value:i = -1
+			}
+			changeStance {
+				stanceToParam:t = "tmp_look_stance"
+				maxStanceParam:t = "standStance"
+				wait:b = true
+			}
+			continue {
+
+			}
+		}
+		repeatUntilFail {
+			count:i = 3
+			decrementNonZeroIntVar {
+				param:t = "tmp_amount"
+			}
+			orderedSelector {
+				isVarsIntEqual {
+					lhs:t = "tmp_threat"
+					rhs_value:i = -1
+				}
+				sequencer {
+					isVarsIntEqual {
+						lhs:t = "tmp_threat"
+						rhs_value:i = 0
+					}
+					parallel {
+						wait {
+							range:p2 = 4, 6
+							resetable:b = true
+						}
+						sequencer {
+							fixLookDirPos {
+								posParam:t = "tmp_pos1"
+							}
+							orderedSelector {
+								checkDistance {
+									posParam:t = "tmp_pos1"
+									radius:r = 2.5
+									yRadius:r = 1
+								}
+								isLookingToPos {
+									posParam:t = "tmp_pos1"
+									offAngle:r = 15
+								}
+								rotateToPoint {
+									posParam:t = "tmp_pos1"
+									aimSpeedCoef:r = 0.2
+									maxSimAngle:p2 = 60, 80
+									minSimAngle:r = 30
+									minSimSpeedCoef:r = 0.2
+									pitchRange:p2 = -5, 30
+								}
+							}
+							wait {
+								range:p2 = 2, 3
+								resetable:b = true
+							}
+							wanderLook {
+								posParam:t = "tmp_pos1"
+								range:p2 = 0.2, 0.1
+								maxStanceParam:t = "maxStance"
+								timerMult:p2 = 0.25, 0.15
+							}
+						}
+					}
+				}
+				sequencer {
+					isVarsIntEqual {
+						lhs:t = "tmp_threat"
+						rhs_value:i = 1
+					}
+					parallel {
+						wait {
+							range:p2 = 3, 5
+							resetable:b = true
+						}
+						sequencer {
+							fixLookDirPos {
+								posParam:t = "tmp_pos1"
+							}
+							orderedSelector {
+								checkDistance {
+									posParam:t = "tmp_pos1"
+									radius:r = 2.5
+									yRadius:r = 1
+								}
+								isLookingToPos {
+									posParam:t = "tmp_pos1"
+									offAngle:r = 15
+								}
+								rotateToPoint {
+									posParam:t = "tmp_pos1"
+									aimSpeedCoef:r = 0.33
+									maxSimAngle:p2 = 60, 80
+									minSimAngle:r = 30
+									minSimSpeedCoef:r = 0.3
+									pitchRange:p2 = -5, 30
+								}
+							}
+							wait {
+								range:p2 = 2, 3
+								resetable:b = true
+							}
+							wanderLook {
+								posParam:t = "tmp_pos1"
+								range:p2 = 0.2, 0.1
+								maxStanceParam:t = "maxStance"
+								timerMult:p2 = 0.25, 0.15
+							}
+						}
+					}
+				}
+				sequencer {
+					isVarsIntEqual {
+						lhs:t = "tmp_threat"
+						rhs_value:i = 2
+					}
+					fixLookDirPos {
+						posParam:t = "tmp_pos1"
+					}
+					orderedSelector {
+						checkDistance {
+							posParam:t = "tmp_pos1"
+							radius:r = 2.5
+							yRadius:r = 1
+						}
+						isLookingToPos {
+							posParam:t = "tmp_pos1"
+							offAngle:r = 15
+						}
+						rotateToPoint {
+							posParam:t = "tmp_pos1"
+							aimSpeedCoef:r = 0.4
+							maxSimAngle:p2 = 60, 80
+							minSimAngle:r = 30
+							minSimSpeedCoef:r = 0.4
+							pitchRange:p2 = -5, 30
+						}
+					}
+					wait {
+						range:p2 = 3, 4
+						resetable:b = true
+					}
+				}
+				sequencer {
+					fixLookDirPos {
+						posParam:t = "tmp_pos1"
+					}
+					orderedSelector {
+						checkDistance {
+							posParam:t = "tmp_pos1"
+							radius:r = 2.5
+							yRadius:r = 1
+						}
+						isLookingToPos {
+							posParam:t = "tmp_pos1"
+							offAngle:r = 15
+						}
+						rotateToPoint {
+							posParam:t = "tmp_pos1"
+							aimSpeedCoef:r = 0.25
+							maxSimAngle:p2 = 60, 80
+							minSimAngle:r = 30
+							minSimSpeedCoef:r = 0.5
+							pitchRange:p2 = -5, 30
+						}
+					}
+					wait {
+						range:p2 = 2, 3
+						resetable:b = true
+					}
+				}
+				wait {
+					range:p2 = 2, 3
+					resetable:b = true
+				}
+			}
+			copyPoint3Var {
+				to:t = "tmp_pos1"
+				from:t = "tmp_pos2"
+			}
+			copyPoint3Var {
+				to:t = "tmp_pos2"
+				from:t = "tmp_pos3"
+			}
+		}
+	}
+}
+sequencer {
+	name:t = "stay.lookAroundInCover"
+	isInCover {
+
+	}
+	setCurrentAiAction {
+		state:t = "in_cover"
+	}
+	getCoverPosition {
+		coverPosParam:t = "coverPos"
+	}
+	setDebugSym {
+		act:t = "s20"
+	}
+	forceWeaponReady {
+		forceReady:b = false
+	}
+	chooseMaxStance {
+
+	}
+	orderedSelector {
+		sequencer {
+			findDanger {
+				paramName:t = "testEnemy"
+				radiusParamName:t = "enemyRadius"
+				minDanger:r = -1
+				tag:t = "human"
+			}
+			selectStanceInCover {
+				minStanceParam:t = "minStance"
+				maxStanceParam:t = "maxStance"
+				stanceParam:t = "coverStance"
+				safe:b = true
+			}
+			setDebugSym {
+				act:t = "s21"
+			}
+			changeStance {
+				stanceName:t = "stand"
+				maxStanceParam:t = "coverStance"
+				wait:b = true
+			}
+		}
+		sequencer {
+			chooseRandomStance {
+				stanceParam:t = "standStance"
+				minStance:i = 1
+				maxStance:i = 2
+			}
+			setDebugSym {
+				act:t = "s22"
+			}
+			changeStance {
+				stanceName:t = "stand"
+				maxStanceParam:t = "standStance"
+				wait:b = true
+			}
+		}
+	}
+	setDebugSym {
+		act:t = "s23"
+	}
+	orderedSelector {
+		findPotentialEnemyPos {
+			posParam:t = "potentialEnemyPos"
+			minNoiseLevel:r = 3
+		}
+		sequencer {
+			periodicTimer {
+				timeParam:t = "standInCoverFindDangerAttrationPosTimer"
+				timePeriod:p2 = 4, 6
+			}
+			findDangerAttractionPos {
+				posParam:t = "potentialEnemyPos"
+				radius:r = 0
+				minNoiseLevel:r = 3
+			}
+		}
+		continue {
+
+		}
+	}
+	setDebugSym {
+		act:t = "s24"
+	}
+	orderedSelector {
+		not {
+			passedTimeSinceControlledByPlayer {
+				time:r = 30
+			}
+		}
+		checkAtTime {
+			timeParam:t = "lastReloadTime"
+			range:p2 = 0, 10
+		}
+		sequencer {
+			getTime {
+				to:t = "lastReloadTime"
+			}
+			callTree {
+				treeName:t = "soldier.find_safe_pos_to_reload_and_get_there2"
+			}
+			checkReloadWeapon {
+				waitReloadFinish:b = false
+				enoughAmmoRatio:r = 0.5
+				skipEnemyNearRadius:r = 10
+			}
+			getTime {
+				to:t = "lastReloadTime"
+			}
+		}
+	}
+	setDebugSym {
+		act:t = "s25"
+	}
+	orderedSelector {
+		sequencer {
+			ignoreChance {
+				chance:r = 0.1
+			}
+			not {
+				isVarsIntEqual {
+					lhs:t = "rememberEnemy"
+					rhs_value:i = 0
+				}
+			}
+			checkAtTime {
+				timeParam:t = "rememberEnemyTime"
+				range:p2 = 0, 25
+			}
+			not {
+				checkDistance {
+					posParam:t = "rememberEnemyPos"
+					radius:r = 5
+					yRadius:r = 5
+				}
+			}
+			copyPoint3Var {
+				to:t = "potentialEnemyPos"
+				from:t = "rememberEnemyPos"
+			}
+			orderedSelector {
+				not {
+					checkDistance {
+						posParam:t = "potentialEnemyPos"
+						radius:r = 3
+					}
+				}
+				findDangerAttractionPos {
+					posParam:t = "potentialEnemyPos"
+					radius:r = 0
+					minNoiseLevel:r = 3
+				}
+			}
+			fixLookDirPos {
+				posParam:t = "potentialEnemyPos"
+			}
+			setDebugSym {
+				act:t = "s26"
+			}
+			parallel {
+				wait {
+					range:p2 = 5, 10
+					resetable:b = true
+				}
+				sequencer {
+					orderedSelector {
+						checkDistance {
+							posParam:t = "potentialEnemyPos"
+							radius:r = 2.5
+							yRadius:r = 1
+						}
+						isLookingToPos {
+							posParam:t = "potentialEnemyPos"
+							offAngle:r = 15
+						}
+						rotateToPoint {
+							posParam:t = "potentialEnemyPos"
+							aimSpeedCoef:r = 0.25
+							maxSimAngle:p2 = 60, 80
+							minSimAngle:r = 30
+							minSimSpeedCoef:r = 0.5
+							pitchRange:p2 = -5, 5
+						}
+					}
+					wait {
+						range:p2 = 3, 5
+						resetable:b = true
+					}
+					wanderLook {
+						posParam:t = "potentialEnemyPos"
+						range:p2 = 0.2, 0.1
+						maxStanceParam:t = "coverStance"
+						timerMult:p2 = 0.25, 0.15
+					}
+				}
+			}
+		}
+		sequencer {
+			findPotentialEnemyDirectionEntryPoint {
+				posParam:t = "potentialEnemyPos"
+			}
+			orderedSelector {
+				not {
+					checkDistance {
+						posParam:t = "potentialEnemyPos"
+						radius:r = 3
+					}
+				}
+				findDangerAttractionPos {
+					posParam:t = "potentialEnemyPos"
+					radius:r = 0
+					minNoiseLevel:r = 3
+				}
+			}
+			fixLookDirPos {
+				posParam:t = "potentialEnemyPos"
+			}
+			setDebugSym {
+				act:t = "s27"
+			}
+			parallel {
+				wait {
+					range:p2 = 5, 15
+					resetable:b = true
+				}
+				sequencer {
+					orderedSelector {
+						checkDistance {
+							posParam:t = "potentialEnemyPos"
+							radius:r = 2.5
+							yRadius:r = 1
+						}
+						isLookingToPos {
+							posParam:t = "potentialEnemyPos"
+							offAngle:r = 15
+						}
+						rotateToPoint {
+							posParam:t = "potentialEnemyPos"
+							aimSpeedCoef:r = 0.25
+							maxSimAngle:p2 = 60, 80
+							minSimAngle:r = 30
+							minSimSpeedCoef:r = 0.5
+							pitchRange:p2 = -5, 5
+						}
+					}
+					wait {
+						range:p2 = 3, 5
+						resetable:b = true
+					}
+					wanderLook {
+						posParam:t = "potentialEnemyPos"
+						range:p2 = 0.2, 0.1
+						maxStanceParam:t = "coverStance"
+						timerMult:p2 = 0.25, 0.15
+					}
+				}
+			}
+		}
+	}
+}
+sequencer {
+	name:t = "stay.lookAroundAtPos"
+	setDebugSym {
+		act:t = "s1"
+	}
+	setCurrentAiAction {
+		state:t = "stand"
+	}
+	forceWeaponReady {
+		forceReady:b = false
+	}
+	fixLookDirPos {
+		posParam:t = "potentialEnemyPos"
+	}
+	parallel {
+		validateStandPosition {
+
+		}
+		orderedSelector {
+			checkDistance {
+				posParam:t = "potentialEnemyPos"
+				radius:r = 2.5
+				yRadius:r = 1
+			}
+			isLookingToPos {
+				posParam:t = "potentialEnemyPos"
+				offAngle:r = 15
+			}
+			rotateToPoint {
+				posParam:t = "potentialEnemyPos"
+				aimSpeedCoef:r = 0.25
+				maxSimAngle:p2 = 60, 80
+				minSimAngle:r = 30
+				minSimSpeedCoef:r = 0.5
+				pitchRange:p2 = -5, 5
+			}
+		}
+	}
+	setDebugSym {
+		act:t = "s2"
+	}
+	orderedSelector {
+		findPotentialEnemyPos {
+			posParam:t = "potentialEnemyPos"
+			minNoiseLevel:r = 3
+		}
+		sequencer {
+			periodicTimer {
+				timeParam:t = "standFindDangerAttrationPosTimer"
+				timePeriod:p2 = 4, 6
+			}
+			findDangerAttractionPos {
+				posParam:t = "potentialEnemyPos"
+				radius:r = 0
+				minNoiseLevel:r = 3
+			}
+		}
+		continue {
+
+		}
+	}
+	setDebugSym {
+		act:t = "s3"
+	}
+	orderedSelector {
+		sequencer {
+			ignoreChance {
+				chance:r = 0.5
+			}
+			chooseRandomStance {
+				stanceParam:t = "standStance"
+				minStance:i = 1
+				maxStance:i = 2
+			}
+			changeStance {
+				stanceName:t = "stand"
+				maxStanceParam:t = "standStance"
+				wait:b = true
+			}
+		}
+		sequencer {
+			ignoreChance {
+				chance:r = 0.95
+			}
+			chooseRandomStance {
+				stanceParam:t = "standStance"
+				minStance:i = 0
+				maxStance:i = 1
+			}
+			changeStance {
+				stanceName:t = "stand"
+				maxStanceParam:t = "standStance"
+				wait:b = true
+			}
+		}
+		continue {
+
+		}
+	}
+	setDebugSym {
+		act:t = "s4"
+	}
+	orderedSelector {
+		not {
+			passedTimeSinceControlledByPlayer {
+				time:r = 30
+			}
+		}
+		checkAtTime {
+			timeParam:t = "lastReloadTime"
+			range:p2 = 0, 10
+		}
+		sequencer {
+			getTime {
+				to:t = "lastReloadTime"
+			}
+			callTree {
+				treeName:t = "soldier.find_safe_pos_to_reload_and_get_there2"
+			}
+			checkReloadWeapon {
+				waitReloadFinish:b = false
+				enoughAmmoRatio:r = 0.5
+				skipEnemyNearRadius:r = 10
+			}
+			getTime {
+				to:t = "lastReloadTime"
+			}
+		}
+	}
+	setDebugSym {
+		act:t = "s5"
+	}
+	orderedSelector {
+		sequencer {
+			ignoreChance {
+				chance:r = 0.2
+			}
+			not {
+				isVarsIntEqual {
+					lhs:t = "rememberEnemy"
+					rhs_value:i = 0
+				}
+			}
+			checkAtTime {
+				timeParam:t = "rememberEnemyTime"
+				range:p2 = 0, 20
+			}
+			not {
+				checkDistance {
+					posParam:t = "rememberEnemyPos"
+					radius:r = 5
+					yRadius:r = 5
+				}
+			}
+			copyPoint3Var {
+				to:t = "potentialEnemyPos"
+				from:t = "rememberEnemyPos"
+			}
+			orderedSelector {
+				not {
+					checkDistance {
+						posParam:t = "potentialEnemyPos"
+						radius:r = 3
+					}
+				}
+				findDangerAttractionPos {
+					posParam:t = "potentialEnemyPos"
+					radius:r = 0
+					minNoiseLevel:r = 3
+				}
+			}
+			fixLookDirPos {
+				posParam:t = "potentialEnemyPos"
+			}
+			setDebugSym {
+				act:t = "s6"
+			}
+			parallel {
+				wait {
+					range:p2 = 5, 10
+					resetable:b = true
+				}
+				sequencer {
+					orderedSelector {
+						checkDistance {
+							posParam:t = "potentialEnemyPos"
+							radius:r = 2.5
+							yRadius:r = 1
+						}
+						isLookingToPos {
+							posParam:t = "potentialEnemyPos"
+							offAngle:r = 15
+						}
+						rotateToPoint {
+							posParam:t = "potentialEnemyPos"
+							aimSpeedCoef:r = 0.25
+							maxSimAngle:p2 = 60, 80
+							minSimAngle:r = 30
+							minSimSpeedCoef:r = 0.5
+							pitchRange:p2 = -5, 5
+						}
+					}
+					wait {
+						range:p2 = 3, 5
+						resetable:b = true
+					}
+					wanderLook {
+						posParam:t = "potentialEnemyPos"
+						range:p2 = 0.2, 0.1
+						maxStanceParam:t = "coverStance"
+						timerMult:p2 = 0.25, 0.15
+					}
+				}
+			}
+		}
+		sequencer {
+			findPotentialEnemyDirectionEntryPoint {
+				posParam:t = "potentialEnemyPos"
+			}
+			orderedSelector {
+				not {
+					checkDistance {
+						posParam:t = "potentialEnemyPos"
+						radius:r = 3
+					}
+				}
+				findDangerAttractionPos {
+					posParam:t = "potentialEnemyPos"
+					radius:r = 0
+					minNoiseLevel:r = 3
+				}
+			}
+			fixLookDirPos {
+				posParam:t = "potentialEnemyPos"
+			}
+			setDebugSym {
+				act:t = "s7"
+			}
+			parallel {
+				wait {
+					range:p2 = 5, 15
+					resetable:b = true
+				}
+				sequencer {
+					orderedSelector {
+						checkDistance {
+							posParam:t = "potentialEnemyPos"
+							radius:r = 2.5
+							yRadius:r = 1
+						}
+						isLookingToPos {
+							posParam:t = "potentialEnemyPos"
+							offAngle:r = 15
+						}
+						rotateToPoint {
+							posParam:t = "potentialEnemyPos"
+							aimSpeedCoef:r = 0.25
+							maxSimAngle:p2 = 60, 80
+							minSimAngle:r = 30
+							minSimSpeedCoef:r = 0.5
+							pitchRange:p2 = -5, 5
+						}
+					}
+					wait {
+						range:p2 = 3, 5
+						resetable:b = true
+					}
+					wanderLook {
+						posParam:t = "potentialEnemyPos"
+						range:p2 = 0.2, 0.1
+						maxStanceParam:t = "maxStance"
+						timerMult:p2 = 0.25, 0.15
+					}
+				}
+			}
+		}
+	}
+	setDebugSym {
+		act:t = "s8"
+	}
+	sequencer {
+		ignoreChance {
+			chance:r = 0.5
+		}
+		chooseRandomStance {
+			stanceParam:t = "standStance"
+			minStance:i = 1
+			maxStance:i = 2
+		}
+		changeStance {
+			stanceName:t = "stand"
+			maxStanceParam:t = "standStance"
+			wait:b = true
+		}
+	}
+	setDebugSym {
+		act:t = "s9"
+	}
+	fixLookDirPos {
+		posParam:t = "potentialEnemyPos"
+	}
+	parallel {
+		validateStandPosition {
+
+		}
+		orderedSelector {
+			checkDistance {
+				posParam:t = "potentialEnemyPos"
+				radius:r = 2.5
+				yRadius:r = 1
+			}
+			isLookingToPos {
+				posParam:t = "potentialEnemyPos"
+				offAngle:r = 15
+			}
+			rotateToPoint {
+				posParam:t = "potentialEnemyPos"
+				aimSpeedCoef:r = 0.25
+				maxSimAngle:p2 = 60, 80
+				minSimAngle:r = 30
+				minSimSpeedCoef:r = 0.5
+				pitchRange:p2 = -5, 5
+			}
+		}
+	}
+	setDebugSym {
+		act:t = "s10"
+	}
+	parallel {
+		wait {
+			range:p2 = 1.5, 2
+			resetable:b = true
+		}
+		orderedSelector {
+			checkDistance {
+				posParam:t = "potentialEnemyPos"
+				radius:r = 2.5
+				yRadius:r = 1
+			}
+			isLookingToPos {
+				posParam:t = "potentialEnemyPos"
+				offAngle:r = 15
+			}
+			rotateToPoint {
+				posParam:t = "potentialEnemyPos"
+				aimSpeedCoef:r = 0.25
+				maxSimAngle:p2 = 60, 80
+				minSimAngle:r = 30
+				minSimSpeedCoef:r = 0.5
+				pitchRange:p2 = -5, 5
+			}
+		}
+	}
+}
+sequencer {
+	name:t = "stay.lookByDirection"
+	setDebugSym {
+		act:t = "s70"
+	}
+	setCurrentAiAction {
+		state:t = "stand"
+	}
+	forceWeaponReady {
+		forceReady:b = false
+	}
+	callTree {
+		treeName:t = "prep.limitMinStanceByOrder"
+	}
+	callTree {
+		treeName:t = "prep.limitMaxStanceByOrder"
+	}
+	setIntVar {
+		to:t = "lookStance"
+		value:i = -1
+	}
+	getRegroupPos {
+		posParam:t = "stayPos"
+		dirPosParam:t = "potentialEnemyPos"
+		stanceParam:t = "lookStance"
+	}
+	orderedSelector {
+		not {
+			passedTimeSinceControlledByPlayer {
+				time:r = 30
+			}
+		}
+		checkAtTime {
+			timeParam:t = "lastReloadTime"
+			range:p2 = 0, 10
+		}
+		sequencer {
+			checkReloadWeapon {
+				checkOnly:b = true
+				enoughAmmoRatio:r = 0.1
+			}
+			getTime {
+				to:t = "lastReloadTime"
+			}
+			callTree {
+				treeName:t = "soldier.find_safe_pos_to_reload_and_get_there2"
+			}
+			checkReloadWeapon {
+				waitReloadFinish:b = false
+				enoughAmmoRatio:r = 0.1
+			}
+			getTime {
+				to:t = "lastReloadTime"
+			}
+		}
+		sequencer {
+			not {
+				checkAtTime {
+					timeParam:t = "rememberEnemyTime"
+					range:p2 = 0, 17
+				}
+			}
+			checkReloadWeapon {
+				checkOnly:b = true
+				enoughAmmoRatio:r = 0.5
+			}
+			getTime {
+				to:t = "lastReloadTime"
+			}
+			callTree {
+				treeName:t = "soldier.find_safe_pos_to_reload_and_get_there2"
+			}
+			checkReloadWeapon {
+				waitReloadFinish:b = false
+				enoughAmmoRatio:r = 0.5
+				skipEnemyNearRadius:r = 15
+			}
+			getTime {
+				to:t = "lastReloadTime"
+			}
+		}
+		sequencer {
+			not {
+				checkAtTime {
+					timeParam:t = "rememberEnemyTime"
+					range:p2 = 0, 7
+				}
+			}
+			checkReloadWeapon {
+				checkOnly:b = true
+				enoughAmmoRatio:r = 0.25
+			}
+			getTime {
+				to:t = "lastReloadTime"
+			}
+			callTree {
+				treeName:t = "soldier.find_safe_pos_to_reload_and_get_there2"
+			}
+			checkReloadWeapon {
+				waitReloadFinish:b = false
+				enoughAmmoRatio:r = 0.25
+				skipEnemyNearRadius:r = 15
+			}
+			getTime {
+				to:t = "lastReloadTime"
+			}
+		}
+		continue {
+
+		}
+	}
+	wait {
+		range:p2 = 0.1, 0.3
+		resetable:b = true
+	}
+	orderedSelector {
+		sequencer {
+			setDebugSym {
+				act:t = "s72"
+			}
+			success {
+				sequencer {
+					isAtStance {
+						stanceParam:t = "standStance"
+					}
+					not {
+						isVarsIntEqual {
+							lhs:t = "lookStance"
+							rhs_value:i = 2
+						}
+					}
+					sequencer {
+						changeStance {
+							stanceToParam:t = "crouchStance"
+							maxStanceParam:t = "maxStance"
+							wait:b = true
+						}
+					}
+				}
+			}
+			orderedSelector {
+				not {
+					isFollowingLeader {
+
+					}
+				}
+				isAtStance {
+					stanceParam:t = "crawlStance"
+				}
+				fixLookDirPos {
+					posParam:t = "potentialEnemyPos"
+					goodLookDist:r = 3
+				}
+				continue {
+
+				}
+			}
+			orderedSelector {
+				checkDistance {
+					posParam:t = "potentialEnemyPos"
+					radius:r = 2.5
+					yRadius:r = 1
+				}
+				isLookingToPos {
+					posParam:t = "potentialEnemyPos"
+					offAngle:r = 30
+				}
+				rotateToPoint {
+					posParam:t = "potentialEnemyPos"
+					aimSpeedCoef:r = 0.25
+					maxSimAngle:p2 = 60, 80
+					minSimAngle:r = 30
+					minSimSpeedCoef:r = 0.5
+					pitchRange:p2 = -5, 5
+				}
+			}
+			orderedSelector {
+				isAtStance {
+					stanceParam:t = "lookStance"
+				}
+				isVarsIntEqual {
+					lhs:t = "lookStance"
+					rhs_value:i = -1
+				}
+				not {
+					checkDistance {
+						posParam:t = "stayPos"
+						radius:r = 2.5
+						yRadius:r = 1
+					}
+				}
+				sequencer {
+					changeStance {
+						stanceToParam:t = "lookStance"
+						maxStanceParam:t = "maxStance"
+						wait:b = true
+					}
+				}
+			}
+			parallel {
+				wait {
+					range:p2 = 3.5, 5
+					resetable:b = true
+				}
+				sequencer {
+					validateStandPosition {
+
+					}
+					wait {
+						range:p2 = 0.1, 0.3
+						resetable:b = true
+					}
+					wanderLook {
+						posParam:t = "potentialEnemyPos"
+						range:p2 = 0.2, 0.1
+						maxStanceParam:t = "lookStance"
+						timerMult:p2 = 0.25, 0.15
+					}
+				}
+			}
+		}
+		wait {
+			range:p2 = 1, 1
+			resetable:b = true
+		}
+	}
+	wait {
+		range:p2 = 0.4, 0.6
+		resetable:b = true
+	}
+}

@@ -1,219 +1,184 @@
-selected_tag:t=""
-bin_dump_file:t=""
+selected_tag:t = ""
+bin_dump_file:t = ""
+mission_settings {
+	player {
+		army:i = 1
+	}
+	player_teamB {
+		army:i = 2
+	}
+	mission {
+		level:t = "levels/water.bin"
+		type:t = "singleMission"
+		restoreType:t = "attempts"
+		optionalTakeOff:b = false
+		environment:t = "Day"
+		weather:t = "hazy"
+	}
+	spectator_points {
 
-mission_settings{
-
-  player{
-    army:i=1
-  }
-
-  player_teamB{
-    army:i=2
-  }
-
-  mission{
-    level:t="levels/water.bin"
-    type:t="singleMission"
-    restoreType:t="attempts"
-    optionalTakeOff:b=no
-    environment:t="Day"
-    weather:t="hazy"
-  }
-
-  spectator_points{
-  }
+	}
 }
+imports {
 
-imports{
 }
+triggers {
+	isCategory:b = true
+	is_enabled:b = true
+	team_spotareas_init {
+		is_enabled:b = true
+		comments:t = ""
+		props {
+			actionsType:t = "PERFORM_ONE_BY_ONE"
+			conditionsType:t = "ALL"
+			enableAfterComplete:b = false
+		}
+		events {
+			initMission {
 
-triggers{
-  isCategory:b=yes
-  is_enabled:b=yes
+			}
+		}
+		conditions {
 
-  team_spotareas_init{
-    is_enabled:b=yes
-    comments:t=""
+		}
+		actions {
+			varSetString {
+				value:t = "t1_spotarea"
+				var:t = "t1_spotarea"
+			}
+			varSetString {
+				value:t = "t2_spotarea"
+				var:t = "t2_spotarea"
+			}
+			triggerEnable {
+				target:t = "t1_spotareas_init"
+				target:t = "t2_spotareas_init"
+			}
+		}
+		else_actions {
 
-    props{
-      actionsType:t="PERFORM_ONE_BY_ONE"
-      conditionsType:t="ALL"
-      enableAfterComplete:b=no
-    }
+		}
+	}
+	t1_spotareas_init {
+		is_enabled:b = false
+		comments:t = ""
+		props {
+			actionsType:t = "PERFORM_ONE_BY_ONE"
+			conditionsType:t = "ANY"
+			enableAfterComplete:b = false
+		}
+		events {
+			initMission {
 
-    events{
+			}
+		}
+		conditions {
+			objectExists {
+				target:t = "@t1_spotarea"
+				type:t = "area"
+			}
+			objectExists {
+				target:t = "@t1_spotarea"
+				type:t = "squad"
+			}
+		}
+		actions {
+			missionBattleArea {
+				air:b = false
+				ground:b = true
+				mapArea:b = false
+				spotarea:b = true
+				killOutOfBattleArea:b = true
+				newGridHorizontalCellCount:i = 0
+				detectionArea:b = true
+				killArea:b = false
+				area:t = "@t1_spotarea"
+				team:t = "B"
+			}
+		}
+		else_actions {
 
-      initMission{
-      }
-    }
+		}
+	}
+	t2_spotareas_init {
+		is_enabled:b = false
+		comments:t = ""
+		props {
+			actionsType:t = "PERFORM_ONE_BY_ONE"
+			conditionsType:t = "ANY"
+			enableAfterComplete:b = false
+		}
+		events {
+			initMission {
 
-    conditions{
-    }
+			}
+		}
+		conditions {
+			objectExists {
+				target:t = "@t2_spotarea"
+				type:t = "area"
+			}
+			objectExists {
+				target:t = "@t2_spotarea"
+				type:t = "squad"
+			}
+		}
+		actions {
+			missionBattleArea {
+				air:b = false
+				ground:b = true
+				mapArea:b = false
+				spotarea:b = true
+				killOutOfBattleArea:b = true
+				newGridHorizontalCellCount:i = 0
+				detectionArea:b = true
+				killArea:b = false
+				area:t = "@t2_spotarea"
+				team:t = "A"
+			}
+		}
+		else_actions {
 
-    actions{
-
-      varSetString{
-        value:t="t1_spotarea"
-        var:t="t1_spotarea"
-      }
-
-      varSetString{
-        value:t="t2_spotarea"
-        var:t="t2_spotarea"
-      }
-
-      triggerEnable{
-        target:t="t1_spotareas_init"
-        target:t="t2_spotareas_init"
-      }
-    }
-
-    else_actions{
-    }
-  }
-
-  t1_spotareas_init{
-    is_enabled:b=no
-    comments:t=""
-
-    props{
-      actionsType:t="PERFORM_ONE_BY_ONE"
-      conditionsType:t="ANY"
-      enableAfterComplete:b=no
-    }
-
-    events{
-
-      initMission{
-      }
-    }
-
-    conditions{
-
-      objectExists{
-        target:t="@t1_spotarea"
-        type:t="area"
-      }
-
-      objectExists{
-        target:t="@t1_spotarea"
-        type:t="squad"
-      }
-    }
-
-    actions{
-
-      missionBattleArea{
-        air:b=no
-        ground:b=yes
-        mapArea:b=no
-        spotarea:b=yes
-        killOutOfBattleArea:b=yes
-        newGridHorizontalCellCount:i=0
-        detectionArea:b=yes
-        killArea:b=no
-        area:t="@t1_spotarea"
-        team:t="B"
-      }
-    }
-
-    else_actions{
-    }
-  }
-
-  t2_spotareas_init{
-    is_enabled:b=no
-    comments:t=""
-
-    props{
-      actionsType:t="PERFORM_ONE_BY_ONE"
-      conditionsType:t="ANY"
-      enableAfterComplete:b=no
-    }
-
-    events{
-
-      initMission{
-      }
-    }
-
-    conditions{
-
-      objectExists{
-        target:t="@t2_spotarea"
-        type:t="area"
-      }
-
-      objectExists{
-        target:t="@t2_spotarea"
-        type:t="squad"
-      }
-    }
-
-    actions{
-
-      missionBattleArea{
-        air:b=no
-        ground:b=yes
-        mapArea:b=no
-        spotarea:b=yes
-        killOutOfBattleArea:b=yes
-        newGridHorizontalCellCount:i=0
-        detectionArea:b=yes
-        killArea:b=no
-        area:t="@t2_spotarea"
-        team:t="A"
-      }
-    }
-
-    else_actions{
-    }
-  }
+		}
+	}
 }
-
-mission_objectives{
-  isCategory:b=yes
-  is_enabled:b=yes
+mission_objectives {
+	isCategory:b = true
+	is_enabled:b = true
 }
-
-variables{
-  t1_spotarea:t=""
-  t2_spotarea:t=""
+variables {
+	t1_spotarea:t = ""
+	t2_spotarea:t = ""
 }
+dialogs {
 
-dialogs{
 }
+airfields {
 
-airfields{
 }
+effects {
 
-effects{
 }
+units {
 
-units{
 }
+areas {
 
-areas{
 }
-
-objLayers{
-
-  layer{
-    enabled:b=yes
-  }
-
-  layer{
-    enabled:b=yes
-  }
-
-  layer{
-    enabled:b=yes
-  }
-
-  layer{
-    enabled:b=yes
-  }
+objLayers {
+	layer {
+		enabled:b = true
+	}
+	layer {
+		enabled:b = true
+	}
+	layer {
+		enabled:b = true
+	}
+	layer {
+		enabled:b = true
+	}
 }
+wayPoints {
 
-wayPoints{
 }

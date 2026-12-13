@@ -1,0 +1,958 @@
+type:t = "radar"
+name:t = "9K33 TT"
+transivers {
+	radarTrack {
+		power:r = 90
+		band:i = 9
+		rcs:r = 5
+		range:r = 25000
+		rangeMax:r = 25000
+		antenna {
+			azimuth {
+				angleHalfSens:r = 1.26
+				sideLobesSensitivity:r = -25
+			}
+			elevation {
+				angleHalfSens:r = 0.9
+				sideLobesSensitivity:r = -25
+			}
+		}
+	}
+	irstTrack {
+		power:r = 200
+		band:i = -1
+		rcs:r = 28000
+		range:r = 8000
+		rangeMax:r = 10000
+		visibilityType:t = "optic"
+		antenna {
+			angleHalfSens:r = 0.4
+			sideLobesSensitivity:r = -120
+		}
+	}
+}
+scanPatterns {
+	radarLock {
+		type:t = "pyramide"
+		azimuthLimits:p2 = -15, 15
+		elevationLimits:p2 = -12, 78
+		yawStabLimit:r = 180
+		pitchStabLimit:r = 78
+		rollStabLimit:r = 9
+		period:r = 0.25
+		width:r = 10
+		barHeight:r = 1.25
+		barsCount:i = 5
+		rowMajor:b = false
+		indicate:b = true
+	}
+	radarLosLock {
+		type:t = "pyramide"
+		azimuthLimits:p2 = -15, 15
+		elevationLimits:p2 = -12, 78
+		yawStabLimit:r = 180
+		pitchStabLimit:r = 78
+		rollStabLimit:r = 9
+		period:r = 0.25
+		width:r = 1
+		barHeight:r = 1
+		barsCount:i = 2
+		rowMajor:b = false
+		indicate:b = true
+	}
+	radarTrack {
+		type:t = "no"
+		azimuthLimits:p2 = -15, 15
+		elevationLimits:p2 = -12, 78
+		yawStabLimit:r = 180
+		pitchStabLimit:r = 78
+		rollStabLimit:r = 9
+	}
+	irstLock {
+		type:t = "pyramide"
+		azimuthLimits:p2 = -15, 15
+		elevationLimits:p2 = -12, 78
+		yawStabLimit:r = 180
+		pitchStabLimit:r = 78
+		rollStabLimit:r = 9
+		period:r = 0.1
+		width:r = 22.5
+		barHeight:r = 0.4
+		barsCount:i = 12
+		rowMajor:b = false
+		indicate:b = true
+	}
+	irstLosLock {
+		type:t = "pyramide"
+		azimuthLimits:p2 = -15, 15
+		elevationLimits:p2 = -12, 78
+		yawStabLimit:r = 180
+		pitchStabLimit:r = 78
+		rollStabLimit:r = 9
+		period:r = 0.25
+		width:r = 0.4
+		barHeight:r = 0.4
+		barsCount:i = 2
+		rowMajor:b = false
+		indicate:b = true
+	}
+	irstTrack {
+		type:t = "no"
+		azimuthLimits:p2 = -15, 15
+		elevationLimits:p2 = -12, 78
+		yawStabLimit:r = 180
+		pitchStabLimit:r = 78
+		rollStabLimit:r = 9
+	}
+}
+signals {
+	radarTrack {
+		groundClutter:b = false
+		angularAccuracy:r = 0.03
+		distanceAccuracy:r = 5
+		absDopplerSpeed:b = true
+		track:b = true
+		distance {
+			presents:b = true
+			minValue:r = 750
+			maxValue:r = 25000
+			width:r = 60
+		}
+		dopplerSpeed {
+			presents:b = true
+			minValue:r = 15
+			maxValue:r = 1000
+			signalWidthMin:r = 5
+			width:r = 0
+		}
+	}
+	irstTrack {
+		groundClutter:b = false
+		rangeFinder:b = false
+		angularAccuracy:r = 0.01
+		distanceAccuracy:r = 2
+		targetRadiusMin:r = 0.2
+		distance {
+			presents:b = true
+			minValue:r = 30
+			maxValue:r = 10000
+		}
+		dopplerSpeed {
+			presents:b = false
+		}
+	}
+}
+transmitters {
+	rc {
+		power:r = 100
+		band:i = 9
+		antenna {
+			angleHalfSens:r = 2.1
+			sideLobesSensitivity:r = -20
+		}
+	}
+}
+fsms {
+	main {
+		stateInit:t = "init"
+		actionsTemplates {
+			init {
+				setEnabled {
+					value:b = false
+				}
+				setTargetDesignationRange {
+
+				}
+			}
+			setStandbyModeCommon {
+				setEnabled {
+					value:b = false
+				}
+				setCenterAzimuth {
+					source:t = "constant"
+					value:r = 0
+				}
+				clearTargetsOfInterest {
+
+				}
+				setFsmActive {
+					fsm:t = "lock"
+					active:b = false
+				}
+				resetTrackMode {
+
+				}
+			}
+			setRadarStandbyMode {
+				setStandbyModeCommon {
+
+				}
+				setModeName {
+					name:t = "standby"
+				}
+				setScanPattern {
+					scanPattern:t = "radarLock"
+				}
+				setCenterElevation {
+					source:t = "constant"
+					value:r = 15
+				}
+			}
+			setIrstStandbyMode {
+				setStandbyModeCommon {
+
+				}
+				setModeName {
+					name:t = "IRST standby"
+				}
+				setScanPattern {
+					scanPattern:t = "irstLosLock"
+				}
+				setCenterElevation {
+					source:t = "constant"
+					value:r = 22.5
+				}
+			}
+			setLockModeCommon {
+				setWeaponDetectionAllowance {
+					source:t = "const"
+					value:b = true
+				}
+				setDesignatedTarget {
+					set:b = true
+				}
+				setEnabled {
+					value:b = true
+				}
+				resetScanPhase {
+
+				}
+				setCenterAzimuth {
+					source:t = "targetDesignation"
+				}
+				clearTargetsOfInterest {
+
+				}
+				setFsmActive {
+					fsm:t = "lock"
+					active:b = true
+				}
+			}
+			setRadarLockModeCommon {
+				setLockModeCommon {
+
+				}
+				setModeName {
+					name:t = "acquisition"
+				}
+				setCenterElevation {
+					source:t = "constant"
+					value:r = 15
+				}
+				setDistGatePos {
+					source:t = "targetDesignation"
+					width:r = 1000
+				}
+			}
+			setIrstLockModeCommon {
+				setLockModeCommon {
+
+				}
+				setModeName {
+					name:t = "acquisition"
+				}
+				setCenterElevation {
+					source:t = "constant"
+					value:r = 22.5
+				}
+				setDistGatePos {
+					source:t = "targetDesignation"
+					width:r = 100
+				}
+			}
+			setRadarLockModeCue {
+				setRadarLockModeCommon {
+
+				}
+				setScanPattern {
+					scanPattern:t = "radarLock"
+				}
+			}
+			setIrstLockModeCue {
+				setRadarLockModeCommon {
+
+				}
+				setScanPattern {
+					scanPattern:t = "irstLock"
+				}
+			}
+			setRadarLockModeTarget {
+				setRadarLockModeCommon {
+
+				}
+				setScanPattern {
+					scanPattern:t = "radarLock"
+				}
+			}
+			setIrstLockModeTarget {
+				setRadarLockModeCommon {
+
+				}
+				setScanPattern {
+					scanPattern:t = "irstLock"
+				}
+			}
+			setLosVisualLockModeCommon {
+				setEnabled {
+					value:b = true
+				}
+				resetScanPhase {
+
+				}
+				clearTargetsOfInterest {
+
+				}
+				setCenterAzimuth {
+					source:t = "targetDesignation"
+				}
+				setCenterElevation {
+					source:t = "targetDesignation"
+				}
+				setFsmActive {
+					fsm:t = "lock"
+					active:b = true
+				}
+			}
+			setRadarLosVisualLockModeCommon {
+				setScanPattern {
+					scanPattern:t = "radarLosLock"
+				}
+				setLosVisualLockModeCommon {
+
+				}
+			}
+			setIrstLosVisualLockModeCommon {
+				setScanPattern {
+					scanPattern:t = "irstLosLock"
+				}
+				setLosVisualLockModeCommon {
+
+				}
+			}
+			setLosLockModeCommon {
+				setEnabled {
+					value:b = true
+				}
+				setWeaponDetectionAllowance {
+					source:t = "targetDesignation"
+				}
+				setDesignatedTarget {
+					set:b = false
+				}
+			}
+			setRadarLosLockMode {
+				setRadarLosVisualLockModeCommon {
+
+				}
+				setLosLockModeCommon {
+
+				}
+				setModeName {
+					name:t = "acquisition"
+				}
+				setDistGatePos {
+					source:t = "constRange"
+					pos:r = 12500
+					width:r = 25000
+				}
+			}
+			setIrstLosLockMode {
+				setIrstLosVisualLockModeCommon {
+
+				}
+				setLosLockModeCommon {
+
+				}
+				setModeName {
+					name:t = "IRST acquisition"
+				}
+				setDistGatePos {
+					source:t = "constRange"
+					pos:r = 5000
+					width:r = 10000
+				}
+			}
+			setVisualLockModeCommon {
+				setModeName {
+					name:t = "acquisition"
+				}
+				setEnabled {
+					value:b = true
+				}
+				setWeaponDetectionAllowance {
+					source:t = "const"
+					value:b = true
+				}
+				setDesignatedTarget {
+					set:b = true
+				}
+			}
+			setRadarVisualLockMode {
+				setRadarLosVisualLockModeCommon {
+
+				}
+				setVisualLockModeCommon {
+
+				}
+				setDistGatePos {
+					source:t = "targetDesignation"
+					width:r = 1000
+				}
+			}
+			setIrstVisualLockMode {
+				setIrstLosVisualLockModeCommon {
+
+				}
+				setVisualLockModeCommon {
+
+				}
+				setDistGatePos {
+					source:t = "targetDesignation"
+					width:r = 100
+				}
+			}
+			setTrackModeCommon {
+				setEnabled {
+					value:b = true
+				}
+				setWeaponDetectionAllowance {
+					source:t = "const"
+					value:b = true
+				}
+				setDesignatedTarget {
+					set:b = false
+				}
+				clearTargetsOfInterest {
+
+				}
+				addTargetOfInterest {
+
+				}
+				setLastTargetOfInterestActive {
+
+				}
+				updateActiveTargetOfInterest {
+
+				}
+				setCenterAzimuth {
+					source:t = "activeTargetOfInterest"
+				}
+				setCenterElevation {
+					source:t = "activeTargetOfInterest"
+				}
+				setDistGatePos {
+					source:t = "activeTargetOfInterest"
+					width:r = 0
+				}
+				setFsmActive {
+					fsm:t = "track"
+					active:b = true
+				}
+			}
+			setRadarTrackMode {
+				setTrackModeCommon {
+
+				}
+				setModeName {
+					name:t = "track"
+				}
+				setScanPattern {
+					scanPattern:t = "radarTrack"
+				}
+			}
+			setIrstTrackMode {
+				setTrackModeCommon {
+
+				}
+				setModeName {
+					name:t = "IRST track"
+				}
+				setScanPattern {
+					scanPattern:t = "irstTrack"
+				}
+			}
+			resetTrackMode {
+				setFsmActive {
+					fsm:t = "track"
+					active:b = false
+				}
+			}
+			setRadar {
+				setTransiver {
+					transiver:t = "radarTrack"
+				}
+				setSignal {
+					signal:t = "radarTrack"
+				}
+			}
+			setIrst {
+				setTransiver {
+					transiver:t = "irstTrack"
+				}
+				setSignal {
+					signal:t = "irstTrack"
+				}
+			}
+		}
+		transitions {
+			init {
+				stateFrom:t = "init"
+				event:t = "init"
+				stateTo:t = "radarStandby"
+				actions {
+					init {
+
+					}
+					setRadarStandbyMode {
+
+					}
+					setRadar {
+
+					}
+				}
+			}
+			checkRadarLockTypeCue {
+				stateFrom:t = "radarStandby"
+				command:t = "designateTarget"
+				stateTo:t = "checkRadarLockTypeCue"
+				actions {
+					checkDesignationTypeEquals {
+						type:t = "cue"
+					}
+				}
+			}
+			radarLockCue {
+				stateFrom:t = "checkRadarLockTypeCue"
+				event:t = "designationTypeEquals"
+				stateTo:t = "radarLockCue"
+				actions {
+					setRadarLockModeCue {
+
+					}
+				}
+			}
+			checkRadarLockTypeTarget {
+				stateFrom:t = "checkRadarLockTypeCue"
+				event:t = "designationTypeNotEquals"
+				stateTo:t = "checkRadarLockTypeTarget"
+				actions {
+					checkDesignationTypeEquals {
+						type:t = "target"
+					}
+				}
+			}
+			lockRadarTarget {
+				stateFrom:t = "checkRadarLockTypeTarget"
+				event:t = "designationTypeEquals"
+				stateTo:t = "radarLockTarget"
+				actions {
+					setRadarLockModeTarget {
+
+					}
+				}
+			}
+			checkRadarLockTypeLos {
+				stateFrom:t = "checkRadarLockTypeTarget"
+				event:t = "designationTypeNotEquals"
+				stateTo:t = "checkRadarLockTypeLos"
+				actions {
+					checkDesignationTypeEquals {
+						type:t = "los"
+					}
+				}
+			}
+			lockRadarLos {
+				stateFrom:t = "checkRadarLockTypeLos"
+				event:t = "designationTypeEquals"
+				stateTo:t = "radarLosLock"
+				actions {
+					setRadarLosLockMode {
+
+					}
+				}
+			}
+			checkRadarLockTypeLos {
+				stateFrom:t = "checkRadarLockTypeLos"
+				event:t = "designationTypeNotEquals"
+				stateTo:t = "checkRadarLockTypeVisual"
+				actions {
+					checkDesignationTypeEquals {
+						type:t = "visual"
+					}
+				}
+			}
+			lockRadarVisual {
+				stateFrom:t = "checkRadarLockTypeVisual"
+				event:t = "designationTypeEquals"
+				stateTo:t = "radarVisualLock"
+				actions {
+					setRadarVisualLockMode {
+
+					}
+				}
+			}
+			finishRadarLockTypeCheck {
+				stateFrom:t = "checkRadarLockTypeVisual"
+				event:t = "designationTypeNotEquals"
+				stateTo:t = "radarStandby"
+			}
+			radarTrack {
+				stateFrom:t = "radarLockCue"
+				stateFrom:t = "radarLockTarget"
+				stateFrom:t = "radarLosLock"
+				stateFrom:t = "radarVisualLock"
+				event:t = "targetDetected"
+				stateTo:t = "radarTrack"
+				actions {
+					setRadarTrackMode {
+
+					}
+					setFsmActive {
+						fsm:t = "lock"
+						active:b = false
+					}
+				}
+			}
+			radarFailedLock {
+				stateFrom:t = "radarLockCue"
+				stateFrom:t = "radarLockTarget"
+				stateFrom:t = "radarLosLock"
+				stateFrom:t = "radarVisualLock"
+				event:t = "scanFinished"
+				stateTo:t = "radarStandby"
+				actions {
+					setRadarStandbyMode {
+
+					}
+					setFsmActive {
+						fsm:t = "lock"
+						active:b = false
+					}
+				}
+			}
+			radarFinishedTrack {
+				stateFrom:t = "radarTrack"
+				event:t = "targetsOfInterestCleanup"
+				command:t = "selectTarget"
+				command:t = "undesignateTarget"
+				command:t = "designateTarget"
+				stateTo:t = "radarStandby"
+				actions {
+					setRadarStandbyMode {
+
+					}
+					resetTrackMode {
+
+					}
+				}
+			}
+			checkIrstLockTypeCue {
+				stateFrom:t = "irstStandby"
+				command:t = "designateTarget"
+				stateTo:t = "checkIrstLockTypeCue"
+				actions {
+					checkDesignationTypeEquals {
+						type:t = "cue"
+					}
+				}
+			}
+			irstLockCue {
+				stateFrom:t = "checkIrstLockTypeCue"
+				event:t = "designationTypeEquals"
+				stateTo:t = "irstLockCue"
+				actions {
+					setIrstLockModeCue {
+
+					}
+				}
+			}
+			checkIrstLockTypeTarget {
+				stateFrom:t = "checkIrstLockTypeCue"
+				event:t = "designationTypeNotEquals"
+				stateTo:t = "checkIrstLockTypeTarget"
+				actions {
+					checkDesignationTypeEquals {
+						type:t = "target"
+					}
+				}
+			}
+			lockIrstTarget {
+				stateFrom:t = "checkIrstLockTypeTarget"
+				event:t = "designationTypeEquals"
+				stateTo:t = "irstLockTarget"
+				actions {
+					setIrstLockModeTarget {
+
+					}
+				}
+			}
+			checkIrstLockTypeLos {
+				stateFrom:t = "checkIrstLockTypeTarget"
+				event:t = "designationTypeNotEquals"
+				stateTo:t = "checkIrstLockTypeLos"
+				actions {
+					checkDesignationTypeEquals {
+						type:t = "los"
+					}
+				}
+			}
+			lockIrstLos {
+				stateFrom:t = "checkIrstLockTypeLos"
+				event:t = "designationTypeEquals"
+				stateTo:t = "irstLosLock"
+				actions {
+					setIrstLosLockMode {
+
+					}
+				}
+			}
+			checkIrstLockTypeVisual {
+				stateFrom:t = "checkIrstLockTypeLos"
+				event:t = "designationTypeNotEquals"
+				stateTo:t = "checkIrstLockTypeVisual"
+				actions {
+					checkDesignationTypeEquals {
+						type:t = "visual"
+					}
+				}
+			}
+			lockIrstVisual {
+				stateFrom:t = "checkIrstLockTypeVisual"
+				event:t = "designationTypeEquals"
+				stateTo:t = "irstVisualLock"
+				actions {
+					setIrstVisualLockMode {
+
+					}
+				}
+			}
+			finishIrstLockTypeCheck {
+				stateFrom:t = "checkIrstLockTypeVisual"
+				event:t = "designationTypeNotEquals"
+				stateTo:t = "irstStandby"
+			}
+			irstTrack {
+				stateFrom:t = "irstLockCue"
+				stateFrom:t = "irstLockTarget"
+				stateFrom:t = "irstLosLock"
+				stateFrom:t = "irstVisualLock"
+				event:t = "targetDetected"
+				stateTo:t = "irstTrack"
+				actions {
+					setIrstTrackMode {
+
+					}
+					setFsmActive {
+						fsm:t = "lock"
+						active:b = false
+					}
+				}
+			}
+			irstFailedLock {
+				stateFrom:t = "irstLockCue"
+				stateFrom:t = "irstLockTarget"
+				stateFrom:t = "irstLosLock"
+				stateFrom:t = "irstVisualLock"
+				event:t = "scanFinished"
+				stateTo:t = "irstStandby"
+				actions {
+					setIrstStandbyMode {
+
+					}
+					setFsmActive {
+						fsm:t = "lock"
+						active:b = false
+					}
+				}
+			}
+			irstFinishedTrack {
+				stateFrom:t = "irstTrack"
+				event:t = "targetsOfInterestCleanup"
+				command:t = "selectTarget"
+				command:t = "designateTarget"
+				stateTo:t = "irstStandby"
+				actions {
+					setIrstStandbyMode {
+
+					}
+					resetTrackMode {
+
+					}
+				}
+			}
+			radarToIrstStandby {
+				stateFrom:t = "radarStandby"
+				command:t = "typeSwitch"
+				stateTo:t = "irstStandby"
+				actions {
+					setIrstStandbyMode {
+
+					}
+					setIrst {
+
+					}
+				}
+			}
+			irstToRadarStandby {
+				stateFrom:t = "irstStandby"
+				command:t = "typeSwitch"
+				stateTo:t = "radarStandby"
+				actions {
+					setRadarStandbyMode {
+
+					}
+					setRadar {
+
+					}
+				}
+			}
+			radarToIrstTrack {
+				stateFrom:t = "radarTrack"
+				command:t = "typeSwitch"
+				stateTo:t = "irstTrack"
+				actions {
+					setScanPattern {
+						scanPattern:t = "irstTrack"
+					}
+					setModeName {
+						name:t = "IRST track"
+					}
+					setIrst {
+
+					}
+				}
+			}
+			irstToRadarTrack {
+				stateFrom:t = "irstTrack"
+				command:t = "typeSwitch"
+				stateTo:t = "radarTrack"
+				actions {
+					setScanPattern {
+						scanPattern:t = "radarTrack"
+					}
+					setModeName {
+						name:t = "track"
+					}
+					setRadar {
+
+					}
+				}
+			}
+			activateWeaponTracking {
+				event:t = "updateWeaponTracking"
+				actions {
+					setWeaponRcTransmissionTimeOut {
+						timeOut:r = 2
+					}
+				}
+			}
+			deactivateWeaponTracking {
+				event:t = "update"
+				actions {
+					checkWeaponRcTransmissionTimeOut {
+						transmitter:t = "rc"
+					}
+				}
+			}
+		}
+	}
+	lock {
+		stateInit:t = "lock"
+		transitions {
+			scan {
+				event:t = "update"
+				actions {
+					scan {
+
+					}
+				}
+			}
+			detect {
+				event:t = "targetInSight"
+				actions {
+					detectTarget {
+						ignoreOwnWeapon:b = true
+						rangeMult:r = 1
+					}
+				}
+			}
+		}
+	}
+	track {
+		stateInit:t = "track"
+		transitions {
+			detect {
+				event:t = "update"
+				actions {
+					detectTarget {
+						ignoreOwnWeapon:b = true
+						rangeMult:r = 1
+					}
+				}
+			}
+			track {
+				event:t = "targetDetected"
+				actions {
+					updateActiveTargetOfInterest {
+						dirFilter {
+							alpha:r = 0.8
+							betta:r = 0.1
+							rateLim:p2 = 0.78, 0.78
+							rateLimTimeOut:r = 0.1
+							inertialTimeMax:r = 1
+						}
+						distFilter {
+							alpha:r = 0.8
+							betta:r = 0.2
+							accelLim:p2 = 150, 150
+							accelLimTimeOut:r = 1
+							inertialTimeMax:r = 1
+						}
+					}
+					setCenterAzimuth {
+						source:t = "activeTargetOfInterest"
+					}
+					setCenterElevation {
+						source:t = "activeTargetOfInterest"
+					}
+					setDistGatePos {
+						source:t = "activeTargetOfInterest"
+						width:r = 0
+					}
+				}
+			}
+			extrapolate {
+				event:t = "targetNotDetected"
+				actions {
+					extrapolateTargetsOfInterest {
+
+					}
+					clearTargetsOfInterest {
+						timeOut:r = 2
+						dirRateLim:r = 0.78
+					}
+					setCenterAzimuth {
+						source:t = "activeTargetOfInterest"
+					}
+					setCenterElevation {
+						source:t = "activeTargetOfInterest"
+					}
+					setDistGatePos {
+						source:t = "activeTargetOfInterest"
+						width:r = 0
+					}
+				}
+			}
+		}
+	}
+}
