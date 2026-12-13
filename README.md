@@ -1,5 +1,5 @@
 # War Thunder Datamine
-Updated for "Hornet's Sting"
+Updated to version 2.61.0.71 (days before spectre 35 update)
 
 ## Description
 Using [kotiq's wt-tools](https://github.com/kotiq/wt-tools) and automation to update this Repository
@@ -13,5 +13,4 @@ Wiki is currently in work for complete CDK Tutorials you can also give us sugges
 
 Thanks to [@Avarik](https://www.youtube.com/channel/UCYGXjAdKYsAXnkt3VDl7PSw) and [@gszabi99](https://github.com/gszabi99/War-Thunder-Datamine) 
 
-# this repository is out of date and will not be updated until further notice.
-internal code was broken by gaijin and i have no interest in fixing it.
+##Im not sure when or if i will revisit the wiki with the new version of the code im using since it was a pain to set up.
