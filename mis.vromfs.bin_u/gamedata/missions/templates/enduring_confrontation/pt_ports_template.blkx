@@ -209,22 +209,22 @@ triggers{
       missionMarkAsRespawnPoint{
         loc_name:t="missions/pt_sea_spawn_01"
         spawnEffect:b=no
+        radius:r=-1.0
+        target:t="pt_t1_players_spawn_01"
+        team:t="A"
         isStrictSpawn:b=no
         resetStrictSpawnIndex:b=no
         isAirfield:b=no
         isUnit:b=no
+        forceCreate:b=no
         useExisting:b=no
+        ignoreTeamsOnReuse:b=no
         isIndividual:b=no
         onlyOnePlayerPerSpawnPoint:b=no
         removeAreas:b=no
         replaceAreas:b=no
         canSpawnOnNeutral:b=no
         showOnMap:b=yes
-        radius:r=-1.0
-        forceCreate:b=no
-        ignoreTeamsOnReuse:b=no
-        target:t="pt_t1_players_spawn_01"
-        team:t="A"
 
         tags{
           type_bomber:b=no
@@ -240,28 +240,29 @@ triggers{
           type_heavy_cruiser:b=yes
           type_battlecruiser:b=yes
           type_battleship:b=yes
+          type_submarine:b=yes
         }
       }
 
       missionMarkAsRespawnPoint{
         loc_name:t="missions/pt_sea_spawn_02"
         spawnEffect:b=no
+        radius:r=-1.0
+        target:t="pt_t1_players_spawn_02"
+        team:t="A"
         isStrictSpawn:b=no
         resetStrictSpawnIndex:b=no
         isAirfield:b=no
         isUnit:b=no
+        forceCreate:b=no
         useExisting:b=no
+        ignoreTeamsOnReuse:b=no
         isIndividual:b=no
         onlyOnePlayerPerSpawnPoint:b=no
         removeAreas:b=no
         replaceAreas:b=no
         canSpawnOnNeutral:b=no
         showOnMap:b=yes
-        radius:r=-1.0
-        forceCreate:b=no
-        ignoreTeamsOnReuse:b=no
-        target:t="pt_t1_players_spawn_02"
-        team:t="A"
 
         tags{
           type_bomber:b=no
@@ -277,28 +278,29 @@ triggers{
           type_heavy_cruiser:b=yes
           type_battlecruiser:b=yes
           type_battleship:b=yes
+          type_submarine:b=yes
         }
       }
 
       missionMarkAsRespawnPoint{
         loc_name:t="missions/pt_sea_spawn_01"
         spawnEffect:b=no
+        radius:r=-1.0
+        target:t="pt_t2_players_spawn_01"
+        team:t="B"
         isStrictSpawn:b=no
         resetStrictSpawnIndex:b=no
         isAirfield:b=no
         isUnit:b=no
+        forceCreate:b=no
         useExisting:b=no
+        ignoreTeamsOnReuse:b=no
         isIndividual:b=no
         onlyOnePlayerPerSpawnPoint:b=no
         removeAreas:b=no
         replaceAreas:b=no
         canSpawnOnNeutral:b=no
         showOnMap:b=yes
-        radius:r=-1.0
-        forceCreate:b=no
-        ignoreTeamsOnReuse:b=no
-        target:t="pt_t2_players_spawn_01"
-        team:t="B"
 
         tags{
           type_bomber:b=no
@@ -314,28 +316,29 @@ triggers{
           type_heavy_cruiser:b=yes
           type_battlecruiser:b=yes
           type_battleship:b=yes
+          type_submarine:b=yes
         }
       }
 
       missionMarkAsRespawnPoint{
         loc_name:t="missions/pt_sea_spawn_02"
         spawnEffect:b=no
+        radius:r=-1.0
+        target:t="pt_t2_players_spawn_02"
+        team:t="B"
         isStrictSpawn:b=no
         resetStrictSpawnIndex:b=no
         isAirfield:b=no
         isUnit:b=no
+        forceCreate:b=no
         useExisting:b=no
+        ignoreTeamsOnReuse:b=no
         isIndividual:b=no
         onlyOnePlayerPerSpawnPoint:b=no
         removeAreas:b=no
         replaceAreas:b=no
         canSpawnOnNeutral:b=no
         showOnMap:b=yes
-        radius:r=-1.0
-        forceCreate:b=no
-        ignoreTeamsOnReuse:b=no
-        target:t="pt_t2_players_spawn_02"
-        team:t="B"
 
         tags{
           type_bomber:b=no
@@ -351,6 +354,7 @@ triggers{
           type_heavy_cruiser:b=yes
           type_battlecruiser:b=yes
           type_battleship:b=yes
+          type_submarine:b=yes
         }
       }
     }
@@ -395,6 +399,88 @@ triggers{
         target:t="pt_attack_port_start"
         target:t="pt_capture_port_start"
         target:t="pt_ports_turning_start"
+      }
+    }
+
+    else_actions{
+    }
+  }
+
+  pt_t1_check_no_ports_left{
+    is_enabled:b=no
+    comments:t=""
+
+    props{
+      actionsType:t="PERFORM_ONE_BY_ONE"
+      conditionsType:t="ALL"
+      enableAfterComplete:b=no
+    }
+
+    events{
+
+      periodicEvent{
+        time:r=1.0
+      }
+    }
+
+    conditions{
+
+      varCompareInt{
+        var_value:t="pt_t1_ports_count"
+        value:i=1
+        comparasion_func:t="less"
+      }
+    }
+
+    actions{
+
+      comment{
+        value:t="team A have no ports left. starting tickets bleeding"
+      }
+
+      triggerEnable{
+        target:t="teamA_tickets_bleed"
+      }
+    }
+
+    else_actions{
+    }
+  }
+
+  pt_t2_check_no_ports_left{
+    is_enabled:b=no
+    comments:t=""
+
+    props{
+      actionsType:t="PERFORM_ONE_BY_ONE"
+      conditionsType:t="ALL"
+      enableAfterComplete:b=no
+    }
+
+    events{
+
+      periodicEvent{
+        time:r=1.0
+      }
+    }
+
+    conditions{
+
+      varCompareInt{
+        var_value:t="pt_t2_ports_count"
+        value:i=1
+        comparasion_func:t="less"
+      }
+    }
+
+    actions{
+
+      comment{
+        value:t="team B have no ports left. starting tickets bleeding"
+      }
+
+      triggerEnable{
+        target:t="teamB_tickets_bleed"
       }
     }
 
@@ -520,11 +606,19 @@ triggers{
         }
 
         comment{
+          value:t="sozdaem imya skvada submarines so spavn zonami"
+        }
+
+        comment{
           value:t="sobiraem stroku lokalizacii dlya kruzerov"
         }
 
         comment{
           value:t="sobiraem stroku lokalizacii dlya esmincev"
+        }
+
+        comment{
+          value:t="sobiraem stroku lokalizacii dlya podvodnyh lodok"
         }
 
         comment{
@@ -596,6 +690,11 @@ triggers{
         }
 
         varSetString{
+          value:t="port_"
+          var:t="pt_generate_spawns_sub_squad_name"
+        }
+
+        varSetString{
           value:t="missions/"
           var:t="pt_generate_spawn_cruisers_loc_string"
         }
@@ -603,6 +702,11 @@ triggers{
         varSetString{
           value:t="missions/"
           var:t="pt_generate_spawn_destroyers_loc_string"
+        }
+
+        varSetString{
+          value:t="missions/"
+          var:t="pt_generate_spawn_sub_loc_string"
         }
 
         varSetString{
@@ -696,6 +800,18 @@ triggers{
         }
 
         varAddString{
+          value:t="@pt_generate_spawns_cur_idx"
+          digits:i=2
+          var:t="pt_generate_spawns_sub_squad_name"
+        }
+
+        varAddString{
+          value:t="_player_sub_spawns_squad"
+          digits:i=0
+          var:t="pt_generate_spawns_sub_squad_name"
+        }
+
+        varAddString{
           value:t=""
           digits:i=0
           var:t="pt_generate_spawn_cruisers_loc_string"
@@ -719,6 +835,19 @@ triggers{
           value:t="_destroyers"
           digits:i=0
           var:t="pt_generate_spawn_destroyers_loc_string"
+        }
+
+        varAddString{
+          value:t=""
+          digits:i=0
+          var:t="pt_generate_spawn_sub_loc_string"
+          input_var:t="@pt_generate_spawns_port_var_name"
+        }
+
+        varAddString{
+          value:t="_submarines"
+          digits:i=0
+          var:t="pt_generate_spawn_sub_loc_string"
         }
 
         varAddString{
@@ -876,22 +1005,22 @@ triggers{
         missionMarkAsRespawnPoint{
           loc_name:t="@pt_generate_spawn_cruisers_loc_string"
           spawnEffect:b=no
+          radius:r=-1.0
+          target:t="@pt_generate_spawns_cruisers_squad_name"
+          team:t="A"
           isStrictSpawn:b=no
           resetStrictSpawnIndex:b=no
           isAirfield:b=no
           isUnit:b=no
+          forceCreate:b=no
           useExisting:b=yes
+          ignoreTeamsOnReuse:b=no
           isIndividual:b=yes
           onlyOnePlayerPerSpawnPoint:b=no
           removeAreas:b=no
           replaceAreas:b=yes
           canSpawnOnNeutral:b=no
           showOnMap:b=yes
-          radius:r=-1.0
-          forceCreate:b=no
-          ignoreTeamsOnReuse:b=no
-          target:t="@pt_generate_spawns_cruisers_squad_name"
-          team:t="A"
 
           tags{
             type_bomber:b=no
@@ -907,6 +1036,7 @@ triggers{
             type_heavy_cruiser:b=yes
             type_battlecruiser:b=yes
             type_battleship:b=yes
+            type_submarine:b=no
           }
         }
 
@@ -928,22 +1058,22 @@ triggers{
         missionMarkAsRespawnPoint{
           loc_name:t="@pt_generate_spawn_cruisers_loc_string"
           spawnEffect:b=no
+          radius:r=-1.0
+          target:t="@pt_generate_spawns_cruisers_squad_name"
+          team:t="B"
           isStrictSpawn:b=no
           resetStrictSpawnIndex:b=no
           isAirfield:b=no
           isUnit:b=no
+          forceCreate:b=no
           useExisting:b=yes
+          ignoreTeamsOnReuse:b=no
           isIndividual:b=yes
           onlyOnePlayerPerSpawnPoint:b=no
           removeAreas:b=no
           replaceAreas:b=no
           canSpawnOnNeutral:b=no
           showOnMap:b=yes
-          radius:r=-1.0
-          forceCreate:b=no
-          ignoreTeamsOnReuse:b=no
-          target:t="@pt_generate_spawns_cruisers_squad_name"
-          team:t="B"
 
           tags{
             type_bomber:b=no
@@ -959,6 +1089,7 @@ triggers{
             type_heavy_cruiser:b=yes
             type_battlecruiser:b=yes
             type_battleship:b=yes
+            type_submarine:b=no
           }
         }
 
@@ -1001,28 +1132,28 @@ triggers{
         }
 
         comment{
-          value:t="stavim zonu zahvata i spavny dlya samoletov"
+          value:t="stavim spavn dlya podvodnyh lodok, potom zonu zahvata i spavny dlya samoletov"
         }
 
         missionMarkAsRespawnPoint{
           loc_name:t="@pt_generate_spawn_destroyers_loc_string"
           spawnEffect:b=no
+          radius:r=-1.0
+          target:t="@pt_generate_spawns_destroyers_squad_name"
+          team:t="A"
           isStrictSpawn:b=no
           resetStrictSpawnIndex:b=no
           isAirfield:b=no
           isUnit:b=no
+          forceCreate:b=no
           useExisting:b=yes
+          ignoreTeamsOnReuse:b=no
           isIndividual:b=yes
           onlyOnePlayerPerSpawnPoint:b=no
           removeAreas:b=no
           replaceAreas:b=yes
           canSpawnOnNeutral:b=no
           showOnMap:b=yes
-          radius:r=-1.0
-          forceCreate:b=no
-          ignoreTeamsOnReuse:b=no
-          target:t="@pt_generate_spawns_destroyers_squad_name"
-          team:t="A"
 
           tags{
             type_bomber:b=no
@@ -1038,6 +1169,240 @@ triggers{
             type_heavy_cruiser:b=no
             type_battlecruiser:b=no
             type_battleship:b=no
+            type_submarine:b=no
+          }
+        }
+
+        triggerEnable{
+          target:t="pt_generate_spawns_submarines_check_exist"
+        }
+      }
+
+      else_actions{
+
+        comment{
+          value:t="stavim spavn dlya komandy B"
+        }
+
+        comment{
+          value:t="stavim spavn dlya podvodnyh lodok, potom zonu zahvata i spavn dlya samoletov"
+        }
+
+        missionMarkAsRespawnPoint{
+          loc_name:t="@pt_generate_spawn_destroyers_loc_string"
+          spawnEffect:b=no
+          radius:r=-1.0
+          target:t="@pt_generate_spawns_destroyers_squad_name"
+          team:t="B"
+          isStrictSpawn:b=no
+          resetStrictSpawnIndex:b=no
+          isAirfield:b=no
+          isUnit:b=no
+          forceCreate:b=no
+          useExisting:b=yes
+          ignoreTeamsOnReuse:b=no
+          isIndividual:b=yes
+          onlyOnePlayerPerSpawnPoint:b=no
+          removeAreas:b=no
+          replaceAreas:b=no
+          canSpawnOnNeutral:b=no
+          showOnMap:b=yes
+
+          tags{
+            type_bomber:b=no
+            type_fighter:b=no
+            type_assault:b=no
+            helicopter:b=no
+            tank:b=no
+            ship:b=yes
+            boat:b=yes
+            type_frigate:b=yes
+            type_destroyer:b=yes
+            type_light_cruiser:b=no
+            type_heavy_cruiser:b=no
+            type_battlecruiser:b=no
+            type_battleship:b=no
+            type_submarine:b=no
+          }
+        }
+
+        triggerEnable{
+          target:t="pt_generate_spawns_submarines_check_exist"
+        }
+      }
+    }
+
+    pt_generate_spawns_submarines_check_exist{
+      is_enabled:b=no
+      comments:t=""
+
+      props{
+        actionsType:t="PERFORM_ONE_BY_ONE"
+        conditionsType:t="ALL"
+        enableAfterComplete:b=no
+      }
+
+      events{
+
+        periodicEvent{
+          time:r=0.0
+        }
+      }
+
+      conditions{
+
+        objectExists{
+          target:t="@pt_generate_spawns_sub_squad_name"
+          type:t="squad"
+        }
+
+        varCompareBool{
+          var_value:t="pt_ship_spawn_enable"
+          value:b=yes
+          comparasion_func:t="equal"
+        }
+      }
+
+      actions{
+
+        comment{
+          value:t="est~' skvad dlya podvodnyh lodok"
+        }
+
+        triggerEnable{
+          target:t="pt_generate_spawns_submarines_posible"
+        }
+      }
+
+      else_actions{
+
+        comment{
+          value:t="net spavna dlya podvodnyh lodok - srazu idem na zonu zahvata"
+        }
+
+        triggerEnable{
+          target:t="pt_generate_spawns_capture_zone_set"
+        }
+      }
+    }
+
+    pt_generate_spawns_submarines_posible{
+      is_enabled:b=no
+      comments:t=""
+
+      props{
+        actionsType:t="PERFORM_ONE_BY_ONE"
+        conditionsType:t="ALL"
+        enableAfterComplete:b=no
+      }
+
+      events{
+
+        periodicEvent{
+          time:r=0.0
+        }
+      }
+
+      conditions{
+
+        objectExists{
+          target:t="is_subs_play"
+          type:t="var"
+        }
+
+        varCompareBool{
+          var_value:t="is_subs_play"
+          value:b=yes
+          comparasion_func:t="equal"
+        }
+      }
+
+      actions{
+
+        triggerEnable{
+          target:t="pt_generate_spawns_submarines_place"
+        }
+      }
+
+      else_actions{
+
+        triggerEnable{
+          target:t="pt_generate_spawns_capture_zone_set"
+        }
+      }
+    }
+
+    pt_generate_spawns_submarines_place{
+      is_enabled:b=no
+      comments:t=""
+
+      props{
+        actionsType:t="PERFORM_ONE_BY_ONE"
+        conditionsType:t="ALL"
+        enableAfterComplete:b=no
+      }
+
+      events{
+
+        periodicEvent{
+          time:r=0.0
+        }
+      }
+
+      conditions{
+
+        varCompareInt{
+          var_value:t="pt_generate_spawns_army_idx"
+          value:i=1
+          comparasion_func:t="equal"
+        }
+      }
+
+      actions{
+
+        comment{
+          value:t="stavim spavn podvodnyh lodok dlya komandy A"
+        }
+
+        comment{
+          value:t="stavim zonu zahvata i spavny dlya samoletov"
+        }
+
+        missionMarkAsRespawnPoint{
+          loc_name:t="@pt_generate_spawn_sub_loc_string"
+          spawnEffect:b=no
+          radius:r=-1.0
+          target:t="@pt_generate_spawns_sub_squad_name"
+          team:t="A"
+          isStrictSpawn:b=no
+          resetStrictSpawnIndex:b=no
+          isAirfield:b=no
+          isUnit:b=no
+          forceCreate:b=no
+          useExisting:b=yes
+          ignoreTeamsOnReuse:b=no
+          isIndividual:b=yes
+          onlyOnePlayerPerSpawnPoint:b=no
+          removeAreas:b=no
+          replaceAreas:b=yes
+          canSpawnOnNeutral:b=no
+          showOnMap:b=yes
+
+          tags{
+            type_bomber:b=no
+            type_fighter:b=no
+            type_assault:b=no
+            helicopter:b=no
+            tank:b=no
+            ship:b=yes
+            boat:b=no
+            type_frigate:b=no
+            type_destroyer:b=no
+            type_light_cruiser:b=no
+            type_heavy_cruiser:b=no
+            type_battlecruiser:b=no
+            type_battleship:b=no
+            type_submarine:b=yes
           }
         }
 
@@ -1049,7 +1414,7 @@ triggers{
       else_actions{
 
         comment{
-          value:t="stavim spavn dlya komandy B"
+          value:t="stavim spavn podvodnyh lodok dlya komandy B"
         }
 
         comment{
@@ -1057,24 +1422,24 @@ triggers{
         }
 
         missionMarkAsRespawnPoint{
-          loc_name:t="@pt_generate_spawn_destroyers_loc_string"
+          loc_name:t="@pt_generate_spawn_sub_loc_string"
           spawnEffect:b=no
+          radius:r=-1.0
+          target:t="@pt_generate_spawns_sub_squad_name"
+          team:t="B"
           isStrictSpawn:b=no
           resetStrictSpawnIndex:b=no
           isAirfield:b=no
           isUnit:b=no
+          forceCreate:b=no
           useExisting:b=yes
+          ignoreTeamsOnReuse:b=no
           isIndividual:b=yes
           onlyOnePlayerPerSpawnPoint:b=no
           removeAreas:b=no
           replaceAreas:b=no
           canSpawnOnNeutral:b=no
           showOnMap:b=yes
-          radius:r=-1.0
-          forceCreate:b=no
-          ignoreTeamsOnReuse:b=no
-          target:t="@pt_generate_spawns_destroyers_squad_name"
-          team:t="B"
 
           tags{
             type_bomber:b=no
@@ -1083,13 +1448,14 @@ triggers{
             helicopter:b=no
             tank:b=no
             ship:b=yes
-            boat:b=yes
-            type_frigate:b=yes
-            type_destroyer:b=yes
+            boat:b=no
+            type_frigate:b=no
+            type_destroyer:b=no
             type_light_cruiser:b=no
             type_heavy_cruiser:b=no
             type_battlecruiser:b=no
             type_battleship:b=no
+            type_submarine:b=yes
           }
         }
 
@@ -1187,22 +1553,22 @@ triggers{
         missionMarkAsRespawnPoint{
           loc_name:t="@pt_generate_spawn_loc_string"
           spawnEffect:b=no
+          radius:r=-1.0
+          target:t="@pt_generate_spawns_squad_name"
+          team:t="A"
           isStrictSpawn:b=no
           resetStrictSpawnIndex:b=no
           isAirfield:b=no
           isUnit:b=no
+          forceCreate:b=no
           useExisting:b=yes
+          ignoreTeamsOnReuse:b=no
           isIndividual:b=yes
           onlyOnePlayerPerSpawnPoint:b=no
           removeAreas:b=no
           replaceAreas:b=yes
           canSpawnOnNeutral:b=no
           showOnMap:b=yes
-          radius:r=-1.0
-          forceCreate:b=no
-          ignoreTeamsOnReuse:b=no
-          target:t="@pt_generate_spawns_squad_name"
-          team:t="A"
 
           tags{
             type_bomber:b=no
@@ -1233,22 +1599,22 @@ triggers{
         missionMarkAsRespawnPoint{
           loc_name:t="@pt_generate_spawn_loc_string"
           spawnEffect:b=no
+          radius:r=-1.0
+          target:t="@pt_generate_spawns_squad_name"
+          team:t="B"
           isStrictSpawn:b=no
           resetStrictSpawnIndex:b=no
           isAirfield:b=no
           isUnit:b=no
+          forceCreate:b=no
           useExisting:b=yes
+          ignoreTeamsOnReuse:b=no
           isIndividual:b=yes
           onlyOnePlayerPerSpawnPoint:b=no
           removeAreas:b=no
           replaceAreas:b=no
           canSpawnOnNeutral:b=no
           showOnMap:b=yes
-          radius:r=-1.0
-          forceCreate:b=no
-          ignoreTeamsOnReuse:b=no
-          target:t="@pt_generate_spawns_squad_name"
-          team:t="B"
 
           tags{
             type_bomber:b=no
@@ -1303,6 +1669,10 @@ triggers{
           value:t="idem dal~'she po ciklu"
         }
 
+        comment{
+          value:t="add port count to team A"
+        }
+
         missionMarkAsCaptureZone{
           army:i=1
           timeMultiplier:r=1.0
@@ -1352,6 +1722,12 @@ triggers{
         missionMakeTorpedoNet{
           object:t="@pt_generate_capture_area_name"
         }
+
+        varModify{
+          operator:t="add"
+          value:r=1.0
+          var:t="pt_t1_ports_count"
+        }
       }
 
       else_actions{
@@ -1362,6 +1738,10 @@ triggers{
 
         comment{
           value:t="idem dal~'she po ciklu"
+        }
+
+        comment{
+          value:t="add port count to team B"
         }
 
         missionMarkAsCaptureZone{
@@ -1412,6 +1792,12 @@ triggers{
 
         missionMakeTorpedoNet{
           object:t="@pt_generate_capture_area_name"
+        }
+
+        varModify{
+          operator:t="add"
+          value:r=1.0
+          var:t="pt_t2_ports_count"
         }
       }
     }
@@ -1496,22 +1882,22 @@ triggers{
         missionMarkAsRespawnPoint{
           loc_name:t="@pt_generate_spawn_loc_string_air"
           spawnEffect:b=no
+          radius:r=-1.0
+          target:t="@pt_generate_spawns_port_air_name"
+          team:t="A"
           isStrictSpawn:b=no
           resetStrictSpawnIndex:b=no
           isAirfield:b=no
           isUnit:b=no
+          forceCreate:b=no
           useExisting:b=yes
+          ignoreTeamsOnReuse:b=no
           isIndividual:b=no
           onlyOnePlayerPerSpawnPoint:b=no
           removeAreas:b=no
           replaceAreas:b=yes
           canSpawnOnNeutral:b=no
           showOnMap:b=yes
-          radius:r=-1.0
-          forceCreate:b=no
-          ignoreTeamsOnReuse:b=no
-          target:t="@pt_generate_spawns_port_air_name"
-          team:t="A"
           spawnOffset:p3=-3000.0, 2000.0, 0.0
 
           tags{
@@ -1543,22 +1929,22 @@ triggers{
         missionMarkAsRespawnPoint{
           loc_name:t="@pt_generate_spawn_loc_string_air"
           spawnEffect:b=no
+          radius:r=-1.0
+          target:t="@pt_generate_spawns_port_air_name"
+          team:t="B"
           isStrictSpawn:b=no
           resetStrictSpawnIndex:b=no
           isAirfield:b=no
           isUnit:b=no
+          forceCreate:b=no
           useExisting:b=yes
+          ignoreTeamsOnReuse:b=no
           isIndividual:b=yes
           onlyOnePlayerPerSpawnPoint:b=no
           removeAreas:b=no
           replaceAreas:b=yes
           canSpawnOnNeutral:b=no
           showOnMap:b=yes
-          radius:r=-1.0
-          forceCreate:b=no
-          ignoreTeamsOnReuse:b=no
-          target:t="@pt_generate_spawns_port_air_name"
-          team:t="B"
           spawnOffset:p3=-3000.0, 2000.0, 0.0
 
           tags{
@@ -1707,6 +2093,14 @@ triggers{
         }
 
         comment{
+          value:t="sozdaem imya skvada podvodnyh lodok so spavn zonami"
+        }
+
+        comment{
+          value:t="sobiraem stroku lokalizacii dlya podvodnyh lodok"
+        }
+
+        comment{
           value:t="sobiraem imya peremennoj hranyashchej znachenie tajmera"
         }
 
@@ -1778,6 +2172,16 @@ triggers{
         varSetString{
           value:t="missions/"
           var:t="pt_turning_spawns_destroyers_loc_string"
+        }
+
+        varSetString{
+          value:t="port_"
+          var:t="pt_turning_spawns_sub_squad_name"
+        }
+
+        varSetString{
+          value:t="missions/"
+          var:t="pt_turning_spawns_sub_loc_string"
         }
 
         varSetString{
@@ -1899,6 +2303,31 @@ triggers{
           value:t="_destroyers"
           digits:i=0
           var:t="pt_turning_spawns_destroyers_loc_string"
+        }
+
+        varAddString{
+          value:t="@pt_turning_spawns_cur_idx"
+          digits:i=2
+          var:t="pt_turning_spawns_sub_squad_name"
+        }
+
+        varAddString{
+          value:t="_player_sub_spawns_squad"
+          digits:i=0
+          var:t="pt_turning_spawns_sub_squad_name"
+        }
+
+        varAddString{
+          value:t=""
+          digits:i=0
+          var:t="pt_turning_spawns_sub_loc_string"
+          input_var:t="@pt_turning_spawns_port_var_name"
+        }
+
+        varAddString{
+          value:t="_submarines"
+          digits:i=0
+          var:t="pt_turning_spawns_sub_loc_string"
         }
 
         varAddString{
@@ -2067,22 +2496,22 @@ triggers{
         __missionMarkAsRespawnPoint{
           loc_name:t="@pt_turning_spawns_loc_string_air"
           spawnEffect:b=no
+          radius:r=-1.0
+          target:t="@pt_turning_spawns_port_air_name"
+          team:t="A"
           isStrictSpawn:b=no
           resetStrictSpawnIndex:b=no
           isAirfield:b=no
           isUnit:b=no
+          forceCreate:b=no
           useExisting:b=yes
+          ignoreTeamsOnReuse:b=no
           isIndividual:b=yes
           onlyOnePlayerPerSpawnPoint:b=no
           removeAreas:b=no
           replaceAreas:b=yes
           canSpawnOnNeutral:b=no
           showOnMap:b=yes
-          radius:r=-1.0
-          forceCreate:b=no
-          ignoreTeamsOnReuse:b=no
-          target:t="@pt_turning_spawns_port_air_name"
-          team:t="A"
           spawnOffset:p3=-3000.0, 2000.0, 0.0
 
           tags{
@@ -2218,22 +2647,22 @@ triggers{
         __missionMarkAsRespawnPoint{
           loc_name:t="@pt_turning_spawns_loc_string_air"
           spawnEffect:b=no
+          radius:r=-1.0
+          target:t="@pt_turning_spawns_port_air_name"
+          team:t="A"
           isStrictSpawn:b=no
           resetStrictSpawnIndex:b=no
           isAirfield:b=no
           isUnit:b=no
+          forceCreate:b=no
           useExisting:b=yes
+          ignoreTeamsOnReuse:b=no
           isIndividual:b=yes
           onlyOnePlayerPerSpawnPoint:b=no
           removeAreas:b=no
           replaceAreas:b=yes
           canSpawnOnNeutral:b=no
           showOnMap:b=yes
-          radius:r=-1.0
-          forceCreate:b=no
-          ignoreTeamsOnReuse:b=no
-          target:t="@pt_turning_spawns_port_air_name"
-          team:t="A"
           spawnOffset:p3=-3000.0, 2000.0, 0.0
 
           tags{
@@ -2319,22 +2748,22 @@ triggers{
         __missionMarkAsRespawnPoint{
           loc_name:t="@pt_turning_spawns_loc_string_air"
           spawnEffect:b=no
+          radius:r=-1.0
+          target:t="@pt_turning_spawns_port_air_name"
+          team:t="B"
           isStrictSpawn:b=no
           resetStrictSpawnIndex:b=no
           isAirfield:b=no
           isUnit:b=no
+          forceCreate:b=no
           useExisting:b=yes
+          ignoreTeamsOnReuse:b=no
           isIndividual:b=yes
           onlyOnePlayerPerSpawnPoint:b=no
           removeAreas:b=no
           replaceAreas:b=yes
           canSpawnOnNeutral:b=no
           showOnMap:b=yes
-          radius:r=-1.0
-          forceCreate:b=no
-          ignoreTeamsOnReuse:b=no
-          target:t="@pt_turning_spawns_port_air_name"
-          team:t="B"
           spawnOffset:p3=-3000.0, 2000.0, 0.0
 
           tags{
@@ -2478,22 +2907,22 @@ triggers{
         __missionMarkAsRespawnPoint{
           loc_name:t="@pt_turning_spawns_loc_string_air"
           spawnEffect:b=no
+          radius:r=-1.0
+          target:t="@pt_turning_spawns_port_air_name"
+          team:t="B"
           isStrictSpawn:b=no
           resetStrictSpawnIndex:b=no
           isAirfield:b=no
           isUnit:b=no
+          forceCreate:b=no
           useExisting:b=yes
+          ignoreTeamsOnReuse:b=no
           isIndividual:b=yes
           onlyOnePlayerPerSpawnPoint:b=no
           removeAreas:b=no
           replaceAreas:b=yes
           canSpawnOnNeutral:b=no
           showOnMap:b=yes
-          radius:r=-1.0
-          forceCreate:b=no
-          ignoreTeamsOnReuse:b=no
-          target:t="@pt_turning_spawns_port_air_name"
-          team:t="B"
           spawnOffset:p3=-3000.0, 2000.0, 0.0
 
           tags{
@@ -2556,22 +2985,22 @@ triggers{
         missionMarkAsRespawnPoint{
           loc_name:t="@pt_turning_spawns_cruisers_loc_string"
           spawnEffect:b=no
+          radius:r=-1.0
+          target:t="@pt_turning_spawns_cruisers_squad_name"
+          team:t="A"
           isStrictSpawn:b=no
           resetStrictSpawnIndex:b=no
           isAirfield:b=no
           isUnit:b=no
+          forceCreate:b=no
           useExisting:b=yes
+          ignoreTeamsOnReuse:b=no
           isIndividual:b=yes
           onlyOnePlayerPerSpawnPoint:b=no
           removeAreas:b=no
           replaceAreas:b=yes
           canSpawnOnNeutral:b=no
           showOnMap:b=yes
-          radius:r=-1.0
-          forceCreate:b=no
-          ignoreTeamsOnReuse:b=no
-          target:t="@pt_turning_spawns_cruisers_squad_name"
-          team:t="A"
 
           tags{
             type_bomber:b=no
@@ -2588,22 +3017,22 @@ triggers{
         missionMarkAsRespawnPoint{
           loc_name:t="@pt_turning_spawns_destroyers_loc_string"
           spawnEffect:b=no
+          radius:r=-1.0
+          target:t="@pt_turning_spawns_destroyers_squad_name"
+          team:t="A"
           isStrictSpawn:b=no
           resetStrictSpawnIndex:b=no
           isAirfield:b=no
           isUnit:b=no
+          forceCreate:b=no
           useExisting:b=yes
+          ignoreTeamsOnReuse:b=no
           isIndividual:b=yes
           onlyOnePlayerPerSpawnPoint:b=no
           removeAreas:b=no
           replaceAreas:b=yes
           canSpawnOnNeutral:b=no
           showOnMap:b=yes
-          radius:r=-1.0
-          forceCreate:b=no
-          ignoreTeamsOnReuse:b=no
-          target:t="@pt_turning_spawns_destroyers_squad_name"
-          team:t="A"
 
           tags{
             type_bomber:b=no
@@ -2631,6 +3060,10 @@ triggers{
           value:t=" "
           logtype:t="screen_and_log"
         }
+
+        triggerEnable{
+          target:t="pt_port_turning_t1_submarines_spawns_off"
+        }
       }
 
       else_actions{
@@ -2642,6 +3075,74 @@ triggers{
         triggerEnable{
           target:t="pt_port_turning_t1_default_spawns_off"
         }
+      }
+    }
+
+    pt_port_turning_t1_submarines_spawns_off{
+      is_enabled:b=no
+      comments:t=""
+
+      props{
+        actionsType:t="PERFORM_ONE_BY_ONE"
+        conditionsType:t="ALL"
+        enableAfterComplete:b=no
+      }
+
+      events{
+
+        periodicEvent{
+          time:r=0.0
+        }
+      }
+
+      conditions{
+
+        objectExists{
+          target:t="@pt_turning_spawns_sub_squad_name"
+          type:t="squad"
+        }
+      }
+
+      actions{
+
+        comment{
+          value:t="est~' spavn podvodnyh lodok, ubivaem ego"
+        }
+
+        missionMarkAsRespawnPoint{
+          loc_name:t="@pt_turning_spawns_sub_loc_string"
+          spawnEffect:b=no
+          radius:r=-1.0
+          target:t="@pt_turning_spawns_sub_squad_name"
+          team:t="A"
+          isStrictSpawn:b=no
+          resetStrictSpawnIndex:b=no
+          isAirfield:b=no
+          isUnit:b=no
+          forceCreate:b=no
+          useExisting:b=yes
+          ignoreTeamsOnReuse:b=no
+          isIndividual:b=yes
+          onlyOnePlayerPerSpawnPoint:b=no
+          removeAreas:b=no
+          replaceAreas:b=yes
+          canSpawnOnNeutral:b=no
+          showOnMap:b=yes
+
+          tags{
+            type_bomber:b=no
+            type_fighter:b=no
+            type_assault:b=no
+            none_can_spawn:b=yes
+            helicopter:b=no
+            tank:b=no
+            ship:b=no
+            boat:b=no
+          }
+        }
+      }
+
+      else_actions{
       }
     }
 
@@ -2670,22 +3171,22 @@ triggers{
         missionMarkAsRespawnPoint{
           loc_name:t="@pt_turning_spawns_loc_string"
           spawnEffect:b=no
+          radius:r=-1.0
+          target:t="@pt_turning_spawns_squad_name"
+          team:t="A"
           isStrictSpawn:b=no
           resetStrictSpawnIndex:b=no
           isAirfield:b=no
           isUnit:b=no
+          forceCreate:b=no
           useExisting:b=yes
+          ignoreTeamsOnReuse:b=no
           isIndividual:b=yes
           onlyOnePlayerPerSpawnPoint:b=no
           removeAreas:b=no
           replaceAreas:b=yes
           canSpawnOnNeutral:b=no
           showOnMap:b=yes
-          radius:r=-1.0
-          forceCreate:b=no
-          ignoreTeamsOnReuse:b=no
-          target:t="@pt_turning_spawns_squad_name"
-          team:t="A"
 
           tags{
             type_bomber:b=no
@@ -2743,22 +3244,22 @@ triggers{
         missionMarkAsRespawnPoint{
           loc_name:t="@pt_turning_spawns_cruisers_loc_string"
           spawnEffect:b=no
+          radius:r=-1.0
+          target:t="@pt_turning_spawns_cruisers_squad_name"
+          team:t="B"
           isStrictSpawn:b=no
           resetStrictSpawnIndex:b=no
           isAirfield:b=no
           isUnit:b=no
+          forceCreate:b=no
           useExisting:b=yes
+          ignoreTeamsOnReuse:b=no
           isIndividual:b=yes
           onlyOnePlayerPerSpawnPoint:b=no
           removeAreas:b=no
           replaceAreas:b=yes
           canSpawnOnNeutral:b=no
           showOnMap:b=yes
-          radius:r=-1.0
-          forceCreate:b=no
-          ignoreTeamsOnReuse:b=no
-          target:t="@pt_turning_spawns_cruisers_squad_name"
-          team:t="B"
 
           tags{
             type_bomber:b=no
@@ -2775,22 +3276,22 @@ triggers{
         missionMarkAsRespawnPoint{
           loc_name:t="@pt_turning_spawns_destroyers_loc_string"
           spawnEffect:b=no
+          radius:r=-1.0
+          target:t="@pt_turning_spawns_destroyers_squad_name"
+          team:t="B"
           isStrictSpawn:b=no
           resetStrictSpawnIndex:b=no
           isAirfield:b=no
           isUnit:b=no
+          forceCreate:b=no
           useExisting:b=yes
+          ignoreTeamsOnReuse:b=no
           isIndividual:b=yes
           onlyOnePlayerPerSpawnPoint:b=no
           removeAreas:b=no
           replaceAreas:b=yes
           canSpawnOnNeutral:b=no
           showOnMap:b=yes
-          radius:r=-1.0
-          forceCreate:b=no
-          ignoreTeamsOnReuse:b=no
-          target:t="@pt_turning_spawns_destroyers_squad_name"
-          team:t="B"
 
           tags{
             type_bomber:b=no
@@ -2818,6 +3319,10 @@ triggers{
           value:t=" "
           logtype:t="screen_and_log"
         }
+
+        triggerEnable{
+          target:t="pt_port_turning_t2_submarines_spawns_off"
+        }
       }
 
       else_actions{
@@ -2829,6 +3334,74 @@ triggers{
         triggerEnable{
           target:t="pt_port_turning_t2_default_spawns_off"
         }
+      }
+    }
+
+    pt_port_turning_t2_submarines_spawns_off{
+      is_enabled:b=no
+      comments:t=""
+
+      props{
+        actionsType:t="PERFORM_ONE_BY_ONE"
+        conditionsType:t="ALL"
+        enableAfterComplete:b=no
+      }
+
+      events{
+
+        periodicEvent{
+          time:r=0.0
+        }
+      }
+
+      conditions{
+
+        objectExists{
+          target:t="@pt_turning_spawns_sub_squad_name"
+          type:t="squad"
+        }
+      }
+
+      actions{
+
+        comment{
+          value:t="est~' spavn podvodnyh lodok, ubivaem ego"
+        }
+
+        missionMarkAsRespawnPoint{
+          loc_name:t="@pt_turning_spawns_sub_loc_string"
+          spawnEffect:b=no
+          radius:r=-1.0
+          target:t="@pt_turning_spawns_sub_squad_name"
+          team:t="B"
+          isStrictSpawn:b=no
+          resetStrictSpawnIndex:b=no
+          isAirfield:b=no
+          isUnit:b=no
+          forceCreate:b=no
+          useExisting:b=yes
+          ignoreTeamsOnReuse:b=no
+          isIndividual:b=yes
+          onlyOnePlayerPerSpawnPoint:b=no
+          removeAreas:b=no
+          replaceAreas:b=yes
+          canSpawnOnNeutral:b=no
+          showOnMap:b=yes
+
+          tags{
+            type_bomber:b=no
+            type_fighter:b=no
+            type_assault:b=no
+            none_can_spawn:b=yes
+            helicopter:b=no
+            tank:b=no
+            ship:b=no
+            boat:b=no
+          }
+        }
+      }
+
+      else_actions{
       }
     }
 
@@ -2857,22 +3430,22 @@ triggers{
         missionMarkAsRespawnPoint{
           loc_name:t="@pt_turning_spawns_loc_string"
           spawnEffect:b=no
+          radius:r=-1.0
+          target:t="@pt_turning_spawns_squad_name"
+          team:t="B"
           isStrictSpawn:b=no
           resetStrictSpawnIndex:b=no
           isAirfield:b=no
           isUnit:b=no
+          forceCreate:b=no
           useExisting:b=yes
+          ignoreTeamsOnReuse:b=no
           isIndividual:b=yes
           onlyOnePlayerPerSpawnPoint:b=no
           removeAreas:b=no
           replaceAreas:b=yes
           canSpawnOnNeutral:b=no
           showOnMap:b=yes
-          radius:r=-1.0
-          forceCreate:b=no
-          ignoreTeamsOnReuse:b=no
-          target:t="@pt_turning_spawns_squad_name"
-          team:t="B"
 
           tags{
             type_bomber:b=no
@@ -2930,22 +3503,22 @@ triggers{
         missionMarkAsRespawnPoint{
           loc_name:t="@pt_turning_spawns_cruisers_loc_string"
           spawnEffect:b=no
+          radius:r=-1.0
+          target:t="@pt_turning_spawns_cruisers_squad_name"
+          team:t="A"
           isStrictSpawn:b=no
           resetStrictSpawnIndex:b=no
           isAirfield:b=no
           isUnit:b=no
+          forceCreate:b=no
           useExisting:b=yes
+          ignoreTeamsOnReuse:b=no
           isIndividual:b=yes
           onlyOnePlayerPerSpawnPoint:b=no
           removeAreas:b=no
           replaceAreas:b=yes
           canSpawnOnNeutral:b=no
           showOnMap:b=yes
-          radius:r=-1.0
-          forceCreate:b=no
-          ignoreTeamsOnReuse:b=no
-          target:t="@pt_turning_spawns_cruisers_squad_name"
-          team:t="A"
 
           tags{
             type_bomber:b=no
@@ -2960,28 +3533,29 @@ triggers{
             type_heavy_cruiser:b=yes
             type_battlecruiser:b=yes
             type_battleship:b=yes
+            type_submarine:b=no
           }
         }
 
         missionMarkAsRespawnPoint{
           loc_name:t="@pt_turning_spawns_destroyers_loc_string"
           spawnEffect:b=no
+          radius:r=-1.0
+          target:t="@pt_turning_spawns_destroyers_squad_name"
+          team:t="A"
           isStrictSpawn:b=no
           resetStrictSpawnIndex:b=no
           isAirfield:b=no
           isUnit:b=no
+          forceCreate:b=no
           useExisting:b=yes
+          ignoreTeamsOnReuse:b=no
           isIndividual:b=yes
           onlyOnePlayerPerSpawnPoint:b=no
           removeAreas:b=no
           replaceAreas:b=yes
           canSpawnOnNeutral:b=no
           showOnMap:b=yes
-          radius:r=-1.0
-          forceCreate:b=no
-          ignoreTeamsOnReuse:b=no
-          target:t="@pt_turning_spawns_destroyers_squad_name"
-          team:t="A"
 
           tags{
             type_bomber:b=no
@@ -2996,6 +3570,7 @@ triggers{
             type_heavy_cruiser:b=no
             type_battlecruiser:b=no
             type_battleship:b=no
+            type_submarine:b=no
           }
         }
 
@@ -3013,6 +3588,10 @@ triggers{
           value:t=" "
           logtype:t="screen_and_log"
         }
+
+        triggerEnable{
+          target:t="pt_port_turning_t1_submarines_spawns_on"
+        }
       }
 
       else_actions{
@@ -3024,6 +3603,92 @@ triggers{
         triggerEnable{
           target:t="pt_port_turning_t1_default_spawns_on"
         }
+      }
+    }
+
+    pt_port_turning_t1_submarines_spawns_on{
+      is_enabled:b=no
+      comments:t=""
+
+      props{
+        actionsType:t="PERFORM_ONE_BY_ONE"
+        conditionsType:t="ALL"
+        enableAfterComplete:b=no
+      }
+
+      events{
+
+        periodicEvent{
+          time:r=0.0
+        }
+      }
+
+      conditions{
+
+        objectExists{
+          target:t="is_subs_play"
+          type:t="var"
+        }
+
+        objectExists{
+          target:t="@pt_turning_spawns_sub_squad_name"
+          type:t="squad"
+        }
+
+        varCompareBool{
+          var_value:t="is_subs_play"
+          value:b=yes
+          comparasion_func:t="equal"
+        }
+      }
+
+      actions{
+
+        comment{
+          value:t="est~' spavn podvodnyh lodok, vklyuchaem ego"
+        }
+
+        missionMarkAsRespawnPoint{
+          loc_name:t="@pt_turning_spawns_sub_loc_string"
+          spawnEffect:b=no
+          radius:r=-1.0
+          target:t="@pt_turning_spawns_sub_squad_name"
+          team:t="A"
+          isStrictSpawn:b=no
+          resetStrictSpawnIndex:b=no
+          isAirfield:b=no
+          isUnit:b=no
+          forceCreate:b=no
+          useExisting:b=yes
+          ignoreTeamsOnReuse:b=no
+          isIndividual:b=yes
+          onlyOnePlayerPerSpawnPoint:b=no
+          removeAreas:b=no
+          replaceAreas:b=yes
+          canSpawnOnNeutral:b=no
+          showOnMap:b=yes
+
+          tags{
+            type_bomber:b=no
+            type_fighter:b=no
+            type_assault:b=no
+            none_can_spawn:b=no
+            helicopter:b=no
+            tank:b=no
+            ship:b=yes
+            boat:b=no
+            type_frigate:b=no
+            type_destroyer:b=no
+            type_light_cruiser:b=no
+            type_heavy_cruiser:b=no
+            type_battlecruiser:b=no
+            type_battleship:b=no
+            type_submarine:b=yes
+          }
+        }
+      }
+
+      else_actions{
       }
     }
 
@@ -3052,22 +3717,22 @@ triggers{
         missionMarkAsRespawnPoint{
           loc_name:t="@pt_turning_spawns_loc_string"
           spawnEffect:b=no
+          radius:r=-1.0
+          target:t="@pt_turning_spawns_squad_name"
+          team:t="A"
           isStrictSpawn:b=no
           resetStrictSpawnIndex:b=no
           isAirfield:b=no
           isUnit:b=no
+          forceCreate:b=no
           useExisting:b=yes
+          ignoreTeamsOnReuse:b=no
           isIndividual:b=yes
           onlyOnePlayerPerSpawnPoint:b=no
           removeAreas:b=no
           replaceAreas:b=yes
           canSpawnOnNeutral:b=no
           showOnMap:b=yes
-          radius:r=-1.0
-          forceCreate:b=no
-          ignoreTeamsOnReuse:b=no
-          target:t="@pt_turning_spawns_squad_name"
-          team:t="A"
 
           tags{
             type_bomber:b=no
@@ -3125,22 +3790,22 @@ triggers{
         missionMarkAsRespawnPoint{
           loc_name:t="@pt_turning_spawns_cruisers_loc_string"
           spawnEffect:b=no
+          radius:r=-1.0
+          target:t="@pt_turning_spawns_cruisers_squad_name"
+          team:t="B"
           isStrictSpawn:b=no
           resetStrictSpawnIndex:b=no
           isAirfield:b=no
           isUnit:b=no
+          forceCreate:b=no
           useExisting:b=yes
+          ignoreTeamsOnReuse:b=no
           isIndividual:b=yes
           onlyOnePlayerPerSpawnPoint:b=no
           removeAreas:b=no
           replaceAreas:b=yes
           canSpawnOnNeutral:b=no
           showOnMap:b=yes
-          radius:r=-1.0
-          forceCreate:b=no
-          ignoreTeamsOnReuse:b=no
-          target:t="@pt_turning_spawns_cruisers_squad_name"
-          team:t="B"
 
           tags{
             type_bomber:b=no
@@ -3155,28 +3820,29 @@ triggers{
             type_heavy_cruiser:b=yes
             type_battlecruiser:b=yes
             type_battleship:b=yes
+            type_submarine:b=no
           }
         }
 
         missionMarkAsRespawnPoint{
           loc_name:t="@pt_turning_spawns_destroyers_loc_string"
           spawnEffect:b=no
+          radius:r=-1.0
+          target:t="@pt_turning_spawns_destroyers_squad_name"
+          team:t="B"
           isStrictSpawn:b=no
           resetStrictSpawnIndex:b=no
           isAirfield:b=no
           isUnit:b=no
+          forceCreate:b=no
           useExisting:b=yes
+          ignoreTeamsOnReuse:b=no
           isIndividual:b=yes
           onlyOnePlayerPerSpawnPoint:b=no
           removeAreas:b=no
           replaceAreas:b=yes
           canSpawnOnNeutral:b=no
           showOnMap:b=yes
-          radius:r=-1.0
-          forceCreate:b=no
-          ignoreTeamsOnReuse:b=no
-          target:t="@pt_turning_spawns_destroyers_squad_name"
-          team:t="B"
 
           tags{
             type_bomber:b=no
@@ -3191,6 +3857,7 @@ triggers{
             type_heavy_cruiser:b=no
             type_battlecruiser:b=no
             type_battleship:b=no
+            type_submarine:b=no
           }
         }
 
@@ -3208,6 +3875,10 @@ triggers{
           value:t=" "
           logtype:t="screen_and_log"
         }
+
+        triggerEnable{
+          target:t="pt_port_turning_t2_submarines_spawns_on"
+        }
       }
 
       else_actions{
@@ -3219,6 +3890,92 @@ triggers{
         triggerEnable{
           target:t="pt_port_turning_t2_default_spawns_on"
         }
+      }
+    }
+
+    pt_port_turning_t2_submarines_spawns_on{
+      is_enabled:b=no
+      comments:t=""
+
+      props{
+        actionsType:t="PERFORM_ONE_BY_ONE"
+        conditionsType:t="ALL"
+        enableAfterComplete:b=no
+      }
+
+      events{
+
+        periodicEvent{
+          time:r=0.0
+        }
+      }
+
+      conditions{
+
+        objectExists{
+          target:t="is_subs_play"
+          type:t="var"
+        }
+
+        objectExists{
+          target:t="@pt_turning_spawns_sub_squad_name"
+          type:t="squad"
+        }
+
+        varCompareBool{
+          var_value:t="is_subs_play"
+          value:b=yes
+          comparasion_func:t="equal"
+        }
+      }
+
+      actions{
+
+        comment{
+          value:t="est~' spavn podvodnyh lodok, vklyuchaem ego"
+        }
+
+        missionMarkAsRespawnPoint{
+          loc_name:t="@pt_turning_spawns_sub_loc_string"
+          spawnEffect:b=no
+          radius:r=-1.0
+          target:t="@pt_turning_spawns_sub_squad_name"
+          team:t="B"
+          isStrictSpawn:b=no
+          resetStrictSpawnIndex:b=no
+          isAirfield:b=no
+          isUnit:b=no
+          forceCreate:b=no
+          useExisting:b=yes
+          ignoreTeamsOnReuse:b=no
+          isIndividual:b=yes
+          onlyOnePlayerPerSpawnPoint:b=no
+          removeAreas:b=no
+          replaceAreas:b=yes
+          canSpawnOnNeutral:b=no
+          showOnMap:b=yes
+
+          tags{
+            type_bomber:b=no
+            type_fighter:b=no
+            type_assault:b=no
+            none_can_spawn:b=no
+            helicopter:b=no
+            tank:b=no
+            ship:b=yes
+            boat:b=no
+            type_frigate:b=no
+            type_destroyer:b=no
+            type_light_cruiser:b=no
+            type_heavy_cruiser:b=no
+            type_battlecruiser:b=no
+            type_battleship:b=no
+            type_submarine:b=yes
+          }
+        }
+      }
+
+      else_actions{
       }
     }
 
@@ -3247,22 +4004,22 @@ triggers{
         missionMarkAsRespawnPoint{
           loc_name:t="@pt_turning_spawns_loc_string"
           spawnEffect:b=no
+          radius:r=-1.0
+          target:t="@pt_turning_spawns_squad_name"
+          team:t="B"
           isStrictSpawn:b=no
           resetStrictSpawnIndex:b=no
           isAirfield:b=no
           isUnit:b=no
+          forceCreate:b=no
           useExisting:b=yes
+          ignoreTeamsOnReuse:b=no
           isIndividual:b=yes
           onlyOnePlayerPerSpawnPoint:b=no
           removeAreas:b=no
           replaceAreas:b=yes
           canSpawnOnNeutral:b=no
           showOnMap:b=yes
-          radius:r=-1.0
-          forceCreate:b=no
-          ignoreTeamsOnReuse:b=no
-          target:t="@pt_turning_spawns_squad_name"
-          team:t="B"
 
           tags{
             type_bomber:b=no
@@ -6754,12 +7511,12 @@ triggers{
         }
 
         unitSetIndication{
+          set:b=yes
+          target:t="@pt_attack_port_squad_name"
           target_marking:i=0
           object_var_name:t=""
           object_var_comp_op:t="equal"
           object_var_value:i=0
-          set:b=yes
-          target:t="@pt_attack_port_squad_name"
         }
 
         triggerEnable{
@@ -7117,12 +7874,12 @@ triggers{
         }
 
         unitSetIndication{
+          set:b=no
+          target:t="@pt_attack_t1_attacker_name"
           target_marking:i=0
           object_var_name:t=""
           object_var_comp_op:t="equal"
           object_var_value:i=0
-          set:b=no
-          target:t="@pt_attack_t1_attacker_name"
         }
 
         unitSetVar{
@@ -7223,12 +7980,12 @@ triggers{
         }
 
         unitSetIndication{
+          set:b=no
+          target:t="@pt_attack_t2_attacker_name"
           target_marking:i=0
           object_var_name:t=""
           object_var_comp_op:t="equal"
           object_var_value:i=0
-          set:b=no
-          target:t="@pt_attack_t2_attacker_name"
         }
 
         unitSetVar{
@@ -7374,7 +8131,7 @@ triggers{
         }
 
         triggerEnable{
-          target:t="t2_moderate_task_completed"
+          target:t="t2_moderate_extra_task_completed"
         }
 
         triggerEnable{
@@ -7467,7 +8224,7 @@ triggers{
         }
 
         triggerEnable{
-          target:t="t1_moderate_task_completed"
+          target:t="t1_moderate_extra_task_completed"
         }
 
         triggerEnable{
@@ -7935,7 +8692,7 @@ triggers{
         }
 
         triggerEnable{
-          target:t="t1_major_task_completed"
+          target:t="t1_major_extra_task_completed"
         }
 
         triggerEnable{
@@ -8129,6 +8886,10 @@ triggers{
         }
 
         comment{
+          value:t="sozdaem imya skvada podvodnyh lodok so spavn zonami"
+        }
+
+        comment{
           value:t=""
         }
 
@@ -8153,6 +8914,10 @@ triggers{
         }
 
         comment{
+          value:t="sobiraem stroku lokalizacii dlya podvodnyh lodok"
+        }
+
+        comment{
           value:t=""
         }
 
@@ -8170,6 +8935,18 @@ triggers{
 
         comment{
           value:t="imya peremennoj s tajmerom vosstanovleniya zashchitnikov"
+        }
+
+        comment{
+          value:t="increase ports count from team A"
+        }
+
+        comment{
+          value:t="decrease ports count from team B"
+        }
+
+        comment{
+          value:t="enabling check that team B have no ports left"
         }
 
         varSetString{
@@ -8198,6 +8975,11 @@ triggers{
         }
 
         varSetString{
+          value:t="port_"
+          var:t="pt_attack_port_capture_t1_sub_spawns_squad_name"
+        }
+
+        varSetString{
           value:t="missions/"
           var:t="pt_capture_port_t1_loc_string"
         }
@@ -8210,6 +8992,11 @@ triggers{
         varSetString{
           value:t="missions/"
           var:t="pt_capture_port_t1_destroyers_loc_string"
+        }
+
+        varSetString{
+          value:t="missions/"
+          var:t="pt_capture_port_t1_sub_loc_string"
         }
 
         varSetString{
@@ -8277,6 +9064,18 @@ triggers{
         }
 
         varAddString{
+          value:t="@pt_capture_port_cur_idx"
+          digits:i=2
+          var:t="pt_attack_port_capture_t1_sub_spawns_squad_name"
+        }
+
+        varAddString{
+          value:t="_player_sub_spawns_squad"
+          digits:i=0
+          var:t="pt_attack_port_capture_t1_sub_spawns_squad_name"
+        }
+
+        varAddString{
           value:t=""
           digits:i=0
           var:t="pt_capture_port_t1_loc_string"
@@ -8307,6 +9106,19 @@ triggers{
           value:t="_destroyers"
           digits:i=0
           var:t="pt_capture_port_t1_destroyers_loc_string"
+        }
+
+        varAddString{
+          value:t=""
+          digits:i=0
+          var:t="pt_capture_port_t1_sub_loc_string"
+          input_var:t="pt_attack_port_capture_t1_port_var_name"
+        }
+
+        varAddString{
+          value:t="_submarines"
+          digits:i=0
+          var:t="pt_capture_port_t1_sub_loc_string"
         }
 
         varAddString{
@@ -8342,7 +9154,15 @@ triggers{
         }
 
         triggerEnable{
+          target:t="pt_capture_port_t1_change_home_port_submarines_check"
+        }
+
+        triggerEnable{
           target:t="pt_capture_port_rotator"
+        }
+
+        triggerEnable{
+          target:t="pt_t2_check_no_ports_left"
         }
 
         missionMarkAsRearmZone{
@@ -8391,6 +9211,18 @@ triggers{
           value:i=0
           var:t="@pt_capture_port_restore_timer_var_name"
           input_var:t="pt_port_default_restore_time"
+        }
+
+        varModify{
+          operator:t="add"
+          value:r=1.0
+          var:t="pt_t1_ports_count"
+        }
+
+        varModify{
+          operator:t="add"
+          value:r=-1.0
+          var:t="pt_t2_ports_count"
         }
       }
 
@@ -8490,22 +9322,22 @@ triggers{
         missionMarkAsRespawnPoint{
           loc_name:t="@pt_capture_port_t1_loc_string"
           spawnEffect:b=no
+          radius:r=-1.0
+          target:t="@pt_attack_port_capture_t1_spawns_squad_name"
+          team:t="B"
           isStrictSpawn:b=no
           resetStrictSpawnIndex:b=no
           isAirfield:b=no
           isUnit:b=no
+          forceCreate:b=no
           useExisting:b=yes
+          ignoreTeamsOnReuse:b=no
           isIndividual:b=yes
           onlyOnePlayerPerSpawnPoint:b=no
           removeAreas:b=no
           replaceAreas:b=yes
           canSpawnOnNeutral:b=no
           showOnMap:b=no
-          radius:r=-1.0
-          forceCreate:b=no
-          ignoreTeamsOnReuse:b=no
-          target:t="@pt_attack_port_capture_t1_spawns_squad_name"
-          team:t="B"
 
           tags{
             none_can_spawn:b=yes
@@ -8515,22 +9347,22 @@ triggers{
         missionMarkAsRespawnPoint{
           loc_name:t="@pt_capture_port_t1_loc_string"
           spawnEffect:b=no
+          radius:r=-1.0
+          target:t="@pt_attack_port_capture_t1_spawns_squad_name"
+          team:t="A"
           isStrictSpawn:b=no
           resetStrictSpawnIndex:b=no
           isAirfield:b=no
           isUnit:b=no
+          forceCreate:b=no
           useExisting:b=yes
+          ignoreTeamsOnReuse:b=no
           isIndividual:b=yes
           onlyOnePlayerPerSpawnPoint:b=no
           removeAreas:b=no
           replaceAreas:b=yes
           canSpawnOnNeutral:b=no
           showOnMap:b=yes
-          radius:r=-1.0
-          forceCreate:b=no
-          ignoreTeamsOnReuse:b=no
-          target:t="@pt_attack_port_capture_t1_spawns_squad_name"
-          team:t="A"
 
           tags{
             type_bomber:b=no
@@ -8595,22 +9427,22 @@ triggers{
         missionMarkAsRespawnPoint{
           loc_name:t="@pt_capture_port_t1_cruisers_loc_string"
           spawnEffect:b=no
+          radius:r=-1.0
+          target:t="@pt_attack_port_capture_t1_cruisers_spawns_squad_name"
+          team:t="B"
           isStrictSpawn:b=no
           resetStrictSpawnIndex:b=no
           isAirfield:b=no
           isUnit:b=no
+          forceCreate:b=no
           useExisting:b=yes
+          ignoreTeamsOnReuse:b=no
           isIndividual:b=yes
           onlyOnePlayerPerSpawnPoint:b=no
           removeAreas:b=no
           replaceAreas:b=yes
           canSpawnOnNeutral:b=no
           showOnMap:b=no
-          radius:r=-1.0
-          forceCreate:b=no
-          ignoreTeamsOnReuse:b=no
-          target:t="@pt_attack_port_capture_t1_cruisers_spawns_squad_name"
-          team:t="B"
 
           tags{
             none_can_spawn:b=yes
@@ -8620,22 +9452,22 @@ triggers{
         missionMarkAsRespawnPoint{
           loc_name:t="@pt_capture_port_t1_cruisers_loc_string"
           spawnEffect:b=no
+          radius:r=-1.0
+          target:t="@pt_attack_port_capture_t1_cruisers_spawns_squad_name"
+          team:t="A"
           isStrictSpawn:b=no
           resetStrictSpawnIndex:b=no
           isAirfield:b=no
           isUnit:b=no
+          forceCreate:b=no
           useExisting:b=yes
+          ignoreTeamsOnReuse:b=no
           isIndividual:b=yes
           onlyOnePlayerPerSpawnPoint:b=no
           removeAreas:b=no
           replaceAreas:b=yes
           canSpawnOnNeutral:b=no
           showOnMap:b=yes
-          radius:r=-1.0
-          forceCreate:b=no
-          ignoreTeamsOnReuse:b=no
-          target:t="@pt_attack_port_capture_t1_cruisers_spawns_squad_name"
-          team:t="A"
 
           tags{
             type_bomber:b=no
@@ -8651,28 +9483,29 @@ triggers{
             type_heavy_cruiser:b=yes
             type_battlecruiser:b=yes
             type_battleship:b=yes
+            type_submarine:b=no
           }
         }
 
         missionMarkAsRespawnPoint{
           loc_name:t="@pt_capture_port_t1_destroyers_loc_string"
           spawnEffect:b=no
+          radius:r=-1.0
+          target:t="@pt_attack_port_capture_t1_destroyers_spawns_squad_name"
+          team:t="B"
           isStrictSpawn:b=no
           resetStrictSpawnIndex:b=no
           isAirfield:b=no
           isUnit:b=no
+          forceCreate:b=no
           useExisting:b=yes
+          ignoreTeamsOnReuse:b=no
           isIndividual:b=yes
           onlyOnePlayerPerSpawnPoint:b=no
           removeAreas:b=no
           replaceAreas:b=yes
           canSpawnOnNeutral:b=no
           showOnMap:b=no
-          radius:r=-1.0
-          forceCreate:b=no
-          ignoreTeamsOnReuse:b=no
-          target:t="@pt_attack_port_capture_t1_destroyers_spawns_squad_name"
-          team:t="B"
 
           tags{
             none_can_spawn:b=yes
@@ -8682,22 +9515,22 @@ triggers{
         missionMarkAsRespawnPoint{
           loc_name:t="@pt_capture_port_t1_destroyers_loc_string"
           spawnEffect:b=no
+          radius:r=-1.0
+          target:t="@pt_attack_port_capture_t1_destroyers_spawns_squad_name"
+          team:t="A"
           isStrictSpawn:b=no
           resetStrictSpawnIndex:b=no
           isAirfield:b=no
           isUnit:b=no
+          forceCreate:b=no
           useExisting:b=yes
+          ignoreTeamsOnReuse:b=no
           isIndividual:b=yes
           onlyOnePlayerPerSpawnPoint:b=no
           removeAreas:b=no
           replaceAreas:b=yes
           canSpawnOnNeutral:b=no
           showOnMap:b=yes
-          radius:r=-1.0
-          forceCreate:b=no
-          ignoreTeamsOnReuse:b=no
-          target:t="@pt_attack_port_capture_t1_destroyers_spawns_squad_name"
-          team:t="A"
 
           tags{
             type_bomber:b=no
@@ -8713,11 +9546,163 @@ triggers{
             type_heavy_cruiser:b=no
             type_battlecruiser:b=no
             type_battleship:b=no
+            type_submarine:b=no
           }
         }
 
         triggerEnable{
           target:t="pt_capture_port_t1_change_home_port_air_respawns"
+        }
+      }
+
+      else_actions{
+      }
+    }
+
+    pt_capture_port_t1_change_home_port_submarines_check{
+      is_enabled:b=no
+      comments:t=""
+
+      props{
+        actionsType:t="PERFORM_ONE_BY_ONE"
+        conditionsType:t="ALL"
+        enableAfterComplete:b=no
+      }
+
+      events{
+
+        periodicEvent{
+          time:r=1.0
+        }
+      }
+
+      conditions{
+
+        objectExists{
+          target:t="@pt_attack_port_capture_t1_sub_spawns_squad_name"
+          type:t="squad"
+        }
+      }
+
+      actions{
+
+        comment{
+          value:t="spavn podvodnyh lodok est~', menyaem ego"
+        }
+
+        triggerEnable{
+          target:t="pt_capture_port_t1_change_home_port_submarines_respawns"
+        }
+      }
+
+      else_actions{
+      }
+    }
+
+    pt_capture_port_t1_change_home_port_submarines_respawns{
+      is_enabled:b=no
+      comments:t=""
+
+      props{
+        actionsType:t="PERFORM_ONE_BY_ONE"
+        conditionsType:t="ALL"
+        enableAfterComplete:b=no
+      }
+
+      events{
+
+        periodicEvent{
+          time:r=0.0
+        }
+      }
+
+      conditions{
+
+        objectExists{
+          target:t="is_subs_play"
+          type:t="var"
+        }
+
+        varCompareBool{
+          var_value:t="is_subs_play"
+          value:b=yes
+          comparasion_func:t="equal"
+        }
+
+        varCompareBool{
+          var_value:t="pt_ship_spawn_enable"
+          value:b=yes
+          comparasion_func:t="equal"
+        }
+      }
+
+      actions{
+
+        comment{
+          value:t="menyaem spavn podvodnyh lodok porta"
+        }
+
+        missionMarkAsRespawnPoint{
+          loc_name:t="@pt_capture_port_t1_sub_loc_string"
+          spawnEffect:b=no
+          radius:r=-1.0
+          target:t="@pt_attack_port_capture_t1_sub_spawns_squad_name"
+          team:t="B"
+          isStrictSpawn:b=no
+          resetStrictSpawnIndex:b=no
+          isAirfield:b=no
+          isUnit:b=no
+          forceCreate:b=no
+          useExisting:b=yes
+          ignoreTeamsOnReuse:b=no
+          isIndividual:b=yes
+          onlyOnePlayerPerSpawnPoint:b=no
+          removeAreas:b=no
+          replaceAreas:b=yes
+          canSpawnOnNeutral:b=no
+          showOnMap:b=no
+
+          tags{
+            none_can_spawn:b=yes
+          }
+        }
+
+        missionMarkAsRespawnPoint{
+          loc_name:t="@pt_capture_port_t1_sub_loc_string"
+          spawnEffect:b=no
+          radius:r=-1.0
+          target:t="@pt_attack_port_capture_t1_sub_spawns_squad_name"
+          team:t="A"
+          isStrictSpawn:b=no
+          resetStrictSpawnIndex:b=no
+          isAirfield:b=no
+          isUnit:b=no
+          forceCreate:b=no
+          useExisting:b=yes
+          ignoreTeamsOnReuse:b=no
+          isIndividual:b=yes
+          onlyOnePlayerPerSpawnPoint:b=no
+          removeAreas:b=no
+          replaceAreas:b=yes
+          canSpawnOnNeutral:b=no
+          showOnMap:b=yes
+
+          tags{
+            type_bomber:b=no
+            type_fighter:b=no
+            type_assault:b=no
+            helicopter:b=no
+            tank:b=no
+            ship:b=yes
+            boat:b=no
+            type_frigate:b=no
+            type_destroyer:b=no
+            type_light_cruiser:b=no
+            type_heavy_cruiser:b=no
+            type_battlecruiser:b=no
+            type_battleship:b=no
+            type_submarine:b=yes
+          }
         }
       }
 
@@ -8778,22 +9763,22 @@ triggers{
         missionMarkAsRespawnPoint{
           loc_name:t="@pt_attack_port_capture_t1_air_spawns_loc_string"
           spawnEffect:b=no
+          radius:r=-1.0
+          target:t="@pt_attack_port_capture_t1_air_spawns_name"
+          team:t="B"
           isStrictSpawn:b=no
           resetStrictSpawnIndex:b=no
           isAirfield:b=no
           isUnit:b=no
+          forceCreate:b=no
           useExisting:b=yes
+          ignoreTeamsOnReuse:b=no
           isIndividual:b=no
           onlyOnePlayerPerSpawnPoint:b=no
           removeAreas:b=no
           replaceAreas:b=yes
           canSpawnOnNeutral:b=no
           showOnMap:b=yes
-          radius:r=-1.0
-          forceCreate:b=no
-          ignoreTeamsOnReuse:b=no
-          target:t="@pt_attack_port_capture_t1_air_spawns_name"
-          team:t="B"
           spawnOffset:p3=-3000.0, 2000.0, 0.0
 
           tags{
@@ -8811,22 +9796,22 @@ triggers{
         missionMarkAsRespawnPoint{
           loc_name:t="@pt_attack_port_capture_t1_air_spawns_loc_string"
           spawnEffect:b=no
+          radius:r=-1.0
+          target:t="@pt_attack_port_capture_t1_air_spawns_name"
+          team:t="A"
           isStrictSpawn:b=no
           resetStrictSpawnIndex:b=no
           isAirfield:b=no
           isUnit:b=no
+          forceCreate:b=no
           useExisting:b=yes
+          ignoreTeamsOnReuse:b=no
           isIndividual:b=no
           onlyOnePlayerPerSpawnPoint:b=no
           removeAreas:b=no
           replaceAreas:b=yes
           canSpawnOnNeutral:b=no
           showOnMap:b=yes
-          radius:r=-1.0
-          forceCreate:b=no
-          ignoreTeamsOnReuse:b=no
-          target:t="@pt_attack_port_capture_t1_air_spawns_name"
-          team:t="A"
           spawnOffset:p3=-3000.0, 2000.0, 0.0
 
           tags{
@@ -8879,7 +9864,7 @@ triggers{
         }
 
         triggerEnable{
-          target:t="t2_major_task_completed"
+          target:t="t2_major_extra_task_completed"
         }
 
         triggerEnable{
@@ -9085,6 +10070,10 @@ triggers{
         }
 
         comment{
+          value:t="sozdaem imya skvada podvodnyh lodok so spavn zonami"
+        }
+
+        comment{
           value:t="sobiraem defoltnuyu stroku lokalizacii"
         }
 
@@ -9094,6 +10083,10 @@ triggers{
 
         comment{
           value:t="sobiraem stroku lokalizacii dlya esmincev"
+        }
+
+        comment{
+          value:t="sobiraem stroku lokalizacii dlya podvodnyh lodok"
         }
 
         comment{
@@ -9114,6 +10107,18 @@ triggers{
 
         comment{
           value:t="imya peremennoj s tajmerom vosstanovleniya zashchitnikov"
+        }
+
+        comment{
+          value:t="decrease ports count from team A"
+        }
+
+        comment{
+          value:t="increase ports count from team B"
+        }
+
+        comment{
+          value:t="enabling check that team A have no ports left"
         }
 
         varSetString{
@@ -9142,6 +10147,11 @@ triggers{
         }
 
         varSetString{
+          value:t="port_"
+          var:t="pt_attack_port_capture_t2_sub_spawns_squad_name"
+        }
+
+        varSetString{
           value:t="missions/"
           var:t="pt_capture_port_t2_loc_string"
         }
@@ -9154,6 +10164,11 @@ triggers{
         varSetString{
           value:t="missions/"
           var:t="pt_capture_port_t2_destroyers_loc_string"
+        }
+
+        varSetString{
+          value:t="missions/"
+          var:t="pt_capture_port_t2_sub_loc_string"
         }
 
         varSetString{
@@ -9221,6 +10236,18 @@ triggers{
         }
 
         varAddString{
+          value:t="@pt_capture_port_cur_idx"
+          digits:i=2
+          var:t="pt_attack_port_capture_t2_sub_spawns_squad_name"
+        }
+
+        varAddString{
+          value:t="_player_sub_spawns_squad"
+          digits:i=0
+          var:t="pt_attack_port_capture_t2_sub_spawns_squad_name"
+        }
+
+        varAddString{
           value:t=""
           digits:i=0
           var:t="pt_capture_port_t2_loc_string"
@@ -9251,6 +10278,19 @@ triggers{
           value:t="_destroyers"
           digits:i=0
           var:t="pt_capture_port_t2_destroyers_loc_string"
+        }
+
+        varAddString{
+          value:t=""
+          digits:i=0
+          var:t="pt_capture_port_t2_sub_loc_string"
+          input_var:t="pt_attack_port_capture_t2_port_var_name"
+        }
+
+        varAddString{
+          value:t="_submarines"
+          digits:i=0
+          var:t="pt_capture_port_t2_sub_loc_string"
         }
 
         varAddString{
@@ -9286,7 +10326,15 @@ triggers{
         }
 
         triggerEnable{
+          target:t="pt_capture_port_t2_change_home_port_submarines_check"
+        }
+
+        triggerEnable{
           target:t="pt_capture_port_rotator"
+        }
+
+        triggerEnable{
+          target:t="pt_t1_check_no_ports_left"
         }
 
         missionMarkAsRearmZone{
@@ -9335,6 +10383,18 @@ triggers{
           value:i=0
           var:t="@pt_capture_port_restore_timer_var_name"
           input_var:t="pt_port_default_restore_time"
+        }
+
+        varModify{
+          operator:t="add"
+          value:r=-1.0
+          var:t="pt_t1_ports_count"
+        }
+
+        varModify{
+          operator:t="add"
+          value:r=1.0
+          var:t="pt_t2_ports_count"
         }
       }
 
@@ -9432,24 +10492,24 @@ triggers{
         }
 
         missionMarkAsRespawnPoint{
-          loc_name:t="@pt_attack_port_capture_t2_port_var_name"
+          loc_name:t="@pt_capture_port_t2_loc_string"
           spawnEffect:b=no
+          radius:r=-1.0
+          target:t="@pt_attack_port_capture_t2_spawns_squad_name"
+          team:t="A"
           isStrictSpawn:b=no
           resetStrictSpawnIndex:b=no
           isAirfield:b=no
           isUnit:b=no
+          forceCreate:b=no
           useExisting:b=yes
+          ignoreTeamsOnReuse:b=no
           isIndividual:b=yes
           onlyOnePlayerPerSpawnPoint:b=no
           removeAreas:b=no
           replaceAreas:b=yes
           canSpawnOnNeutral:b=no
           showOnMap:b=no
-          radius:r=-1.0
-          forceCreate:b=no
-          ignoreTeamsOnReuse:b=no
-          target:t="@pt_attack_port_capture_t2_spawns_squad_name"
-          team:t="A"
 
           tags{
             none_can_spawn:b=yes
@@ -9457,24 +10517,24 @@ triggers{
         }
 
         missionMarkAsRespawnPoint{
-          loc_name:t="@pt_attack_port_capture_t2_port_var_name"
+          loc_name:t="@pt_capture_port_t2_loc_string"
           spawnEffect:b=no
+          radius:r=-1.0
+          target:t="@pt_attack_port_capture_t2_spawns_squad_name"
+          team:t="B"
           isStrictSpawn:b=no
           resetStrictSpawnIndex:b=no
           isAirfield:b=no
           isUnit:b=no
+          forceCreate:b=no
           useExisting:b=yes
+          ignoreTeamsOnReuse:b=no
           isIndividual:b=yes
           onlyOnePlayerPerSpawnPoint:b=no
           removeAreas:b=no
           replaceAreas:b=yes
           canSpawnOnNeutral:b=no
           showOnMap:b=yes
-          radius:r=-1.0
-          forceCreate:b=no
-          ignoreTeamsOnReuse:b=no
-          target:t="@pt_attack_port_capture_t2_spawns_squad_name"
-          team:t="B"
 
           tags{
             type_bomber:b=no
@@ -9539,22 +10599,22 @@ triggers{
         missionMarkAsRespawnPoint{
           loc_name:t="@pt_capture_port_t2_cruisers_loc_string"
           spawnEffect:b=no
+          radius:r=-1.0
+          target:t="@pt_attack_port_capture_t2_cruisers_spawns_squad_name"
+          team:t="A"
           isStrictSpawn:b=no
           resetStrictSpawnIndex:b=no
           isAirfield:b=no
           isUnit:b=no
+          forceCreate:b=no
           useExisting:b=yes
+          ignoreTeamsOnReuse:b=no
           isIndividual:b=yes
           onlyOnePlayerPerSpawnPoint:b=no
           removeAreas:b=no
           replaceAreas:b=yes
           canSpawnOnNeutral:b=no
           showOnMap:b=no
-          radius:r=-1.0
-          forceCreate:b=no
-          ignoreTeamsOnReuse:b=no
-          target:t="@pt_attack_port_capture_t2_cruisers_spawns_squad_name"
-          team:t="A"
 
           tags{
             none_can_spawn:b=yes
@@ -9564,22 +10624,22 @@ triggers{
         missionMarkAsRespawnPoint{
           loc_name:t="@pt_capture_port_t2_cruisers_loc_string"
           spawnEffect:b=no
+          radius:r=-1.0
+          target:t="@pt_attack_port_capture_t2_cruisers_spawns_squad_name"
+          team:t="B"
           isStrictSpawn:b=no
           resetStrictSpawnIndex:b=no
           isAirfield:b=no
           isUnit:b=no
+          forceCreate:b=no
           useExisting:b=yes
+          ignoreTeamsOnReuse:b=no
           isIndividual:b=yes
           onlyOnePlayerPerSpawnPoint:b=no
           removeAreas:b=no
           replaceAreas:b=yes
           canSpawnOnNeutral:b=no
           showOnMap:b=yes
-          radius:r=-1.0
-          forceCreate:b=no
-          ignoreTeamsOnReuse:b=no
-          target:t="@pt_attack_port_capture_t2_cruisers_spawns_squad_name"
-          team:t="B"
 
           tags{
             type_bomber:b=no
@@ -9595,28 +10655,29 @@ triggers{
             type_heavy_cruiser:b=yes
             type_battlecruiser:b=yes
             type_battleship:b=yes
+            type_submarine:b=no
           }
         }
 
         missionMarkAsRespawnPoint{
           loc_name:t="@pt_capture_port_t2_destroyers_loc_string"
           spawnEffect:b=no
+          radius:r=-1.0
+          target:t="@pt_attack_port_capture_t2_destroyers_spawns_squad_name"
+          team:t="A"
           isStrictSpawn:b=no
           resetStrictSpawnIndex:b=no
           isAirfield:b=no
           isUnit:b=no
+          forceCreate:b=no
           useExisting:b=yes
+          ignoreTeamsOnReuse:b=no
           isIndividual:b=yes
           onlyOnePlayerPerSpawnPoint:b=no
           removeAreas:b=no
           replaceAreas:b=yes
           canSpawnOnNeutral:b=no
           showOnMap:b=no
-          radius:r=-1.0
-          forceCreate:b=no
-          ignoreTeamsOnReuse:b=no
-          target:t="@pt_attack_port_capture_t2_destroyers_spawns_squad_name"
-          team:t="A"
 
           tags{
             none_can_spawn:b=yes
@@ -9626,22 +10687,22 @@ triggers{
         missionMarkAsRespawnPoint{
           loc_name:t="@pt_capture_port_t2_destroyers_loc_string"
           spawnEffect:b=no
+          radius:r=-1.0
+          target:t="@pt_attack_port_capture_t2_destroyers_spawns_squad_name"
+          team:t="B"
           isStrictSpawn:b=no
           resetStrictSpawnIndex:b=no
           isAirfield:b=no
           isUnit:b=no
+          forceCreate:b=no
           useExisting:b=yes
+          ignoreTeamsOnReuse:b=no
           isIndividual:b=yes
           onlyOnePlayerPerSpawnPoint:b=no
           removeAreas:b=no
           replaceAreas:b=yes
           canSpawnOnNeutral:b=no
           showOnMap:b=yes
-          radius:r=-1.0
-          forceCreate:b=no
-          ignoreTeamsOnReuse:b=no
-          target:t="@pt_attack_port_capture_t2_destroyers_spawns_squad_name"
-          team:t="B"
 
           tags{
             type_bomber:b=no
@@ -9657,11 +10718,163 @@ triggers{
             type_heavy_cruiser:b=no
             type_battlecruiser:b=no
             type_battleship:b=no
+            type_submarine:b=no
           }
         }
 
         triggerEnable{
           target:t="pt_capture_port_t2_change_home_port_air_respawns"
+        }
+      }
+
+      else_actions{
+      }
+    }
+
+    pt_capture_port_t2_change_home_port_submarines_check{
+      is_enabled:b=no
+      comments:t=""
+
+      props{
+        actionsType:t="PERFORM_ONE_BY_ONE"
+        conditionsType:t="ALL"
+        enableAfterComplete:b=no
+      }
+
+      events{
+
+        periodicEvent{
+          time:r=1.0
+        }
+      }
+
+      conditions{
+
+        objectExists{
+          target:t="@pt_attack_port_capture_t2_sub_spawns_squad_name"
+          type:t="squad"
+        }
+      }
+
+      actions{
+
+        comment{
+          value:t="spavn podvodnyh lodok est~', menyaem ego"
+        }
+
+        triggerEnable{
+          target:t="pt_capture_port_t2_change_home_port_submarines_respawns"
+        }
+      }
+
+      else_actions{
+      }
+    }
+
+    pt_capture_port_t2_change_home_port_submarines_respawns{
+      is_enabled:b=no
+      comments:t=""
+
+      props{
+        actionsType:t="PERFORM_ONE_BY_ONE"
+        conditionsType:t="ALL"
+        enableAfterComplete:b=no
+      }
+
+      events{
+
+        periodicEvent{
+          time:r=0.0
+        }
+      }
+
+      conditions{
+
+        objectExists{
+          target:t="is_subs_play"
+          type:t="var"
+        }
+
+        varCompareBool{
+          var_value:t="is_subs_play"
+          value:b=yes
+          comparasion_func:t="equal"
+        }
+
+        varCompareBool{
+          var_value:t="pt_ship_spawn_enable"
+          value:b=yes
+          comparasion_func:t="equal"
+        }
+      }
+
+      actions{
+
+        comment{
+          value:t="menyaem spavn podvodnyh lodok porta"
+        }
+
+        missionMarkAsRespawnPoint{
+          loc_name:t="@pt_capture_port_t2_sub_loc_string"
+          spawnEffect:b=no
+          radius:r=-1.0
+          target:t="@pt_attack_port_capture_t2_sub_spawns_squad_name"
+          team:t="A"
+          isStrictSpawn:b=no
+          resetStrictSpawnIndex:b=no
+          isAirfield:b=no
+          isUnit:b=no
+          forceCreate:b=no
+          useExisting:b=yes
+          ignoreTeamsOnReuse:b=no
+          isIndividual:b=yes
+          onlyOnePlayerPerSpawnPoint:b=no
+          removeAreas:b=no
+          replaceAreas:b=yes
+          canSpawnOnNeutral:b=no
+          showOnMap:b=no
+
+          tags{
+            none_can_spawn:b=yes
+          }
+        }
+
+        missionMarkAsRespawnPoint{
+          loc_name:t="@pt_capture_port_t2_sub_loc_string"
+          spawnEffect:b=no
+          radius:r=-1.0
+          target:t="@pt_attack_port_capture_t2_sub_spawns_squad_name"
+          team:t="B"
+          isStrictSpawn:b=no
+          resetStrictSpawnIndex:b=no
+          isAirfield:b=no
+          isUnit:b=no
+          forceCreate:b=no
+          useExisting:b=yes
+          ignoreTeamsOnReuse:b=no
+          isIndividual:b=yes
+          onlyOnePlayerPerSpawnPoint:b=no
+          removeAreas:b=no
+          replaceAreas:b=yes
+          canSpawnOnNeutral:b=no
+          showOnMap:b=yes
+
+          tags{
+            type_bomber:b=no
+            type_fighter:b=no
+            type_assault:b=no
+            helicopter:b=no
+            tank:b=no
+            ship:b=yes
+            boat:b=no
+            type_frigate:b=no
+            type_destroyer:b=no
+            type_light_cruiser:b=no
+            type_heavy_cruiser:b=no
+            type_battlecruiser:b=no
+            type_battleship:b=no
+            type_submarine:b=yes
+          }
         }
       }
 
@@ -9722,22 +10935,22 @@ triggers{
         missionMarkAsRespawnPoint{
           loc_name:t="@pt_attack_port_capture_t2_air_spawns_loc_string"
           spawnEffect:b=no
+          radius:r=-1.0
+          target:t="@pt_attack_port_capture_t2_air_spawns_name"
+          team:t="A"
           isStrictSpawn:b=no
           resetStrictSpawnIndex:b=no
           isAirfield:b=no
           isUnit:b=no
+          forceCreate:b=no
           useExisting:b=yes
+          ignoreTeamsOnReuse:b=no
           isIndividual:b=no
           onlyOnePlayerPerSpawnPoint:b=no
           removeAreas:b=no
           replaceAreas:b=yes
           canSpawnOnNeutral:b=no
           showOnMap:b=yes
-          radius:r=-1.0
-          forceCreate:b=no
-          ignoreTeamsOnReuse:b=no
-          target:t="@pt_attack_port_capture_t2_air_spawns_name"
-          team:t="A"
           spawnOffset:p3=-3000.0, 2000.0, 0.0
 
           tags{
@@ -9755,22 +10968,22 @@ triggers{
         missionMarkAsRespawnPoint{
           loc_name:t="@pt_attack_port_capture_t2_air_spawns_loc_string"
           spawnEffect:b=no
+          radius:r=-1.0
+          target:t="@pt_attack_port_capture_t2_air_spawns_name"
+          team:t="B"
           isStrictSpawn:b=no
           resetStrictSpawnIndex:b=no
           isAirfield:b=no
           isUnit:b=no
+          forceCreate:b=no
           useExisting:b=yes
+          ignoreTeamsOnReuse:b=no
           isIndividual:b=no
           onlyOnePlayerPerSpawnPoint:b=no
           removeAreas:b=no
           replaceAreas:b=yes
           canSpawnOnNeutral:b=no
           showOnMap:b=yes
-          radius:r=-1.0
-          forceCreate:b=no
-          ignoreTeamsOnReuse:b=no
-          target:t="@pt_attack_port_capture_t2_air_spawns_name"
-          team:t="B"
           spawnOffset:p3=-3000.0, 2000.0, 0.0
 
           tags{
@@ -10245,22 +11458,30 @@ variables{
   pt_port_frontline_army_idx:i=0
   pt_generate_spawns_cruisers_squad_name:t=""
   pt_generate_spawns_destroyers_squad_name:t=""
+  pt_generate_spawns_sub_squad_name:t=""
   pt_turning_spawns_cruisers_squad_name:t=""
   pt_turning_spawns_destroyers_squad_name:t=""
+  pt_turning_spawns_sub_squad_name:t=""
   pt_generate_spawn_cruisers_loc_string:t=""
   pt_generate_spawn_destroyers_loc_string:t=""
+  pt_generate_spawn_sub_loc_string:t=""
   pt_turning_spawns_cruisers_loc_string:t=""
   pt_turning_spawns_destroyers_loc_string:t=""
+  pt_turning_spawns_sub_loc_string:t=""
   pt_attack_port_capture_t1_cruisers_spawns_squad_name:t=""
   pt_attack_port_capture_t1_destroyers_spawns_squad_name:t=""
+  pt_attack_port_capture_t1_sub_spawns_squad_name:t=""
   pt_attack_port_capture_t2_cruisers_spawns_squad_name:t=""
   pt_attack_port_capture_t2_destroyers_spawns_squad_name:t=""
+  pt_attack_port_capture_t2_sub_spawns_squad_name:t=""
   pt_capture_port_t1_loc_string:t=""
   pt_capture_port_t1_cruisers_loc_string:t=""
   pt_capture_port_t1_destroyers_loc_string:t=""
+  pt_capture_port_t1_sub_loc_string:t=""
   pt_capture_port_t2_loc_string:t=""
   pt_capture_port_t2_cruisers_loc_string:t=""
   pt_capture_port_t2_destroyers_loc_string:t=""
+  pt_capture_port_t2_sub_loc_string:t=""
   pt_generate_rearm_t1_area_name:t=""
   pt_generate_rearm_t2_area_name:t=""
   pt_capture_port_rearm_t1_area_name:t=""
@@ -10292,6 +11513,8 @@ variables{
   pt_t2_port_units_t1_count:i=0
   pt_t2_port_units_t2_count:i=0
   pt_is_launch_alowed:b=no
+  pt_t1_ports_count:i=0
+  pt_t2_ports_count:i=0
 }
 
 dialogs{

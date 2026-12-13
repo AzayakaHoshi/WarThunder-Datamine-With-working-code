@@ -26,6 +26,46 @@ triggers{
   isCategory:b=yes
   is_enabled:b=yes
 
+  starshell_init{
+    is_enabled:b=yes
+    comments:t=""
+
+    props{
+      actionsType:t="PERFORM_ONE_BY_ONE"
+      conditionsType:t="ALL"
+      enableAfterComplete:b=no
+    }
+
+    events{
+
+      initMission{
+      }
+    }
+
+    conditions{
+    }
+
+    actions{
+
+      varSetBool{
+        value:b=no
+        var:t="is_starshell_enabled"
+        fromDescriptor:t="isStarshellEnabled"
+      }
+
+      triggerEnable{
+        target:t="starshell_check_night"
+      }
+    }
+
+    else_actions{
+
+      triggerDisable{
+        target:t="starshell_check_night"
+      }
+    }
+  }
+
   starshell_check_night{
     is_enabled:b=no
     comments:t=""
@@ -44,6 +84,12 @@ triggers{
     }
 
     conditions{
+
+      varCompareBool{
+        var_value:t="is_starshell_enabled"
+        value:b=yes
+        comparasion_func:t="equal"
+      }
 
       missionEnvironment{
 
@@ -64,10 +110,6 @@ triggers{
 
     actions{
 
-      comment{
-        value:t="disabled because now all vehicles has its night vision by default, and the starshells overexpose it"
-      }
-
       triggerEnable{
         target:t="starshell_set_timer"
         target:t="starshell_set_spawnzones"
@@ -75,6 +117,10 @@ triggers{
     }
 
     else_actions{
+
+      triggerDisable{
+        target:t="starshell_check_night"
+      }
     }
   }
 
@@ -1009,6 +1055,7 @@ mission_objectives{
 }
 
 variables{
+  is_starshell_enabled:b=no
   starshell_timer:i=10
   starshell_time_to_fire:i=45
   starshell_cz_idx:i=0

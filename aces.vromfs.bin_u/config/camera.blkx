@@ -56,12 +56,18 @@ tps{
 
       not{
 
-        and{
+        or{
 
-          isAlternativeTpsCamera{
+          isHumanDrone{
           }
 
-          isHelicopter{
+          and{
+
+            isAlternativeTpsCamera{
+            }
+
+            isHelicopter{
+            }
           }
         }
       }
@@ -168,6 +174,91 @@ tps_alt{
   }
 }
 
+tps_drone{
+  type:t="TpsFlightCamera"
+  fov:r=90.0
+  zoomFov:r=30.0
+  targetOffset:p3=600.0, 10.0, 0.0
+  cameraOffsetNeutral:p3=-2.0, 0.3, 0.0
+  cameraUpNeutral:p3=0.0, 2.0, 0.0
+  cameraOffsetSmoothing:r=0.04
+  cameraUpSmoothing:r=0.0
+  cameraFovSmoothing:r=0.005
+  cameraControlSmooth:r=0.0
+  cameraControlSmoothY:r=0.0
+  cameraControlSmoothX:r=0.0
+  cameraOffsetElevatorUp:p3=-1.0, 0.3, 0.0
+  cameraOffsetElevatorDown:p3=-1.0, 0.3, 0.0
+  sensitivityElevatorDown:r=1.0
+  sensitivityElevatorUp:r=1.0
+  cameraOffsetRudderLeft:p3=-3.0, 0.3, 0.0
+  cameraOffsetRudderRight:p3=-3.0, 0.3, 0.0
+  sensitivityRudder:r=10.0
+  cameraUpAileronsLeft:p3=0.0, 2.0, 0.7
+  cameraUpAileronsRight:p3=0.0, 2.0, -0.7
+  sensitivityAilerons:r=0.3
+  cameraFovAccelerationPositive:r=1.0
+  cameraFovAccelerationNegative:r=2.0
+  sensitivityAcceleration:r=10.0
+  cameraTpsSmoothing:r=0.1
+  maxCameraSlowAngle:r=9.0
+  cameraTpsAngleAccelaration:r=2.0
+  cameraShakeMultiplier:r=0.35
+  cameraShakeMultiplierZoom:r=0.1
+  transitionFadeInTime:r=0.12
+  transitionFadeOutTime:r=0.2
+  viscosity:r=0.07
+  viscosityCameraHoldFactor:r=0.5
+  minimumDistanceMultiplier:r=1.7
+  rollAngleFactor:r=0.01
+  overturnAngle:r=80.0
+  schraegeMusikCameraEllipsoidUpOffset:r=1.0
+  schraegeMusikCameraScreenPart:r=0.25
+  minCameraDistToUnit:r=0.5
+  collisionOffset:r=0.25
+
+  condition{
+
+    and{
+
+      isTPSViewsAllowed{
+      }
+
+      isFlightModel{
+      }
+
+      isHumanDrone{
+      }
+
+      not{
+
+        hasFPVCamera{
+        }
+      }
+    }
+  }
+
+  up{
+    angle:p2=0.0, -90.0
+    dist:r=20.0
+  }
+
+  down{
+    angle:p2=180.0, 0.0
+    dist:r=40.0
+  }
+
+  left{
+    angle:p2=-110.0, 0.0
+    dist:r=20.0
+  }
+
+  right{
+    angle:p2=110.0, 0.0
+    dist:r=20.0
+  }
+}
+
 fps{
   type:t="FpsFlightCamera"
   fov:r=90.0
@@ -204,6 +295,12 @@ fps{
 
     and{
 
+      not{
+
+        isHuman{
+        }
+      }
+
       isFPSViewsAllowed{
       }
 
@@ -212,6 +309,46 @@ fps{
 
       isFlightModel{
       }
+    }
+  }
+}
+
+fps_fpv{
+  type:t="FpsFlightCamera"
+  fov:r=120.0
+  zoomFov:r=30.0
+  targetOffset:p3=500.0, 0.0, 0.0
+  cameraFpXSmoothing:r=0.05
+  cameraFpYSmoothing:r=0.05
+  angleFpHorizontal:r=0.0
+  angleFpVerticalUp:r=0.0
+  angleFpVerticalDown:r=0.0
+  angleFpRoll:r=0.0
+  headAccelScale:p3=0.0, 0.0, 0.0
+  headMoveLimits:p3=0.0, 0.0, 0.0
+  headFovLimits:p2=8.0, 30.0
+  headPosLookingDown:p3=0.0, 0.0, 0.0
+  headPosLookingBack:p3=0.0, 0.0, 0.0
+  headAccelRotScale:p3=0.0, 0.0, 0.0
+  headAccelRotGravScale:p2=0.0, 0.0
+  headAccelRotLimits:p3=0.0, 0.0, 0.0
+  immediateToRotVisc:r=0.0
+  cameraShakePosInfluence:p3=0.0, 0.0, 0.0
+  cameraShakeDirInfluence:p3=0.0, 0.0, 0.0
+  shootingFov:r=60.0
+  cameraShakeMultiplier:r=0.0
+  cameraShakeMultiplierOnShooting:r=0.0
+  transitionFadeInTime:r=0.18
+  transitionFadeOutTime:r=0.2
+  viscosity:r=0.0001
+  cameraControlSmooth:r=0.15
+  accelAdaptationVisc:r=0.94
+  schraegeMusikCameraScreenPart:r=0.25
+  forceStatic:b=yes
+
+  condition{
+
+    hasFPVCamera{
     }
   }
 }
@@ -255,8 +392,53 @@ loose{
 
       not{
 
+        isHumanDrone{
+        }
+      }
+
+      not{
+
         hasEjectionSeats{
         }
+      }
+
+      isFlightModel{
+      }
+    }
+  }
+}
+
+human_drone_loose{
+  type:t="LooseFlightCamera"
+  fov:r=60.0
+  viewDistanceAir:r=25.0
+  viewDistanceGround:r=18.0
+  minHeight:r=5.0
+  velocity:r=2.0
+  maxTimeToStop:r=4.0
+  minRotationSpeedK:r=0.5
+  cameraShakeMultiplier:r=0.3
+  transitionFadeInTime:r=0.3
+  transitionFadeOutTime:r=0.3
+  viscosity:r=0.03
+
+  condition{
+
+    and{
+
+      not{
+
+        isInVr{
+        }
+      }
+
+      not{
+
+        hasEjectionSeats{
+        }
+      }
+
+      isHumanDrone{
       }
 
       isFlightModel{
@@ -451,6 +633,18 @@ virtual_fps{
 
     and{
 
+      not{
+
+        isHuman{
+        }
+      }
+
+      not{
+
+        hasFPVCamera{
+        }
+      }
+
       isFPSViewsAllowed{
       }
 
@@ -585,7 +779,19 @@ target_turret{
 
         not{
 
-          hasOpticFPSGunner{
+          isHumanDrone{
+          }
+        }
+
+        or{
+
+          not{
+
+            hasOpticFPSGunner{
+            }
+          }
+
+          hasGunnerFpsBlock{
           }
         }
       }
@@ -635,7 +841,13 @@ gunner_fps{
 
         not{
 
-          isHelicopter{
+          or{
+
+            isHelicopter{
+            }
+
+            isHumanDrone{
+            }
           }
         }
       }
@@ -687,8 +899,57 @@ gunner_operated_rocket_fps{
         hasOpticATGM{
         }
       }
+
+      not{
+
+        isHumanDrone{
+        }
+      }
     }
   }
+}
+
+fpv_shell_camera{
+  type:t="FpvShellCamera"
+  fov:r=30.0
+  zoomFov:r=5.0
+  cameraControlViewRadius:r=14.0
+  horLimit:p2=-1.0, 1.0
+  verLimit:p2=-1.0, 1.0
+  verticalLimit:r=10.0
+  cameraOffset:p3=14.0, 0.0, 0.0
+  clipType:t="none"
+  transitionFadeInTime:r=0.0
+  transitionFadeOutTime:r=0.1
+  viscosity:r=0.1
+}
+
+replay_spectator{
+  type:t="SpectatorCamera"
+  fov:r=80.0
+  cameraControlSmoothX:r=0.0
+  cameraControlSmoothY:r=0.0
+  cameraControlViewRadius:r=32.0
+  verticalLimit:r=10.0
+  verticalSpeed:r=1.5
+  horizontalSpeed:r=1.5
+  velocitySmooth:r=0.1
+  cameraUpOffset:r=4.0
+  cameraShakeMultiplier:r=0.1
+  transitionFadeInTime:r=0.12
+  transitionFadeOutTime:r=0.2
+  viscosity:r=0.2
+  offsetForAircraft:r=23.0
+  offsetForGround:r=5.6
+  vertOffsetForAircraft:r=4.2
+  vertOffsetForGround:r=2.2
+  znearSafeDist:r=3.5
+  groundSpeedMin:r=20.0
+  groundSpeedMax:r=20.0
+  groundSpeedAccelTime:r=0.1
+  hoverOffsetFromGround:r=6.0
+  minHoverDist:r=10.0
+  maxHoverDist:r=250.0
 }
 
 spectator{
@@ -717,6 +978,33 @@ spectator{
   hoverOffsetFromGround:r=6.0
   minHoverDist:r=10.0
   maxHoverDist:r=250.0
+
+  condition{
+
+    and{
+
+      not{
+
+        isHumanDrone{
+        }
+      }
+
+      or{
+
+        not{
+
+          isHuman{
+          }
+        }
+
+        not{
+
+          isAlive{
+          }
+        }
+      }
+    }
+  }
 }
 
 bomber_view{
@@ -739,7 +1027,13 @@ bomber_view{
       isBomber{
       }
 
-      hasBombguns{
+      or{
+
+        hasBombguns{
+        }
+
+        hasTorpedoes{
+        }
       }
     }
   }
@@ -869,6 +1163,26 @@ satellite{
   initialHeight:r=1500.0
   maxDistance:r=4500.0
   fov:r=45.0
+}
+
+human_vehicle{
+  type:t="HumanCamera"
+  FPS:b=no
+
+  condition{
+
+    and{
+
+      not{
+
+        isHuman{
+        }
+      }
+
+      isHumanControlledVehicle{
+      }
+    }
+  }
 }
 
 tps_ground{
@@ -1047,6 +1361,69 @@ human{
 
         haveWeaponCtrl{
         }
+      }
+    }
+  }
+}
+
+human_spectator{
+  type:t="HumanSpectatorCamera"
+  FPS:b=yes
+
+  condition{
+
+    and{
+
+      isHuman{
+      }
+
+      isAlive{
+      }
+
+      not{
+
+        haveWeaponCtrl{
+        }
+      }
+    }
+  }
+}
+
+fps_technic{
+  type:t="TurretCamera"
+  fov:r=85.0
+  zoomFov:r=30.0
+  gunFov:r=10.0
+  targetOffset:p3=500.0, 0.0, 0.0
+  cameraOffset:p3=0.0, 1.6, -0.3
+  cameraOffsetZoomed:p3=0.0, 1.6, -0.3
+  useOffset:b=yes
+  offsetByHero:b=yes
+  cameraControlViewRadius:r=0.0
+  cameraUpOffset:r=0.0
+  clipType:t="none"
+  isMouseView:b=yes
+  isAimCamera:b=yes
+  trackGunDirection:b=no
+  cameraOffsetSmoothing:r=0.0
+  cameraUpSmoothing:r=0.0
+  cameraFovSmoothing:r=0.0
+  cameraTpsSmoothing:r=0.0
+  cameraTpsAngleAccelaration:r=0.0
+  viscosity:r=0.0
+  cameraShakeMultiplier:r=0.0
+  cameraShakeMultiplierOnShooting:r=0.0
+  transitionFadeInTime:r=0.12
+  transitionFadeOutTime:r=0.05
+
+  condition{
+
+    and{
+
+      isHuman{
+      }
+
+      haveWeaponCtrl{
       }
     }
   }
@@ -1386,9 +1763,18 @@ commander_view{
 
   condition{
 
-    not{
+    and{
 
-      isFlightModel{
+      not{
+
+        isFlightModel{
+        }
+      }
+
+      not{
+
+        isHumanControlledVehicle{
+        }
       }
     }
   }
@@ -1478,6 +1864,9 @@ aim_ground{
 
         isFlightModel{
         }
+      }
+
+      haveWeaponCtrl{
       }
     }
   }
@@ -1846,6 +2235,83 @@ camera_ship_death{
   }
 }
 
+camera_human_killer{
+  type:t="TurretCamera"
+  fov:r=90.0
+  zoomFov:r=90.0
+  gunFov:r=5.0
+  targetOffset:p3=500.0, 2.0, 0.0
+  targetOffset:p3=2.5, 1.0, 0.0
+  cameraOffsetNeutral:p3=-17.0, 2.0, 0.0
+  cameraUpNeutral:p3=0.0, 1.0, 0.0
+  cameraOffsetSmoothing:r=0.04
+  cameraUpSmoothing:r=0.0
+  cameraFovSmoothing:r=0.005
+  cameraOffsetElevatorUp:p3=-14.0, 3.0, 0.0
+  cameraOffsetElevatorDown:p3=-14.0, 3.0, 0.0
+  sensitivityElevatorDown:r=1.0
+  sensitivityElevatorUp:r=1.0
+  cameraOffsetRudderLeft:p3=-14.0, 3.0, -1.0
+  cameraOffsetRudderRight:p3=-14.0, 3.0, 1.0
+  sensitivityRudder:r=10.0
+  cameraUpAileronsLeft:p3=0.0, 1.0, 0.7
+  cameraUpAileronsRight:p3=0.0, 1.0, -0.7
+  sensitivityAilerons:r=0.3
+  cameraOffset:p3=0.0, 1.5, -6.0
+  cameraOffsetZoomed:p3=0.0, 1.5, -6.0
+  useOffset:b=yes
+  clipType:t="trace"
+  zoomToGun:b=no
+  useCockpitOffsets:b=no
+  fovVertAnglesOffsetPart:r=0.0
+  isMouseView:b=yes
+  allowKiller:b=yes
+  cameraControlViewRadius:r=5.0
+  cameraUpOffset:r=1.0
+  cameraFovAccelerationPositive:r=1.0
+  cameraFovAccelerationNegative:r=2.0
+  sensitivityAcceleration:r=10.0
+  cameraTpsSmoothing:r=0.001
+  maxCameraSlowAngle:r=9.0
+  cameraTpsAngleAccelaration:r=2.0
+  minimumDistanceMultiplier:r=1.2
+  targOffsMult:r=0.0
+  cameraShakeMultiplier:r=0.8
+  cameraShakeMultiplierOnShooting:r=0.2
+  transitionFadeInTime:r=0.12
+  transitionFadeOutTime:r=0.2
+  viscosity:r=0.2
+  trackGunDirection:b=yes
+  tiltShakeMultiplierForTanks:r=0.0
+  tiltShakeMultiplierForShips:r=0.0
+
+  condition{
+
+    isHuman{
+    }
+  }
+
+  up{
+    angle:p2=0.0, -90.0
+    dist:r=20.0
+  }
+
+  down{
+    angle:p2=180.0, 0.0
+    dist:r=40.0
+  }
+
+  left{
+    angle:p2=-110.0, 0.0
+    dist:r=20.0
+  }
+
+  right{
+    angle:p2=110.0, 0.0
+    dist:r=20.0
+  }
+}
+
 camera_ground_killer{
   type:t="TurretCamera"
   fov:r=90.0
@@ -1898,9 +2364,18 @@ camera_ground_killer{
 
   condition{
 
-    not{
+    and{
 
-      isKillerFlightModel{
+      not{
+
+        isKillerFlightModel{
+        }
+      }
+
+      not{
+
+        isHuman{
+        }
       }
     }
   }
@@ -2210,7 +2685,6 @@ camera_xray_shot{
 
     shot5{
       focus:b=yes
-      showFx:b=yes
 
       points{
 
@@ -2258,6 +2732,32 @@ camera_xray_shot{
           tleft:r=0.5
           tright:r=0.5
           bulletSpeed:r=0.5
+        }
+      }
+    }
+
+    torpedo_shot1{
+
+      points{
+
+        p1{
+          angles:p2=5.0, 20.0
+          dist:r=10.0
+          fov:r=90.0
+          rt:r=0.0
+          tleft:r=0.5
+          tright:r=0.5
+          bulletSpeed:r=1.0
+        }
+
+        p2{
+          angles:p2=-20.0, 10.0
+          dist:r=10.0
+          fov:r=90.0
+          rt:r=2.0
+          tleft:r=0.0
+          tright:r=0.0
+          bulletSpeed:r=1.0
         }
       }
     }
@@ -2485,6 +2985,58 @@ camera_xray_shot{
       }
     }
 
+    torpedo_fly1{
+
+      points{
+
+        p1{
+          angles:p2=-90.0, 10.0
+          dist:r=4.0
+          fov:r=90.0
+          rt:r=0.0
+          tleft:r=1.0
+          tright:r=1.0
+          bulletSpeed:r=2.0
+        }
+
+        p2{
+          angles:p2=-90.0, 10.0
+          dist:r=2.0
+          fov:r=90.0
+          rt:r=1.0
+          tleft:r=0.0
+          tright:r=0.0
+          bulletSpeed:r=2.0
+        }
+
+        p3{
+          angles:p2=5.0, 10.0
+          dist:r=2.0
+          fov:r=90.0
+          rt:r=2.0
+          tleft:r=0.0
+          tright:r=0.0
+          bulletSpeed:r=2.0
+        }
+
+        p3{
+          angles:p2=5.0, 10.0
+          dist:r=3.0
+          fov:r=90.0
+          rt:r=2.5
+          tleft:r=0.0
+          tright:r=0.0
+          bulletSpeed:r=2.0
+        }
+      }
+
+      fly{
+        angles:p2=0.0, 0.0
+        dist:r=0.0
+        fov:r=0.0
+      }
+    }
+
     hit1{
 
       points{
@@ -2690,6 +3242,38 @@ camera_xray_shot{
       }
     }
 
+    torpedo_hit1{
+
+      points{
+
+        p1{
+          angles:p2=5.0, 10.0
+          dist:r=10.0
+          fov:r=90.0
+          rt:r=0.0
+          tleft:r=0.5
+          tright:r=0.5
+          bulletSpeed:r=1.0
+        }
+
+        p2{
+          angles:p2=45.0, 30.0
+          dist:r=10.0
+          fov:r=90.0
+          rt:r=1.5
+          tleft:r=0.5
+          tright:r=0.5
+          bulletSpeed:r=2.0
+        }
+      }
+
+      fly{
+        angles:p2=15.0, 0.0
+        dist:r=0.0
+        fov:r=0.0
+      }
+    }
+
     fly_near{
 
       points{
@@ -2707,6 +3291,38 @@ camera_xray_shot{
         p2{
           angles:p2=45.0, -30.0
           dist:r=5.0
+          fov:r=90.0
+          rt:r=2.0
+          tleft:r=0.5
+          tright:r=0.5
+          bulletSpeed:r=1.0
+        }
+      }
+
+      fly{
+        angles:p2=17.5, 0.0
+        dist:r=0.0
+        fov:r=0.0
+      }
+    }
+
+    torpedo_fly_near{
+
+      points{
+
+        p1{
+          angles:p2=10.0, 10.0
+          dist:r=10.0
+          fov:r=90.0
+          rt:r=0.0
+          tleft:r=0.5
+          tright:r=0.5
+          bulletSpeed:r=1.0
+        }
+
+        p2{
+          angles:p2=45.0, 30.0
+          dist:r=10.0
           fov:r=90.0
           rt:r=2.0
           tleft:r=0.5
@@ -2744,6 +3360,38 @@ camera_xray_shot{
           tleft:r=0.0
           tright:r=0.0
           bulletSpeed:r=2.0
+        }
+      }
+
+      fly{
+        angles:p2=15.0, 0.0
+        dist:r=0.0
+        fov:r=0.0
+      }
+    }
+
+    torpedo_fly_short{
+
+      points{
+
+        p1{
+          angles:p2=45.0, 30.0
+          dist:r=10.0
+          fov:r=90.0
+          rt:r=0.0
+          tleft:r=0.0
+          tright:r=0.0
+          bulletSpeed:r=1.0
+        }
+
+        p2{
+          angles:p2=45.0, 30.0
+          dist:r=10.0
+          fov:r=90.0
+          rt:r=1.0
+          tleft:r=0.0
+          tright:r=0.0
+          bulletSpeed:r=1.0
         }
       }
 
@@ -2803,6 +3451,17 @@ camera_xray_shot{
       hit:t="hit6"
       fly_near:t="fly_near"
       fly_short:t="fly_short"
+    }
+  }
+
+  torpedoPathes{
+
+    p{
+      shot:t="torpedo_shot1"
+      fly:t="torpedo_fly1"
+      hit:t="torpedo_hit1"
+      fly_near:t="torpedo_fly_near"
+      fly_short:t="torpedo_fly_short"
     }
   }
 
@@ -2978,10 +3637,16 @@ tps_ship{
 
 follow_object_camera{
   type:t="FollowObjectCamera"
-  bombDistance:r=25.0
+  bombDistance:r=10.0
+  bombZoomOutDistance:r=50.0
+  bombFov:r=40.0
+  bombExplosionDistance:r=100.0
   torpedoDistance:r=55.0
-  rocketDistance:r=120.0
+  rocketDistance:r=10.0
+  rocketZoomOutDistance:r=50.0
+  rocketExplosionDistance:r=50.0
   rocketCameraViscosity:r=0.02
+  rocketFov:r=40.0
   cameraShakeMultiplier:r=2.0
 
   followBullet{
@@ -3016,11 +3681,40 @@ weapon_aim_camera{
   }
 }
 
-target_fps_shake{
+sensor_view_tactical_map_cam{
+  type:t="SensorViewTacticalMapCamera"
+}
+
+replay_target_fps_shake{
   type:t="TpsTargetFlightCameraReplay"
   freeCamOrientInert:r=0.5
   freeCamPosInert:r=1.2
   freeCamOrientMaxSpeed:r=0.5
+}
+
+spectator_target_fps_shake{
+  type:t="TpsTargetFlightCameraReplay"
+  freeCamOrientInert:r=0.5
+  freeCamPosInert:r=1.2
+  freeCamOrientMaxSpeed:r=0.5
+
+  condition{
+
+    and{
+
+      not{
+
+        isHumanDrone{
+        }
+      }
+
+      not{
+
+        isHuman{
+        }
+      }
+    }
+  }
 }
 
 artillery_crosshair{
@@ -3107,6 +3801,15 @@ replay_gun_camera{
   transitionFadeOutTime:r=0.2
   cameraUpOffset:r=0.0
   cameraFwdOffset:r=0.1
+
+  condition{
+
+    not{
+
+      isHuman{
+      }
+    }
+  }
 }
 
 worm_eaten{
@@ -3131,12 +3834,57 @@ worm_eaten{
   }
 }
 
+fpv_drone_optic{
+  type:t="TurretFpsCamera"
+  useExternalZoom:t="sight"
+  fov:r=30.0
+  zoomFov:r=5.0
+  cameraControlSmoothX:r=0.0
+  cameraControlSmoothY:r=0.0
+  cameraControlViewRadius:r=14.0
+  subtype:t="gunner_optic_fps"
+  horLimit:p2=-1.0, 1.0
+  verLimit:p2=-1.0, 1.0
+  verticalLimit:r=10.0
+  verticalSpeed:r=1.5
+  horizontalSpeed:r=1.5
+  velocitySmooth:r=0.0
+  cameraUpOffset:r=4.0
+  useOffset:b=yes
+  cameraOffset:p3=0.0, 4.0, 5.0
+  clipType:t="none"
+  cameraShakeMultiplier:r=0.025
+  transitionFadeInTime:r=0.18
+  transitionFadeOutTime:r=0.002
+  viscosity:r=0.002
+  tiltShakeMultiplierForTanks:r=0.0
+  tiltShakeMultiplierForShips:r=0.0
+
+  condition{
+
+    and{
+
+      isFlightModel{
+      }
+
+      hasOpticTurret{
+      }
+
+      isHumanDrone{
+      }
+    }
+  }
+}
+
 cameraLists{
 
   plane{
     camName:t="tps"
     camName:t="tps_alt"
+    camName:t="tps_drone"
     camName:t="gunner_fps"
+    camName:t="fps_fpv"
+    camName:t="fpv_drone_optic"
     camName:t="gunner_operated_rocket_fps"
     camName:t="target_turret"
     camName:t="bomber_view"
@@ -3147,10 +3895,11 @@ cameraLists{
   }
 
   replay{
-    camName:t="spectator"
-    camName:t="target_fps_shake"
+    camName:t="replay_spectator"
+    camName:t="replay_target_fps_shake"
     camName:t="tps"
     camName:t="fps"
+    camName:t="fps_fpv"
     camName:t="tps_ground"
     camName:t="virtual_fps"
     camName:t="replay_gun_camera"
@@ -3171,6 +3920,7 @@ cameraLists{
   dead{
     camName:t="worm_eaten"
     camName:t="loose"
+    camName:t="human_drone_loose"
     camName:t="ejected"
     camName:t="human"
     camName:t="camera_ship_death"
@@ -3184,9 +3934,11 @@ cameraLists{
     camName:t="camera_ship_killer"
     camName:t="camera_aaa_killer"
     camName:t="camera_ground_killer"
+    camName:t="camera_human_killer"
   }
 
   ground_model{
+    camName:t="human_vehicle"
     camName:t="tps_walker"
     camName:t="fps_suit"
     camName:t="tps_ground"
@@ -3201,23 +3953,29 @@ cameraLists{
     camName:t="aim_ground"
     camName:t="aim_ground_from_sight"
     camName:t="weapon_aim_camera"
+    camName:t="hydrophone"
+    camName:t="sonar"
   }
 
   specialCamerasList{
     camName:t="follow_object_camera"
+    camName:t="fpv_shell_camera"
     camName:t="artillery_crosshair"
     camName:t="camera_binoculars"
     camName:t="driver_ground"
     camName:t="camera_binoculars_targeting"
     camName:t="camera_periscope"
     camName:t="fixed"
+    camName:t="sensor_view_tactical_map_cam"
   }
 
   spectator{
+    camName:t="human_spectator"
     camName:t="spectator"
-    camName:t="target_fps_shake"
+    camName:t="spectator_target_fps_shake"
     camName:t="tps"
     camName:t="fps"
+    camName:t="fps_fpv"
     camName:t="virtual_fps"
     camName:t="tps_ground"
     camName:t="replay_gun_camera"
@@ -3230,6 +3988,7 @@ cameraLists{
 
   human{
     camName:t="human"
+    camName:t="fps_technic"
     camName:t="tps_ground"
     camName:t="aim_ground"
   }
@@ -3298,5 +4057,63 @@ transitions{
     to:t="tps_ground"
     smooth:b=yes
     blur:b=no
+  }
+
+  transition{
+    from:t="fps_fpv"
+    to:t="fpv_drone_optic"
+    smooth:b=yes
+    blur:b=no
+  }
+
+  transition{
+    from:t="fpv_drone_optic"
+    to:t="fps_fpv"
+    smooth:b=yes
+    blur:b=no
+  }
+}
+
+hydrophone{
+  type:t="HydrophoneCam"
+  gainModeHorizontalSpeedMult:r=0.05
+  gainMouseSpeed:r=0.05
+  gainGamepadSpeed:r=2.5
+  isMouseView:b=yes
+  fov:r=80.0
+  zoomFov:r=80.0
+  defaultZoom:r=1.0
+  clipType:t="trace"
+  useCockpitOffsets:b=yes
+  fovVertAnglesOffsetPart:r=0.0
+  cameraShakeMultiplier:r=0.8
+  cameraShakeMultiplierOnShooting:r=0.2
+  tiltShakeMultiplierForShips:r=0.0
+  transitionFadeInTime:r=0.12
+  transitionFadeOutTime:r=0.2
+  viscosity:r=0.1
+
+  condition{
+
+    isShip{
+    }
+  }
+}
+
+sonar{
+  type:t="SonarCam"
+  fov:r=60.0
+  horizontalSpeedSpeed:r=2.0
+  verticalSpeed:r=2.0
+  useOffset:b=yes
+  clipType:t="depth"
+  isMouseView:b=yes
+  cameraControlViewRadius:r=0.0
+  cameraUpOffset:r=-5.0
+
+  condition{
+
+    isShip{
+    }
   }
 }

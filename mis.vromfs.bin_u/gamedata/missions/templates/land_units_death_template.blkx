@@ -146,6 +146,8 @@ triggers{
       triggerEnable{
         target:t="t1_land_damaged_by_player"
         target:t="t2_land_damaged_by_player"
+        target:t="t1_carrier_killed_by_player"
+        target:t="t2_carrier_killed_by_player"
       }
     }
 
@@ -158,6 +160,8 @@ triggers{
       triggerEnable{
         target:t="t1_land_damaged"
         target:t="t2_land_damaged"
+        target:t="t1_carrier_killed"
+        target:t="t2_carrier_killed"
       }
     }
   }
@@ -505,6 +509,232 @@ triggers{
 
       triggerEnable{
         target:t="t2_loose"
+      }
+    }
+
+    else_actions{
+    }
+  }
+
+  t1_carrier_killed{
+    is_enabled:b=no
+    comments:t=""
+
+    props{
+      actionsType:t="PERFORM_ONE_BY_ONE"
+      conditionsType:t="ALL"
+      enableAfterComplete:b=yes
+    }
+
+    events{
+
+      periodicEvent{
+        time:r=1.0
+      }
+    }
+
+    conditions{
+
+      objectExists{
+        target:t="@t1_carriers_squad_name"
+        type:t="squad"
+      }
+
+      unitWhenCountMatches{
+        object_type:t="isKilled"
+        object_marking:i=0
+        func:t="more"
+        value:i=0
+        object_var_name:t=""
+        object_var_comp_op:t="equal"
+        object:t="@t1_carriers_squad_name"
+        var:t="t1_carriers_killed_counter"
+      }
+    }
+
+    actions{
+
+      gameMPChangeScore{
+        value:i=-100
+        valueSystem:t="amount"
+        var:t="additional_units_tickets_cost"
+        team:t="A"
+      }
+
+      varModify{
+        operator:t="add"
+        value:r=1.0
+        var:t="t1_carriers_killed_counter"
+      }
+    }
+
+    else_actions{
+    }
+  }
+
+  t1_carrier_killed_by_player{
+    is_enabled:b=no
+    comments:t=""
+
+    props{
+      actionsType:t="PERFORM_ONE_BY_ONE"
+      conditionsType:t="ALL"
+      enableAfterComplete:b=yes
+    }
+
+    events{
+
+      periodicEvent{
+        time:r=1.0
+      }
+    }
+
+    conditions{
+
+      objectExists{
+        target:t="@t1_carriers_squad_name"
+        type:t="squad"
+      }
+
+      unitWhenCountMatches{
+        object_type:t="killedBy"
+        object_marking:i=0
+        func:t="more"
+        value:i=0
+        object_var_name:t=""
+        object_var_comp_op:t="equal"
+        object:t="@t1_carriers_squad_name"
+        killedByObject:t="t2_players_squad"
+        var:t="t1_carriers_killed_counter"
+      }
+    }
+
+    actions{
+
+      gameMPChangeScore{
+        value:i=-100
+        valueSystem:t="amount"
+        var:t="additional_units_tickets_cost"
+        team:t="A"
+      }
+
+      varModify{
+        operator:t="add"
+        value:r=1.0
+        var:t="t1_carriers_killed_counter"
+      }
+    }
+
+    else_actions{
+    }
+  }
+
+  t2_carrier_killed{
+    is_enabled:b=no
+    comments:t=""
+
+    props{
+      actionsType:t="PERFORM_ONE_BY_ONE"
+      conditionsType:t="ALL"
+      enableAfterComplete:b=yes
+    }
+
+    events{
+
+      periodicEvent{
+        time:r=1.0
+      }
+    }
+
+    conditions{
+
+      objectExists{
+        target:t="@t2_carriers_squad_name"
+        type:t="squad"
+      }
+
+      unitWhenCountMatches{
+        object_type:t="isKilled"
+        object_marking:i=0
+        func:t="more"
+        value:i=0
+        object_var_name:t=""
+        object_var_comp_op:t="equal"
+        object:t="@t2_carriers_squad_name"
+        var:t="t2_carriers_killed_counter"
+      }
+    }
+
+    actions{
+
+      gameMPChangeScore{
+        value:i=-100
+        valueSystem:t="amount"
+        var:t="additional_units_tickets_cost"
+        team:t="B"
+      }
+
+      varModify{
+        operator:t="add"
+        value:r=1.0
+        var:t="t2_carriers_killed_counter"
+      }
+    }
+
+    else_actions{
+    }
+  }
+
+  t2_carrier_killed_by_player{
+    is_enabled:b=no
+    comments:t=""
+
+    props{
+      actionsType:t="PERFORM_ONE_BY_ONE"
+      conditionsType:t="ALL"
+      enableAfterComplete:b=yes
+    }
+
+    events{
+
+      periodicEvent{
+        time:r=1.0
+      }
+    }
+
+    conditions{
+
+      objectExists{
+        target:t="@t2_carriers_squad_name"
+        type:t="squad"
+      }
+
+      unitWhenCountMatches{
+        object_type:t="killedBy"
+        object_marking:i=0
+        func:t="more"
+        value:i=0
+        object_var_name:t=""
+        object_var_comp_op:t="equal"
+        object:t="@t2_carriers_squad_name"
+        killedByObject:t="t1_players_squad"
+        var:t="t2_carriers_killed_counter"
+      }
+    }
+
+    actions{
+
+      gameMPChangeScore{
+        value:i=-100
+        valueSystem:t="amount"
+        var:t="additional_units_tickets_cost"
+        team:t="B"
+      }
+
+      varModify{
+        operator:t="add"
+        value:r=1.0
+        var:t="t2_carriers_killed_counter"
       }
     }
 
@@ -1115,6 +1345,10 @@ variables{
   additional_units_tickets_cost:i=0
   adding_units_balance_level:i=0
   only_players_affect_tickets:b=yes
+  t1_carriers_squad_name:t="t1_carriers_squad"
+  t2_carriers_squad_name:t="t2_carriers_squad"
+  t1_carriers_killed_counter:i=0
+  t2_carriers_killed_counter:i=0
 }
 
 dialogs{

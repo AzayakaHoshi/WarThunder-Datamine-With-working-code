@@ -3,11 +3,6 @@ bin_dump_file:t=""
 
 mission_settings{
 
-  atmosphere{
-    pressure:r=760.0
-    temperature:r=0.0
-  }
-
   player{
     army:i=1
     wing:t="t1_player01"
@@ -52,19 +47,50 @@ mission_settings{
   mission{
     level:t="levels/korea.bin"
     type:t="domination"
-    restoreType:t="attempts"
-    optionalTakeOff:b=no
     environment:t="Day"
-    weather:t="hazy"
+    weather:t="cloudy_windy"
+    kill_percent:r=100.0
     scoreLimit:i=2000
     timeLimit:i=25
     deathPenaltyMul:r=0.0
     country_axis:t="usa"
     country_allies:t="ussr"
+    restoreType:t="attempts"
+    optionalTakeOff:b=no
+
+    editSlotbar{
+      keepOwnUnits:b=no
+
+      country_ussr{
+
+        mig-15_ns23{
+          crewSkillsPercent:i=100
+          allWeapons:b=yes
+          allModifications:b=yes
+        }
+      }
+
+      country_usa{
+
+        f-86a-5{
+          crewSkillsPercent:i=100
+          allWeapons:b=yes
+          allModifications:b=yes
+        }
+      }
+    }
 
     allowedUnitTypes{
       isAirplanesAllowed:b=yes
+      isTanksAllowed:b=no
+      isShipsAllowed:b=no
+      isHelicoptersAllowed:b=no
     }
+  }
+
+  atmosphere{
+    pressure:r=760.0
+    temperature:r=-10.0
   }
 
   spectator_points{
@@ -84,11 +110,12 @@ mission_settings{
         map:b=yes
         minTime:i=4
         picture:t=""
+        showAirMap:b=no
 
         arrow{
           width:i=1
           side:t="ally"
-          point:t="t2_bombers_spawn"
+          point:t="t2_bombers_spawn01"
           point:t="t1_bomb_target_01"
         }
 
@@ -96,27 +123,31 @@ mission_settings{
           icontype:t="fighter"
           side:t="enemy"
           target:t="t1_fighters_spawn"
-          lookAt:t="t2_bombers_spawn"
+          lookAt:t="t2_bombers_spawn01"
         }
 
         icon{
           icontype:t="fighter"
           side:t="ally"
-          target:t="t2_fighters_spawn"
-          lookAt:t="battle_area"
+          target:t="t2_fighters_spawn01"
+          lookAt:t="airfield_area"
         }
 
         icon{
           icontype:t="bomber"
           side:t="ally"
-          target:t="t2_bombers_spawn"
-          lookAt:t="battle_area"
+          target:t="t2_bombers_spawn01"
+          lookAt:t="airfield_area"
         }
 
         icon{
           icontype:t="building"
           side:t="enemy"
           target:t="t1_bomb_target_01"
+        }
+
+        battleArea{
+          target:t="battle_area"
         }
       }
     }
@@ -126,17 +157,19 @@ mission_settings{
 imports{
 
   import_record{
-    file:t="gameData/missions/templates/base_logic_template.blk"
+    file:t="gamedata/missions/templates/base_logic_template.blk"
     importAreas:b=yes
     importUnits:b=yes
     importTriggers:b=yes
     importMissionObjectives:b=yes
     importWayPoints:b=yes
+    importDialogs:b=yes
     showAreas:b=yes
     showUnits:b=yes
     showTriggers:b=yes
     showMissionObjectives:b=yes
     showWayPoints:b=yes
+    showDialogs:b=yes
 
     excludes{
     }
@@ -168,6 +201,112 @@ triggers{
 
     actions{
 
+      comment{
+        value:t="calculate targets count: all_bombers * kill_percent%"
+      }
+
+      comment{
+        value:t="calculate points by killing one target bomber"
+      }
+
+      comment{
+        value:t="calculate base hp"
+      }
+
+      comment{
+        value:t="connect links"
+      }
+
+      __varSetReal{
+        value:r=100.0
+        var:t="kill_percent"
+      }
+
+      varSetReal{
+        value:r=0.0
+        var:t="kill_percent"
+        fromDescriptor:t="kill_percent"
+      }
+
+      getUnitsCount{
+        target:t="t2_bombers_squad"
+        var:t="t2_quest_target_count"
+      }
+
+      getUnitsCount{
+        target:t="t2_bombers_squad"
+        var:t="hp_tmp"
+      }
+
+      varModify{
+        operator:t="mul"
+        value:r=1.0
+        var:t="t2_quest_target_count"
+        use_variable:b=yes
+        var_value:t="kill_percent"
+      }
+
+      varModify{
+        operator:t="divAB"
+        value:r=100.0
+        var:t="t2_quest_target_count"
+      }
+
+      varModify{
+        operator:t="divAB"
+        value:r=1.0
+        var:t="t2_points_lost_count"
+        use_variable:b=yes
+        var_value:t="t2_quest_target_count"
+      }
+
+      varModify{
+        operator:t="subAB"
+        value:r=1.0
+        var:t="t2_points_lost_count"
+      }
+
+      varModify{
+        operator:t="subAB"
+        value:r=1.0
+        var:t="hp_tmp"
+        use_variable:b=yes
+        var_value:t="t2_quest_target_count"
+      }
+
+      varModify{
+        operator:t="add"
+        value:r=1.0
+        var:t="hp_tmp"
+      }
+
+      varModify{
+        operator:t="mul"
+        value:r=1.0
+        var:t="airfield_full_hp"
+        use_variable:b=yes
+        var_value:t="hp_tmp"
+      }
+
+      missionSetBombingArea{
+        army:i=1
+        target:t="t1_bombing_area"
+        hp:r=105000.0
+        use_variable:b=yes
+        var_value:t="airfield_full_hp"
+        airfield:t="t1_airfield"
+      }
+
+      varSetString{
+        value:t="t2_bombers_spawn01"
+        var:t="t2_spawn_bombers_area"
+      }
+
+      varSetString{
+        value:t="t2_fighters_spawn01"
+        var:t="t2_spawn_fighters_area"
+      }
+
       addAirfield{
         runwayStart:t="t1_airfield"
         runwayEnd:t="t1_airfield_end"
@@ -191,28 +330,20 @@ triggers{
         spawnPoint:t="t1_airfield_spawn_16"
       }
 
-      missionSetBombingArea{
-        army:i=1
-        target:t="t1_bombing_area"
-        hp:r=96000.0
-        airfield:t="t1_airfield"
-      }
-
       missionMarkAsRespawnPoint{
         loc_name:t="missions/air_spawn1"
         spawnEffect:b=no
+        radius:r=-1.0
+        target:t="t1_fighters_spawn"
+        team:t="A"
+        isStrictSpawn:b=no
         isAirfield:b=no
         isUnit:b=no
-        offset:p3=0.0, 0.0, 0.0
-        radius:r=-1.0
-        isStrictSpawn:b=no
         useExisting:b=no
+        isIndividual:b=no
         removeAreas:b=no
         canSpawnOnNeutral:b=no
         showOnMap:b=yes
-        isIndividual:b=no
-        target:t="t1_fighters_spawn"
-        team:t="A"
 
         tags{
           tank:b=no
@@ -222,18 +353,17 @@ triggers{
       missionMarkAsRespawnPoint{
         loc_name:t="missions/fighters_spawn"
         spawnEffect:b=no
+        radius:r=-1.0
+        target:t="@t2_spawn_fighters_area"
+        team:t="B"
+        isStrictSpawn:b=no
         isAirfield:b=no
         isUnit:b=no
-        offset:p3=0.0, 0.0, 0.0
-        radius:r=-1.0
-        isStrictSpawn:b=no
         useExisting:b=no
+        isIndividual:b=no
         removeAreas:b=no
         canSpawnOnNeutral:b=no
         showOnMap:b=yes
-        isIndividual:b=no
-        target:t="t2_fighters_spawn"
-        team:t="B"
 
         tags{
           type_bomber:b=no
@@ -244,18 +374,17 @@ triggers{
       missionMarkAsRespawnPoint{
         loc_name:t="missions/bombers_spawn"
         spawnEffect:b=no
+        radius:r=-1.0
+        target:t="@t2_spawn_bombers_area"
+        team:t="B"
+        isStrictSpawn:b=no
         isAirfield:b=no
         isUnit:b=no
-        offset:p3=0.0, 0.0, 0.0
-        radius:r=-1.0
-        isStrictSpawn:b=no
         useExisting:b=no
+        isIndividual:b=no
         removeAreas:b=no
         canSpawnOnNeutral:b=no
         showOnMap:b=yes
-        isIndividual:b=no
-        target:t="t2_bombers_spawn"
-        team:t="B"
 
         tags{
           type_bomber:b=yes
@@ -263,38 +392,18 @@ triggers{
         }
       }
 
-      missionMarkAsRespawnPoint{
-        loc_name:t="missions/airfield_spawn"
-        spawnEffect:b=no
-        isAirfield:b=yes
-        isUnit:b=no
-        offset:p3=0.0, 0.0, 0.0
-        radius:r=-1.0
-        isStrictSpawn:b=no
-        useExisting:b=no
-        removeAreas:b=no
-        canSpawnOnNeutral:b=no
-        showOnMap:b=yes
-        isIndividual:b=no
-        target:t="t1_airfield"
-        team:t="A"
-
-        tags{
-          type_hydroplane:b=no
-          tank:b=no
-        }
+      moveRespawnBase{
+        loc_name:t="missions/bombers_spawn"
+        isAirfield:b=no
+        target:t="@t2_spawn_bombers_area"
+        team:t="B"
       }
 
-      unitMoveTo{
-        target:t="bombing_point"
-        follow_target:b=no
-        teleportHeightType:t="absolute"
-        useUnitHeightForTele:b=yes
-        shouldKeepFormation:b=yes
-        teleportHeightValue:r=1000.0
-        horizontalDirectionForTeleport:b=yes
-        object:t="t2_bombers_squad"
-        speed:r=300.0
+      moveRespawnBase{
+        loc_name:t="missions/fighters_spawn"
+        isAirfield:b=no
+        target:t="@t2_spawn_fighters_area"
+        team:t="B"
       }
 
       unitSetProperties{
@@ -307,7 +416,6 @@ triggers{
       unitSetProperties{
         object:t="t2_bombers_squad"
         accuracy:r=0.6
-        persistentAerobaticsSmoke:b=yes
 
         plane{
 
@@ -351,7 +459,7 @@ triggers{
       }
 
       moAddMissionObjective{
-        target:t="destroy_bombers"
+        target:t="destroy_bombers_part"
       }
 
       moAddMissionObjective{
@@ -391,6 +499,8 @@ triggers{
         target_marking:i=0
         check_objects:t="any"
         check_targets:t="any"
+        object_var_name:t=""
+        object_var_comp_op:t="equal"
         object:t="t2_bombers_squad"
         target:t="bombing_point"
         check_all_units:b=no
@@ -450,6 +560,9 @@ triggers{
         icon:t="building"
         "icon army":i=1
         set:b=yes
+        object_var_name:t=""
+        object_var_comp_op:t="equal"
+        object_var_value:i=0
         target:t="t1_bomb_target_01"
       }
 
@@ -460,7 +573,11 @@ triggers{
         icon:t="bomber"
         "icon army":i=2
         set:b=yes
+        object_var_name:t=""
+        object_var_comp_op:t="equal"
+        object_var_value:i=0
         target:t="t2_quest_units_squad"
+        var:t="t2_quest_target_count"
       }
 
       missionGetBombingAreaHP{
@@ -497,6 +614,8 @@ triggers{
         object_marking:i=0
         func:t="more"
         value:i=0
+        object_var_name:t=""
+        object_var_comp_op:t="equal"
         object:t="t2_bombers_squad"
         var:t="t2_bombers_death_counter"
       }
@@ -505,14 +624,21 @@ triggers{
     actions{
 
       varModify{
+        operator:t="subAB"
+        value:r=1.0
+        var:t="t2_quest_target_count"
+      }
+
+      varModify{
         operator:t="add"
         value:r=1.0
         var:t="t2_bombers_death_counter"
       }
 
       gameMPChangeScore{
-        value:i=-100
+        value:i=-75
         valueSystem:t="amount"
+        var:t="t2_points_lost_count"
         team:t="B"
       }
 
@@ -561,7 +687,6 @@ triggers{
       }
 
       unitDamage{
-        partName:t="body_dm"
         power:r=1.0
         useEffect:b=no
         countEffects:i=1
@@ -569,34 +694,47 @@ triggers{
         offset:p3=0.0, 0.0, 0.0
         radiusOffset:p2=10.0, 15.0
         target:t="t1_bomb_target_01"
+        partName:t="body_dm"
         doExplosion:b=yes
       }
 
       triggerEnable{
-        target:t="t1_loose"
+        target:t="t1_point_lost"
       }
 
       moSetObjectiveStatus{
         target:t="defend_airfield"
         status:i=3
+        object_marking:i=0
+        object_var_comp_op:t="equal"
+        object_var_name:t=""
         team:t="A"
       }
 
       moSetObjectiveStatus{
         target:t="destroy_airfield"
         status:i=2
+        object_marking:i=0
+        object_var_comp_op:t="equal"
+        object_var_name:t=""
         team:t="B"
       }
 
       moSetObjectiveStatus{
-        target:t="destroy_bombers"
+        target:t="destroy_bombers_part"
         status:i=3
+        object_marking:i=0
+        object_var_comp_op:t="equal"
+        object_var_name:t=""
         team:t="A"
       }
 
       moSetObjectiveStatus{
         target:t="defend_bombers"
         status:i=2
+        object_marking:i=0
+        object_var_comp_op:t="equal"
+        object_var_name:t=""
         team:t="B"
       }
 
@@ -628,12 +766,10 @@ triggers{
 
     conditions{
 
-      unitWhenCountMatches{
-        object_type:t="isAlive"
-        object_marking:i=0
-        func:t="less"
+      varCompareInt{
+        var_value:t="t2_quest_target_count"
         value:i=1
-        object:t="t2_bombers_squad"
+        comparasion_func:t="less"
       }
     }
 
@@ -649,15 +785,80 @@ triggers{
       }
 
       moSetObjectiveStatus{
-        target:t="destroy_bombers"
+        target:t="destroy_bombers_part"
         status:i=2
+        object_marking:i=0
+        object_var_comp_op:t="equal"
+        object_var_name:t=""
         team:t="A"
       }
 
       moSetObjectiveStatus{
         target:t="defend_bombers"
         status:i=3
+        object_marking:i=0
+        object_var_comp_op:t="equal"
+        object_var_name:t=""
         team:t="B"
+      }
+    }
+
+    else_actions{
+    }
+  }
+
+  exit_zone{
+    is_enabled:b=yes
+    comments:t=""
+
+    props{
+      actionsType:t="PERFORM_ONE_BY_ONE"
+      conditionsType:t="ALL"
+      enableAfterComplete:b=no
+    }
+
+    events{
+
+      periodicEvent{
+        time:r=0.1
+      }
+    }
+
+    conditions{
+    }
+
+    actions{
+
+      missionMarkAsExitZone{
+        army:i=1
+        area_name:t="@t1_exit_zone_squad_name"
+        enabled:b=yes
+        needToShowInWorldHUD:b=yes
+        needToShowWhenNoAmmoOnly:b=yes
+        needToShowNearestCount:i=2
+        auto_bailout:b=yes
+
+        tags{
+          type_bomber:b=yes
+          type_fighter:b=yes
+          type_assault:b=yes
+        }
+      }
+
+      missionMarkAsExitZone{
+        army:i=2
+        area_name:t="@t2_exit_zone_squad_name"
+        enabled:b=yes
+        needToShowInWorldHUD:b=yes
+        needToShowWhenNoAmmoOnly:b=yes
+        needToShowNearestCount:i=2
+        auto_bailout:b=yes
+
+        tags{
+          type_bomber:b=yes
+          type_fighter:b=yes
+          type_assault:b=yes
+        }
       }
     }
 
@@ -684,21 +885,15 @@ triggers{
 
     conditions{
 
-      unitWhenInArea{
-        math:t="notNear2D"
-        object_type:t="isAlive"
-        object_marking:i=0
-        check_objects:t="any"
-        object:t="t2_bombers_squad"
-        target:t="battle_area"
-      }
-
       unitWhenStatus{
         object_type:t="noBombs"
         object_marking:i=0
         check_objects:t="all"
         target_type:t="isAlive"
         check_period:r=1.0
+        object_var_name:t=""
+        object_var_comp_op:t="equal"
+        object_var_value:i=0
         object:t="t2_bombers_squad"
       }
     }
@@ -735,23 +930,36 @@ triggers{
 
     conditions{
 
-      varCompareInt{
-        var_value:t="t2_wings_bombing_end_counter"
-        value:i=1
-        comparasion_func:t="notLess"
-      }
-
       unitWhenStatus{
         object_type:t="noBombs"
         object_marking:i=0
         check_objects:t="all"
         target_type:t="isAlive"
         check_period:r=1.0
-        object:t="all_players_squad"
+        object_var_name:t=""
+        object_var_comp_op:t="equal"
+        object_var_value:i=0
+        object:t="t2_bombers_squad"
+      }
+
+      unitWhenStatus{
+        object_type:t="noBombsInWorld"
+        object_marking:i=0
+        check_objects:t="all"
+        target_type:t="isAlive"
+        check_period:r=1.0
+        object_var_name:t=""
+        object_var_comp_op:t="equal"
+        object_var_value:i=0
+        object:t="t2_bombers_squad"
       }
     }
 
     actions{
+
+      wait{
+        time:r=5.0
+      }
 
       triggerDisable{
         target:t="t1_plant_destroyed"
@@ -761,17 +969,23 @@ triggers{
       moSetObjectiveStatus{
         target:t="defend_airfield"
         status:i=2
+        object_marking:i=0
+        object_var_comp_op:t="equal"
+        object_var_name:t=""
         team:t="A"
       }
 
       moSetObjectiveStatus{
         target:t="destroy_airfield"
         status:i=3
+        object_marking:i=0
+        object_var_comp_op:t="equal"
+        object_var_name:t=""
         team:t="B"
       }
 
       triggerEnable{
-        target:t="t2_loose"
+        target:t="t2_airfield_protected"
       }
     }
 
@@ -803,6 +1017,8 @@ triggers{
         object_marking:i=0
         func:t="more"
         value:i=0
+        object_var_name:t=""
+        object_var_comp_op:t="equal"
         object:t="t2_bombers_squad"
       }
 
@@ -811,6 +1027,8 @@ triggers{
         object_marking:i=0
         func:t="more"
         value:i=0
+        object_var_name:t=""
+        object_var_comp_op:t="equal"
         object:t="t2_bombers_squad"
       }
     }
@@ -823,10 +1041,155 @@ triggers{
         teleportHeightType:t="absolute"
         useUnitHeightForTele:b=yes
         shouldKeepFormation:b=no
-        teleportHeightValue:r=1000.0
+        teleportHeightValue:r=5000.0
         horizontalDirectionForTeleport:b=yes
+        object_marking:i=0
+        object_var_name:t=""
+        object_var_comp_op:t="equal"
+        object_var_value:i=0
+        target_var_name:t=""
+        target_var_comp_op:t="equal"
+        target_var_value:i=0
+        target_marking:i=0
+        waypointReachedDist:r=10.0
+        recalculatePathDist:r=-1.0
+        fastClimb:b=no
+        destTimeMode:b=no
+        shouldKeepAirFormation:b=yes
         object:t="t2_bombers_squad"
         useForTriggerFiltered:b=yes
+      }
+    }
+
+    else_actions{
+    }
+  }
+
+  t2_change_spawn_points{
+    is_enabled:b=yes
+    comments:t=""
+
+    props{
+      actionsType:t="PERFORM_ONE_BY_ONE"
+      conditionsType:t="ALL"
+      enableAfterComplete:b=no
+    }
+
+    events{
+
+      periodicEvent{
+        time:r=1.0
+      }
+    }
+
+    conditions{
+
+      unitDistanceBetween{
+        value:r=23000.0
+        math:t="2D"
+        object_type:t="isAlive"
+        object_marking:i=0
+        object_var_name:t=""
+        object_var_comp_op:t="equal"
+        target_type:t="isAlive"
+        target_marking:i=0
+        check_objects:t="any"
+        check_targets:t="any"
+        object:t="t2_bombers_squad"
+        target:t="t1_airfield"
+      }
+    }
+
+    actions{
+
+      varSetString{
+        value:t="t2_fighters_spawn02"
+        var:t="t2_spawn_fighters_area"
+      }
+
+      varSetString{
+        value:t="t2_bombers_spawn02"
+        var:t="t2_spawn_bombers_area"
+      }
+
+      moveRespawnBase{
+        loc_name:t="missions/bombers_spawn"
+        isAirfield:b=no
+        target:t="@t2_spawn_bombers_area"
+        team:t="B"
+      }
+
+      moveRespawnBase{
+        loc_name:t="missions/fighters_spawn"
+        isAirfield:b=no
+        target:t="@t2_spawn_fighters_area"
+        team:t="B"
+      }
+    }
+
+    else_actions{
+    }
+  }
+
+  t1_point_lost{
+    is_enabled:b=no
+    comments:t=""
+
+    props{
+      actionsType:t="PERFORM_ONE_BY_ONE"
+      conditionsType:t="ALL"
+      enableAfterComplete:b=yes
+    }
+
+    events{
+
+      periodicEvent{
+        time:r=1.0
+      }
+    }
+
+    conditions{
+    }
+
+    actions{
+
+      gameMPChangeScore{
+        value:i=-5
+        valueSystem:t="percentage"
+        team:t="A"
+      }
+    }
+
+    else_actions{
+    }
+  }
+
+  t2_airfield_protected{
+    is_enabled:b=no
+    comments:t=""
+
+    props{
+      actionsType:t="PERFORM_ONE_BY_ONE"
+      conditionsType:t="ALL"
+      enableAfterComplete:b=yes
+    }
+
+    events{
+
+      periodicEvent{
+        time:r=1.0
+      }
+    }
+
+    conditions{
+    }
+
+    actions{
+
+      gameMPChangeScore{
+        value:i=-5
+        valueSystem:t="percentage"
+        team:t="B"
       }
     }
 
@@ -839,7 +1202,7 @@ mission_objectives{
   isCategory:b=yes
   is_enabled:b=yes
 
-  destroy_bombers{
+  destroy_bombers_part{
     is_enabled:b=no
     comments:t=""
     type:t="abstractMissionObjective"
@@ -921,9 +1284,18 @@ mission_objectives{
 }
 
 variables{
-  t2_bombers_death_counter:i=0
   t2_wings_bombing_end_counter:i=0
   base_HP:r=0.0
+  t2_spawn_fighters_area:t=""
+  t2_spawn_bombers_area:t=""
+  kill_percent:r=1.0
+  t2_quest_target_count:i=0
+  t2_bombers_death_counter:i=0
+  t2_points_lost_count:i=-2000
+  airfield_full_hp:r=103000.0
+  hp_tmp:i=1
+  t1_exit_zone_squad_name:t="t1_exit_zone_squad"
+  t2_exit_zone_squad_name:t="t2_exit_zone_squad"
 }
 
 dialogs{
@@ -939,9 +1311,11 @@ units{
 
   armada{
     name:t="t1_player01"
-    tm:m=[[0.675591, 0.0, 0.737277] [0.0, 1.0, 0.0] [-0.737277, 0.0, 0.675591] [-22653.0, 6000.0, -21978.9]]
+    tm:m=[[0.869681, 0.0, 0.493614] [0.0, 1.0, 0.0] [-0.493614, 0.0, 0.869681] [-26350.9, 6000.0, -23208.6]]
     unit_class:t="spitfire_mk5c"
     closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
     weapons:t=""
     bullets0:t=""
     bullets1:t=""
@@ -951,6 +1325,8 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
 
     props{
       army:i=2
@@ -981,9 +1357,11 @@ units{
 
   armada{
     name:t="t2_ai_bomber_01"
-    tm:m=[[0.766045, 0.0, 0.642787] [0.0, 1.0, 0.0] [-0.642787, 0.0, 0.766045] [-21194.1, 8000.0, -20967.1]]
+    tm:m=[[0.92667, 0.0, 0.375875] [0.0, 1.0, 0.0] [-0.375875, 0.0, 0.92667] [-22007.8, 7000.0, -21331.0]]
     unit_class:t="b-29"
     closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
     weapons:t="B29_12x1000lbs"
     bullets0:t=""
     bullets1:t=""
@@ -993,6 +1371,8 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
 
     props{
       army:i=2
@@ -1017,55 +1397,26 @@ units{
     }
 
     way{
-    }
-  }
 
-  armada{
-    name:t="t2_ai_bomber_02"
-    tm:m=[[0.766045, 0.0, 0.642787] [0.0, 1.0, 0.0] [-0.642787, 0.0, 0.766045] [-21369.4, 8000.0, -21125.9]]
-    unit_class:t="b-29"
-    closed_waypoints:b=no
-    weapons:t="B29_12x1000lbs"
-    bullets0:t=""
-    bullets1:t=""
-    bullets2:t=""
-    bullets3:t=""
-    bulletsCount0:i=0
-    bulletsCount1:i=0
-    bulletsCount2:i=0
-    bulletsCount3:i=0
+      t2_ai_bomber_01_wp_01{
+        type:t="normal"
+        tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [10203.8, 7000.0, -9097.29]]
 
-    props{
-      army:i=2
-      count:i=1
-      free_distance:r=70.0
-      floating_distance:r=50.0
-      minimum_distance_to_earth:r=20.0
-      altLimit:r=6000.0
-      attack_type:t="fire_at_will"
-      skill:i=4
-
-      plane{
-        wing_formation:t="Diamond"
-        row_distances:r=3.0
-        col_distances:r=3.0
-        super_formation:t="Diamond"
-        super_row_distances:r=1.5
-        super_col_distances:r=1.5
-        ai_skill:t="NORMAL"
-        task:t="FLY_WAYPOINT"
+        props{
+          speed:r=300.0
+          moveType:t="MOVETO_STRAIGHT"
+        }
       }
-    }
-
-    way{
     }
   }
 
   armada{
     name:t="t2_ai_bomber_03"
-    tm:m=[[0.766045, 0.0, 0.642787] [0.0, 1.0, 0.0] [-0.642787, 0.0, 0.766045] [-21214.2, 8000.0, -21232.4]]
+    tm:m=[[0.92667, 0.0, 0.375875] [0.0, 1.0, 0.0] [-0.375875, 0.0, 0.92667] [-22081.2, 7100.0, -21545.7]]
     unit_class:t="b-29"
     closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
     weapons:t="B29_12x1000lbs"
     bullets0:t=""
     bullets1:t=""
@@ -1075,6 +1426,8 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
 
     props{
       army:i=2
@@ -1099,14 +1452,26 @@ units{
     }
 
     way{
+
+      t2_ai_bomber_03_wp_01{
+        type:t="normal"
+        tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [10130.4, 7100.0, -9311.99]]
+
+        props{
+          speed:r=300.0
+          moveType:t="MOVETO_STRAIGHT"
+        }
+      }
     }
   }
 
   armada{
     name:t="t2_ai_bomber_04"
-    tm:m=[[0.766045, 0.0, 0.642787] [0.0, 1.0, 0.0] [-0.642787, 0.0, 0.766045] [-21398.6, 8000.0, -21373.9]]
+    tm:m=[[0.92667, 0.0, 0.375875] [0.0, 1.0, 0.0] [-0.375875, 0.0, 0.92667] [-22195.3, 7100.0, -21252.0]]
     unit_class:t="b-29"
     closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
     weapons:t="B29_12x1000lbs"
     bullets0:t=""
     bullets1:t=""
@@ -1116,6 +1481,8 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
 
     props{
       army:i=2
@@ -1140,14 +1507,81 @@ units{
     }
 
     way{
+
+      t2_ai_bomber_04_wp_01{
+        type:t="normal"
+        tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [10016.3, 7100.0, -9018.29]]
+
+        props{
+          speed:r=300.0
+          moveType:t="MOVETO_STRAIGHT"
+        }
+      }
+    }
+  }
+
+  armada{
+    name:t="t2_ai_bomber_02"
+    tm:m=[[0.92667, 0.0, 0.375875] [0.0, 1.0, 0.0] [-0.375875, 0.0, 0.92667] [-22254.4, 6900.0, -21442.3]]
+    unit_class:t="b-29"
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t="B29_12x1000lbs"
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=2
+      count:i=1
+      free_distance:r=70.0
+      floating_distance:r=50.0
+      minimum_distance_to_earth:r=20.0
+      altLimit:r=6000.0
+      attack_type:t="fire_at_will"
+      skill:i=4
+
+      plane{
+        wing_formation:t="Diamond"
+        row_distances:r=3.0
+        col_distances:r=3.0
+        super_formation:t="Diamond"
+        super_row_distances:r=1.5
+        super_col_distances:r=1.5
+        ai_skill:t="NORMAL"
+        task:t="FLY_WAYPOINT"
+      }
+    }
+
+    way{
+
+      t2_ai_bomber_02_wp_01{
+        type:t="normal"
+        tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [9957.24, 6900.0, -9208.59]]
+
+        props{
+          speed:r=300.0
+          moveType:t="MOVETO_STRAIGHT"
+        }
+      }
     }
   }
 
   armada{
     name:t="t2_ai_bomber_05"
-    tm:m=[[0.766045, 0.0, 0.642787] [0.0, 1.0, 0.0] [-0.642787, 0.0, 0.766045] [-21432.5, 8000.0, -20964.2]]
+    tm:m=[[0.92667, 0.0, 0.375875] [0.0, 1.0, 0.0] [-0.375875, 0.0, 0.92667] [-22361.2, 6900.0, -21175.2]]
     unit_class:t="b-29"
     closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
     weapons:t="B29_12x1000lbs"
     bullets0:t=""
     bullets1:t=""
@@ -1157,6 +1591,8 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
 
     props{
       army:i=2
@@ -1181,14 +1617,26 @@ units{
     }
 
     way{
+
+      t2_ai_bomber_05_wp_01{
+        type:t="normal"
+        tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [9850.44, 6900.0, -8941.49]]
+
+        props{
+          speed:r=300.0
+          moveType:t="MOVETO_STRAIGHT"
+        }
+      }
     }
   }
 
   armada{
     name:t="t2_ai_bomber_06"
-    tm:m=[[0.766045, 0.0, 0.642787] [0.0, 1.0, 0.0] [-0.642787, 0.0, 0.766045] [-21575.6, 8000.0, -21132.4]]
+    tm:m=[[0.92667, 0.0, 0.375875] [0.0, 1.0, 0.0] [-0.375875, 0.0, 0.92667] [-22154.5, 6900.0, -21754.4]]
     unit_class:t="b-29"
     closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
     weapons:t="B29_12x1000lbs"
     bullets0:t=""
     bullets1:t=""
@@ -1198,6 +1646,8 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
 
     props{
       army:i=2
@@ -1222,14 +1672,26 @@ units{
     }
 
     way{
+
+      t2_ai_bomber_06_wp_01{
+        type:t="normal"
+        tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [10057.1, 6900.0, -9520.69]]
+
+        props{
+          speed:r=300.0
+          moveType:t="MOVETO_STRAIGHT"
+        }
+      }
     }
   }
 
   armada{
     name:t="t2_ai_bomber_09"
-    tm:m=[[0.766045, 0.0, 0.642787] [0.0, 1.0, 0.0] [-0.642787, 0.0, 0.766045] [-21753.2, 8000.0, -21156.7]]
+    tm:m=[[0.92667, 0.0, 0.375875] [0.0, 1.0, 0.0] [-0.375875, 0.0, 0.92667] [-22498.6, 7100.0, -22242.2]]
     unit_class:t="b-29"
     closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
     weapons:t="B29_12x1000lbs"
     bullets0:t=""
     bullets1:t=""
@@ -1239,6 +1701,8 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
 
     props{
       army:i=2
@@ -1264,14 +1728,26 @@ units{
     }
 
     way{
+
+      t2_ai_bomber_09_wp_01{
+        type:t="normal"
+        tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [9713.04, 7100.0, -10008.5]]
+
+        props{
+          speed:r=300.0
+          moveType:t="MOVETO_STRAIGHT"
+        }
+      }
     }
   }
 
   armada{
     name:t="t2_ai_bomber_10"
-    tm:m=[[0.766045, 0.0, 0.642787] [0.0, 1.0, 0.0] [-0.642787, 0.0, 0.766045] [-21172.8, 8000.0, -21451.4]]
+    tm:m=[[0.92667, 0.0, 0.375875] [0.0, 1.0, 0.0] [-0.375875, 0.0, 0.92667] [-22651.8, 6900.0, -22160.1]]
     unit_class:t="b-29"
     closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
     weapons:t="B29_12x1000lbs"
     bullets0:t=""
     bullets1:t=""
@@ -1281,6 +1757,8 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
 
     props{
       army:i=2
@@ -1305,14 +1783,26 @@ units{
     }
 
     way{
+
+      t2_ai_bomber_10_wp_01{
+        type:t="normal"
+        tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [9559.84, 6900.0, -9926.39]]
+
+        props{
+          speed:r=300.0
+          moveType:t="MOVETO_STRAIGHT"
+        }
+      }
     }
   }
 
   armada{
     name:t="t2_ai_bomber_11"
-    tm:m=[[0.766045, 0.0, 0.642787] [0.0, 1.0, 0.0] [-0.642787, 0.0, 0.766045] [-21643.1, 8000.0, -20893.4]]
+    tm:m=[[0.92667, 0.0, 0.375875] [0.0, 1.0, 0.0] [-0.375875, 0.0, 0.92667] [-22762.6, 6900.0, -21884.2]]
     unit_class:t="b-29"
     closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
     weapons:t="B29_12x1000lbs"
     bullets0:t=""
     bullets1:t=""
@@ -1322,6 +1812,8 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
 
     props{
       army:i=2
@@ -1346,14 +1838,26 @@ units{
     }
 
     way{
+
+      t2_ai_bomber_11_wp_01{
+        type:t="normal"
+        tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [9449.04, 6900.0, -9650.49]]
+
+        props{
+          speed:r=300.0
+          moveType:t="MOVETO_STRAIGHT"
+        }
+      }
     }
   }
 
   armada{
     name:t="t2_ai_bomber_12"
-    tm:m=[[0.766045, 0.0, 0.642787] [0.0, 1.0, 0.0] [-0.642787, 0.0, 0.766045] [-21447.6, 8000.0, -21567.1]]
+    tm:m=[[0.92667, 0.0, 0.375875] [0.0, 1.0, 0.0] [-0.375875, 0.0, 0.92667] [-22538.3, 6900.0, -22460.1]]
     unit_class:t="b-29"
     closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
     weapons:t="B29_12x1000lbs"
     bullets0:t=""
     bullets1:t=""
@@ -1363,6 +1867,8 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
 
     props{
       army:i=2
@@ -1387,14 +1893,26 @@ units{
     }
 
     way{
+
+      t2_ai_bomber_12_wp_01{
+        type:t="normal"
+        tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [9673.34, 6900.0, -10226.4]]
+
+        props{
+          speed:r=300.0
+          moveType:t="MOVETO_STRAIGHT"
+        }
+      }
     }
   }
 
   armada{
     name:t="t2_ai_bomber_07"
-    tm:m=[[0.766045, 0.0, 0.642787] [0.0, 1.0, 0.0] [-0.642787, 0.0, 0.766045] [-21849.9, 8000.0, -20904.3]]
+    tm:m=[[0.92667, 0.0, 0.375875] [0.0, 1.0, 0.0] [-0.375875, 0.0, 0.92667] [-22409.1, 7000.0, -22052.5]]
     unit_class:t="b-29"
     closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
     weapons:t="B29_12x1000lbs"
     bullets0:t=""
     bullets1:t=""
@@ -1404,6 +1922,8 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
 
     props{
       army:i=2
@@ -1428,14 +1948,26 @@ units{
     }
 
     way{
+
+      t2_ai_bomber_07_wp_01{
+        type:t="normal"
+        tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [9802.54, 7000.0, -9818.79]]
+
+        props{
+          speed:r=300.0
+          moveType:t="MOVETO_STRAIGHT"
+        }
+      }
     }
   }
 
   armada{
     name:t="t2_ai_bomber_08"
-    tm:m=[[0.766045, 0.0, 0.642787] [0.0, 1.0, 0.0] [-0.642787, 0.0, 0.766045] [-21241.5, 8000.0, -21676.9]]
+    tm:m=[[0.92667, 0.0, 0.375875] [0.0, 1.0, 0.0] [-0.375875, 0.0, 0.92667] [-22591.6, 7100.0, -21991.0]]
     unit_class:t="b-29"
     closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
     weapons:t="B29_12x1000lbs"
     bullets0:t=""
     bullets1:t=""
@@ -1445,6 +1977,8 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
 
     props{
       army:i=2
@@ -1469,14 +2003,26 @@ units{
     }
 
     way{
+
+      t2_ai_bomber_08_wp_01{
+        type:t="normal"
+        tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [9620.04, 7100.0, -9757.29]]
+
+        props{
+          speed:r=300.0
+          moveType:t="MOVETO_STRAIGHT"
+        }
+      }
     }
   }
 
   armada{
     name:t="t2_ai_bomber_13"
-    tm:m=[[0.766045, 0.0, 0.642787] [0.0, 1.0, 0.0] [-0.642787, 0.0, 0.766045] [-21597.9, 8000.0, -21340.8]]
+    tm:m=[[0.92667, 0.0, 0.375875] [0.0, 1.0, 0.0] [-0.375875, 0.0, 0.92667] [-22737.0, 7100.0, -21108.0]]
     unit_class:t="b-29"
     closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
     weapons:t="B29_12x1000lbs"
     bullets0:t=""
     bullets1:t=""
@@ -1486,6 +2032,8 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
 
     props{
       army:i=2
@@ -1510,14 +2058,26 @@ units{
     }
 
     way{
+
+      t2_ai_bomber_13_wp_01{
+        type:t="normal"
+        tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [9474.64, 7100.0, -8874.29]]
+
+        props{
+          speed:r=300.0
+          moveType:t="MOVETO_STRAIGHT"
+        }
+      }
     }
   }
 
   armada{
     name:t="t2_ai_bomber_14"
-    tm:m=[[0.766045, 0.0, 0.642787] [0.0, 1.0, 0.0] [-0.642787, 0.0, 0.766045] [-21911.3, 8000.0, -21071.3]]
+    tm:m=[[0.92667, 0.0, 0.375875] [0.0, 1.0, 0.0] [-0.375875, 0.0, 0.92667] [-22991.5, 7200.0, -21071.5]]
     unit_class:t="b-29"
     closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
     weapons:t="B29_12x1000lbs"
     bullets0:t=""
     bullets1:t=""
@@ -1527,6 +2087,8 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
 
     props{
       army:i=2
@@ -1551,14 +2113,26 @@ units{
     }
 
     way{
+
+      t2_ai_bomber_14_wp_01{
+        type:t="normal"
+        tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [9220.14, 7200.0, -8837.79]]
+
+        props{
+          speed:r=300.0
+          moveType:t="MOVETO_STRAIGHT"
+        }
+      }
     }
   }
 
   armada{
     name:t="t2_ai_bomber_15"
-    tm:m=[[0.766045, 0.0, 0.642787] [0.0, 1.0, 0.0] [-0.642787, 0.0, 0.766045] [-21403.4, 8000.0, -21722.0]]
+    tm:m=[[0.92667, 0.0, 0.375875] [0.0, 1.0, 0.0] [-0.375875, 0.0, 0.92667] [-22864.8, 7200.0, -21314.1]]
     unit_class:t="b-29"
     closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
     weapons:t="B29_12x1000lbs"
     bullets0:t=""
     bullets1:t=""
@@ -1568,6 +2142,8 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
 
     props{
       army:i=2
@@ -1592,14 +2168,26 @@ units{
     }
 
     way{
+
+      t2_ai_bomber_15_wp_01{
+        type:t="normal"
+        tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [9346.84, 7200.0, -9080.39]]
+
+        props{
+          speed:r=300.0
+          moveType:t="MOVETO_STRAIGHT"
+        }
+      }
     }
   }
 
   armada{
     name:t="t2_ai_bomber_16"
-    tm:m=[[0.766045, 0.0, 0.642787] [0.0, 1.0, 0.0] [-0.642787, 0.0, 0.766045] [-21715.9, 8000.0, -21434.6]]
+    tm:m=[[0.92667, 0.0, 0.375875] [0.0, 1.0, 0.0] [-0.375875, 0.0, 0.92667] [-23150.9, 7000.0, -21003.7]]
     unit_class:t="b-29"
     closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
     weapons:t="B29_12x1000lbs"
     bullets0:t=""
     bullets1:t=""
@@ -1609,6 +2197,8 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
 
     props{
       army:i=2
@@ -1633,6 +2223,1116 @@ units{
     }
 
     way{
+
+      t2_ai_bomber_16_wp_01{
+        type:t="normal"
+        tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [9060.74, 7000.0, -8769.99]]
+
+        props{
+          speed:r=300.0
+          moveType:t="MOVETO_STRAIGHT"
+        }
+      }
+    }
+  }
+
+  armada{
+    name:t="t2_ai_bomber_17"
+    tm:m=[[0.92667, 0.0, 0.375875] [0.0, 1.0, 0.0] [-0.375875, 0.0, 0.92667] [-23049.5, 7000.0, -21285.1]]
+    unit_class:t="b-29"
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t="B29_12x1000lbs"
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=2
+      count:i=1
+      free_distance:r=70.0
+      floating_distance:r=50.0
+      minimum_distance_to_earth:r=20.0
+      altLimit:r=6000.0
+      attack_type:t="fire_at_will"
+      skill:i=4
+
+      plane{
+        wing_formation:t="Diamond"
+        row_distances:r=3.0
+        col_distances:r=3.0
+        super_formation:t="Diamond"
+        super_row_distances:r=1.5
+        super_col_distances:r=1.5
+        ai_skill:t="NORMAL"
+        task:t="FLY_WAYPOINT"
+      }
+    }
+
+    way{
+
+      t2_ai_bomber_17_wp_01{
+        type:t="normal"
+        tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [9162.14, 7000.0, -9051.39]]
+
+        props{
+          speed:r=300.0
+          moveType:t="MOVETO_STRAIGHT"
+        }
+      }
+    }
+  }
+
+  armada{
+    name:t="t2_ai_bomber_18"
+    tm:m=[[0.92667, 0.0, 0.375875] [0.0, 1.0, 0.0] [-0.375875, 0.0, 0.92667] [-22913.1, 7000.0, -21514.7]]
+    unit_class:t="b-29"
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t="B29_12x1000lbs"
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=2
+      count:i=1
+      free_distance:r=70.0
+      floating_distance:r=50.0
+      minimum_distance_to_earth:r=20.0
+      altLimit:r=6000.0
+      attack_type:t="fire_at_will"
+      skill:i=4
+
+      plane{
+        wing_formation:t="Diamond"
+        row_distances:r=3.0
+        col_distances:r=3.0
+        super_formation:t="Diamond"
+        super_row_distances:r=1.5
+        super_col_distances:r=1.5
+        ai_skill:t="NORMAL"
+        task:t="FLY_WAYPOINT"
+      }
+    }
+
+    way{
+
+      t2_ai_bomber_18_wp_01{
+        type:t="normal"
+        tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [9298.54, 7000.0, -9280.99]]
+
+        props{
+          speed:r=300.0
+          moveType:t="MOVETO_STRAIGHT"
+        }
+      }
+    }
+  }
+
+  armada{
+    name:t="t2_ai_bomber_19"
+    tm:m=[[0.92667, 0.0, 0.375875] [0.0, 1.0, 0.0] [-0.375875, 0.0, 0.92667] [-23065.0, 6900.0, -22100.9]]
+    unit_class:t="b-29"
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t="B29_12x1000lbs"
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=2
+      count:i=1
+      free_distance:r=70.0
+      floating_distance:r=50.0
+      minimum_distance_to_earth:r=20.0
+      altLimit:r=6000.0
+      attack_type:t="fire_at_will"
+      skill:i=4
+
+      plane{
+        wing_formation:t="Diamond"
+        row_distances:r=3.0
+        col_distances:r=3.0
+        super_formation:t="Diamond"
+        super_row_distances:r=1.5
+        super_col_distances:r=1.5
+        ai_skill:t="NORMAL"
+        task:t="FLY_WAYPOINT"
+      }
+    }
+
+    way{
+
+      t2_ai_bomber_19_wp_01{
+        type:t="normal"
+        tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [9146.64, 6900.0, -9867.19]]
+
+        props{
+          speed:r=300.0
+          moveType:t="MOVETO_STRAIGHT"
+        }
+      }
+    }
+  }
+
+  armada{
+    name:t="t2_ai_bomber_20"
+    tm:m=[[0.92667, 0.0, 0.375875] [0.0, 1.0, 0.0] [-0.375875, 0.0, 0.92667] [-23302.8, 6900.0, -21590.0]]
+    unit_class:t="b-29"
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t="B29_12x1000lbs"
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=2
+      count:i=1
+      free_distance:r=70.0
+      floating_distance:r=50.0
+      minimum_distance_to_earth:r=20.0
+      altLimit:r=6000.0
+      attack_type:t="fire_at_will"
+      skill:i=4
+
+      plane{
+        wing_formation:t="Diamond"
+        row_distances:r=3.0
+        col_distances:r=3.0
+        super_formation:t="Diamond"
+        super_row_distances:r=1.5
+        super_col_distances:r=1.5
+        ai_skill:t="NORMAL"
+        task:t="FLY_WAYPOINT"
+      }
+    }
+
+    way{
+
+      t2_ai_bomber_20_wp_01{
+        type:t="normal"
+        tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [8908.84, 6900.0, -9356.29]]
+
+        props{
+          speed:r=300.0
+          moveType:t="MOVETO_STRAIGHT"
+        }
+      }
+    }
+  }
+
+  armada{
+    name:t="t2_ai_bomber_21"
+    tm:m=[[0.92667, 0.0, 0.375875] [0.0, 1.0, 0.0] [-0.375875, 0.0, 0.92667] [-23201.4, 6900.0, -21871.4]]
+    unit_class:t="b-29"
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t="B29_12x1000lbs"
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=2
+      count:i=1
+      free_distance:r=70.0
+      floating_distance:r=50.0
+      minimum_distance_to_earth:r=20.0
+      altLimit:r=6000.0
+      attack_type:t="fire_at_will"
+      skill:i=4
+
+      plane{
+        wing_formation:t="Diamond"
+        row_distances:r=3.0
+        col_distances:r=3.0
+        super_formation:t="Diamond"
+        super_row_distances:r=1.5
+        super_col_distances:r=1.5
+        ai_skill:t="NORMAL"
+        task:t="FLY_WAYPOINT"
+      }
+    }
+
+    way{
+
+      t2_ai_bomber_21_wp_01{
+        type:t="normal"
+        tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [9010.24, 6900.0, -9637.69]]
+
+        props{
+          speed:r=300.0
+          moveType:t="MOVETO_STRAIGHT"
+        }
+      }
+    }
+  }
+
+  armada{
+    name:t="t2_ai_bomber_22"
+    tm:m=[[0.92667, 0.0, 0.375875] [0.0, 1.0, 0.0] [-0.375875, 0.0, 0.92667] [-23143.4, 7100.0, -21657.8]]
+    unit_class:t="b-29"
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t="B29_12x1000lbs"
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=2
+      count:i=1
+      free_distance:r=70.0
+      floating_distance:r=50.0
+      minimum_distance_to_earth:r=20.0
+      altLimit:r=6000.0
+      attack_type:t="fire_at_will"
+      skill:i=4
+
+      plane{
+        wing_formation:t="Diamond"
+        row_distances:r=3.0
+        col_distances:r=3.0
+        super_formation:t="Diamond"
+        super_row_distances:r=1.5
+        super_col_distances:r=1.5
+        ai_skill:t="NORMAL"
+        task:t="FLY_WAYPOINT"
+      }
+    }
+
+    way{
+
+      t2_ai_bomber_22_wp_01{
+        type:t="normal"
+        tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [9068.24, 7100.0, -9424.09]]
+
+        props{
+          speed:r=300.0
+          moveType:t="MOVETO_STRAIGHT"
+        }
+      }
+    }
+  }
+
+  armada{
+    name:t="t2_ai_bomber_23"
+    tm:m=[[0.92667, 0.0, 0.375875] [0.0, 1.0, 0.0] [-0.375875, 0.0, 0.92667] [-23016.8, 7100.0, -21900.5]]
+    unit_class:t="b-29"
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t="B29_12x1000lbs"
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=2
+      count:i=1
+      free_distance:r=70.0
+      floating_distance:r=50.0
+      minimum_distance_to_earth:r=20.0
+      altLimit:r=6000.0
+      attack_type:t="fire_at_will"
+      skill:i=4
+
+      plane{
+        wing_formation:t="Diamond"
+        row_distances:r=3.0
+        col_distances:r=3.0
+        super_formation:t="Diamond"
+        super_row_distances:r=1.5
+        super_col_distances:r=1.5
+        ai_skill:t="NORMAL"
+        task:t="FLY_WAYPOINT"
+      }
+    }
+
+    way{
+
+      t2_ai_bomber_23_wp_01{
+        type:t="normal"
+        tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [9194.84, 7100.0, -9666.79]]
+
+        props{
+          speed:r=300.0
+          moveType:t="MOVETO_STRAIGHT"
+        }
+      }
+    }
+  }
+
+  armada{
+    name:t="t2_ai_bomber_24"
+    tm:m=[[0.92667, 0.0, 0.375875] [0.0, 1.0, 0.0] [-0.375875, 0.0, 0.92667] [-22972.6, 7000.0, -21707.2]]
+    unit_class:t="b-29"
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t="B29_12x1000lbs"
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=2
+      count:i=1
+      free_distance:r=70.0
+      floating_distance:r=50.0
+      minimum_distance_to_earth:r=20.0
+      altLimit:r=6000.0
+      attack_type:t="fire_at_will"
+      skill:i=4
+
+      plane{
+        wing_formation:t="Diamond"
+        row_distances:r=3.0
+        col_distances:r=3.0
+        super_formation:t="Diamond"
+        super_row_distances:r=1.5
+        super_col_distances:r=1.5
+        ai_skill:t="NORMAL"
+        task:t="FLY_WAYPOINT"
+      }
+    }
+
+    way{
+
+      t2_ai_bomber_24_wp_01{
+        type:t="normal"
+        tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [9239.04, 7000.0, -9473.49]]
+
+        props{
+          speed:r=300.0
+          moveType:t="MOVETO_STRAIGHT"
+        }
+      }
+    }
+  }
+
+  armada{
+    name:t="t2_ai_bomber_25"
+    tm:m=[[0.92667, 0.0, 0.375875] [0.0, 1.0, 0.0] [-0.375875, 0.0, 0.92667] [-23424.8, 7000.0, -21229.6]]
+    unit_class:t="b-29"
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t="B29_12x1000lbs"
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=2
+      count:i=1
+      free_distance:r=70.0
+      floating_distance:r=50.0
+      minimum_distance_to_earth:r=20.0
+      altLimit:r=6000.0
+      attack_type:t="fire_at_will"
+      skill:i=4
+
+      plane{
+        wing_formation:t="Diamond"
+        row_distances:r=3.0
+        col_distances:r=3.0
+        super_formation:t="Diamond"
+        super_row_distances:r=1.5
+        super_col_distances:r=1.5
+        ai_skill:t="NORMAL"
+        task:t="FLY_WAYPOINT"
+      }
+    }
+
+    way{
+
+      t2_ai_bomber_25_wp_01{
+        type:t="normal"
+        tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [8786.84, 7000.0, -8995.89]]
+
+        props{
+          speed:r=300.0
+          moveType:t="MOVETO_STRAIGHT"
+        }
+      }
+    }
+  }
+
+  armada{
+    name:t="t2_ai_bomber_26"
+    tm:m=[[0.92667, 0.0, 0.375875] [0.0, 1.0, 0.0] [-0.375875, 0.0, 0.92667] [-23662.6, 7000.0, -20718.6]]
+    unit_class:t="b-29"
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t="B29_12x1000lbs"
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=2
+      count:i=1
+      free_distance:r=70.0
+      floating_distance:r=50.0
+      minimum_distance_to_earth:r=20.0
+      altLimit:r=6000.0
+      attack_type:t="fire_at_will"
+      skill:i=4
+
+      plane{
+        wing_formation:t="Diamond"
+        row_distances:r=3.0
+        col_distances:r=3.0
+        super_formation:t="Diamond"
+        super_row_distances:r=1.5
+        super_col_distances:r=1.5
+        ai_skill:t="NORMAL"
+        task:t="FLY_WAYPOINT"
+      }
+    }
+
+    way{
+
+      t2_ai_bomber_26_wp_01{
+        type:t="normal"
+        tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [8549.04, 7000.0, -8484.89]]
+
+        props{
+          speed:r=300.0
+          moveType:t="MOVETO_STRAIGHT"
+        }
+      }
+    }
+  }
+
+  armada{
+    name:t="t2_ai_bomber_27"
+    tm:m=[[0.92667, 0.0, 0.375875] [0.0, 1.0, 0.0] [-0.375875, 0.0, 0.92667] [-23561.2, 7000.0, -21000.1]]
+    unit_class:t="b-29"
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t="B29_12x1000lbs"
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=2
+      count:i=1
+      free_distance:r=70.0
+      floating_distance:r=50.0
+      minimum_distance_to_earth:r=20.0
+      altLimit:r=6000.0
+      attack_type:t="fire_at_will"
+      skill:i=4
+
+      plane{
+        wing_formation:t="Diamond"
+        row_distances:r=3.0
+        col_distances:r=3.0
+        super_formation:t="Diamond"
+        super_row_distances:r=1.5
+        super_col_distances:r=1.5
+        ai_skill:t="NORMAL"
+        task:t="FLY_WAYPOINT"
+      }
+    }
+
+    way{
+
+      t2_ai_bomber_27_wp_01{
+        type:t="normal"
+        tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [8650.44, 7000.0, -8766.39]]
+
+        props{
+          speed:r=300.0
+          moveType:t="MOVETO_STRAIGHT"
+        }
+      }
+    }
+  }
+
+  armada{
+    name:t="t2_ai_bomber_28"
+    tm:m=[[0.92667, 0.0, 0.375875] [0.0, 1.0, 0.0] [-0.375875, 0.0, 0.92667] [-23503.2, 7200.0, -20786.5]]
+    unit_class:t="b-29"
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t="B29_12x1000lbs"
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=2
+      count:i=1
+      free_distance:r=70.0
+      floating_distance:r=50.0
+      minimum_distance_to_earth:r=20.0
+      altLimit:r=6000.0
+      attack_type:t="fire_at_will"
+      skill:i=4
+
+      plane{
+        wing_formation:t="Diamond"
+        row_distances:r=3.0
+        col_distances:r=3.0
+        super_formation:t="Diamond"
+        super_row_distances:r=1.5
+        super_col_distances:r=1.5
+        ai_skill:t="NORMAL"
+        task:t="FLY_WAYPOINT"
+      }
+    }
+
+    way{
+
+      t2_ai_bomber_28_wp_01{
+        type:t="normal"
+        tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [8708.44, 7200.0, -8552.79]]
+
+        props{
+          speed:r=300.0
+          moveType:t="MOVETO_STRAIGHT"
+        }
+      }
+    }
+  }
+
+  armada{
+    name:t="t2_ai_bomber_29"
+    tm:m=[[0.92667, 0.0, 0.375875] [0.0, 1.0, 0.0] [-0.375875, 0.0, 0.92667] [-23376.6, 7200.0, -21029.1]]
+    unit_class:t="b-29"
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t="B29_12x1000lbs"
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=2
+      count:i=1
+      free_distance:r=70.0
+      floating_distance:r=50.0
+      minimum_distance_to_earth:r=20.0
+      altLimit:r=6000.0
+      attack_type:t="fire_at_will"
+      skill:i=4
+
+      plane{
+        wing_formation:t="Diamond"
+        row_distances:r=3.0
+        col_distances:r=3.0
+        super_formation:t="Diamond"
+        super_row_distances:r=1.5
+        super_col_distances:r=1.5
+        ai_skill:t="NORMAL"
+        task:t="FLY_WAYPOINT"
+      }
+    }
+
+    way{
+
+      t2_ai_bomber_29_wp_01{
+        type:t="normal"
+        tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [8835.04, 7200.0, -8795.39]]
+
+        props{
+          speed:r=300.0
+          moveType:t="MOVETO_STRAIGHT"
+        }
+      }
+    }
+  }
+
+  armada{
+    name:t="t2_ai_bomber_30"
+    tm:m=[[0.92667, 0.0, 0.375875] [0.0, 1.0, 0.0] [-0.375875, 0.0, 0.92667] [-23332.4, 7100.0, -20835.8]]
+    unit_class:t="b-29"
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t="B29_12x1000lbs"
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=2
+      count:i=1
+      free_distance:r=70.0
+      floating_distance:r=50.0
+      minimum_distance_to_earth:r=20.0
+      altLimit:r=6000.0
+      attack_type:t="fire_at_will"
+      skill:i=4
+
+      plane{
+        wing_formation:t="Diamond"
+        row_distances:r=3.0
+        col_distances:r=3.0
+        super_formation:t="Diamond"
+        super_row_distances:r=1.5
+        super_col_distances:r=1.5
+        ai_skill:t="NORMAL"
+        task:t="FLY_WAYPOINT"
+      }
+    }
+
+    way{
+
+      t2_ai_bomber_30_wp_01{
+        type:t="normal"
+        tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [8879.24, 7100.0, -8602.09]]
+
+        props{
+          speed:r=300.0
+          moveType:t="MOVETO_STRAIGHT"
+        }
+      }
+    }
+  }
+
+  armada{
+    name:t="t2_ai_bomber_31"
+    tm:m=[[0.92667, 0.0, 0.375875] [0.0, 1.0, 0.0] [-0.375875, 0.0, 0.92667] [-22766.9, 7000.0, -22890.9]]
+    unit_class:t="b-29"
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t="B29_12x1000lbs"
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=2
+      count:i=1
+      free_distance:r=70.0
+      floating_distance:r=50.0
+      minimum_distance_to_earth:r=20.0
+      altLimit:r=6000.0
+      attack_type:t="fire_at_will"
+      skill:i=4
+
+      plane{
+        wing_formation:t="Diamond"
+        row_distances:r=3.0
+        col_distances:r=3.0
+        super_formation:t="Diamond"
+        super_row_distances:r=1.5
+        super_col_distances:r=1.5
+        ai_skill:t="NORMAL"
+        task:t="FLY_WAYPOINT"
+      }
+    }
+
+    way{
+
+      t2_ai_bomber_31_wp_01{
+        type:t="normal"
+        tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [9444.74, 7000.0, -10657.2]]
+
+        props{
+          speed:r=300.0
+          moveType:t="MOVETO_STRAIGHT"
+        }
+      }
+    }
+  }
+
+  armada{
+    name:t="t2_ai_bomber_32"
+    tm:m=[[0.92667, 0.0, 0.375875] [0.0, 1.0, 0.0] [-0.375875, 0.0, 0.92667] [-23004.7, 7000.0, -22380.0]]
+    unit_class:t="b-29"
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t="B29_12x1000lbs"
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=2
+      count:i=1
+      free_distance:r=70.0
+      floating_distance:r=50.0
+      minimum_distance_to_earth:r=20.0
+      altLimit:r=6000.0
+      attack_type:t="fire_at_will"
+      skill:i=4
+
+      plane{
+        wing_formation:t="Diamond"
+        row_distances:r=3.0
+        col_distances:r=3.0
+        super_formation:t="Diamond"
+        super_row_distances:r=1.5
+        super_col_distances:r=1.5
+        ai_skill:t="NORMAL"
+        task:t="FLY_WAYPOINT"
+      }
+    }
+
+    way{
+
+      t2_ai_bomber_32_wp_01{
+        type:t="normal"
+        tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [9206.94, 7000.0, -10146.3]]
+
+        props{
+          speed:r=300.0
+          moveType:t="MOVETO_STRAIGHT"
+        }
+      }
+    }
+  }
+
+  armada{
+    name:t="t2_ai_bomber_33"
+    tm:m=[[0.92667, 0.0, 0.375875] [0.0, 1.0, 0.0] [-0.375875, 0.0, 0.92667] [-22903.3, 7000.0, -22661.4]]
+    unit_class:t="b-29"
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t="B29_12x1000lbs"
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=2
+      count:i=1
+      free_distance:r=70.0
+      floating_distance:r=50.0
+      minimum_distance_to_earth:r=20.0
+      altLimit:r=6000.0
+      attack_type:t="fire_at_will"
+      skill:i=4
+
+      plane{
+        wing_formation:t="Diamond"
+        row_distances:r=3.0
+        col_distances:r=3.0
+        super_formation:t="Diamond"
+        super_row_distances:r=1.5
+        super_col_distances:r=1.5
+        ai_skill:t="NORMAL"
+        task:t="FLY_WAYPOINT"
+      }
+    }
+
+    way{
+
+      t2_ai_bomber_33_wp_01{
+        type:t="normal"
+        tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [9308.34, 7000.0, -10427.7]]
+
+        props{
+          speed:r=300.0
+          moveType:t="MOVETO_STRAIGHT"
+        }
+      }
+    }
+  }
+
+  armada{
+    name:t="t2_ai_bomber_34"
+    tm:m=[[0.92667, 0.0, 0.375875] [0.0, 1.0, 0.0] [-0.375875, 0.0, 0.92667] [-22845.2, 7200.0, -22447.8]]
+    unit_class:t="b-29"
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t="B29_12x1000lbs"
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=2
+      count:i=1
+      free_distance:r=70.0
+      floating_distance:r=50.0
+      minimum_distance_to_earth:r=20.0
+      altLimit:r=6000.0
+      attack_type:t="fire_at_will"
+      skill:i=4
+
+      plane{
+        wing_formation:t="Diamond"
+        row_distances:r=3.0
+        col_distances:r=3.0
+        super_formation:t="Diamond"
+        super_row_distances:r=1.5
+        super_col_distances:r=1.5
+        ai_skill:t="NORMAL"
+        task:t="FLY_WAYPOINT"
+      }
+    }
+
+    way{
+
+      t2_ai_bomber_34_wp_01{
+        type:t="normal"
+        tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [9366.44, 7200.0, -10214.1]]
+
+        props{
+          speed:r=300.0
+          moveType:t="MOVETO_STRAIGHT"
+        }
+      }
+    }
+  }
+
+  armada{
+    name:t="t2_ai_bomber_35"
+    tm:m=[[0.92667, 0.0, 0.375875] [0.0, 1.0, 0.0] [-0.375875, 0.0, 0.92667] [-22718.6, 7200.0, -22690.4]]
+    unit_class:t="b-29"
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t="B29_12x1000lbs"
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=2
+      count:i=1
+      free_distance:r=70.0
+      floating_distance:r=50.0
+      minimum_distance_to_earth:r=20.0
+      altLimit:r=6000.0
+      attack_type:t="fire_at_will"
+      skill:i=4
+
+      plane{
+        wing_formation:t="Diamond"
+        row_distances:r=3.0
+        col_distances:r=3.0
+        super_formation:t="Diamond"
+        super_row_distances:r=1.5
+        super_col_distances:r=1.5
+        ai_skill:t="NORMAL"
+        task:t="FLY_WAYPOINT"
+      }
+    }
+
+    way{
+
+      t2_ai_bomber_35_wp_01{
+        type:t="normal"
+        tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [9493.04, 7200.0, -10456.7]]
+
+        props{
+          speed:r=300.0
+          moveType:t="MOVETO_STRAIGHT"
+        }
+      }
+    }
+  }
+
+  armada{
+    name:t="t2_ai_bomber_36"
+    tm:m=[[0.92667, 0.0, 0.375875] [0.0, 1.0, 0.0] [-0.375875, 0.0, 0.92667] [-22674.4, 7100.0, -22497.2]]
+    unit_class:t="b-29"
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t="B29_12x1000lbs"
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=2
+      count:i=1
+      free_distance:r=70.0
+      floating_distance:r=50.0
+      minimum_distance_to_earth:r=20.0
+      altLimit:r=6000.0
+      attack_type:t="fire_at_will"
+      skill:i=4
+
+      plane{
+        wing_formation:t="Diamond"
+        row_distances:r=3.0
+        col_distances:r=3.0
+        super_formation:t="Diamond"
+        super_row_distances:r=1.5
+        super_col_distances:r=1.5
+        ai_skill:t="NORMAL"
+        task:t="FLY_WAYPOINT"
+      }
+    }
+
+    way{
+
+      t2_ai_bomber_36_wp_01{
+        type:t="normal"
+        tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [9537.24, 7100.0, -10263.5]]
+
+        props{
+          speed:r=300.0
+          moveType:t="MOVETO_STRAIGHT"
+        }
+      }
     }
   }
 
@@ -1641,6 +3341,8 @@ units{
     tm:m=[[0.984808, 0.0, 0.173648] [0.0, 1.0, 0.0] [-0.173648, 0.0, 0.984808] [18666.2, 137.2, -11256.7]]
     unit_class:t="dummy"
     closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
     weapons:t=""
     bullets0:t=""
     bullets1:t=""
@@ -1650,6 +3352,8 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
 
     props{
       army:i=0
@@ -1674,6 +3378,8 @@ units{
     tm:m=[[1.3, 0.0, -3.72529e-07] [0.0, 1.0, 0.0] [-1.59442e-06, 0.0, 1.3] [8139.27, 49.9945, -11124.3]]
     unit_class:t="dummy"
     closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
     weapons:t=""
     bullets0:t=""
     bullets1:t=""
@@ -1683,6 +3389,8 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
 
     props{
       army:i=0
@@ -1706,6 +3414,8 @@ units{
     tm:m=[[1.3, 0.0, -3.72529e-07] [0.0, 1.0, 0.0] [-1.59442e-06, 0.0, 1.3] [8165.66, 49.9945, -10992.3]]
     unit_class:t="dummy"
     closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
     weapons:t=""
     bullets0:t=""
     bullets1:t=""
@@ -1715,6 +3425,8 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
 
     props{
       army:i=0
@@ -1738,6 +3450,8 @@ units{
     tm:m=[[1.3, 0.0, -3.72529e-07] [0.0, 1.0, 0.0] [-1.59442e-06, 0.0, 1.3] [8323.97, 55.7621, -10893.8]]
     unit_class:t="dummy"
     closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
     weapons:t=""
     bullets0:t=""
     bullets1:t=""
@@ -1747,6 +3461,8 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
 
     props{
       army:i=0
@@ -1770,6 +3486,8 @@ units{
     tm:m=[[1.3, 0.0, -3.72529e-07] [0.0, 1.0, 0.0] [-1.59442e-06, 0.0, 1.3] [8401.61, 49.9945, -10532.0]]
     unit_class:t="dummy_airfield"
     closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
     weapons:t=""
     bullets0:t=""
     bullets1:t=""
@@ -1779,6 +3497,8 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
 
     props{
       army:i=0
@@ -1802,6 +3522,8 @@ units{
     tm:m=[[1.3, 0.0, -3.72529e-07] [0.0, 1.0, 0.0] [-1.59442e-06, 0.0, 1.3] [8606.34, 49.9945, -10631.7]]
     unit_class:t="dummy"
     closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
     weapons:t=""
     bullets0:t=""
     bullets1:t=""
@@ -1811,6 +3533,8 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
 
     props{
       army:i=0
@@ -1834,6 +3558,8 @@ units{
     tm:m=[[1.3, 0.0, -3.72529e-07] [0.0, 1.0, 0.0] [-1.59442e-06, 0.0, 1.3] [8538.69, 55.7621, -10464.6]]
     unit_class:t="dummy"
     closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
     weapons:t=""
     bullets0:t=""
     bullets1:t=""
@@ -1843,6 +3569,8 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
 
     props{
       army:i=0
@@ -1866,6 +3594,8 @@ units{
     tm:m=[[1.3, 0.0, -3.72529e-07] [0.0, 1.0, 0.0] [-1.59442e-06, 0.0, 1.3] [8622.53, 49.9945, -10145.7]]
     unit_class:t="dummy"
     closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
     weapons:t=""
     bullets0:t=""
     bullets1:t=""
@@ -1875,6 +3605,8 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
 
     props{
       army:i=0
@@ -1898,6 +3630,8 @@ units{
     tm:m=[[1.3, 0.0, -3.72529e-07] [0.0, 1.0, 0.0] [-1.59442e-06, 0.0, 1.3] [8677.73, 49.9945, -9898.94]]
     unit_class:t="dummy"
     closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
     weapons:t=""
     bullets0:t=""
     bullets1:t=""
@@ -1907,6 +3641,8 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
 
     props{
       army:i=0
@@ -1930,6 +3666,8 @@ units{
     tm:m=[[1.3, 0.0, -3.72529e-07] [0.0, 1.0, 0.0] [-1.59442e-06, 0.0, 1.3] [8774.24, 49.9945, -9892.28]]
     unit_class:t="dummy"
     closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
     weapons:t=""
     bullets0:t=""
     bullets1:t=""
@@ -1939,6 +3677,8 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
 
     props{
       army:i=0
@@ -1962,6 +3702,8 @@ units{
     tm:m=[[1.3, 0.0, -3.72529e-07] [0.0, 1.0, 0.0] [-1.59442e-06, 0.0, 1.3] [8931.39, 48.6932, -10044.7]]
     unit_class:t="dummy"
     closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
     weapons:t=""
     bullets0:t=""
     bullets1:t=""
@@ -1971,6 +3713,8 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
 
     props{
       army:i=0
@@ -2018,7 +3762,7 @@ units{
 
   squad{
     name:t="t2_bombers_squad"
-    tm:m=[[0.300706, 0.0, -0.953717] [0.0, 1.0, 0.0] [0.953717, 0.0, 0.300706] [-23197.2, 75.7998, -19132.3]]
+    tm:m=[[-0.007357, 0.0, -0.999973] [0.0, 1.0, 0.0] [0.999973, 0.0, -0.007357] [-24233.2, 75.7998, -13443.8]]
 
     props{
       squad_members:t="t2_ai_bomber_01"
@@ -2037,6 +3781,26 @@ units{
       squad_members:t="t2_ai_bomber_14"
       squad_members:t="t2_ai_bomber_15"
       squad_members:t="t2_ai_bomber_16"
+      squad_members:t="t2_ai_bomber_17"
+      squad_members:t="t2_ai_bomber_18"
+      squad_members:t="t2_ai_bomber_19"
+      squad_members:t="t2_ai_bomber_20"
+      squad_members:t="t2_ai_bomber_21"
+      squad_members:t="t2_ai_bomber_22"
+      squad_members:t="t2_ai_bomber_23"
+      squad_members:t="t2_ai_bomber_24"
+      squad_members:t="t2_ai_bomber_25"
+      squad_members:t="t2_ai_bomber_26"
+      squad_members:t="t2_ai_bomber_27"
+      squad_members:t="t2_ai_bomber_28"
+      squad_members:t="t2_ai_bomber_29"
+      squad_members:t="t2_ai_bomber_30"
+      squad_members:t="t2_ai_bomber_31"
+      squad_members:t="t2_ai_bomber_32"
+      squad_members:t="t2_ai_bomber_33"
+      squad_members:t="t2_ai_bomber_34"
+      squad_members:t="t2_ai_bomber_35"
+      squad_members:t="t2_ai_bomber_36"
     }
   }
 
@@ -2091,6 +3855,8 @@ units{
     tm:m=[[0.984808, 0.0, 0.173648] [0.0, 1.0, 0.0] [-0.173648, 0.0, 0.984808] [7489.41, 59.9, -11482.7]]
     unit_class:t="ussr_85mm_52k"
     closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
     weapons:t=""
     bullets0:t=""
     bullets1:t=""
@@ -2100,6 +3866,8 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
 
     props{
       army:i=1
@@ -2119,8 +3887,10 @@ units{
   air_defence{
     name:t="t1_big_aaa_02"
     tm:m=[[0.984808, 0.0, 0.173648] [0.0, 1.0, 0.0] [-0.173648, 0.0, 0.984808] [7951.05, 34.75, -11234.1]]
-    unit_class:t="us_90mm_m1"
+    unit_class:t="ussr_85mm_52k"
     closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
     weapons:t=""
     bullets0:t=""
     bullets1:t=""
@@ -2130,6 +3900,8 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
 
     props{
       army:i=1
@@ -2149,8 +3921,10 @@ units{
   air_defence{
     name:t="t1_big_aaa_03"
     tm:m=[[0.984808, 0.0, 0.173648] [0.0, 1.0, 0.0] [-0.173648, 0.0, 0.984808] [8237.45, 50.55, -9808.3]]
-    unit_class:t="us_90mm_m1"
+    unit_class:t="ussr_85mm_52k"
     closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
     weapons:t=""
     bullets0:t=""
     bullets1:t=""
@@ -2160,6 +3934,8 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
 
     props{
       army:i=1
@@ -2179,8 +3955,10 @@ units{
   air_defence{
     name:t="t1_big_aaa_04"
     tm:m=[[0.984808, 0.0, 0.173648] [0.0, 1.0, 0.0] [-0.173648, 0.0, 0.984808] [9432.6, 70.8, -9232.7]]
-    unit_class:t="us_90mm_m1"
+    unit_class:t="ussr_85mm_52k"
     closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
     weapons:t=""
     bullets0:t=""
     bullets1:t=""
@@ -2190,6 +3968,8 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
 
     props{
       army:i=1
@@ -2209,8 +3989,10 @@ units{
   air_defence{
     name:t="t1_big_aaa_05"
     tm:m=[[0.984808, 0.0, 0.173648] [0.0, 1.0, 0.0] [-0.173648, 0.0, 0.984808] [8439.95, 48.998, -9864.3]]
-    unit_class:t="us_90mm_m1"
+    unit_class:t="ussr_85mm_52k"
     closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
     weapons:t=""
     bullets0:t=""
     bullets1:t=""
@@ -2220,6 +4002,8 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
 
     props{
       army:i=1
@@ -2239,8 +4023,10 @@ units{
   air_defence{
     name:t="t1_big_aaa_06"
     tm:m=[[0.984808, 0.0, 0.173648] [0.0, 1.0, 0.0] [-0.173648, 0.0, 0.984808] [6233.59, 116.6, -11249.3]]
-    unit_class:t="us_90mm_m1"
+    unit_class:t="ussr_85mm_52k"
     closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
     weapons:t=""
     bullets0:t=""
     bullets1:t=""
@@ -2250,6 +4036,8 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
 
     props{
       army:i=1
@@ -2269,8 +4057,10 @@ units{
   air_defence{
     name:t="t1_big_aaa_07"
     tm:m=[[0.984808, 0.0, 0.173648] [0.0, 1.0, 0.0] [-0.173648, 0.0, 0.984808] [9276.5, 174.85, -9769.7]]
-    unit_class:t="us_90mm_m1"
+    unit_class:t="ussr_85mm_52k"
     closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
     weapons:t=""
     bullets0:t=""
     bullets1:t=""
@@ -2280,6 +4070,8 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
 
     props{
       army:i=1
@@ -2299,8 +4091,10 @@ units{
   air_defence{
     name:t="t1_big_aaa_08"
     tm:m=[[0.984808, 0.0, 0.173648] [0.0, 1.0, 0.0] [-0.173648, 0.0, 0.984808] [8834.24, 113.1, -10449.6]]
-    unit_class:t="us_90mm_m1"
+    unit_class:t="ussr_85mm_52k"
     closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
     weapons:t=""
     bullets0:t=""
     bullets1:t=""
@@ -2310,6 +4104,8 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
 
     props{
       army:i=1
@@ -2329,8 +4125,10 @@ units{
   air_defence{
     name:t="t1_big_aaa_09"
     tm:m=[[0.984808, 0.0, 0.173648] [0.0, 1.0, 0.0] [-0.173648, 0.0, 0.984808] [8361.17, 57.408, -11334.9]]
-    unit_class:t="us_90mm_m1"
+    unit_class:t="ussr_85mm_52k"
     closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
     weapons:t=""
     bullets0:t=""
     bullets1:t=""
@@ -2340,6 +4138,8 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
 
     props{
       army:i=1
@@ -2359,8 +4159,10 @@ units{
   air_defence{
     name:t="t1_big_aaa_10"
     tm:m=[[0.984808, 0.0, 0.173648] [0.0, 1.0, 0.0] [-0.173648, 0.0, 0.984808] [6100.4, 32.8355, -12594.7]]
-    unit_class:t="us_90mm_m1"
+    unit_class:t="ussr_85mm_52k"
     closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
     weapons:t=""
     bullets0:t=""
     bullets1:t=""
@@ -2370,6 +4172,8 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
 
     props{
       army:i=1
@@ -2389,8 +4193,10 @@ units{
   air_defence{
     name:t="t1_big_aaa_11"
     tm:m=[[0.984808, 0.0, 0.173648] [0.0, 1.0, 0.0] [-0.173648, 0.0, 0.984808] [7193.96, 32.85, -13263.0]]
-    unit_class:t="us_90mm_m1"
+    unit_class:t="ussr_85mm_52k"
     closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
     weapons:t=""
     bullets0:t=""
     bullets1:t=""
@@ -2400,6 +4206,8 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
 
     props{
       army:i=1
@@ -2415,29 +4223,57 @@ units{
     way{
     }
   }
+
+  area_squad{
+    name:t="t1_exit_zone_squad"
+    tm:m=[[0.984808, 0.0, 0.173648] [0.0, 1.0, 0.0] [-0.173648, 0.0, 0.984808] [13074.8, 32.85, -13263.0]]
+
+    props{
+      squad_members:t="t1_exit_zone_01"
+      squad_members:t="t1_exit_zone_02"
+      squad_members:t="t1_exit_zone_03"
+      squad_members:t="t1_exit_zone_04"
+      squad_members:t="t1_exit_zone_05"
+      squad_members:t="t1_exit_zone_06"
+    }
+  }
+
+  area_squad{
+    name:t="t2_exit_zone_squad"
+    tm:m=[[-0.990169, 0.0, -0.139877] [0.0, 1.0, 0.0] [0.139877, 0.0, -0.990169] [-21538.6, 32.85, -9224.33]]
+
+    props{
+      squad_members:t="t2_exit_zone_01"
+      squad_members:t="t2_exit_zone_02"
+      squad_members:t="t2_exit_zone_03"
+      squad_members:t="t2_exit_zone_04"
+      squad_members:t="t2_exit_zone_05"
+      squad_members:t="t2_exit_zone_06"
+    }
+  }
 }
 
 areas{
 
   t1_fighters_spawn{
     type:t="Sphere"
-    tm:m=[[-182.628, 0.0, -238.007] [0.0, 300.0, 0.0] [238.007, 0.0, -182.628] [4887.17, 6000.0, -14111.9]]
+    tm:m=[[-182.628, 0.0, -238.007] [0.0, 300.0, 0.0] [238.007, 0.0, -182.628] [4887.17, 8000.0, -14111.9]]
 
     props{
     }
   }
 
-  t2_fighters_spawn{
+  t2_fighters_spawn01{
     type:t="Sphere"
-    tm:m=[[221.183, 0.0, 202.678] [0.0, 300.0, 0.0] [-202.678, 0.0, 221.183] [-22769.8, 9000.0, -21905.2]]
+    tm:m=[[221.183, 0.0, 202.678] [0.0, 300.0, 0.0] [-202.678, 0.0, 221.183] [-17593.5, 9000.0, -19948.7]]
 
     props{
     }
   }
 
-  t2_bombers_spawn{
+  t2_bombers_spawn01{
     type:t="Sphere"
-    tm:m=[[221.183, 0.0, 202.678] [0.0, 300.0, 0.0] [-202.678, 0.0, 221.183] [-21865.7, 8000.0, -21550.9]]
+    tm:m=[[221.183, 0.0, 202.678] [0.0, 300.0, 0.0] [-202.678, 0.0, 221.183] [-17581.2, 8000.0, -20262.0]]
 
     props{
     }
@@ -2445,7 +4281,7 @@ areas{
 
   bombing_point{
     type:t="Point"
-    tm:m=[[0.984808, 0.0, 0.173648] [0.0, 1.0, 0.0] [-0.173648, 0.0, 0.984808] [8258.11, 5000.0, -10348.9]]
+    tm:m=[[0.984808, 0.0, 0.173648] [0.0, 1.0, 0.0] [-0.173648, 0.0, 0.984808] [8258.11, 7000.0, -10348.9]]
 
     props{
     }
@@ -2453,15 +4289,15 @@ areas{
 
   return_point{
     type:t="Point"
-    tm:m=[[-0.5373, 0.0, -0.843391] [0.0, 1.0, 0.0] [0.843391, 0.0, -0.5373] [-32095.3, 1500.0, 27538.2]]
+    tm:m=[[-0.5373, 0.0, -0.843391] [0.0, 1.0, 0.0] [0.843391, 0.0, -0.5373] [-32095.3, 5000.0, 27538.2]]
 
     props{
     }
   }
 
-  battle_area{
+  airfield_area{
     type:t="Sphere"
-    tm:m=[[13649.4, 0.0, 2406.76] [0.0, 13860.0, 0.0] [-2406.76, 0.0, 13649.4] [8249.7, 2000.0, -10331.8]]
+    tm:m=[[13649.4, 0.0, 2406.76] [0.0, 18573.4, 0.0] [-2406.76, 0.0, 13649.4] [8249.7, 2000.0, -10331.8]]
 
     props{
     }
@@ -2632,6 +4468,126 @@ areas{
     type:t="Sphere"
     tm:m=[[-5.07142, 0.0, -10.8757] [0.0, 12.0, 0.0] [10.8757, 0.0, -5.07142] [8596.35, 50.0, -10070.8]]
     objLayer:i=0
+
+    props{
+    }
+  }
+
+  t2_fighters_spawn02{
+    type:t="Sphere"
+    tm:m=[[221.183, 0.0, 202.678] [0.0, 300.0, 0.0] [-202.678, 0.0, 221.183] [-9466.99, 9000.0, -16700.7]]
+
+    props{
+    }
+  }
+
+  t2_bombers_spawn02{
+    type:t="Sphere"
+    tm:m=[[221.183, 0.0, 202.678] [0.0, 300.0, 0.0] [-202.678, 0.0, 221.183] [-9454.69, 8000.0, -17014.0]]
+
+    props{
+    }
+  }
+
+  t1_exit_zone_01{
+    type:t="Cylinder"
+    tm:m=[[1291.52, 0.0, 762.871] [0.0, 12000.0, 0.0] [-762.871, 0.0, 1291.52] [12704.8, 315.039, -17193.7]]
+
+    props{
+    }
+  }
+
+  t1_exit_zone_02{
+    type:t="Cylinder"
+    tm:m=[[1291.52, 0.0, 762.871] [0.0, 12000.0, 0.0] [-762.871, 0.0, 1291.52] [8711.44, 315.039, 13.4385]]
+
+    props{
+    }
+  }
+
+  t1_exit_zone_03{
+    type:t="Cylinder"
+    tm:m=[[1291.52, 0.0, 762.871] [0.0, 12000.0, 0.0] [-762.871, 0.0, 1291.52] [9112.39, 315.027, -23809.6]]
+
+    props{
+    }
+  }
+
+  t1_exit_zone_04{
+    type:t="Cylinder"
+    tm:m=[[1291.52, 0.0, 762.871] [0.0, 12000.0, 0.0] [-762.871, 0.0, 1291.52] [2910.7, 315.051, -24670.9]]
+
+    props{
+    }
+  }
+
+  t1_exit_zone_05{
+    type:t="Cylinder"
+    tm:m=[[1291.52, 0.0, 762.871] [0.0, 12000.0, 0.0] [-762.871, 0.0, 1291.52] [-3940.6, 315.051, 3778.81]]
+
+    props{
+    }
+  }
+
+  t1_exit_zone_06{
+    type:t="Cylinder"
+    tm:m=[[1291.52, 0.0, 762.871] [0.0, 12000.0, 0.0] [-762.871, 0.0, 1291.52] [4591.69, 315.027, 5196.22]]
+
+    props{
+    }
+  }
+
+  battle_area{
+    type:t="Box"
+    tm:m=[[31899.0, 0.0, 5624.65] [0.0, 12000.0, 0.0] [-5624.69, 0.0, 31899.1] [-3726.82, 0.0, -11101.0]]
+
+    props{
+    }
+  }
+
+  t2_exit_zone_01{
+    type:t="Cylinder"
+    tm:m=[[-1316.85, 0.0, -718.27] [0.0, 12000.0, 0.0] [718.27, 0.0, -1316.85] [-19255.8, 315.039, -5646.49]]
+
+    props{
+    }
+  }
+
+  t2_exit_zone_02{
+    type:t="Cylinder"
+    tm:m=[[-1316.85, 0.0, -718.27] [0.0, 12000.0, 0.0] [718.27, 0.0, -1316.85] [-16306.7, 315.039, -23055.4]]
+
+    props{
+    }
+  }
+
+  t2_exit_zone_03{
+    type:t="Cylinder"
+    tm:m=[[-1316.85, 0.0, -718.27] [0.0, 12000.0, 0.0] [718.27, 0.0, -1316.85] [-17217.9, 315.027, 1180.6]]
+
+    props{
+    }
+  }
+
+  t2_exit_zone_04{
+    type:t="Cylinder"
+    tm:m=[[-1316.85, 0.0, -718.27] [0.0, 12000.0, 0.0] [718.27, 0.0, -1316.85] [-8538.68, 315.051, 3136.74]]
+
+    props{
+    }
+  }
+
+  t2_exit_zone_05{
+    type:t="Cylinder"
+    tm:m=[[-1316.85, 0.0, -718.27] [0.0, 12000.0, 0.0] [718.27, 0.0, -1316.85] [-1500.13, 315.051, -26060.3]]
+
+    props{
+    }
+  }
+
+  t2_exit_zone_06{
+    type:t="Cylinder"
+    tm:m=[[-1316.85, 0.0, -718.27] [0.0, 12000.0, 0.0] [718.27, 0.0, -1316.85] [-8807.02, 315.027, -27485.6]]
 
     props{
     }

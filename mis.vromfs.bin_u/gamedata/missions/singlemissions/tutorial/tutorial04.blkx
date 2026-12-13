@@ -240,20 +240,6 @@ triggers{
         attack_type:t="hold_fire"
       }
 
-      playerControls{
-        setStatus:t="disable"
-        control:t="ALL"
-      }
-
-      playerControls{
-        setStatus:t="enable"
-        control:t="ID_CONTINUE"
-        control:t="ID_FLIGHTMENU"
-        control:t="ID_FLIGHTMENU_SETUP"
-        control:t="ID_CONTINUE_SETUP"
-        control:t="ID_LOCK_TARGET"
-      }
-
       bigQueryAddRecord{
         name:t="tutorial_04"
         params:t="task 1/5: start mission"
@@ -683,16 +669,12 @@ triggers{
       }
 
       playerControls{
-        setStatus:t="enable"
-        control:t="ALL"
-      }
-
-      playerControls{
         setStatus:t="disable"
         control:t="ID_BOMBS"
         control:t="ID_AIR_BRAKE"
         control:t="AXIS_THROTTLE"
         control:t="ID_TOGGLE_ENGINE"
+        control:t="ID_FIRE_SECONDARY"
       }
     }
 
@@ -2496,6 +2478,7 @@ triggers{
       }
 
       missionStopCutscene{
+        endFade:p2=0.0, 0.0
       }
 
       triggerEnable{
@@ -2563,6 +2546,7 @@ triggers{
       }
 
       missionStopCutscene{
+        endFade:p2=0.0, 0.0
       }
 
       unitPutToSleep{
@@ -2946,6 +2930,10 @@ triggers{
     }
 
     conditions{
+
+      playerAxisBounded{
+        control:t="AXIS_ELEVATOR"
+      }
     }
 
     actions{
@@ -2996,6 +2984,18 @@ triggers{
     }
 
     else_actions{
+
+      triggerEnable{
+        target:t="torpedoing_decreaseAlt01_dialogue"
+      }
+
+      triggerEnable{
+        target:t="torpedoing_aim_arcreal01"
+      }
+
+      wait{
+        time:r=7.0
+      }
     }
   }
 
@@ -3104,6 +3104,10 @@ triggers{
     }
 
     conditions{
+
+      playerAxisBounded{
+        control:t="AXIS_ELEVATOR"
+      }
     }
 
     actions{
@@ -3163,6 +3167,23 @@ triggers{
     }
 
     else_actions{
+
+      wait{
+        time:r=6.0
+      }
+
+      wait{
+        time:r=9.0
+      }
+
+      triggerEnable{
+        target:t="torpedoing_level_arcreal01_dialogue"
+      }
+
+      triggerEnable{
+        target:t="torpedoing_aim_arcreal01"
+        target:t="torpedoing_aim_simulator01"
+      }
     }
   }
 
@@ -3795,12 +3816,13 @@ triggers{
         object_var_name:t=""
         object_var_comp_op:t="equal"
         object_var_value:i=0
-        item:t="ID_BOMBS"
+        item:t="ID_FIRE_SECONDARY"
         shouldBlink:b=no
       }
 
       playerControls{
         setStatus:t="enable"
+        control:t="ID_FIRE_SECONDARY"
         control:t="ID_BOMBS"
       }
 
@@ -3920,8 +3942,16 @@ triggers{
 
     conditions{
 
-      playerShortcutPressed{
-        control:t="ID_BOMBS"
+      unitWhenStatus{
+        object_type:t="hasTorpedoesInWorld"
+        check_objects:t="any"
+        object_marking:i=0
+        object_var_name:t=""
+        object_var_comp_op:t="equal"
+        object_var_value:i=0
+        target_type:t="isAlive"
+        check_period:r=1.0
+        object:t="player"
       }
     }
 
@@ -7700,7 +7730,7 @@ units{
     closed_waypoints:b=no
     isShipSpline:b=no
     shipTurnRadius:r=100.0
-    weapons:t="tbf_1c_mk13_torpedo_tutorial"
+    weapons:t="tbf_1c_mk13_torpedo"
     bullets0:t=""
     bullets1:t=""
     bullets2:t=""

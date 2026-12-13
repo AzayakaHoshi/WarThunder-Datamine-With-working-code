@@ -127,8 +127,8 @@ mission_settings{
           width:i=2
           side:t="ally"
           point:t="brief_t1_truck01"
-          point:t="brief_wayp_for truck"
-          point:t="brief_wayp_for truck"
+          point:t="brief_wayp_for_truck"
+          point:t="brief_wayp_for_truck"
         }
 
         arrow{
@@ -210,119 +210,114 @@ mission_settings{
 imports{
 
   import_record{
-    file:t="gameData/missions/templates/base_logic_template.blk"
+    file:t="gamedata/missions/templates/base_logic_template.blk"
     importAreas:b=yes
     importUnits:b=yes
     importTriggers:b=yes
     importMissionObjectives:b=yes
     importWayPoints:b=yes
+    importDialogs:b=yes
     showAreas:b=yes
     showUnits:b=yes
     showTriggers:b=yes
     showMissionObjectives:b=yes
     showWayPoints:b=yes
+    showDialogs:b=yes
 
     excludes{
     }
   }
 
   import_record{
-    file:t="gameData/missions/templates/destroy_airfield_zone_template.blk"
+    file:t="gamedata/missions/templates/land_units_move_template.blk"
     importAreas:b=yes
     importUnits:b=yes
     importTriggers:b=yes
     importMissionObjectives:b=yes
     importWayPoints:b=yes
+    importDialogs:b=yes
     showAreas:b=yes
     showUnits:b=yes
     showTriggers:b=yes
     showMissionObjectives:b=yes
     showWayPoints:b=yes
+    showDialogs:b=yes
 
     excludes{
     }
   }
 
   import_record{
-    file:t="gameData/missions/templates/land_units_move_template.blk"
+    file:t="gamedata/missions/templates/players_adjuster_template.blk"
     importAreas:b=yes
     importUnits:b=yes
     importTriggers:b=yes
     importMissionObjectives:b=yes
     importWayPoints:b=yes
+    importDialogs:b=yes
     showAreas:b=yes
     showUnits:b=yes
     showTriggers:b=yes
     showMissionObjectives:b=yes
     showWayPoints:b=yes
+    showDialogs:b=yes
 
     excludes{
     }
   }
 
   import_record{
-    file:t="gameData/missions/templates/destroy_bomb_areas_template.blk"
+    file:t="gamedata/missions/templates/air_templates/rb_air_spawns_template.blk"
     importAreas:b=yes
     importUnits:b=yes
     importTriggers:b=yes
     importMissionObjectives:b=yes
     importWayPoints:b=yes
+    importDialogs:b=yes
     showAreas:b=yes
-    showUnits:b=no
+    showUnits:b=yes
     showTriggers:b=yes
     showMissionObjectives:b=yes
     showWayPoints:b=yes
+    showDialogs:b=yes
 
     excludes{
     }
   }
 
   import_record{
-    file:t="gameData/missions/templates/players_adjuster_template.blk"
+    file:t="gamedata/missions/templates/air_templates/aat_aaa_template.blk"
     importAreas:b=yes
     importUnits:b=yes
     importTriggers:b=yes
     importMissionObjectives:b=yes
     importWayPoints:b=yes
+    importDialogs:b=yes
     showAreas:b=yes
     showUnits:b=yes
     showTriggers:b=yes
     showMissionObjectives:b=yes
     showWayPoints:b=yes
+    showDialogs:b=yes
 
     excludes{
     }
   }
 
   import_record{
-    file:t="gameData/missions/templates/air_templates/rb_air_spawns_template.blk"
+    file:t="gamedata/missions/cta/planes/historical/BfDn/bulge/bdt_bases_destroy_part.blk"
     importAreas:b=yes
     importUnits:b=yes
     importTriggers:b=yes
     importMissionObjectives:b=yes
     importWayPoints:b=yes
+    importDialogs:b=yes
     showAreas:b=yes
     showUnits:b=yes
     showTriggers:b=yes
     showMissionObjectives:b=yes
     showWayPoints:b=yes
-
-    excludes{
-    }
-  }
-
-  import_record{
-    file:t="gameData/missions/templates/air_templates/aat_aaa_template.blk"
-    importAreas:b=yes
-    importUnits:b=yes
-    importTriggers:b=yes
-    importMissionObjectives:b=yes
-    importWayPoints:b=yes
-    showAreas:b=yes
-    showUnits:b=yes
-    showTriggers:b=yes
-    showMissionObjectives:b=yes
-    showWayPoints:b=yes
+    showDialogs:b=yes
 
     excludes{
     }
@@ -371,9 +366,13 @@ triggers{
         targetChangeProb:r=0.25
       }
 
-      varSetInt{
-        value:i=4
-        var:t="mission_assigned_max_bomb_areas"
+      comment{
+        value:t="force air spawns"
+      }
+
+      varSetBool{
+        value:b=yes
+        var:t="force_air_spawn"
       }
     }
 
@@ -401,11 +400,6 @@ triggers{
     }
 
     actions{
-
-      varSetBool{
-        value:b=yes
-        var:t="isBombingZonesAffect"
-      }
 
       missionMarkAsCaptureZone{
         army:i=1
@@ -448,12 +442,12 @@ triggers{
 
       unitSetIndication{
         set:b=yes
+        target:t="t1_quest_units_squad"
+        target:t="t2_quest_units_squad"
         target_marking:i=0
         object_var_name:t=""
         object_var_comp_op:t="equal"
         object_var_value:i=0
-        target:t="t1_quest_units_squad"
-        target:t="t2_quest_units_squad"
       }
 
       unitAttackTarget{
@@ -1124,78 +1118,6 @@ units{
   }
 
   objectGroups{
-    name:t="t2_bomb_target_01"
-    tm:m=[[-0.996194, 0.0, -0.0871563] [0.0, 1.0, 0.0] [0.0871563, 0.0, -0.996194] [11364.6, 251.73, 3831.76]]
-    unit_class:t="cargo_zone_square"
-    objLayer:i=2
-
-    props{
-      army:i=2
-      active:b=yes
-    }
-  }
-
-  objectGroups{
-    name:t="t2_bomb_target_02"
-    tm:m=[[-0.996194, 0.0, -0.0871563] [0.0, 1.0, 0.0] [0.0871563, 0.0, -0.996194] [10048.9, 239.689, 16858.3]]
-    unit_class:t="cargo_zone_square"
-    objLayer:i=2
-
-    props{
-      army:i=2
-      active:b=yes
-    }
-  }
-
-  objectGroups{
-    name:t="t2_bomb_target_03"
-    tm:m=[[-0.996194, 0.0, -0.0871563] [0.0, 1.0, 0.0] [0.0871563, 0.0, -0.996194] [6737.33, 243.343, 428.23]]
-    unit_class:t="cargo_zone_square"
-    objLayer:i=2
-
-    props{
-      army:i=2
-      active:b=yes
-    }
-  }
-
-  objectGroups{
-    name:t="t1_bomb_target_02"
-    tm:m=[[-0.996194, 0.0, -0.0871563] [0.0, 1.0, 0.0] [0.0871563, 0.0, -0.996194] [-5778.15, 282.811, 6104.61]]
-    unit_class:t="cargo_zone_square"
-    objLayer:i=2
-
-    props{
-      army:i=1
-      active:b=yes
-    }
-  }
-
-  objectGroups{
-    name:t="t1_bomb_target_03"
-    tm:m=[[-0.996194, 0.0, -0.0871563] [0.0, 1.0, 0.0] [0.0871563, 0.0, -0.996194] [-167.8, 257.8, 19382.9]]
-    unit_class:t="cargo_zone_square"
-    objLayer:i=2
-
-    props{
-      army:i=1
-      active:b=yes
-    }
-  }
-
-  objectGroups{
-    name:t="t1_bomb_target_01"
-    tm:m=[[-0.996194, 0.0, -0.0871563] [0.0, 1.0, 0.0] [0.0871563, 0.0, -0.996194] [-4527.07, 131.93, 16283.8]]
-    unit_class:t="cargo_zone_square"
-    objLayer:i=2
-
-    props{
-      army:i=1
-      active:b=yes
-    }
-  }
-
-  objectGroups{
     name:t="objectGroups_01"
     tm:m=[[0.478998, -0.0562055, 0.876015] [-0.0440935, 0.995148, 0.0879591] [-0.876708, -0.0807588, 0.474195] [5413.35, 318.459, 7795.67]]
     unit_class:t="dynTrench_small_bunker_axis"
@@ -1275,30 +1197,6 @@ units{
 
     props{
       army:i=0
-      active:b=yes
-    }
-  }
-
-  objectGroups{
-    name:t="t1_bomb_target_04"
-    tm:m=[[-0.996194, 0.0, -0.0871563] [0.0, 1.0, 0.0] [0.0871563, 0.0, -0.996194] [-3004.96, 282.81, 2241.68]]
-    unit_class:t="cargo_zone_square"
-    objLayer:i=2
-
-    props{
-      army:i=1
-      active:b=yes
-    }
-  }
-
-  objectGroups{
-    name:t="t2_bomb_target_04"
-    tm:m=[[-0.996194, 0.0, -0.0871563] [0.0, 1.0, 0.0] [0.0871563, 0.0, -0.996194] [13021.2, 271.0, 13394.3]]
-    unit_class:t="cargo_zone_square"
-    objLayer:i=2
-
-    props{
-      army:i=2
       active:b=yes
     }
   }
@@ -5540,63 +5438,9 @@ areas{
     }
   }
 
-  t2_bomb_area_01{
-    type:t="Cylinder"
-    tm:m=[[-149.429, 0.0, -13.0732] [0.0, 150.0, 0.0] [13.0732, 0.0, -149.429] [11341.3, 223.094, 3833.76]]
-    objLayer:i=0
-
-    props{
-    }
-  }
-
-  t2_bomb_area_02{
-    type:t="Cylinder"
-    tm:m=[[-149.429, 0.0, -13.0732] [0.0, 150.0, 0.0] [13.0732, 0.0, -149.429] [10026.4, 218.356, 16855.7]]
-    objLayer:i=0
-
-    props{
-    }
-  }
-
-  t2_bomb_area_03{
-    type:t="Cylinder"
-    tm:m=[[-149.429, 0.0, -13.0732] [0.0, 150.0, 0.0] [13.0732, 0.0, -149.429] [6737.08, 242.81, 418.58]]
-    objLayer:i=0
-
-    props{
-    }
-  }
-
-  t1_bomb_area_01{
-    type:t="Cylinder"
-    tm:m=[[-149.429, 0.0, -13.0732] [0.0, 150.0, 0.0] [13.0732, 0.0, -149.429] [-4524.17, 133.135, 16296.8]]
-    objLayer:i=0
-
-    props{
-    }
-  }
-
-  t1_bomb_area_03{
-    type:t="Cylinder"
-    tm:m=[[-149.429, 0.0, -13.0732] [0.0, 150.0, 0.0] [13.0732, 0.0, -149.429] [-187.7, 244.85, 19378.9]]
-    objLayer:i=0
-
-    props{
-    }
-  }
-
   bombers_rearm_point{
     type:t="Point"
     tm:m=[[0.996195, 0.0, -0.0871557] [0.0, 1.0, 0.0] [0.0871557, 0.0, 0.996195] [-35282.4, 2680.0, 4310.29]]
-    objLayer:i=0
-
-    props{
-    }
-  }
-
-  t1_bomb_area_02{
-    type:t="Cylinder"
-    tm:m=[[-149.429, 0.0, -13.0732] [0.0, 150.0, 0.0] [13.0732, 0.0, -149.429] [-5760.45, 264.75, 6121.11]]
     objLayer:i=0
 
     props{
@@ -5630,7 +5474,7 @@ areas{
     }
   }
 
-  "brief_wayp_for truck"{
+  brief_wayp_for_truck{
     type:t="Sphere"
     tm:m=[[141.6, 0.0, 0.0] [0.0, 141.6, 0.0] [0.0, 0.0, 141.6] [763.3, 297.85, 10311.5]]
     objLayer:i=0
@@ -5712,24 +5556,6 @@ areas{
   area_02{
     type:t="Sphere"
     tm:m=[[19650.9, 0.0, -3720.64] [0.0, 20000.0, 0.0] [3720.64, 0.0, 19650.9] [3543.61, 522.206, 9921.51]]
-    objLayer:i=0
-
-    props{
-    }
-  }
-
-  t1_bomb_area_04{
-    type:t="Cylinder"
-    tm:m=[[-149.429, 0.0, -13.0732] [0.0, 150.0, 0.0] [13.0732, 0.0, -149.429] [-2987.26, 264.749, 2258.18]]
-    objLayer:i=0
-
-    props{
-    }
-  }
-
-  t2_bomb_area_04{
-    type:t="Cylinder"
-    tm:m=[[-149.429, 0.0, -13.0732] [0.0, 150.0, 0.0] [13.0732, 0.0, -149.429] [13026.8, 205.718, 13403.6]]
     objLayer:i=0
 
     props{

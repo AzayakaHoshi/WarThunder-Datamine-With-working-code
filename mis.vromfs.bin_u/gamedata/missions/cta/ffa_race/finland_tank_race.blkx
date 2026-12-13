@@ -3,11 +3,6 @@ bin_dump_file:t=""
 
 mission_settings{
 
-  atmosphere{
-    pressure:r=760.0
-    temperature:r=0.0
-  }
-
   player{
     army:i=1
     wing:t="t1_player01"
@@ -52,8 +47,6 @@ mission_settings{
   mission{
     level:t="levels/avg_finland.bin"
     type:t="domination"
-    restoreType:t="attempts"
-    optionalTakeOff:b=no
     environment:t="Day"
     weather:t="hazy"
     killLimit:i=10
@@ -65,7 +58,9 @@ mission_settings{
     raceLaps:i=1
     raceWinners:i=1
     raceForceCannotShoot:b=yes
+    restoreType:t="attempts"
     difficulty:t=""
+    optionalTakeOff:b=no
 
     missionType{
       _Dom:b=no
@@ -90,6 +85,11 @@ mission_settings{
       _ArtDA:b=no
       _ArtDB:b=no
     }
+  }
+
+  atmosphere{
+    pressure:r=760.0
+    temperature:r=0.0
   }
 
   spectator_points{
@@ -130,25 +130,16 @@ triggers{
         mapArea:b=yes
         killArea:b=no
         killOutOfBattleArea:b=no
-        newGridHorizontalCellCount:i=0
         detectionArea:b=no
+        airMapArea:b=no
         area:t="maparea"
+        newGridHorizontalCellCount:i=0
       }
 
       missionMarkAsRespawnPoint{
         loc_name:t="missions/spawn_random"
         spawnEffect:b=no
-        isAirfield:b=no
-        isUnit:b=no
-        offset:p3=0.0, 0.0, 0.0
-        isStrictSpawn:b=yes
         radius:r=-1.0
-        useExisting:b=no
-        isIndividual:b=no
-        removeAreas:b=no
-        canSpawnOnNeutral:b=no
-        showOnMap:b=yes
-        onlyOnePlayerPerSpawnPoint:b=no
         target:t="spawn01"
         target:t="spawn02"
         target:t="spawn03"
@@ -182,6 +173,15 @@ triggers{
         target:t="spawn31"
         target:t="spawn32"
         team:t="Both"
+        isStrictSpawn:b=yes
+        isAirfield:b=no
+        isUnit:b=no
+        useExisting:b=no
+        isIndividual:b=no
+        onlyOnePlayerPerSpawnPoint:b=no
+        removeAreas:b=no
+        canSpawnOnNeutral:b=no
+        showOnMap:b=yes
 
         tags{
           tank:b=yes
@@ -192,6 +192,10 @@ triggers{
         value:b=no
         var:t="isHalloween"
         fromDescriptor:t="isHalloween"
+      }
+
+      triggerEnable{
+        target:t="fire_in_pumpkins"
       }
     }
 
@@ -255,8 +259,8 @@ triggers{
       }
 
       unitSetProperties{
-        object_marking:i=0
         object:t="players_squad"
+        object_marking:i=0
         targetableByAi:b=no
         cannotShoot:b=yes
       }
@@ -322,8 +326,8 @@ triggers{
       }
 
       unitSetProperties{
-        object_marking:i=0
         object:t="players_squad"
+        object_marking:i=0
         targetableByAi:b=no
         cannotShoot:b=yes
       }
@@ -358,6 +362,9 @@ triggers{
         object_marking:i=0
         target_type:t="isAlive"
         check_period:r=1.0
+        object_var_name:t=""
+        object_var_comp_op:t="equal"
+        object_var_value:i=0
         object:t="players_squad"
       }
     }
@@ -416,6 +423,9 @@ triggers{
         priority:i=0
         isOverFade:b=no
         target_marking:i=0
+        object_var_name:t=""
+        object_var_comp_op:t="equal"
+        object_var_value:i=0
         shouldBlink:b=no
       }
 
@@ -439,8 +449,8 @@ triggers{
       }
 
       unitSetProperties{
-        object_marking:i=0
         object:t="players_squad"
+        object_marking:i=0
         ignoreCollisions:b=yes
       }
 
@@ -457,6 +467,9 @@ triggers{
         priority:i=0
         isOverFade:b=no
         target_marking:i=0
+        object_var_name:t=""
+        object_var_comp_op:t="equal"
+        object_var_value:i=0
         shouldBlink:b=no
       }
 
@@ -489,8 +502,8 @@ triggers{
     actions{
 
       unitSetProperties{
-        object_marking:i=0
         object:t="players_squad"
+        object_marking:i=0
         cannotShoot:b=no
       }
     }
@@ -500,7 +513,7 @@ triggers{
   }
 
   fire_in_pumpkins{
-    is_enabled:b=yes
+    is_enabled:b=no
     comments:t=""
 
     props{
@@ -511,8 +524,7 @@ triggers{
 
     events{
 
-      periodicEvent{
-        time:r=1.0
+      initMission{
       }
     }
 
@@ -527,11 +539,14 @@ triggers{
 
     actions{
 
+      missionForceMusic{
+        evName:t="halloween_race"
+      }
+
       unitPlayEffect{
         effect_type:t="specify"
         effect:t="fire_torch"
         offset:p3=0.0, 0.3, 0.0
-        radiusOffset:p2=0.0, 0.0
         show:b=yes
         attach:b=no
         scale:r=1.0
@@ -578,6 +593,7 @@ triggers{
         target:t="area_39"
         target:t="area_40"
         target:t="area_41"
+        radiusOffset:p2=0.0, 0.0
       }
 
       unitWakeUp{
@@ -648,6 +664,8 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
 
     props{
       army:i=2
@@ -680,6 +698,8 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
 
     props{
       army:i=2
@@ -725,6 +745,8 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
 
     props{
       army:i=2
@@ -770,6 +792,8 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
 
     props{
       army:i=2
@@ -815,6 +839,8 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
 
     props{
       army:i=2
@@ -858,6 +884,8 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
 
     props{
       army:i=2
@@ -901,6 +929,8 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
 
     props{
       army:i=2
@@ -944,6 +974,8 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
 
     props{
       army:i=2
@@ -987,6 +1019,8 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
 
     props{
       army:i=2
@@ -1030,6 +1064,8 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
 
     props{
       army:i=2
@@ -1073,6 +1109,8 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
 
     props{
       army:i=2
@@ -1116,6 +1154,8 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
 
     props{
       army:i=2
@@ -1159,6 +1199,8 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
 
     props{
       army:i=2
@@ -1202,6 +1244,8 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
 
     props{
       army:i=2
@@ -1245,6 +1289,8 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
 
     props{
       army:i=2
@@ -1288,6 +1334,8 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
 
     props{
       army:i=2
@@ -1331,6 +1379,8 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
 
     props{
       army:i=2
@@ -1374,6 +1424,8 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
 
     props{
       army:i=2
@@ -1419,6 +1471,8 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
 
     props{
       army:i=2
@@ -1464,6 +1518,8 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
 
     props{
       army:i=2
@@ -1509,6 +1565,8 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
 
     props{
       army:i=2
@@ -1552,6 +1610,8 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
 
     props{
       army:i=2
@@ -1595,6 +1655,8 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
 
     props{
       army:i=2
@@ -1638,6 +1700,8 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
 
     props{
       army:i=2
@@ -1681,6 +1745,8 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
 
     props{
       army:i=2
@@ -1724,6 +1790,8 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
 
     props{
       army:i=2
@@ -1767,6 +1835,8 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
 
     props{
       army:i=2
@@ -1810,6 +1880,8 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
 
     props{
       army:i=2
@@ -1853,6 +1925,8 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
 
     props{
       army:i=2
@@ -1896,6 +1970,8 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
 
     props{
       army:i=2
@@ -1939,6 +2015,8 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
 
     props{
       army:i=2
@@ -1982,6 +2060,8 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
 
     props{
       army:i=2
@@ -2025,6 +2105,8 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
 
     props{
       army:i=2
@@ -2057,7 +2139,6 @@ units{
     tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [-9342.0, 2080.5, 9153.15]]
 
     props{
-      object_marking:i=0
       squad_members:t="t1_player01"
       squad_members:t="t1_player02"
       squad_members:t="t1_player03"
@@ -2091,6 +2172,7 @@ units{
       squad_members:t="t2_player14"
       squad_members:t="t2_player15"
       squad_members:t="t2_player16"
+      object_marking:i=0
     }
   }
 

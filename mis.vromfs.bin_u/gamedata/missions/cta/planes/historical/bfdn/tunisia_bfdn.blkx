@@ -138,136 +138,133 @@ mission_settings{
 imports{
 
   import_record{
-    file:t="gameData/missions/templates/base_logic_template.blk"
+    file:t="gamedata/missions/templates/base_logic_template.blk"
     importAreas:b=yes
     importUnits:b=yes
     importTriggers:b=yes
     importMissionObjectives:b=yes
     importWayPoints:b=yes
+    importDialogs:b=yes
     showAreas:b=yes
     showUnits:b=yes
     showTriggers:b=yes
     showMissionObjectives:b=yes
     showWayPoints:b=yes
+    showDialogs:b=yes
 
     excludes{
     }
   }
 
   import_record{
-    file:t="gameData/missions/templates/destroy_airfield_zone_template.blk"
+    file:t="gamedata/missions/cta/planes/historical/BfDn/tunisia/bdt_bases_destroy_part.blk"
     importAreas:b=yes
     importUnits:b=yes
     importTriggers:b=yes
     importMissionObjectives:b=yes
     importWayPoints:b=yes
+    importDialogs:b=yes
     showAreas:b=yes
     showUnits:b=yes
     showTriggers:b=yes
     showMissionObjectives:b=yes
     showWayPoints:b=yes
+    showDialogs:b=yes
 
     excludes{
     }
   }
 
   import_record{
-    file:t="gameData/missions/templates/destroy_bomb_areas_template.blk"
+    file:t="gamedata/missions/templates/players_adjuster_template.blk"
     importAreas:b=yes
     importUnits:b=yes
     importTriggers:b=yes
     importMissionObjectives:b=yes
     importWayPoints:b=yes
+    importDialogs:b=yes
     showAreas:b=yes
     showUnits:b=yes
     showTriggers:b=yes
     showMissionObjectives:b=yes
     showWayPoints:b=yes
+    showDialogs:b=yes
 
     excludes{
     }
   }
 
   import_record{
-    file:t="gameData/missions/templates/players_adjuster_template.blk"
+    file:t="gamedata/missions/templates/land_units_move_template.blk"
     importAreas:b=yes
     importUnits:b=yes
     importTriggers:b=yes
     importMissionObjectives:b=yes
     importWayPoints:b=yes
+    importDialogs:b=yes
     showAreas:b=yes
     showUnits:b=yes
     showTriggers:b=yes
     showMissionObjectives:b=yes
     showWayPoints:b=yes
+    showDialogs:b=yes
 
     excludes{
     }
   }
 
   import_record{
-    file:t="gameData/missions/templates/land_units_move_template.blk"
+    file:t="gamedata/missions/bridges/tunisia_bridges.blk"
     importAreas:b=yes
     importUnits:b=yes
     importTriggers:b=yes
     importMissionObjectives:b=yes
     importWayPoints:b=yes
+    importDialogs:b=yes
     showAreas:b=yes
     showUnits:b=yes
     showTriggers:b=yes
     showMissionObjectives:b=yes
     showWayPoints:b=yes
+    showDialogs:b=yes
 
     excludes{
     }
   }
 
   import_record{
-    file:t="gameData/missions/bridges/tunisia_bridges.blk"
+    file:t="gamedata/missions/templates/air_templates/rb_air_spawns_template.blk"
     importAreas:b=yes
     importUnits:b=yes
     importTriggers:b=yes
     importMissionObjectives:b=yes
     importWayPoints:b=yes
+    importDialogs:b=yes
     showAreas:b=yes
     showUnits:b=yes
     showTriggers:b=yes
     showMissionObjectives:b=yes
     showWayPoints:b=yes
+    showDialogs:b=yes
 
     excludes{
     }
   }
 
   import_record{
-    file:t="gameData/missions/templates/air_templates/rb_air_spawns_template.blk"
+    file:t="gamedata/missions/templates/air_templates/aat_aaa_template.blk"
     importAreas:b=yes
     importUnits:b=yes
     importTriggers:b=yes
     importMissionObjectives:b=yes
     importWayPoints:b=yes
+    importDialogs:b=yes
     showAreas:b=yes
     showUnits:b=yes
     showTriggers:b=yes
     showMissionObjectives:b=yes
     showWayPoints:b=yes
-
-    excludes{
-    }
-  }
-
-  import_record{
-    file:t="gameData/missions/templates/air_templates/aat_aaa_template.blk"
-    importAreas:b=yes
-    importUnits:b=yes
-    importTriggers:b=yes
-    importMissionObjectives:b=yes
-    importWayPoints:b=yes
-    showAreas:b=yes
-    showUnits:b=yes
-    showTriggers:b=yes
-    showMissionObjectives:b=yes
-    showWayPoints:b=yes
+    showDialogs:b=yes
 
     excludes{
     }
@@ -277,6 +274,41 @@ imports{
 triggers{
   isCategory:b=yes
   is_enabled:b=yes
+
+  mission_start_both{
+    is_enabled:b=yes
+    comments:t=""
+
+    props{
+      actionsType:t="PERFORM_ONE_BY_ONE"
+      conditionsType:t="ALL"
+      enableAfterComplete:b=no
+    }
+
+    events{
+
+      initMission{
+      }
+    }
+
+    conditions{
+    }
+
+    actions{
+
+      comment{
+        value:t="force air spawns"
+      }
+
+      varSetBool{
+        value:b=yes
+        var:t="force_air_spawn"
+      }
+    }
+
+    else_actions{
+    }
+  }
 
   start_mission{
     is_enabled:b=yes
@@ -299,28 +331,23 @@ triggers{
 
     actions{
 
-      varSetBool{
-        value:b=yes
-        var:t="isBombingZonesAffect"
-      }
-
       unitSetIndication{
         set:b=yes
+        target:t="t1_quest_units_squad"
         target_marking:i=0
         object_var_name:t=""
         object_var_comp_op:t="equal"
         object_var_value:i=0
-        target:t="t1_quest_units_squad"
         team:t="B"
       }
 
       unitSetIndication{
         set:b=yes
+        target:t="t2_quest_units_squad"
         target_marking:i=0
         object_var_name:t=""
         object_var_comp_op:t="equal"
         object_var_value:i=0
-        target:t="t2_quest_units_squad"
         team:t="A"
       }
 
@@ -628,78 +655,6 @@ units{
     name:t="objectGroups_11"
     tm:m=[[-0.497613, -0.0429589, -0.866334] [-0.00176671, 0.99882, -0.0485138] [0.867397, -0.0226106, -0.497102] [-12908.0, 59.0098, -8733.06]]
     unit_class:t="dynTrench_small_bunker_axis"
-    objLayer:i=2
-
-    props{
-      army:i=0
-      active:b=yes
-    }
-  }
-
-  objectGroups{
-    name:t="objectGroups_06"
-    tm:m=[[0.866026, 0.0, 0.5] [0.0, 1.0, 0.0] [-0.5, 0.0, 0.866026] [-8704.84, 115.604, -21449.0]]
-    unit_class:t="cargo_zone_square"
-    objLayer:i=2
-
-    props{
-      army:i=0
-      active:b=yes
-    }
-  }
-
-  objectGroups{
-    name:t="objectGroups_12"
-    tm:m=[[0.92388, 0.0, 0.382684] [0.0, 1.0, 0.0] [-0.382684, 0.0, 0.92388] [666.393, 150.405, -14000.1]]
-    unit_class:t="cargo_zone_square"
-    objLayer:i=2
-
-    props{
-      army:i=0
-      active:b=yes
-    }
-  }
-
-  objectGroups{
-    name:t="objectGroups_13"
-    tm:m=[[0.382683, 0.0, 0.923879] [0.0, 1.0, 0.0] [-0.923879, 0.0, 0.382683] [-14072.8, 74.255, -20429.2]]
-    unit_class:t="cargo_zone_square"
-    objLayer:i=2
-
-    props{
-      army:i=0
-      active:b=yes
-    }
-  }
-
-  objectGroups{
-    name:t="objectGroups_14"
-    tm:m=[[0.130527, 0.0, 0.991445] [0.0, 1.0, 0.0] [-0.991445, 0.0, 0.130527] [-6843.31, 52.3222, 137.392]]
-    unit_class:t="cargo_zone_square"
-    objLayer:i=2
-
-    props{
-      army:i=0
-      active:b=yes
-    }
-  }
-
-  objectGroups{
-    name:t="objectGroups_15"
-    tm:m=[[0.976296, 0.0, 0.216439] [0.0, 1.0, 0.0] [-0.216439, 0.0, 0.976296] [-18089.0, 291.045, -3806.06]]
-    unit_class:t="cargo_zone_square"
-    objLayer:i=2
-
-    props{
-      army:i=0
-      active:b=yes
-    }
-  }
-
-  objectGroups{
-    name:t="objectGroups_16"
-    tm:m=[[0.991444, 0.0, 0.130526] [0.0, 1.0, 0.0] [-0.130526, 0.0, 0.991444] [-2923.54, 270.343, -2197.94]]
-    unit_class:t="cargo_zone_square"
     objLayer:i=2
 
     props{
@@ -5561,60 +5516,6 @@ areas{
   area_01{
     type:t="Sphere"
     tm:m=[[19052.6, 0.0, 11000.0] [0.0, 22000.0, 0.0] [-11000.0, 0.0, 19052.6] [-9496.17, 147.635, -10521.9]]
-    objLayer:i=0
-
-    props{
-    }
-  }
-
-  t1_bomb_area_01{
-    type:t="Sphere"
-    tm:m=[[389.711, 0.0, 225.0] [0.0, 450.0, 0.0] [-225.0, 0.0, 389.711] [-14074.0, 74.2525, -20428.5]]
-    objLayer:i=0
-
-    props{
-    }
-  }
-
-  t1_bomb_area_02{
-    type:t="Sphere"
-    tm:m=[[389.711, 0.0, 225.0] [0.0, 450.0, 0.0] [-225.0, 0.0, 389.711] [-8703.3, 115.634, -21446.9]]
-    objLayer:i=0
-
-    props{
-    }
-  }
-
-  t1_bomb_area_03{
-    type:t="Sphere"
-    tm:m=[[389.711, 0.0, 225.0] [0.0, 450.0, 0.0] [-225.0, 0.0, 389.711] [678.493, 149.616, -13957.6]]
-    objLayer:i=0
-
-    props{
-    }
-  }
-
-  t2_bomb_area_01{
-    type:t="Sphere"
-    tm:m=[[389.711, 0.0, 225.0] [0.0, 450.0, 0.0] [-225.0, 0.0, 389.711] [-2927.74, 270.564, -2203.03]]
-    objLayer:i=0
-
-    props{
-    }
-  }
-
-  t2_bomb_area_02{
-    type:t="Sphere"
-    tm:m=[[389.711, 0.0, 225.0] [0.0, 450.0, 0.0] [-225.0, 0.0, 389.711] [-6827.9, 48.7738, 114.573]]
-    objLayer:i=0
-
-    props{
-    }
-  }
-
-  t2_bomb_area_03{
-    type:t="Sphere"
-    tm:m=[[389.711, 0.0, 225.0] [0.0, 450.0, 0.0] [-225.0, 0.0, 389.711] [-18091.6, 273.758, -3819.13]]
     objLayer:i=0
 
     props{

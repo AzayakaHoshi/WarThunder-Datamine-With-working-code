@@ -1,0 +1,535 @@
+selected_tag:t=""
+bin_dump_file:t=""
+
+mission_settings{
+
+  player{
+    army:i=1
+  }
+
+  player_teamB{
+    army:i=2
+  }
+
+  mission{
+    type:t="singleMission"
+    level:t="levels/water.bin"
+    environment:t="Day"
+    weather:t="hazy"
+  }
+
+  spectator_points{
+  }
+}
+
+imports{
+}
+
+triggers{
+  isCategory:b=yes
+  is_enabled:b=yes
+
+  add_objectives{
+    is_enabled:b=yes
+    comments:t=""
+
+    props{
+      actionsType:t="PERFORM_ONE_BY_ONE"
+      conditionsType:t="ALL"
+      enableAfterComplete:b=no
+    }
+
+    events{
+
+      initMission{
+      }
+    }
+
+    conditions{
+
+      varCompareBool{
+        var_value:t="has_strategic_bombers"
+        value:b=yes
+        comparasion_func:t="equal"
+      }
+    }
+
+    actions{
+
+      moAddMissionObjective{
+        target:t="nuclear_escalation_objective_t1"
+      }
+
+      moAddMissionObjective{
+        target:t="nuclear_escalation_objective_t2"
+      }
+    }
+
+    else_actions{
+
+      moAddMissionObjective{
+        target:t="destroy_vehicles_and_airfields_t1"
+      }
+
+      moAddMissionObjective{
+        target:t="destroy_vehicles_and_airfields_t2"
+      }
+    }
+  }
+
+  check_win{
+    isCategory:b=yes
+    is_enabled:b=yes
+
+    t1_check_win{
+      is_enabled:b=yes
+      comments:t=""
+
+      props{
+        actionsType:t="PERFORM_ONE_BY_ONE"
+        conditionsType:t="ALL"
+        enableAfterComplete:b=no
+      }
+
+      events{
+
+        periodicEvent{
+          time:r=0.5
+        }
+      }
+
+      conditions{
+
+        airfieldWhenStatus{
+          object_type:t="isBombingAreaDestroyed"
+          object:t="t2_airfield_main"
+        }
+      }
+
+      actions{
+
+        moSetObjectiveStatus{
+          target:t="nuclear_escalation_objective_t1"
+          status:i=2
+          object_marking:i=0
+          object_var_comp_op:t="equal"
+          object_var_name:t=""
+        }
+
+        triggerEnable{
+          target:t="t1_smooth_win"
+        }
+      }
+
+      else_actions{
+      }
+    }
+
+    t1_smooth_win{
+      is_enabled:b=no
+      comments:t=""
+
+      props{
+        actionsType:t="PERFORM_ONE_BY_ONE"
+        conditionsType:t="ALL"
+        enableAfterComplete:b=yes
+      }
+
+      events{
+
+        periodicEvent{
+          time:r=2.0
+        }
+      }
+
+      conditions{
+      }
+
+      actions{
+
+        gameMPChangeScore{
+          value:i=-1
+          valueSystem:t="percentage"
+          team:t="B"
+        }
+      }
+
+      else_actions{
+      }
+    }
+
+    t2_check_win{
+      is_enabled:b=yes
+      comments:t=""
+
+      props{
+        actionsType:t="PERFORM_ONE_BY_ONE"
+        conditionsType:t="ALL"
+        enableAfterComplete:b=no
+      }
+
+      events{
+
+        periodicEvent{
+          time:r=0.5
+        }
+      }
+
+      conditions{
+
+        airfieldWhenStatus{
+          object_type:t="isBombingAreaDestroyed"
+          object:t="t1_airfield_main"
+        }
+      }
+
+      actions{
+
+        moSetObjectiveStatus{
+          target:t="nuclear_escalation_objective_t2"
+          status:i=2
+          object_marking:i=0
+          object_var_comp_op:t="equal"
+          object_var_name:t=""
+        }
+
+        triggerEnable{
+          target:t="t2_smooth_win"
+        }
+      }
+
+      else_actions{
+      }
+    }
+
+    t2_smooth_win{
+      is_enabled:b=no
+      comments:t=""
+
+      props{
+        actionsType:t="PERFORM_ONE_BY_ONE"
+        conditionsType:t="ALL"
+        enableAfterComplete:b=yes
+      }
+
+      events{
+
+        periodicEvent{
+          time:r=2.0
+        }
+      }
+
+      conditions{
+      }
+
+      actions{
+
+        gameMPChangeScore{
+          value:i=-1
+          valueSystem:t="percentage"
+          team:t="A"
+        }
+      }
+
+      else_actions{
+      }
+    }
+  }
+
+  debug_in_single{
+    is_enabled:b=no
+    comments:t=""
+
+    props{
+      actionsType:t="PERFORM_ONE_BY_ONE"
+      conditionsType:t="ALL"
+      enableAfterComplete:b=no
+    }
+
+    events{
+
+      initMission{
+      }
+    }
+
+    conditions{
+    }
+
+    actions{
+
+      unitWakeUp{
+        target:t="t1_player01"
+      }
+
+      __changeUnit{
+        unit_class:t="nt_su_24m"
+        weaponPreset:t="nt_su_24m_rn_40"
+        isIndividual:b=no
+        hangarMission:b=no
+        object:t="t1_player01"
+        type:t="plane"
+      }
+
+      changeUnit{
+        unit_class:t="nt_su_24m"
+        weaponPreset:t="nt_su_24m_bomb_fab500m_62"
+        isIndividual:b=no
+        hangarMission:b=no
+        object:t="t1_player01"
+        type:t="plane"
+      }
+
+      unitSetProperties{
+        object:t="t1_player01"
+        targetableByAi:b=no
+        isImmortal:b=yes
+        speed:r=900.0
+      }
+
+      missionSetProperties{
+        allowEmptyTeams:b=yes
+      }
+    }
+
+    else_actions{
+    }
+  }
+
+  debug_in_multiplayer{
+    is_enabled:b=no
+    comments:t=""
+
+    props{
+      actionsType:t="PERFORM_ONE_BY_ONE"
+      conditionsType:t="ALL"
+      enableAfterComplete:b=yes
+    }
+
+    events{
+
+      periodicEvent{
+        time:r=1.0
+      }
+    }
+
+    conditions{
+    }
+
+    actions{
+
+      unitSetProperties{
+        object:t="all_players_squad"
+        targetableByAi:b=no
+        isImmortal:b=yes
+      }
+    }
+
+    else_actions{
+    }
+  }
+
+  spawn_longrange_radars{
+    is_enabled:b=yes
+    comments:t=""
+
+    props{
+      actionsType:t="PERFORM_ONE_BY_ONE"
+      conditionsType:t="ALL"
+      enableAfterComplete:b=no
+    }
+
+    events{
+
+      initMission{
+      }
+    }
+
+    conditions{
+    }
+
+    actions{
+
+      unitSpawnOnObjectGroup{
+        type:t="unit"
+        object:t="t1_longrange_radar_squad"
+        object_type:t="isDelayed"
+        target:t="t1_longrange_radar_place_01"
+        target:t="t1_longrange_radar_place_02"
+        target:t="t1_longrange_radar_place_03"
+      }
+
+      unitSpawnOnObjectGroup{
+        type:t="unit"
+        object:t="t2_longrange_radar_squad"
+        object_type:t="isDelayed"
+        target:t="t2_longrange_radar_place_01"
+        target:t="t2_longrange_radar_place_02"
+        target:t="t2_longrange_radar_place_03"
+      }
+
+      unitRespawnAfterTime{
+        time_to_respawn:r=900.0
+        object_name:t="t1_longrange_radar_squad"
+        just_restore:b=yes
+        cycle_respawn:b=yes
+      }
+
+      unitRespawnAfterTime{
+        time_to_respawn:r=900.0
+        object_name:t="t2_longrange_radar_squad"
+        just_restore:b=yes
+        cycle_respawn:b=yes
+      }
+    }
+
+    else_actions{
+    }
+  }
+
+  control_force_jip{
+    isCategory:b=yes
+    is_enabled:b=yes
+
+    close_force_jip{
+      is_enabled:b=yes
+      comments:t=""
+
+      props{
+        actionsType:t="PERFORM_ONE_BY_ONE"
+        conditionsType:t="ANY"
+        enableAfterComplete:b=no
+      }
+
+      events{
+
+        periodicEvent{
+          time:r=1.0
+        }
+      }
+
+      conditions{
+
+        varCompareInt{
+          var_value:t="mpTi1"
+          value:i=1000
+          comparasion_func:t="less"
+        }
+
+        varCompareInt{
+          var_value:t="mpTi2"
+          value:i=1000
+          comparasion_func:t="less"
+        }
+      }
+
+      actions{
+
+        missionControlJIP{
+          isForceJipEnabled:b=no
+        }
+
+        triggerEnable{
+          target:t="reopen_force_jip"
+        }
+      }
+
+      else_actions{
+      }
+    }
+
+    reopen_force_jip{
+      is_enabled:b=no
+      comments:t=""
+
+      props{
+        actionsType:t="PERFORM_ONE_BY_ONE"
+        conditionsType:t="ALL"
+        enableAfterComplete:b=no
+      }
+
+      events{
+
+        periodicEvent{
+          time:r=1.0
+        }
+      }
+
+      conditions{
+
+        varCompareInt{
+          var_value:t="mpTi1"
+          value:i=1200
+          comparasion_func:t="notLess"
+        }
+
+        varCompareInt{
+          var_value:t="mpTi2"
+          value:i=1200
+          comparasion_func:t="notLess"
+        }
+      }
+
+      actions{
+
+        missionControlJIP{
+          isForceJipEnabled:b=yes
+        }
+
+        triggerEnable{
+          target:t="close_force_jip"
+        }
+      }
+
+      else_actions{
+      }
+    }
+  }
+}
+
+mission_objectives{
+  isCategory:b=yes
+  is_enabled:b=yes
+}
+
+variables{
+  main_airfield_hp:r=0.0
+  front_airfield_hp:r=0.0
+  has_strategic_bombers:b=no
+}
+
+dialogs{
+}
+
+airfields{
+}
+
+effects{
+}
+
+units{
+}
+
+areas{
+}
+
+objLayers{
+
+  layer{
+    enabled:b=yes
+  }
+
+  layer{
+    enabled:b=yes
+  }
+
+  layer{
+    enabled:b=yes
+  }
+
+  layer{
+    enabled:b=yes
+  }
+}
+
+wayPoints{
+}

@@ -5,7 +5,8 @@ mission_settings{
 
   player{
     army:i=1
-    wing:t="player"
+    wing:t="player01"
+    wing:t="player02"
   }
 
   player_teamB{
@@ -106,14 +107,14 @@ mission_settings{
 
         arrow{
           width:i=2
-          side:t="player"
+          side:t="player01"
           point:t="b5n2_for_briefing"
           point:t="uss_bb_nevada"
         }
 
         icon{
           icontype:t="fighter"
-          side:t="player"
+          side:t="player01"
           target:t="b5n2_for_briefing"
           lookAt:t="uss_bb_nevada"
         }
@@ -290,6 +291,7 @@ triggers{
         target:t="squad_ph_ships"
         target:t="ph_attack_armada"
         target:t="pby_dock_all"
+        target:t="player02"
       }
 
       spawnOnAirfield{
@@ -662,7 +664,8 @@ triggers{
         target_var_name:t=""
         target_var_comp_op:t="equal"
         target_var_value:i=0
-        object:t="player"
+        shouldKeepAirFormation:b=yes
+        object:t="@player"
         move_type:t="teleport"
         lookat:t="uss_bb_nevada"
         velocity:r=250.0
@@ -1709,7 +1712,7 @@ triggers{
         ressurectIfDead:b=yes
         fullRestore:b=yes
         target_marking:i=0
-        target:t="player"
+        target:t="@player"
       }
 
       unitPutToSleep{
@@ -1835,7 +1838,6 @@ triggers{
         allowDeadUnits:b=no
         wait:b=yes
         object:t="zero_cut"
-        changeAircraft:t="a6m2_zero"
       }
 
       showSmartCutscene{
@@ -1892,10 +1894,33 @@ triggers{
         target_var_name:t=""
         target_var_comp_op:t="equal"
         target_var_value:i=0
+        shouldKeepAirFormation:b=yes
         object:t="zero_cut"
         move_type:t="teleport"
         lookat:t="zero_cut_point"
         velocity:r=300.0
+      }
+
+      varSetString{
+        value:t="player02"
+        var:t="player"
+      }
+
+      unitPutToSleep{
+        target:t="player01"
+      }
+
+      unitWakeUp{
+        target:t="player02"
+      }
+
+      playerToggleHero{
+        hero:t="@player"
+      }
+
+      unitSetProperties{
+        object:t="@player"
+        playerEnabled:b=yes
       }
 
       triggerEnable{
@@ -1973,7 +1998,8 @@ triggers{
         target_var_name:t=""
         target_var_comp_op:t="equal"
         target_var_value:i=0
-        object:t="player"
+        shouldKeepAirFormation:b=yes
+        object:t="@player"
         move_type:t="teleport"
         lookat:t="zero_cut_point"
         velocity:r=300.0
@@ -2075,22 +2101,23 @@ triggers{
     events{
 
       periodicEvent{
-        time:r=1.0
+        time:r=0.1
       }
     }
 
     conditions{
 
       unitWhenStatus{
-        object_type:t="isDamagedByPlayer"
+        object_type:t="hittedBy"
         object_marking:i=0
         check_objects:t="any"
         object_var_name:t=""
         object_var_comp_op:t="equal"
         object_var_value:i=0
         target_type:t="isAlive"
-        check_period:r=1.0
+        check_period:r=0.1
         object:t="pby_sq"
+        hittedByTarget:t="@player"
       }
     }
 
@@ -2188,13 +2215,14 @@ triggers{
     conditions{
 
       unitWhenCountMatches{
-        object_type:t="isKilledByPlayer"
+        object_type:t="killedBy"
         object_marking:i=0
         func:t="more"
         value:i=1
         object_var_name:t=""
         object_var_comp_op:t="equal"
         object:t="pby_sq"
+        killedByObject:t="@player"
         var:t="pby_kill"
       }
     }
@@ -2393,9 +2421,16 @@ triggers{
 
     conditions{
 
-      playersWhenStatus{
-        players:t="isAlive"
-        check_players:t="any"
+      unitWhenStatus{
+        object_type:t="isAlive"
+        check_objects:t="any"
+        object_marking:i=0
+        object_var_name:t=""
+        object_var_comp_op:t="equal"
+        object_var_value:i=0
+        target_type:t="isAlive"
+        check_period:r=1.0
+        object:t="@player"
       }
     }
 
@@ -2570,6 +2605,7 @@ triggers{
         target_var_name:t=""
         target_var_comp_op:t="equal"
         target_var_value:i=0
+        shouldKeepAirFormation:b=yes
         object:t="zero_d_cut01"
         move_type:t="teleport"
         lookat:t="zero_d_lookat"
@@ -2596,6 +2632,7 @@ triggers{
         target_var_name:t=""
         target_var_comp_op:t="equal"
         target_var_value:i=0
+        shouldKeepAirFormation:b=yes
         object:t="zero_d_cut01"
         lookat:t="zero_d_lookat"
         velocity:r=300.0
@@ -2764,7 +2801,8 @@ triggers{
         target_var_name:t=""
         target_var_comp_op:t="equal"
         target_var_value:i=0
-        object:t="player"
+        shouldKeepAirFormation:b=yes
+        object:t="@player"
         move_type:t="teleport"
         lookat:t="fly_away_wp"
         velocity:r=500.0
@@ -2790,6 +2828,7 @@ triggers{
         target_var_name:t=""
         target_var_comp_op:t="equal"
         target_var_value:i=0
+        shouldKeepAirFormation:b=yes
         object:t="dock_zero"
         lookat:t="fly_away_wp"
         velocity:r=300.0
@@ -2843,13 +2882,18 @@ triggers{
 
     conditions{
 
-      playersDistanceBetween{
+      unitDistanceBetween{
         value:r=1000.0
         math:t="2D"
-        players:t="isAlive"
+        object_type:t="isAlive"
+        object_marking:i=0
+        object_var_name:t=""
+        object_var_comp_op:t="equal"
         target_type:t="isAlive"
-        check_players:t="any"
+        target_marking:i=0
+        check_objects:t="any"
         check_targets:t="any"
+        object:t="@player"
         target:t="fly_away_wp"
       }
     }
@@ -3059,7 +3103,7 @@ triggers{
       }
 
       unitPutToSleep{
-        target:t="player"
+        target:t="@player"
       }
 
       unitPutToSleep{
@@ -3117,6 +3161,7 @@ triggers{
         target_var_name:t=""
         target_var_comp_op:t="equal"
         target_var_value:i=0
+        shouldKeepAirFormation:b=yes
         object:t="ph_b5n"
         move_type:t="teleport"
         lookat:t="uss_bb_nevada"
@@ -3143,6 +3188,7 @@ triggers{
         target_var_name:t=""
         target_var_comp_op:t="equal"
         target_var_value:i=0
+        shouldKeepAirFormation:b=yes
         object:t="ph_d3a"
         move_type:t="teleport"
         lookat:t="uss_bb_nevada"
@@ -3169,6 +3215,7 @@ triggers{
         target_var_name:t=""
         target_var_comp_op:t="equal"
         target_var_value:i=0
+        shouldKeepAirFormation:b=yes
         object:t="ph_zero"
         move_type:t="teleport"
         lookat:t="uss_bb_nevada"
@@ -3195,6 +3242,7 @@ triggers{
         target_var_name:t=""
         target_var_comp_op:t="equal"
         target_var_value:i=0
+        shouldKeepAirFormation:b=yes
         object:t="ph_b5n"
         move_type:t="teleport"
         lookat:t="deb_lookat"
@@ -3221,6 +3269,7 @@ triggers{
         target_var_name:t=""
         target_var_comp_op:t="equal"
         target_var_value:i=0
+        shouldKeepAirFormation:b=yes
         object:t="ph_d3a"
         move_type:t="teleport"
         lookat:t="deb_lookat"
@@ -3247,6 +3296,7 @@ triggers{
         target_var_name:t=""
         target_var_comp_op:t="equal"
         target_var_value:i=0
+        shouldKeepAirFormation:b=yes
         object:t="ph_zero"
         move_type:t="teleport"
         lookat:t="deb_lookat"
@@ -3273,6 +3323,7 @@ triggers{
         target_var_name:t=""
         target_var_comp_op:t="equal"
         target_var_value:i=0
+        shouldKeepAirFormation:b=yes
         object:t="ph_b5n"
         lookat:t="deb_lookat"
         velocity:r=250.0
@@ -3298,6 +3349,7 @@ triggers{
         target_var_name:t=""
         target_var_comp_op:t="equal"
         target_var_value:i=0
+        shouldKeepAirFormation:b=yes
         object:t="ph_d3a"
         lookat:t="deb_lookat"
         velocity:r=250.0
@@ -3323,6 +3375,7 @@ triggers{
         target_var_name:t=""
         target_var_comp_op:t="equal"
         target_var_value:i=0
+        shouldKeepAirFormation:b=yes
         object:t="ph_zero"
         lookat:t="deb_lookat"
         velocity:r=250.0
@@ -3836,7 +3889,7 @@ triggers{
     actions{
 
       unitSetProperties{
-        object:t="player"
+        object:t="@player"
         object_marking:i=0
         object_var_name:t=""
         object_var_comp_op:t="equal"
@@ -4722,6 +4775,7 @@ variables{
   ships_count:i=1
   pby_count:i=3
   pby_kill:i=0
+  player:t="player01"
 }
 
 dialogs{
@@ -6304,7 +6358,7 @@ units{
   ships{
     name:t="ijn_cv_akagi"
     tm:m=[[0.766044, 0.0, -0.642788] [0.0, 1.0, 0.0] [0.642788, 0.0, 0.766044] [-25105.2, 0.8, 79078.2]]
-    unit_class:t="jp_aircraftcarrier_shokaku"
+    unit_class:t="jp_aircraftcarrier_shokaku_ai"
     closed_waypoints:b=no
     isShipSpline:b=no
     shipTurnRadius:r=100.0
@@ -6926,7 +6980,8 @@ units{
     tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [5330.55, 56.65, -10615.3]]
 
     props{
-      squad_members:t="player"
+      squad_members:t="player01"
+      squad_members:t="player02"
       object_type:t="isPlayer"
       object_marking:i=0
     }
@@ -7003,7 +7058,7 @@ units{
   }
 
   armada{
-    name:t="player"
+    name:t="player01"
     tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [1795.85, 1000.0, 17496.8]]
     unit_class:t="b5n2"
     closed_waypoints:b=no
@@ -7030,6 +7085,7 @@ units{
       attack_type:t="fire_at_will"
       skill:i=4
       count:i=4
+      player:b=yes
       numInWing:i=3
 
       plane{
@@ -7934,6 +7990,53 @@ units{
         wing_formation:t="Diamond"
         row_distances:r=3.0
         col_distances:r=3.0
+        super_formation:t="Diamond"
+        super_row_distances:r=1.5
+        super_col_distances:r=1.5
+        ai_skill:t="NORMAL"
+        task:t="FLY_WAYPOINT"
+      }
+    }
+
+    way{
+    }
+  }
+
+  armada{
+    name:t="player02"
+    tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [6404.45, 1000.0, 17496.8]]
+    unit_class:t="a6m2_zero"
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=2
+      free_distance:r=70.0
+      floating_distance:r=50.0
+      minimum_distance_to_earth:r=20.0
+      altLimit:r=6000.0
+      attack_type:t="fire_at_will"
+      skill:i=4
+      count:i=4
+      player:b=yes
+      numInWing:i=3
+
+      plane{
+        wing_formation:t="Diamond"
+        row_distances:r=1.5
+        col_distances:r=1.5
         super_formation:t="Diamond"
         super_row_distances:r=1.5
         super_col_distances:r=1.5

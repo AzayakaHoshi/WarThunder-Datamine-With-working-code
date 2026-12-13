@@ -3,11 +3,6 @@ bin_dump_file:t=""
 
 mission_settings{
 
-  atmosphere{
-    pressure:r=760.0
-    temperature:r=10.0
-  }
-
   player{
     army:i=1
     wing:t="t1_player01"
@@ -84,17 +79,17 @@ mission_settings{
   mission{
     level:t="levels/air_vietnam.bin"
     type:t="domination"
-    restoreType:t="attempts"
-    optionalTakeOff:b=no
     environment:t="Day"
     weather:t="hazy"
     locName:t="missions/_AD;location/air_vietnam"
+    locDesc:t="missions/_AD/desc"
     scoreLimit:i=3500
     timeLimit:i=20
     deathPenaltyMul:r=0.5
     country_axis:t="germany"
     country_allies:t="usa"
-    locDesc:t="missions/_AD/desc"
+    restoreType:t="attempts"
+    optionalTakeOff:b=no
 
     allowedUnitTypes{
       isAirplanesAllowed:b=yes
@@ -102,6 +97,11 @@ mission_settings{
       isShipsAllowed:b=no
       isHelicoptersAllowed:b=no
     }
+  }
+
+  atmosphere{
+    pressure:r=760.0
+    temperature:r=10.0
   }
 
   spectator_points{
@@ -150,68 +150,95 @@ mission_settings{
 imports{
 
   import_record{
-    file:t="gameData/missions/templates/base_logic_template_empty_squads.blk"
+    file:t="gamedata/missions/templates/base_logic_template_empty_squads.blk"
     importAreas:b=yes
     importUnits:b=yes
     importTriggers:b=yes
     importMissionObjectives:b=yes
     importWayPoints:b=yes
+    importDialogs:b=yes
     showAreas:b=yes
     showUnits:b=yes
     showTriggers:b=yes
     showMissionObjectives:b=yes
     showWayPoints:b=yes
+    showDialogs:b=yes
 
     excludes{
     }
   }
 
   import_record{
-    file:t="gameData/missions/templates/base_logic_template.blk"
+    file:t="gamedata/missions/templates/base_logic_template.blk"
     importAreas:b=yes
     importUnits:b=yes
     importTriggers:b=yes
     importMissionObjectives:b=yes
     importWayPoints:b=yes
+    importDialogs:b=yes
     showAreas:b=yes
     showUnits:b=yes
     showTriggers:b=yes
     showMissionObjectives:b=yes
     showWayPoints:b=yes
+    showDialogs:b=yes
 
     excludes{
     }
   }
 
   import_record{
-    file:t="gameData/missions/templates/arcade_spawner.blk"
+    file:t="gamedata/missions/templates/arcade_spawner.blk"
     importAreas:b=yes
     importUnits:b=yes
     importTriggers:b=yes
     importMissionObjectives:b=yes
     importWayPoints:b=yes
+    importDialogs:b=yes
     showAreas:b=yes
     showUnits:b=yes
     showTriggers:b=yes
     showMissionObjectives:b=yes
     showWayPoints:b=yes
+    showDialogs:b=yes
 
     excludes{
     }
   }
 
   import_record{
-    file:t="gameData/missions/templates/air_domination_template.blk"
+    file:t="gamedata/missions/templates/air_domination_template.blk"
     importAreas:b=yes
     importUnits:b=yes
     importTriggers:b=yes
     importMissionObjectives:b=yes
     importWayPoints:b=yes
+    importDialogs:b=yes
     showAreas:b=yes
     showUnits:b=yes
     showTriggers:b=yes
     showMissionObjectives:b=yes
     showWayPoints:b=yes
+    showDialogs:b=yes
+
+    excludes{
+    }
+  }
+
+  import_record{
+    file:t="gamedata/missions/templates/destroy_bomb_areas_template.blk"
+    importAreas:b=yes
+    importUnits:b=yes
+    importTriggers:b=yes
+    importMissionObjectives:b=yes
+    importWayPoints:b=yes
+    importDialogs:b=yes
+    showAreas:b=yes
+    showUnits:b=yes
+    showTriggers:b=yes
+    showMissionObjectives:b=yes
+    showWayPoints:b=yes
+    showDialogs:b=yes
 
     excludes{
     }
@@ -258,24 +285,27 @@ triggers{
         canCaptureByGM:b=no
         onlyPlayersCanCapture:b=yes
         captureNoPenalty:b=yes
+
+        zoneDefenders{
+        }
       }
 
       __missionMarkAsRespawnPoint{
         loc_name:t="missions/bombers_spawn"
         spawnEffect:b=no
-        isStrictSpawn:b=no
-        isAirfield:b=no
-        isUnit:b=no
-        useExisting:b=no
-        isIndividual:b=no
-        removeAreas:b=no
-        canSpawnOnNeutral:b=no
-        showOnMap:b=yes
         radius:r=-1.0
-        resetStrictSpawnIndex:b=no
-        onlyOnePlayerPerSpawnPoint:b=no
         target:t="t1_bombers_spawn"
         team:t="A"
+        isStrictSpawn:b=no
+        resetStrictSpawnIndex:b=no
+        isAirfield:b=no
+        isUnit:b=no
+        useExisting:b=no
+        isIndividual:b=no
+        onlyOnePlayerPerSpawnPoint:b=no
+        removeAreas:b=no
+        canSpawnOnNeutral:b=no
+        showOnMap:b=yes
 
         tags{
           type_bomber:b=yes
@@ -286,24 +316,29 @@ triggers{
       __missionMarkAsRespawnPoint{
         loc_name:t="missions/bombers_spawn"
         spawnEffect:b=no
+        radius:r=-1.0
+        target:t="t2_bombers_spawn"
+        team:t="B"
         isStrictSpawn:b=no
+        resetStrictSpawnIndex:b=no
         isAirfield:b=no
         isUnit:b=no
         useExisting:b=no
         isIndividual:b=no
+        onlyOnePlayerPerSpawnPoint:b=no
         removeAreas:b=no
         canSpawnOnNeutral:b=no
         showOnMap:b=yes
-        radius:r=-1.0
-        resetStrictSpawnIndex:b=no
-        onlyOnePlayerPerSpawnPoint:b=no
-        target:t="t2_bombers_spawn"
-        team:t="B"
 
         tags{
           type_bomber:b=yes
           tank:b=no
         }
+      }
+
+      varSetInt{
+        value:i=4
+        var:t="max_bomb_areas"
       }
     }
 
@@ -367,6 +402,8 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
 
     props{
       army:i=2
@@ -394,6 +431,102 @@ units{
     way{
     }
   }
+
+  objectGroups{
+    name:t="t1_bomb_target_01"
+    tm:m=[[-1.0, 0.0, 1.49012e-07] [0.0, 1.0, 0.0] [-1.49012e-07, 0.0, -1.0] [-14413.7, 147.579, 3736.99]]
+    unit_class:t="dynBase_field_camp_square"
+    objLayer:i=2
+
+    props{
+      army:i=1
+      active:b=yes
+    }
+  }
+
+  objectGroups{
+    name:t="t1_bomb_target_02"
+    tm:m=[[-1.0, 0.0, 1.49012e-07] [0.0, 1.0, 0.0] [-1.49012e-07, 0.0, -1.0] [-11904.4, 174.003, 2869.79]]
+    unit_class:t="dynBase_oil_storage_large_square"
+    objLayer:i=2
+
+    props{
+      army:i=1
+      active:b=yes
+    }
+  }
+
+  objectGroups{
+    name:t="t1_bomb_target_03"
+    tm:m=[[-1.0, 0.0, 1.49012e-07] [0.0, 1.0, 0.0] [-1.49012e-07, 0.0, -1.0] [-6879.1, 434.816, 3107.4]]
+    unit_class:t="dynBase_petrol_camp_square"
+    objLayer:i=2
+
+    props{
+      army:i=1
+      active:b=yes
+    }
+  }
+
+  objectGroups{
+    name:t="t1_bomb_target_04"
+    tm:m=[[-1.0, 0.0, 1.49012e-07] [0.0, 1.0, 0.0] [-1.49012e-07, 0.0, -1.0] [-4310.97, 484.478, 3753.4]]
+    unit_class:t="dynBase_small_factory_square_large"
+    objLayer:i=2
+
+    props{
+      army:i=1
+      active:b=yes
+    }
+  }
+
+  objectGroups{
+    name:t="t2_bomb_target_01"
+    tm:m=[[-1.0, 0.0, 1.49012e-07] [0.0, 1.0, 0.0] [-1.49012e-07, 0.0, -1.0] [-14666.9, 249.415, 9380.08]]
+    unit_class:t="dynBase_field_camp_square"
+    objLayer:i=2
+
+    props{
+      army:i=2
+      active:b=yes
+    }
+  }
+
+  objectGroups{
+    name:t="t2_bomb_target_02"
+    tm:m=[[-1.0, 0.0, 1.49012e-07] [0.0, 1.0, 0.0] [-1.49012e-07, 0.0, -1.0] [-11773.3, 108.097, 10458.6]]
+    unit_class:t="dynBase_ammunition_storage_square"
+    objLayer:i=2
+
+    props{
+      army:i=2
+      active:b=yes
+    }
+  }
+
+  objectGroups{
+    name:t="t2_bomb_target_03"
+    tm:m=[[-1.0, 0.0, 1.49012e-07] [0.0, 1.0, 0.0] [-1.49012e-07, 0.0, -1.0] [-4514.32, 591.989, 9547.92]]
+    unit_class:t="dynBase_hq_camp_square"
+    objLayer:i=2
+
+    props{
+      army:i=2
+      active:b=yes
+    }
+  }
+
+  objectGroups{
+    name:t="t2_bomb_target_04"
+    tm:m=[[-1.0, 0.0, 1.49012e-07] [0.0, 1.0, 0.0] [-1.49012e-07, 0.0, -1.0] [-7108.02, 389.787, 10485.4]]
+    unit_class:t="dynBase_petrol_camp_square"
+    objLayer:i=2
+
+    props{
+      army:i=2
+      active:b=yes
+    }
+  }
 }
 
 areas{
@@ -401,7 +534,7 @@ areas{
   capture_area{
     type:t="Cylinder"
     tm:m=[[3500.0, 0.0, 0.0] [0.0, 4000.0, 0.0] [0.0, 0.0, 3500.0] [-9583.25, 749.997, 6628.51]]
-    objLayer:i=0
+    objLayer:i=3
 
     props{
     }
@@ -410,7 +543,7 @@ areas{
   area01{
     type:t="Sphere"
     tm:m=[[16000.0, 0.0, 0.0] [0.0, 16000.0, 0.0] [0.0, 0.0, 16000.0] [-9585.05, 1500.0, 6628.51]]
-    objLayer:i=0
+    objLayer:i=3
 
     props{
     }
@@ -437,7 +570,7 @@ areas{
   area02{
     type:t="Sphere"
     tm:m=[[24000.0, 0.0, 0.0] [0.0, 24000.0, 0.0] [0.0, 0.0, 24000.0] [-9585.05, 1500.0, 6628.51]]
-    objLayer:i=0
+    objLayer:i=3
 
     props{
     }
@@ -446,7 +579,7 @@ areas{
   area03{
     type:t="Sphere"
     tm:m=[[12000.0, 0.0, 0.0] [0.0, 12000.0, 0.0] [0.0, 0.0, 12000.0] [-9585.05, 1500.0, 6628.51]]
-    objLayer:i=0
+    objLayer:i=3
 
     props{
     }
@@ -545,7 +678,7 @@ areas{
   area04{
     type:t="Sphere"
     tm:m=[[13500.0, 0.0, 0.0] [0.0, 13500.0, 0.0] [0.0, 0.0, 13500.0] [-9585.05, 3500.0, 6628.51]]
-    objLayer:i=0
+    objLayer:i=3
 
     props{
     }
@@ -608,7 +741,7 @@ areas{
   t1_plane_exit_zone{
     type:t="Cylinder"
     tm:m=[[7.5498e-05, 0.0, 1000.0] [0.0, 5000.0, 0.0] [-1000.0, 0.0, 7.5498e-05] [2027.15, -0.00292969, 3523.94]]
-    objLayer:i=0
+    objLayer:i=3
 
     props{
     }
@@ -644,7 +777,7 @@ areas{
   area05{
     type:t="Sphere"
     tm:m=[[20000.0, 0.0, 0.0] [0.0, 20000.0, 0.0] [0.0, 0.0, 20000.0] [-9585.05, 1500.0, 6628.51]]
-    objLayer:i=0
+    objLayer:i=3
 
     props{
     }
@@ -653,7 +786,7 @@ areas{
   capture_area_near{
     type:t="Cylinder"
     tm:m=[[3500.0, 0.0, 0.0] [0.0, 4000.0, 0.0] [0.0, 0.0, 3500.0] [-9583.25, 749.997, 6628.51]]
-    objLayer:i=0
+    objLayer:i=3
 
     props{
     }
@@ -662,7 +795,7 @@ areas{
   capture_area_middle{
     type:t="Cylinder"
     tm:m=[[4500.0, 0.0, 0.0] [0.0, 4000.0, 0.0] [0.0, 0.0, 4500.0] [-9583.25, 749.997, 6628.51]]
-    objLayer:i=0
+    objLayer:i=3
 
     props{
     }
@@ -671,7 +804,7 @@ areas{
   capture_area_far{
     type:t="Cylinder"
     tm:m=[[5500.0, 0.0, 0.0] [0.0, 4000.0, 0.0] [0.0, 0.0, 5500.0] [-9583.25, 749.997, 6628.51]]
-    objLayer:i=0
+    objLayer:i=3
 
     props{
     }
@@ -680,7 +813,97 @@ areas{
   capture_area_huge{
     type:t="Cylinder"
     tm:m=[[6500.0, 0.0, 0.0] [0.0, 4000.0, 0.0] [0.0, 0.0, 6500.0] [-9583.25, 749.997, 6628.51]]
+    objLayer:i=3
+
+    props{
+    }
+  }
+
+  t1_bomb_area_01{
+    type:t="Sphere"
+    tm:m=[[-500.0, 0.0, 7.62939e-05] [0.0, 500.0, 0.0] [-7.62939e-05, 0.0, -500.0] [-14411.6, 147.606, 3712.6]]
     objLayer:i=0
+
+    props{
+    }
+  }
+
+  t1_bomb_area_02{
+    type:t="Sphere"
+    tm:m=[[-500.0, 0.0, 7.62939e-05] [0.0, 500.0, 0.0] [-7.62939e-05, 0.0, -500.0] [-11898.2, 173.532, 2866.56]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  t1_bomb_area_03{
+    type:t="Sphere"
+    tm:m=[[-500.0, 0.0, 7.62939e-05] [0.0, 500.0, 0.0] [-7.62939e-05, 0.0, -500.0] [-6882.6, 412.471, 3120.15]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  t1_bomb_area_04{
+    type:t="Sphere"
+    tm:m=[[-500.0, 0.0, 7.62939e-05] [0.0, 500.0, 0.0] [-7.62939e-05, 0.0, -500.0] [-4327.61, 485.442, 3772.08]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  t2_bomb_area_01{
+    type:t="Sphere"
+    tm:m=[[-500.0, 0.0, 7.62939e-05] [0.0, 500.0, 0.0] [-7.62939e-05, 0.0, -500.0] [-14670.1, 248.832, 9379.38]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  t2_bomb_area_02{
+    type:t="Sphere"
+    tm:m=[[-500.0, 0.0, 7.62939e-05] [0.0, 500.0, 0.0] [-7.62939e-05, 0.0, -500.0] [-11781.5, 108.642, 10456.4]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  t2_bomb_area_03{
+    type:t="Sphere"
+    tm:m=[[-500.0, 0.0, 7.62939e-05] [0.0, 500.0, 0.0] [-7.62939e-05, 0.0, -500.0] [-4522.52, 592.452, 9534.52]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  t2_bomb_area_04{
+    type:t="Sphere"
+    tm:m=[[-500.0, 0.0, 7.62939e-05] [0.0, 500.0, 0.0] [-7.62939e-05, 0.0, -500.0] [-7101.42, 389.863, 10447.5]]
+    objLayer:i=0
+
+    props{
+    }
+  }
+
+  t1_bomb_area{
+    type:t="Sphere"
+    tm:m=[[0.00150996, 0.0, 20000.0] [0.0, 20000.0, 0.0] [-20000.0, 0.0, 0.00150996] [-9583.3, 494.567, 624.593]]
+    objLayer:i=3
+
+    props{
+    }
+  }
+
+  t2_bomb_area{
+    type:t="Sphere"
+    tm:m=[[0.00150996, 0.0, -20000.0] [0.0, 20000.0, 0.0] [20000.0, 0.0, 0.00150996] [-9583.3, 542.297, 12613.8]]
+    objLayer:i=3
 
     props{
     }
@@ -702,7 +925,7 @@ objLayers{
   }
 
   layer{
-    enabled:b=yes
+    enabled:b=no
   }
 }
 

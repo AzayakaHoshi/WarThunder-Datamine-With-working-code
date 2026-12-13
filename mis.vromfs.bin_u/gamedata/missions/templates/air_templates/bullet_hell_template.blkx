@@ -1,0 +1,426 @@
+selected_tag:t=""
+bin_dump_file:t=""
+
+mission_settings{
+
+  player{
+    army:i=1
+  }
+
+  player_teamB{
+    army:i=2
+  }
+
+  mission{
+    type:t="domination"
+    level:t="levels/water.bin"
+    environment:t="Day"
+    weather:t="clear"
+  }
+}
+
+imports{
+
+  import_record{
+    file:t="gamedata/missions/templates/player_unit_template.blk"
+    importAreas:b=yes
+    importUnits:b=yes
+    importTriggers:b=yes
+    importMissionObjectives:b=yes
+    importWayPoints:b=yes
+    importDialogs:b=yes
+    showAreas:b=yes
+    showUnits:b=yes
+    showTriggers:b=yes
+    showMissionObjectives:b=yes
+    showWayPoints:b=yes
+    showDialogs:b=yes
+
+    excludes{
+    }
+  }
+}
+
+triggers{
+  isCategory:b=yes
+  is_enabled:b=yes
+
+  bullet_hell_initial{
+    is_enabled:b=yes
+    comments:t=""
+
+    props{
+      actionsType:t="PERFORM_ONE_BY_ONE"
+      conditionsType:t="ALL"
+      enableAfterComplete:b=no
+    }
+
+    events{
+
+      initMission{
+      }
+    }
+
+    conditions{
+    }
+
+    actions{
+
+      missionForceMusic{
+        evName:t="jet_dogfight"
+      }
+
+      missionBattleArea{
+        air:b=yes
+        ground:b=no
+        mapArea:b=no
+        airMapArea:b=yes
+        killArea:b=no
+        detectionArea:b=no
+        killOutOfBattleArea:b=yes
+        area:t="@battle_area_name"
+      }
+
+      missionMarkAsRespawnPoint{
+        loc_name:t="missions/air_spawn"
+        radius:r=-1.0
+        target:t="@t1_spawn_area_name"
+        team:t="A"
+        showOnMap:b=yes
+        hideForEnemy:b=yes
+
+        tags{
+          type_bomber:b=yes
+          type_fighter:b=yes
+          type_assault:b=yes
+        }
+      }
+
+      missionMarkAsRespawnPoint{
+        loc_name:t="missions/air_spawn"
+        radius:r=-1.0
+        target:t="@t2_spawn_area_name"
+        team:t="B"
+        showOnMap:b=yes
+        hideForEnemy:b=yes
+
+        tags{
+          type_bomber:b=yes
+          type_fighter:b=yes
+          type_assault:b=yes
+        }
+      }
+
+      missionMarkAsRearmZone{
+        army:i=1
+        area_name:t="@t1_rearm_area_name"
+        enabled:b=yes
+        restoreWhenNoAmmoLeft:b=yes
+        reloadExplosives:b=no
+        hideMarkers:b=yes
+        needToShowInWorldHUD:b=yes
+
+        tags{
+          air:b=yes
+        }
+      }
+
+      missionMarkAsRearmZone{
+        army:i=2
+        area_name:t="@t2_rearm_area_name"
+        enabled:b=yes
+        restoreWhenNoAmmoLeft:b=yes
+        reloadExplosives:b=no
+        hideMarkers:b=yes
+        needToShowInWorldHUD:b=yes
+
+        tags{
+          air:b=yes
+        }
+      }
+    }
+
+    else_actions{
+    }
+  }
+
+  bullet_hell_disarming{
+    is_enabled:b=yes
+    comments:t=""
+
+    props{
+      actionsType:t="PERFORM_ONE_BY_ONE"
+      conditionsType:t="ALL"
+      enableAfterComplete:b=yes
+    }
+
+    events{
+
+      periodicEvent{
+        time:r=0.5
+      }
+    }
+
+    conditions{
+    }
+
+    actions{
+
+      playHint{
+        hintType:t="standard"
+        name:t="hints/bullet_hell/guns_only"
+        action:t="show"
+        shouldFadeOut:b=no
+        isOverFade:b=no
+        time:r=5.0
+        priority:i=0
+        target_marking:i=0
+        object_var_name:t=""
+        object_var_comp_op:t="equal"
+        object_var_value:i=0
+        target:t="all_players_squad"
+        target_type:t="canBomb"
+      }
+
+      unitSetZeroAmmo{
+        target:t="all_players_squad"
+        target_type:t="canBomb"
+        trigger:t="bombs"
+        trigger:t="rockets"
+        trigger:t="guided bombs"
+        trigger:t="atgm"
+        trigger:t="aam"
+        trigger:t="torpedoes"
+        trigger:t="mines"
+      }
+    }
+
+    else_actions{
+    }
+  }
+
+  t1_refuel{
+    is_enabled:b=yes
+    comments:t=""
+
+    props{
+      actionsType:t="PERFORM_ONE_BY_ONE"
+      conditionsType:t="ALL"
+      enableAfterComplete:b=yes
+    }
+
+    events{
+
+      periodicEvent{
+        time:r=1.0
+      }
+    }
+
+    conditions{
+
+      unitWhenInArea{
+        math:t="2D"
+        object_type:t="isAlive"
+        object_marking:i=0
+        object_var_name:t=""
+        object_var_comp_op:t="equal"
+        check_objects:t="any"
+        object:t="t1_players_squad"
+        target:t="@t1_rearm_area_name"
+      }
+
+      unitFuelLess{
+        object_type:t="isAlive"
+        fuelRelMin:r=0.8
+        object:t="t1_players_squad"
+      }
+    }
+
+    actions{
+
+      unitRestore{
+        target_marking:i=0
+        ressurectIfDead:b=no
+        fullRestore:b=no
+        target:t="t1_players_squad"
+        ammoRestore:b=no
+        fuelRestore:b=yes
+        useForTriggerFiltered:b=yes
+      }
+    }
+
+    else_actions{
+    }
+  }
+
+  t2_refuel{
+    is_enabled:b=yes
+    comments:t=""
+
+    props{
+      actionsType:t="PERFORM_ONE_BY_ONE"
+      conditionsType:t="ALL"
+      enableAfterComplete:b=yes
+    }
+
+    events{
+
+      periodicEvent{
+        time:r=1.0
+      }
+    }
+
+    conditions{
+
+      unitWhenInArea{
+        math:t="2D"
+        object_type:t="isAlive"
+        object_marking:i=0
+        object_var_name:t=""
+        object_var_comp_op:t="equal"
+        check_objects:t="any"
+        object:t="t2_players_squad"
+        target:t="@t2_rearm_area_name"
+      }
+
+      unitFuelLess{
+        object_type:t="isAlive"
+        fuelRelMin:r=0.8
+        object:t="t2_players_squad"
+      }
+    }
+
+    actions{
+
+      unitRestore{
+        target_marking:i=0
+        ressurectIfDead:b=no
+        fullRestore:b=no
+        target:t="t2_players_squad"
+        ammoRestore:b=no
+        fuelRestore:b=yes
+        useForTriggerFiltered:b=yes
+      }
+    }
+
+    else_actions{
+    }
+  }
+
+  rearm_hint{
+    is_enabled:b=yes
+    comments:t=""
+
+    props{
+      actionsType:t="PERFORM_ONE_BY_ONE"
+      conditionsType:t="ANY"
+      enableAfterComplete:b=yes
+    }
+
+    events{
+
+      periodicEvent{
+        time:r=0.4
+      }
+    }
+
+    conditions{
+
+      unitWhenInArea{
+        math:t="2D"
+        object_type:t="isAlive"
+        object_marking:i=0
+        object_var_name:t=""
+        object_var_comp_op:t="equal"
+        check_objects:t="any"
+        object:t="t1_players_squad"
+        target:t="@t1_rearm_area_name"
+        unit_type_ex:t="noAmmo"
+      }
+
+      unitWhenInArea{
+        math:t="2D"
+        object_type:t="isAlive"
+        object_marking:i=0
+        object_var_name:t=""
+        object_var_comp_op:t="equal"
+        check_objects:t="any"
+        object:t="t2_players_squad"
+        target:t="@t2_rearm_area_name"
+        unit_type_ex:t="noAmmo"
+      }
+    }
+
+    actions{
+
+      playHint{
+        hintType:t="standard"
+        name:t="hints/auto_rearm"
+        action:t="show"
+        shouldFadeOut:b=no
+        isOverFade:b=no
+        time:r=0.6
+        priority:i=0
+        target_marking:i=0
+        object_var_name:t=""
+        object_var_comp_op:t="equal"
+        object_var_value:i=0
+        target:t="all_players_squad"
+        useForTriggerFiltered:b=yes
+      }
+    }
+
+    else_actions{
+    }
+  }
+}
+
+mission_objectives{
+  isCategory:b=yes
+  is_enabled:b=yes
+}
+
+variables{
+  battle_area_name:t="battle_area"
+  t1_spawn_area_name:t="t1_spawn"
+  t2_spawn_area_name:t="t2_spawn"
+  t1_rearm_area_name:t="t1_rearm"
+  t2_rearm_area_name:t="t2_rearm"
+}
+
+dialogs{
+}
+
+airfields{
+}
+
+effects{
+}
+
+units{
+}
+
+areas{
+}
+
+objLayers{
+
+  layer{
+    enabled:b=yes
+  }
+
+  layer{
+    enabled:b=yes
+  }
+
+  layer{
+    enabled:b=yes
+  }
+
+  layer{
+    enabled:b=no
+  }
+}
+
+wayPoints{
+}

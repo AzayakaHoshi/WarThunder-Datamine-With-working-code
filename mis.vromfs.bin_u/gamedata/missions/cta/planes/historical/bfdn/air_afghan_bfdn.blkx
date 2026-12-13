@@ -216,136 +216,133 @@ mission_settings{
 imports{
 
   import_record{
-    file:t="gameData/missions/templates/base_logic_template.blk"
+    file:t="gamedata/missions/templates/base_logic_template.blk"
     importAreas:b=yes
     importUnits:b=yes
     importTriggers:b=yes
     importMissionObjectives:b=yes
     importWayPoints:b=yes
+    importDialogs:b=yes
     showAreas:b=yes
     showUnits:b=yes
     showTriggers:b=yes
     showMissionObjectives:b=yes
     showWayPoints:b=yes
+    showDialogs:b=yes
 
     excludes{
     }
   }
 
   import_record{
-    file:t="gameData/missions/templates/destroy_airfield_zone_template.blk"
+    file:t="gamedata/missions/templates/players_adjuster_template.blk"
     importAreas:b=yes
     importUnits:b=yes
     importTriggers:b=yes
     importMissionObjectives:b=yes
     importWayPoints:b=yes
+    importDialogs:b=yes
     showAreas:b=yes
     showUnits:b=yes
     showTriggers:b=yes
     showMissionObjectives:b=yes
     showWayPoints:b=yes
+    showDialogs:b=yes
 
     excludes{
     }
   }
 
   import_record{
-    file:t="gameData/missions/templates/destroy_bomb_areas_template.blk"
+    file:t="gamedata/missions/templates/land_units_move_template.blk"
     importAreas:b=yes
     importUnits:b=yes
     importTriggers:b=yes
     importMissionObjectives:b=yes
     importWayPoints:b=yes
+    importDialogs:b=yes
     showAreas:b=yes
     showUnits:b=yes
     showTriggers:b=yes
     showMissionObjectives:b=yes
     showWayPoints:b=yes
+    showDialogs:b=yes
 
     excludes{
     }
   }
 
   import_record{
-    file:t="gameData/missions/templates/players_adjuster_template.blk"
+    file:t="gamedata/missions/bridges/air_afghan_bridges.blk"
     importAreas:b=yes
     importUnits:b=yes
     importTriggers:b=yes
     importMissionObjectives:b=yes
     importWayPoints:b=yes
+    importDialogs:b=yes
     showAreas:b=yes
     showUnits:b=yes
     showTriggers:b=yes
     showMissionObjectives:b=yes
     showWayPoints:b=yes
+    showDialogs:b=yes
 
     excludes{
     }
   }
 
   import_record{
-    file:t="gameData/missions/templates/land_units_move_template.blk"
+    file:t="gamedata/missions/templates/air_templates/rb_air_spawns_template.blk"
     importAreas:b=yes
     importUnits:b=yes
     importTriggers:b=yes
     importMissionObjectives:b=yes
     importWayPoints:b=yes
+    importDialogs:b=yes
     showAreas:b=yes
     showUnits:b=yes
     showTriggers:b=yes
     showMissionObjectives:b=yes
     showWayPoints:b=yes
+    showDialogs:b=yes
 
     excludes{
     }
   }
 
   import_record{
-    file:t="gameData/missions/bridges/air_afghan_bridges.blk"
+    file:t="gamedata/missions/templates/air_templates/aat_aaa_template.blk"
     importAreas:b=yes
     importUnits:b=yes
     importTriggers:b=yes
     importMissionObjectives:b=yes
     importWayPoints:b=yes
+    importDialogs:b=yes
     showAreas:b=yes
     showUnits:b=yes
     showTriggers:b=yes
     showMissionObjectives:b=yes
     showWayPoints:b=yes
+    showDialogs:b=yes
 
     excludes{
     }
   }
 
   import_record{
-    file:t="gameData/missions/templates/air_templates/rb_air_spawns_template.blk"
+    file:t="gamedata/missions/cta/planes/historical/BfDn/air_afghan/bdt_bases_destroy_part.blk"
     importAreas:b=yes
     importUnits:b=yes
     importTriggers:b=yes
     importMissionObjectives:b=yes
     importWayPoints:b=yes
+    importDialogs:b=yes
     showAreas:b=yes
     showUnits:b=yes
     showTriggers:b=yes
     showMissionObjectives:b=yes
     showWayPoints:b=yes
-
-    excludes{
-    }
-  }
-
-  import_record{
-    file:t="gameData/missions/templates/air_templates/aat_aaa_template.blk"
-    importAreas:b=yes
-    importUnits:b=yes
-    importTriggers:b=yes
-    importMissionObjectives:b=yes
-    importWayPoints:b=yes
-    showAreas:b=yes
-    showUnits:b=yes
-    showTriggers:b=yes
-    showMissionObjectives:b=yes
-    showWayPoints:b=yes
+    showDialogs:b=yes
 
     excludes{
     }
@@ -377,11 +374,6 @@ triggers{
 
     actions{
 
-      varSetBool{
-        value:b=yes
-        var:t="isBombingZonesAffect"
-      }
-
       unitSetProperties{
         object:t="t1_def_art_aaa_squad"
         object:t="t2_def_art_aaa_squad"
@@ -396,6 +388,15 @@ triggers{
         fireRandom:b=yes
         targetChangeInterval:r=5.0
         targetChangeProb:r=0.25
+      }
+
+      comment{
+        value:t="force air spawns"
+      }
+
+      varSetBool{
+        value:b=yes
+        var:t="force_air_spawn"
       }
     }
 
@@ -509,6 +510,7 @@ triggers{
         target_var_name:t=""
         target_var_comp_op:t="equal"
         target_var_value:i=0
+        shouldKeepAirFormation:b=yes
         object:t="t2_bombers"
       }
 
@@ -519,12 +521,12 @@ triggers{
 
       unitSetIndication{
         set:b=yes
+        target:t="t1_quest_units_squad"
+        target:t="t2_quest_units_squad"
         target_marking:i=0
         object_var_name:t=""
         object_var_comp_op:t="equal"
         object_var_value:i=0
-        target:t="t1_quest_units_squad"
-        target:t="t2_quest_units_squad"
       }
 
       wait{
@@ -612,7 +614,7 @@ triggers{
     }
   }
 
-  "t2_bombers come_1st_wp"{
+  t2_bombers_come_1st_wp{
     is_enabled:b=yes
     comments:t=""
 
@@ -777,6 +779,7 @@ triggers{
         target_var_name:t=""
         target_var_comp_op:t="equal"
         target_var_value:i=0
+        shouldKeepAirFormation:b=yes
         object:t="t2_bombers"
         useForTriggerFiltered:b=yes
       }
@@ -1236,80 +1239,8 @@ units{
   }
 
   objectGroups{
-    name:t="t2_bomb_target_01"
-    tm:m=[[-0.801528, 0.0, 0.597957] [0.0, 1.0, 0.0] [-0.597957, 0.0, -0.801528] [-12821.2, 1510.49, -32849.3]]
-    unit_class:t="dynBase_fuel_storage_square"
-    objLayer:i=2
-
-    props{
-      army:i=2
-      active:b=yes
-    }
-  }
-
-  objectGroups{
-    name:t="t2_bomb_target_02"
-    tm:m=[[-0.5373, 0.0, 0.843391] [0.0, 1.0, 0.0] [-0.843391, 0.0, -0.5373] [-6474.58, 1559.8, -34891.5]]
-    unit_class:t="dynBase_ammunition_camp_square"
-    objLayer:i=2
-
-    props{
-      army:i=2
-      active:b=yes
-    }
-  }
-
-  objectGroups{
-    name:t="t2_bomb_target_03"
-    tm:m=[[0.0815311, 0.0, 0.996671] [0.0, 1.0, 0.0] [-0.996671, 0.0, 0.0815311] [-2834.81, 1506.99, -35311.5]]
-    unit_class:t="cargo_zone_square"
-    objLayer:i=2
-
-    props{
-      army:i=2
-      active:b=yes
-    }
-  }
-
-  objectGroups{
-    name:t="t1_bomb_target_01"
-    tm:m=[[-0.825703, 0.0, 0.564105] [0.0, 1.0, 0.0] [-0.564105, 0.0, -0.825703] [-3939.26, 1852.48, -11982.0]]
-    unit_class:t="dynBase_ammunition_camp_square"
-    objLayer:i=2
-
-    props{
-      army:i=1
-      active:b=yes
-    }
-  }
-
-  objectGroups{
-    name:t="t1_bomb_target_02"
-    tm:m=[[-0.5373, 0.0, 0.843391] [0.0, 1.0, 0.0] [-0.843391, 0.0, -0.5373] [-162.582, 1978.13, -12794.2]]
-    unit_class:t="dynBase_small_factory_square"
-    objLayer:i=2
-
-    props{
-      army:i=1
-      active:b=yes
-    }
-  }
-
-  objectGroups{
-    name:t="t1_bomb_target_03"
-    tm:m=[[-0.5373, 0.0, 0.843391] [0.0, 1.0, 0.0] [-0.843391, 0.0, -0.5373] [3733.37, 2136.8, -15587.0]]
-    unit_class:t="dynBase_military_base_square"
-    objLayer:i=2
-
-    props{
-      army:i=1
-      active:b=yes
-    }
-  }
-
-  objectGroups{
     name:t="objectGroups_01"
-    tm:m=[[-0.996197, -0.00663668, -0.0868853] [-0.00586717, 0.999941, -0.00910901] [0.0869406, -0.0085646, -0.996177] [-4268.2, 1600.45, -26326.6]]
+    tm:m=[[-0.996197, -0.00663668, -0.0868853] [-0.00586717, 0.999941, -0.00910901] [0.0869406, -0.0085646, -0.996177] [-4268.2, 1624.1, -26326.6]]
     unit_class:t="dynTrench_small_axis"
     objLayer:i=2
 
@@ -1321,7 +1252,7 @@ units{
 
   objectGroups{
     name:t="objectGroups_02"
-    tm:m=[[-0.991005, -0.0295477, -0.130526] [-0.0298026, 0.999556, 0.0] [0.130468, 0.00389002, -0.991445] [-1058.5, 1669.5, -25962.2]]
+    tm:m=[[-0.991005, -0.0295477, -0.130526] [-0.0298026, 0.999556, 0.0] [0.130468, 0.00389002, -0.991445] [-1058.5, 1589.31, -25962.2]]
     unit_class:t="dynTrench_small_axis"
     objLayer:i=2
 
@@ -1333,7 +1264,7 @@ units{
 
   objectGroups{
     name:t="objectGroups_03"
-    tm:m=[[1.0, 0.0, 0.0] [0.0, 0.99971, -0.02407] [0.0, 0.02407, 0.99971] [-3358.05, 1622.75, -26193.4]]
+    tm:m=[[1.0, 0.0, 0.0] [0.0, 0.99971, -0.02407] [0.0, 0.02407, 0.99971] [-3358.05, 1633.83, -26193.4]]
     unit_class:t="dynTrench_small_bunker_axis"
     objLayer:i=2
 
@@ -1345,7 +1276,7 @@ units{
 
   objectGroups{
     name:t="objectGroups_04"
-    tm:m=[[0.999796, 0.0201995, 0.0] [-0.0201995, 0.999796, 0.0] [0.0, 0.0, 1.0] [-1977.15, 1656.65, -26014.6]]
+    tm:m=[[0.999796, 0.0201995, 0.0] [-0.0201995, 0.999796, 0.0] [0.0, 0.0, 1.0] [-1977.15, 1574.8, -26014.6]]
     unit_class:t="dynTrench_small_bunker_axis"
     objLayer:i=2
 
@@ -1357,7 +1288,7 @@ units{
 
   objectGroups{
     name:t="objectGroups_05"
-    tm:m=[[0.999926, 0.0121268, 0.0] [-0.0121268, 0.999926, 0.0] [0.0, 0.0, 1.0] [-2860.35, 1633.95, -26150.3]]
+    tm:m=[[0.999926, 0.0121268, 0.0] [-0.0121268, 0.999926, 0.0] [0.0, 0.0, 1.0] [-2860.35, 1632.12, -26150.3]]
     unit_class:t="dynTrench_small_bunker_axis"
     objLayer:i=2
 
@@ -2161,8 +2092,8 @@ units{
 
   air_defence{
     name:t="t1_atack_aaa_01"
-    tm:m=[[0.0251684, 0.0, -0.999683] [0.0, 1.0, 0.0] [0.999683, 0.0, 0.0251684] [-2238.03, 1840.45, -19802.6]]
-    unit_class:t="ussr_zis5_37mm"
+    tm:m=[[0.0251684, 0.0, -0.999683] [0.0, 1.0, 0.0] [0.999683, 0.0, 0.0251684] [-2238.03, 1857.91, -19802.6]]
+    unit_class:t="ussr_zis5_20mm"
     objLayer:i=1
     closed_waypoints:b=no
     isShipSpline:b=no
@@ -2209,8 +2140,8 @@ units{
 
   air_defence{
     name:t="t1_atack_aaa_02"
-    tm:m=[[0.173648, 0.0, -0.984808] [0.0, 1.0, 0.0] [0.984808, 0.0, 0.173648] [-3412.33, 1840.45, -19895.3]]
-    unit_class:t="ussr_zis5_37mm"
+    tm:m=[[0.173648, 0.0, -0.984808] [0.0, 1.0, 0.0] [0.984808, 0.0, 0.173648] [-3412.33, 1835.58, -19895.3]]
+    unit_class:t="ussr_zis5_20mm"
     objLayer:i=1
     closed_waypoints:b=no
     isShipSpline:b=no
@@ -2257,8 +2188,8 @@ units{
 
   air_defence{
     name:t="t1_atack_aaa_03"
-    tm:m=[[0.173648, 0.0, -0.984808] [0.0, 1.0, 0.0] [0.984808, 0.0, 0.173648] [-4517.79, 1840.45, -20224.3]]
-    unit_class:t="ussr_zis5_37mm"
+    tm:m=[[0.173648, 0.0, -0.984808] [0.0, 1.0, 0.0] [0.984808, 0.0, 0.173648] [-4517.79, 1817.4, -20224.3]]
+    unit_class:t="ussr_zis5_20mm"
     objLayer:i=1
     closed_waypoints:b=no
     isShipSpline:b=no
@@ -2305,8 +2236,8 @@ units{
 
   air_defence{
     name:t="t1_atack_aaa_04"
-    tm:m=[[0.173648, 0.0, -0.984808] [0.0, 1.0, 0.0] [0.984808, 0.0, 0.173648] [-5341.18, 1840.45, -20619.1]]
-    unit_class:t="ussr_zis5_37mm"
+    tm:m=[[0.173648, 0.0, -0.984808] [0.0, 1.0, 0.0] [0.984808, 0.0, 0.173648] [-5341.18, 1809.72, -20619.1]]
+    unit_class:t="ussr_zis5_20mm"
     objLayer:i=1
     closed_waypoints:b=no
     isShipSpline:b=no
@@ -2353,8 +2284,8 @@ units{
 
   air_defence{
     name:t="t2_def_aaa01"
-    tm:m=[[0.130526, 0.0, 0.991445] [0.0, 1.0, 0.0] [-0.991445, 0.0, 0.130526] [-4594.49, 1619.33, -26354.6]]
-    unit_class:t="germ_37mm_flak43_noground"
+    tm:m=[[0.130526, 0.0, 0.991445] [0.0, 1.0, 0.0] [-0.991445, 0.0, 0.130526] [-4594.49, 1595.93, -26354.6]]
+    unit_class:t="germ_20mm_flak38_noground"
     objLayer:i=1
     closed_waypoints:b=no
     isShipSpline:b=no
@@ -2388,8 +2319,8 @@ units{
 
   air_defence{
     name:t="t2_def_aaa02"
-    tm:m=[[0.130526, 0.0, 0.991445] [0.0, 1.0, 0.0] [-0.991445, 0.0, 0.130526] [-4417.94, 1606.12, -26400.8]]
-    unit_class:t="germ_37mm_flak43_noground"
+    tm:m=[[0.130526, 0.0, 0.991445] [0.0, 1.0, 0.0] [-0.991445, 0.0, 0.130526] [-4417.94, 1607.77, -26400.8]]
+    unit_class:t="germ_20mm_flak38_noground"
     objLayer:i=1
     closed_waypoints:b=no
     isShipSpline:b=no
@@ -2423,8 +2354,8 @@ units{
 
   air_defence{
     name:t="t2_def_aaa03"
-    tm:m=[[0.130526, 0.0, 0.991445] [0.0, 1.0, 0.0] [-0.991445, 0.0, 0.130526] [-4205.09, 1622.36, -26342.4]]
-    unit_class:t="germ_37mm_flak43_noground"
+    tm:m=[[0.130526, 0.0, 0.991445] [0.0, 1.0, 0.0] [-0.991445, 0.0, 0.130526] [-4205.09, 1627.81, -26342.4]]
+    unit_class:t="germ_20mm_flak38_noground"
     objLayer:i=1
     closed_waypoints:b=no
     isShipSpline:b=no
@@ -2458,8 +2389,8 @@ units{
 
   air_defence{
     name:t="t2_def_aaa04"
-    tm:m=[[0.130526, 0.0, 0.991445] [0.0, 1.0, 0.0] [-0.991445, 0.0, 0.130526] [-4066.19, 1635.58, -26411.0]]
-    unit_class:t="germ_37mm_flak43_noground"
+    tm:m=[[0.130526, 0.0, 0.991445] [0.0, 1.0, 0.0] [-0.991445, 0.0, 0.130526] [-4066.19, 1632.94, -26411.0]]
+    unit_class:t="germ_20mm_flak38_noground"
     objLayer:i=1
     closed_waypoints:b=no
     isShipSpline:b=no
@@ -2493,8 +2424,8 @@ units{
 
   air_defence{
     name:t="t2_def_aaa05"
-    tm:m=[[0.130526, 0.0, 0.991445] [0.0, 1.0, 0.0] [-0.991445, 0.0, 0.130526] [-3973.89, 1629.3, -26322.2]]
-    unit_class:t="germ_37mm_flak43_noground"
+    tm:m=[[0.130526, 0.0, 0.991445] [0.0, 1.0, 0.0] [-0.991445, 0.0, 0.130526] [-3973.89, 1634.06, -26322.2]]
+    unit_class:t="germ_20mm_flak38_noground"
     objLayer:i=1
     closed_waypoints:b=no
     isShipSpline:b=no
@@ -2528,8 +2459,8 @@ units{
 
   air_defence{
     name:t="t2_def_aaa06"
-    tm:m=[[0.130526, 0.0, 0.991445] [0.0, 1.0, 0.0] [-0.991445, 0.0, 0.130526] [-3822.19, 1634.13, -26410.0]]
-    unit_class:t="germ_37mm_flak43_noground"
+    tm:m=[[0.130526, 0.0, 0.991445] [0.0, 1.0, 0.0] [-0.991445, 0.0, 0.130526] [-3822.19, 1634.07, -26410.0]]
+    unit_class:t="germ_20mm_flak38_noground"
     objLayer:i=1
     closed_waypoints:b=no
     isShipSpline:b=no
@@ -2563,8 +2494,8 @@ units{
 
   air_defence{
     name:t="t2_def_aaa07"
-    tm:m=[[0.130526, 0.0238641, 0.991158] [0.0, 0.99971, -0.02407] [-0.991445, 0.00314176, 0.130488] [-3347.64, 1626.1, -26241.8]]
-    unit_class:t="germ_37mm_flak43_noground"
+    tm:m=[[0.130526, 0.0238641, 0.991158] [0.0, 0.99971, -0.02407] [-0.991445, 0.00314176, 0.130488] [-3347.64, 1633.99, -26241.8]]
+    unit_class:t="germ_20mm_flak38_noground"
     objLayer:i=1
     closed_waypoints:b=no
     isShipSpline:b=no
@@ -2598,8 +2529,8 @@ units{
 
   air_defence{
     name:t="t2_def_aaa08"
-    tm:m=[[0.130516, 0.00158287, 0.991445] [-0.0121268, 0.999926, 0.0] [-0.991372, -0.0120231, 0.130526] [-2849.76, 1638.93, -26198.5]]
-    unit_class:t="germ_37mm_flak43_noground"
+    tm:m=[[0.130516, 0.00158287, 0.991445] [-0.0121268, 0.999926, 0.0] [-0.991372, -0.0120231, 0.130526] [-2849.76, 1631.63, -26198.5]]
+    unit_class:t="germ_20mm_flak38_noground"
     objLayer:i=1
     closed_waypoints:b=no
     isShipSpline:b=no
@@ -2633,8 +2564,8 @@ units{
 
   air_defence{
     name:t="t2_def_aaa09"
-    tm:m=[[0.130516, 0.00158287, 0.991445] [-0.0121268, 0.999926, 0.0] [-0.991372, -0.0120231, 0.130526] [-2784.21, 1634.37, -26317.5]]
-    unit_class:t="germ_37mm_flak43_noground"
+    tm:m=[[0.130516, 0.00158287, 0.991445] [-0.0121268, 0.999926, 0.0] [-0.991372, -0.0120231, 0.130526] [-2784.21, 1628.38, -26317.5]]
+    unit_class:t="germ_20mm_flak38_noground"
     objLayer:i=1
     closed_waypoints:b=no
     isShipSpline:b=no
@@ -2668,8 +2599,8 @@ units{
 
   air_defence{
     name:t="t2_def_aaa10"
-    tm:m=[[0.130462, 0.00410057, 0.991445] [-0.0314157, 0.999506, 0.0] [-0.990956, -0.031147, 0.130526] [-1966.73, 1661.44, -26062.7]]
-    unit_class:t="germ_37mm_flak43_noground"
+    tm:m=[[0.130462, 0.00410057, 0.991445] [-0.0314157, 0.999506, 0.0] [-0.990956, -0.031147, 0.130526] [-1966.73, 1575.62, -26062.7]]
+    unit_class:t="germ_20mm_flak38_noground"
     objLayer:i=1
     closed_waypoints:b=no
     isShipSpline:b=no
@@ -2703,8 +2634,8 @@ units{
 
   air_defence{
     name:t="t2_def_aaa11"
-    tm:m=[[-0.422431, -0.0125952, 0.906308] [-0.0298026, 0.999556, 0.0] [-0.905905, -0.0270104, -0.422619] [-1382.53, 1681.5, -26003.7]]
-    unit_class:t="germ_37mm_flak43_noground"
+    tm:m=[[-0.422431, -0.0125952, 0.906308] [-0.0298026, 0.999556, 0.0] [-0.905905, -0.0270104, -0.422619] [-1382.53, 1583.85, -26003.7]]
+    unit_class:t="germ_20mm_flak38_noground"
     objLayer:i=1
     closed_waypoints:b=no
     isShipSpline:b=no
@@ -2738,8 +2669,8 @@ units{
 
   air_defence{
     name:t="t2_def_aaa12"
-    tm:m=[[0.130468, 0.00389002, 0.991445] [-0.0298026, 0.999556, 0.0] [-0.991005, -0.0295477, 0.130526] [-994.758, 1677.23, -25975.0]]
-    unit_class:t="germ_37mm_flak43_noground"
+    tm:m=[[0.130468, 0.00389002, 0.991445] [-0.0298026, 0.999556, 0.0] [-0.991005, -0.0295477, 0.130526] [-994.758, 1591.09, -25975.0]]
+    unit_class:t="germ_20mm_flak38_noground"
     objLayer:i=1
     closed_waypoints:b=no
     isShipSpline:b=no
@@ -2773,8 +2704,8 @@ units{
 
   air_defence{
     name:t="t2_def_aaa13"
-    tm:m=[[0.130468, 0.00389002, 0.991445] [-0.0298026, 0.999556, 0.0] [-0.991005, -0.0295477, 0.130526] [-1145.02, 1683.54, -26112.5]]
-    unit_class:t="germ_37mm_flak43_noground"
+    tm:m=[[0.130468, 0.00389002, 0.991445] [-0.0298026, 0.999556, 0.0] [-0.991005, -0.0295477, 0.130526] [-1145.02, 1589.42, -26112.5]]
+    unit_class:t="germ_20mm_flak38_noground"
     objLayer:i=1
     closed_waypoints:b=no
     isShipSpline:b=no
@@ -2808,8 +2739,8 @@ units{
 
   air_defence{
     name:t="t2_def_aaa14"
-    tm:m=[[0.130468, 0.00389002, 0.991445] [-0.0298026, 0.999556, 0.0] [-0.991005, -0.0295477, 0.130526] [-881.484, 1678.68, -25897.7]]
-    unit_class:t="germ_37mm_flak43_noground"
+    tm:m=[[0.130468, 0.00389002, 0.991445] [-0.0298026, 0.999556, 0.0] [-0.991005, -0.0295477, 0.130526] [-881.484, 1591.93, -25897.7]]
+    unit_class:t="germ_20mm_flak38_noground"
     objLayer:i=1
     closed_waypoints:b=no
     isShipSpline:b=no
@@ -2843,8 +2774,8 @@ units{
 
   air_defence{
     name:t="t2_def_aaa15"
-    tm:m=[[0.130468, 0.00389002, 0.991445] [-0.0298026, 0.999556, 0.0] [-0.991005, -0.0295477, 0.130526] [-853.344, 1690.1, -26037.5]]
-    unit_class:t="germ_37mm_flak43_noground"
+    tm:m=[[0.130468, 0.00389002, 0.991445] [-0.0298026, 0.999556, 0.0] [-0.991005, -0.0295477, 0.130526] [-853.344, 1594.26, -26037.5]]
+    unit_class:t="germ_20mm_flak38_noground"
     objLayer:i=1
     closed_waypoints:b=no
     isShipSpline:b=no
@@ -2878,8 +2809,8 @@ units{
 
   air_defence{
     name:t="t2_def_aaa16"
-    tm:m=[[0.130468, 0.00389002, 0.991445] [-0.0298026, 0.999556, 0.0] [-0.991005, -0.0295477, 0.130526] [-609.037, 1685.67, -26026.6]]
-    unit_class:t="germ_37mm_flak43_noground"
+    tm:m=[[0.130468, 0.00389002, 0.991445] [-0.0298026, 0.999556, 0.0] [-0.991005, -0.0295477, 0.130526] [-609.037, 1597.92, -26026.6]]
+    unit_class:t="germ_20mm_flak38_noground"
     objLayer:i=1
     closed_waypoints:b=no
     isShipSpline:b=no
@@ -2913,8 +2844,8 @@ units{
 
   air_defence{
     name:t="t1_def_aaa01"
-    tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [18.4745, 1965.17, -18739.2]]
-    unit_class:t="ussr_37mm_61k_noground"
+    tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [-1072.49, 1965.17, -19076.3]]
+    unit_class:t="ussr_zis5_20mm"
     objLayer:i=1
     closed_waypoints:b=no
     isShipSpline:b=no
@@ -2948,8 +2879,8 @@ units{
 
   air_defence{
     name:t="t1_def_aaa02"
-    tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [-1476.46, 1940.85, -18148.3]]
-    unit_class:t="ussr_37mm_61k_noground"
+    tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [-1801.58, 1940.85, -18792.3]]
+    unit_class:t="ussr_zis5_20mm"
     objLayer:i=1
     closed_waypoints:b=no
     isShipSpline:b=no
@@ -2984,7 +2915,7 @@ units{
   air_defence{
     name:t="t1_def_aaa03"
     tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [-290.004, 1953.76, -18886.1]]
-    unit_class:t="ussr_37mm_61k_noground"
+    unit_class:t="ussr_zis5_20mm"
     objLayer:i=1
     closed_waypoints:b=no
     isShipSpline:b=no
@@ -3018,8 +2949,8 @@ units{
 
   air_defence{
     name:t="t1_def_aaa04"
-    tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [-1363.2, 1955.66, -17651.4]]
-    unit_class:t="ussr_37mm_61k_noground"
+    tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [-992.871, 1955.66, -18747.3]]
+    unit_class:t="ussr_zis5_20mm"
     objLayer:i=1
     closed_waypoints:b=no
     isShipSpline:b=no
@@ -3053,8 +2984,8 @@ units{
 
   air_defence{
     name:t="t1_def_aaa05"
-    tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [-1549.8, 1947.09, -17888.1]]
-    unit_class:t="ussr_37mm_61k_noground"
+    tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [-1829.23, 1947.09, -18466.4]]
+    unit_class:t="ussr_zis5_20mm"
     objLayer:i=1
     closed_waypoints:b=no
     isShipSpline:b=no
@@ -3829,7 +3760,7 @@ units{
 
   structures{
     name:t="t2_def_arty01"
-    tm:m=[[-0.0871556, 0.0, 0.996195] [0.0, 1.0, 0.0] [-0.996195, 0.0, -0.0871556] [-4554.82, 1621.05, -26319.7]]
+    tm:m=[[-0.0871556, 0.0, 0.996195] [0.0, 1.0, 0.0] [-0.996195, 0.0, -0.0871556] [-4554.82, 1599.63, -26319.7]]
     unit_class:t="germ_88mm_pak43_noground"
     objLayer:i=1
     closed_waypoints:b=no
@@ -3864,7 +3795,7 @@ units{
 
   structures{
     name:t="t2_def_arty02"
-    tm:m=[[-0.0871556, 0.0, 0.996195] [0.0, 1.0, 0.0] [-0.996195, 0.0, -0.0871556] [-4410.48, 1620.82, -26255.4]]
+    tm:m=[[-0.0871556, 0.0, 0.996195] [0.0, 1.0, 0.0] [-0.996195, 0.0, -0.0871556] [-4410.48, 1614.81, -26255.4]]
     unit_class:t="germ_88mm_pak43_noground"
     objLayer:i=1
     closed_waypoints:b=no
@@ -3899,7 +3830,7 @@ units{
 
   structures{
     name:t="t2_def_arty03"
-    tm:m=[[-0.0871556, 0.0, 0.996195] [0.0, 1.0, 0.0] [-0.996195, 0.0, -0.0871556] [-4172.78, 1622.4, -26314.8]]
+    tm:m=[[-0.0871556, 0.0, 0.996195] [0.0, 1.0, 0.0] [-0.996195, 0.0, -0.0871556] [-4172.78, 1629.75, -26314.8]]
     unit_class:t="germ_88mm_pak43_noground"
     objLayer:i=1
     closed_waypoints:b=no
@@ -3934,7 +3865,7 @@ units{
 
   structures{
     name:t="t2_def_arty04"
-    tm:m=[[-0.300706, 0.0, 0.953717] [0.0, 1.0, 0.0] [-0.953717, 0.0, -0.300706] [-4076.64, 1632.34, -26159.5]]
+    tm:m=[[-0.300706, 0.0, 0.953717] [0.0, 1.0, 0.0] [-0.953717, 0.0, -0.300706] [-4076.64, 1633.41, -26159.5]]
     unit_class:t="germ_88mm_pak43_noground"
     objLayer:i=1
     closed_waypoints:b=no
@@ -3969,7 +3900,7 @@ units{
 
   structures{
     name:t="t2_def_arty05"
-    tm:m=[[-0.0436192, 0.0, 0.999049] [0.0, 1.0, 0.0] [-0.999049, 0.0, -0.0436192] [-3938.37, 1641.06, -26132.9]]
+    tm:m=[[-0.0436192, 0.0, 0.999049] [0.0, 1.0, 0.0] [-0.999049, 0.0, -0.0436192] [-3938.37, 1634.07, -26132.9]]
     unit_class:t="germ_88mm_pak43_noground"
     objLayer:i=1
     closed_waypoints:b=no
@@ -4004,7 +3935,7 @@ units{
 
   structures{
     name:t="t2_def_arty06"
-    tm:m=[[-0.0871556, 0.0, 0.996195] [0.0, 1.0, 0.0] [-0.996195, 0.0, -0.0871556] [-4249.99, 1621.26, -26323.3]]
+    tm:m=[[-0.0871556, 0.0, 0.996195] [0.0, 1.0, 0.0] [-0.996195, 0.0, -0.0871556] [-4249.99, 1625.4, -26323.3]]
     unit_class:t="germ_88mm_pak43_noground"
     objLayer:i=1
     closed_waypoints:b=no
@@ -4039,7 +3970,7 @@ units{
 
   structures{
     name:t="t2_def_arty07"
-    tm:m=[[-0.0871556, 0.0239784, 0.995906] [0.0, 0.99971, -0.02407] [-0.996195, -0.00209783, -0.0871304] [-3347.74, 1634.95, -26184.7]]
+    tm:m=[[-0.0871556, 0.0239784, 0.995906] [0.0, 0.99971, -0.02407] [-0.996195, -0.00209783, -0.0871304] [-3347.74, 1633.91, -26184.7]]
     unit_class:t="germ_88mm_pak43_noground"
     objLayer:i=1
     closed_waypoints:b=no
@@ -4074,7 +4005,7 @@ units{
 
   structures{
     name:t="t2_def_arty08"
-    tm:m=[[-0.0871491, -0.00105692, 0.996195] [-0.0121268, 0.999926, 0.0] [-0.996122, -0.0120807, -0.0871556] [-2943.05, 1641.61, -26153.4]]
+    tm:m=[[-0.0871491, -0.00105692, 0.996195] [-0.0121268, 0.999926, 0.0] [-0.996122, -0.0120807, -0.0871556] [-2943.05, 1634.05, -26153.4]]
     unit_class:t="germ_88mm_pak43_noground"
     objLayer:i=1
     closed_waypoints:b=no
@@ -4109,7 +4040,7 @@ units{
 
   structures{
     name:t="t2_def_arty09"
-    tm:m=[[-0.0871491, -0.00105692, 0.996195] [-0.0121268, 0.999926, 0.0] [-0.996122, -0.0120807, -0.0871556] [-2778.06, 1640.06, -26122.2]]
+    tm:m=[[-0.0871491, -0.00105692, 0.996195] [-0.0121268, 0.999926, 0.0] [-0.996122, -0.0120807, -0.0871556] [-2778.06, 1628.33, -26122.2]]
     unit_class:t="germ_88mm_pak43_noground"
     objLayer:i=1
     closed_waypoints:b=no
@@ -4144,7 +4075,7 @@ units{
 
   structures{
     name:t="t2_def_arty10"
-    tm:m=[[-0.0871126, -0.00273806, 0.996195] [-0.0314157, 0.999506, 0.0] [-0.995703, -0.0312962, -0.0871556] [-1967.48, 1668.83, -26005.1]]
+    tm:m=[[-0.0871126, -0.00273806, 0.996195] [-0.0314157, 0.999506, 0.0] [-0.995703, -0.0312962, -0.0871556] [-1967.48, 1574.63, -26005.1]]
     unit_class:t="germ_88mm_pak43_noground"
     objLayer:i=1
     closed_waypoints:b=no
@@ -4179,7 +4110,7 @@ units{
 
   structures{
     name:t="t2_def_arty11"
-    tm:m=[[-0.216343, -0.00645045, 0.976296] [-0.0298026, 0.999556, 0.0] [-0.975862, -0.0290962, -0.216439] [-1224.24, 1679.92, -25944.9]]
+    tm:m=[[-0.216343, -0.00645045, 0.976296] [-0.0298026, 0.999556, 0.0] [-0.975862, -0.0290962, -0.216439] [-1224.24, 1586.97, -25944.9]]
     unit_class:t="germ_88mm_pak43_noground"
     objLayer:i=1
     closed_waypoints:b=no
@@ -4214,7 +4145,7 @@ units{
 
   structures{
     name:t="t2_def_arty12"
-    tm:m=[[-0.216343, -0.00645045, 0.976296] [-0.0298026, 0.999556, 0.0] [-0.975862, -0.0290962, -0.216439] [-1089.29, 1677.99, -25969.4]]
+    tm:m=[[-0.216343, -0.00645045, 0.976296] [-0.0298026, 0.999556, 0.0] [-0.975862, -0.0290962, -0.216439] [-1089.29, 1588.26, -25969.4]]
     unit_class:t="germ_88mm_pak43_noground"
     objLayer:i=1
     closed_waypoints:b=no
@@ -4249,7 +4180,7 @@ units{
 
   structures{
     name:t="t2_def_arty13"
-    tm:m=[[-0.216343, -0.00645045, 0.976296] [-0.0298026, 0.999556, 0.0] [-0.975862, -0.0290962, -0.216439] [-911.096, 1678.29, -25903.2]]
+    tm:m=[[-0.216343, -0.00645045, 0.976296] [-0.0298026, 0.999556, 0.0] [-0.975862, -0.0290962, -0.216439] [-911.096, 1591.38, -25903.2]]
     unit_class:t="germ_88mm_pak43_noground"
     objLayer:i=1
     closed_waypoints:b=no
@@ -4284,7 +4215,7 @@ units{
 
   structures{
     name:t="t2_def_arty14"
-    tm:m=[[-0.216343, -0.00645045, 0.976296] [-0.0298026, 0.999556, 0.0] [-0.975862, -0.0290962, -0.216439] [-874.438, 1684.15, -25786.4]]
+    tm:m=[[-0.216343, -0.00645045, 0.976296] [-0.0298026, 0.999556, 0.0] [-0.975862, -0.0290962, -0.216439] [-874.438, 1591.01, -25786.4]]
     unit_class:t="germ_88mm_pak43_noground"
     objLayer:i=1
     closed_waypoints:b=no
@@ -4319,7 +4250,7 @@ units{
 
   structures{
     name:t="t2_def_arty15"
-    tm:m=[[-0.0871169, -0.00259747, 0.996195] [-0.0298026, 0.999556, 0.0] [-0.995753, -0.0296892, -0.0871556] [-737.447, 1691.22, -25752.7]]
+    tm:m=[[-0.0871169, -0.00259747, 0.996195] [-0.0298026, 0.999556, 0.0] [-0.995753, -0.0296892, -0.0871556] [-737.447, 1592.78, -25752.7]]
     unit_class:t="germ_88mm_pak43_noground"
     objLayer:i=1
     closed_waypoints:b=no
@@ -4354,7 +4285,7 @@ units{
 
   structures{
     name:t="t2_def_arty16"
-    tm:m=[[-0.216343, -0.00645045, 0.976296] [-0.0298026, 0.999556, 0.0] [-0.975862, -0.0290962, -0.216439] [-1360.45, 1682.0, -25971.5]]
+    tm:m=[[-0.216343, -0.00645045, 0.976296] [-0.0298026, 0.999556, 0.0] [-0.975862, -0.0290962, -0.216439] [-1360.45, 1584.69, -25971.5]]
     unit_class:t="germ_88mm_pak43_noground"
     objLayer:i=1
     closed_waypoints:b=no
@@ -4437,7 +4368,7 @@ units{
 
   tracked_vehicles{
     name:t="t1_atack_tank01"
-    tm:m=[[0.155438, 0.0, -0.987846] [0.0, 1.0, 0.0] [0.987846, 0.0, 0.155438] [-2164.08, 1843.65, -20207.7]]
+    tm:m=[[0.155438, 0.0, -0.987846] [0.0, 1.0, 0.0] [0.987846, 0.0, 0.155438] [-2164.08, 1925.38, -20207.7]]
     unit_class:t="ussr_bt7"
     objLayer:i=1
     closed_waypoints:b=no
@@ -4698,41 +4629,6 @@ units{
   }
 
   tracked_vehicles{
-    name:t="t2_def_tank03"
-    tm:m=[[-0.0871556, 0.0, 0.996195] [0.0, 1.0, 0.0] [-0.996195, 0.0, -0.0871556] [-4446.24, 1619.86, -26283.2]]
-    unit_class:t="germ_pzIIf"
-    objLayer:i=1
-    closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
-    weapons:t=""
-    bullets0:t=""
-    bullets1:t=""
-    bullets2:t=""
-    bullets3:t=""
-    bulletsCount0:i=0
-    bulletsCount1:i=0
-    bulletsCount2:i=0
-    bulletsCount3:i=0
-    crewSkillK:r=0.0
-    applyAllMods:b=no
-
-    props{
-      army:i=2
-      count:i=1
-      formation_type:t="rows"
-      formation_div:i=3
-      formation_step:p2=2.5, 2.0
-      formation_noise:p2=0.1, 0.1
-      uniqueName:t=""
-      attack_type:t="fire_at_will"
-    }
-
-    way{
-    }
-  }
-
-  tracked_vehicles{
     name:t="t2_def_tank04"
     tm:m=[[-0.0871556, 0.0239784, 0.995906] [0.0, 0.99971, -0.02407] [-0.996195, -0.00209783, -0.0871304] [-3440.65, 1631.06, -26196.8]]
     unit_class:t="germ_pzIIf"
@@ -4770,41 +4666,6 @@ units{
   tracked_vehicles{
     name:t="t2_def_tank05"
     tm:m=[[-0.0871556, 0.0, 0.996195] [0.0, 1.0, 0.0] [-0.996195, 0.0, -0.0871556] [-4306.55, 1619.57, -26319.8]]
-    unit_class:t="germ_pzIIf"
-    objLayer:i=1
-    closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
-    weapons:t=""
-    bullets0:t=""
-    bullets1:t=""
-    bullets2:t=""
-    bullets3:t=""
-    bulletsCount0:i=0
-    bulletsCount1:i=0
-    bulletsCount2:i=0
-    bulletsCount3:i=0
-    crewSkillK:r=0.0
-    applyAllMods:b=no
-
-    props{
-      army:i=2
-      count:i=1
-      formation_type:t="rows"
-      formation_div:i=3
-      formation_step:p2=2.5, 2.0
-      formation_noise:p2=0.1, 0.1
-      uniqueName:t=""
-      attack_type:t="fire_at_will"
-    }
-
-    way{
-    }
-  }
-
-  tracked_vehicles{
-    name:t="t2_def_tank06"
-    tm:m=[[-0.0871556, 0.0, 0.996195] [0.0, 1.0, 0.0] [-0.996195, 0.0, -0.0871556] [-4182.39, 1622.07, -26260.3]]
     unit_class:t="germ_pzIIf"
     objLayer:i=1
     closed_waypoints:b=no
@@ -5013,78 +4874,8 @@ units{
   }
 
   tracked_vehicles{
-    name:t="t2_def_tank12"
-    tm:m=[[-0.216343, -0.00645045, 0.976296] [-0.0298026, 0.999556, 0.0] [-0.975862, -0.0290962, -0.216439] [-1165.56, 1677.91, -25941.8]]
-    unit_class:t="germ_pzIIf"
-    objLayer:i=1
-    closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
-    weapons:t=""
-    bullets0:t=""
-    bullets1:t=""
-    bullets2:t=""
-    bullets3:t=""
-    bulletsCount0:i=0
-    bulletsCount1:i=0
-    bulletsCount2:i=0
-    bulletsCount3:i=0
-    crewSkillK:r=0.0
-    applyAllMods:b=no
-
-    props{
-      army:i=2
-      count:i=1
-      formation_type:t="rows"
-      formation_div:i=3
-      formation_step:p2=2.5, 2.0
-      formation_noise:p2=0.1, 0.1
-      uniqueName:t=""
-      attack_type:t="fire_at_will"
-    }
-
-    way{
-    }
-  }
-
-  tracked_vehicles{
     name:t="t2_def_tank13"
     tm:m=[[-0.216343, -0.00645045, 0.976296] [-0.0298026, 0.999556, 0.0] [-0.975862, -0.0290962, -0.216439] [-1202.73, 1678.03, -25897.6]]
-    unit_class:t="germ_pzIIf"
-    objLayer:i=1
-    closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
-    weapons:t=""
-    bullets0:t=""
-    bullets1:t=""
-    bullets2:t=""
-    bullets3:t=""
-    bulletsCount0:i=0
-    bulletsCount1:i=0
-    bulletsCount2:i=0
-    bulletsCount3:i=0
-    crewSkillK:r=0.0
-    applyAllMods:b=no
-
-    props{
-      army:i=2
-      count:i=1
-      formation_type:t="rows"
-      formation_div:i=3
-      formation_step:p2=2.5, 2.0
-      formation_noise:p2=0.1, 0.1
-      uniqueName:t=""
-      attack_type:t="fire_at_will"
-    }
-
-    way{
-    }
-  }
-
-  tracked_vehicles{
-    name:t="t2_def_tank14"
-    tm:m=[[-0.216343, -0.00645045, 0.976296] [-0.0298026, 0.999556, 0.0] [-0.975862, -0.0290962, -0.216439] [-976.542, 1676.74, -25892.7]]
     unit_class:t="germ_pzIIf"
     objLayer:i=1
     closed_waypoints:b=no
@@ -5188,41 +4979,6 @@ units{
   }
 
   tracked_vehicles{
-    name:t="t2_def_tank17"
-    tm:m=[[-0.216343, -0.00645045, 0.976296] [-0.0298026, 0.999556, 0.0] [-0.975862, -0.0290962, -0.216439] [-667.72, 1681.47, -25730.9]]
-    unit_class:t="germ_pzIIf"
-    objLayer:i=1
-    closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
-    weapons:t=""
-    bullets0:t=""
-    bullets1:t=""
-    bullets2:t=""
-    bullets3:t=""
-    bulletsCount0:i=0
-    bulletsCount1:i=0
-    bulletsCount2:i=0
-    bulletsCount3:i=0
-    crewSkillK:r=0.0
-    applyAllMods:b=no
-
-    props{
-      army:i=2
-      count:i=1
-      formation_type:t="rows"
-      formation_div:i=3
-      formation_step:p2=2.5, 2.0
-      formation_noise:p2=0.1, 0.1
-      uniqueName:t=""
-      attack_type:t="fire_at_will"
-    }
-
-    way{
-    }
-  }
-
-  tracked_vehicles{
     name:t="t2_def_tank18"
     tm:m=[[-0.0871556, 0.0, 0.996195] [0.0, 1.0, 0.0] [-0.996195, 0.0, -0.0871556] [-4149.42, 1630.62, -26116.8]]
     unit_class:t="germ_pzIIf"
@@ -5258,318 +5014,8 @@ units{
   }
 
   tracked_vehicles{
-    name:t="t2_def_tank19"
-    tm:m=[[-0.0871556, 0.0239784, 0.995906] [0.0, 0.99971, -0.02407] [-0.996195, -0.00209783, -0.0871304] [-3275.6, 1627.94, -26165.4]]
-    unit_class:t="germ_pzIIf"
-    objLayer:i=1
-    closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
-    weapons:t=""
-    bullets0:t=""
-    bullets1:t=""
-    bullets2:t=""
-    bullets3:t=""
-    bulletsCount0:i=0
-    bulletsCount1:i=0
-    bulletsCount2:i=0
-    bulletsCount3:i=0
-    crewSkillK:r=0.0
-    applyAllMods:b=no
-
-    props{
-      army:i=2
-      count:i=1
-      formation_type:t="rows"
-      formation_div:i=3
-      formation_step:p2=2.5, 2.0
-      formation_noise:p2=0.1, 0.1
-      uniqueName:t=""
-      attack_type:t="fire_at_will"
-    }
-
-    way{
-    }
-  }
-
-  tracked_vehicles{
-    name:t="t2_def_tank20"
-    tm:m=[[-0.0871126, -0.00273806, 0.996195] [-0.0314157, 0.999506, 0.0] [-0.995703, -0.0312962, -0.0871556] [-1894.34, 1662.49, -25985.5]]
-    unit_class:t="germ_pzIIf"
-    objLayer:i=1
-    closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
-    weapons:t=""
-    bullets0:t=""
-    bullets1:t=""
-    bullets2:t=""
-    bullets3:t=""
-    bulletsCount0:i=0
-    bulletsCount1:i=0
-    bulletsCount2:i=0
-    bulletsCount3:i=0
-    crewSkillK:r=0.0
-    applyAllMods:b=no
-
-    props{
-      army:i=2
-      count:i=1
-      formation_type:t="rows"
-      formation_div:i=3
-      formation_step:p2=2.5, 2.0
-      formation_noise:p2=0.1, 0.1
-      uniqueName:t=""
-      attack_type:t="fire_at_will"
-    }
-
-    way{
-    }
-  }
-
-  tracked_vehicles{
-    name:t="t1_atack_tank06"
-    tm:m=[[0.155438, 0.0, -0.987846] [0.0, 1.0, 0.0] [0.987846, 0.0, 0.155438] [-2197.86, 1843.65, -20099.8]]
-    unit_class:t="ussr_bt7"
-    objLayer:i=1
-    closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
-    weapons:t=""
-    bullets0:t=""
-    bullets1:t=""
-    bullets2:t=""
-    bullets3:t=""
-    bulletsCount0:i=0
-    bulletsCount1:i=0
-    bulletsCount2:i=0
-    bulletsCount3:i=0
-    crewSkillK:r=0.0
-    applyAllMods:b=no
-
-    props{
-      army:i=1
-      count:i=2
-      formation_type:t="rows"
-      formation_div:i=1
-      formation_step:p2=40.0, 10.0
-      formation_noise:p2=0.4, 0.2
-      uniqueName:t=""
-      attack_type:t="fire_at_will"
-    }
-
-    way{
-
-      t1_atack_tank06_wp_01{
-        type:t="normal"
-        tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [-1145.85, 1740.89, -25212.1]]
-
-        props{
-          speed:r=30.0
-          moveType:t="MOVETO_STRAIGHT"
-          tas:b=no
-          shouldKeepFormation:b=no
-          canUsePathFinder:b=no
-        }
-      }
-    }
-  }
-
-  tracked_vehicles{
-    name:t="t1_atack_tank07"
-    tm:m=[[0.300706, 0.0, -0.953717] [0.0, 1.0, 0.0] [0.953717, 0.0, 0.300706] [-3323.81, 1843.65, -20349.6]]
-    unit_class:t="ussr_bt7"
-    objLayer:i=1
-    closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
-    weapons:t=""
-    bullets0:t=""
-    bullets1:t=""
-    bullets2:t=""
-    bullets3:t=""
-    bulletsCount0:i=0
-    bulletsCount1:i=0
-    bulletsCount2:i=0
-    bulletsCount3:i=0
-    crewSkillK:r=0.0
-    applyAllMods:b=no
-
-    props{
-      army:i=1
-      count:i=2
-      formation_type:t="rows"
-      formation_div:i=1
-      formation_step:p2=40.0, 10.0
-      formation_noise:p2=0.4, 0.2
-      uniqueName:t=""
-      attack_type:t="fire_at_will"
-    }
-
-    way{
-
-      t1_atack_tank07_wp_01{
-        type:t="normal"
-        tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [-1961.22, 1730.34, -25538.9]]
-
-        props{
-          speed:r=30.0
-          moveType:t="MOVETO_STRAIGHT"
-          tas:b=no
-          shouldKeepFormation:b=no
-          canUsePathFinder:b=no
-        }
-      }
-    }
-  }
-
-  tracked_vehicles{
-    name:t="t1_atack_tank08"
-    tm:m=[[0.300706, 0.0, -0.953717] [0.0, 1.0, 0.0] [0.953717, 0.0, 0.300706] [-4244.82, 1843.65, -20680.4]]
-    unit_class:t="ussr_bt7"
-    objLayer:i=1
-    closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
-    weapons:t=""
-    bullets0:t=""
-    bullets1:t=""
-    bullets2:t=""
-    bullets3:t=""
-    bulletsCount0:i=0
-    bulletsCount1:i=0
-    bulletsCount2:i=0
-    bulletsCount3:i=0
-    crewSkillK:r=0.0
-    applyAllMods:b=no
-
-    props{
-      army:i=1
-      count:i=2
-      formation_type:t="rows"
-      formation_div:i=1
-      formation_step:p2=40.0, 10.0
-      formation_noise:p2=0.4, 0.2
-      uniqueName:t=""
-      attack_type:t="fire_at_will"
-    }
-
-    way{
-
-      t1_atack_tank08_wp_01{
-        type:t="normal"
-        tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [-2301.35, 1696.42, -25455.1]]
-
-        props{
-          speed:r=30.0
-          moveType:t="MOVETO_STRAIGHT"
-          tas:b=no
-          shouldKeepFormation:b=no
-          canUsePathFinder:b=no
-        }
-      }
-    }
-  }
-
-  tracked_vehicles{
-    name:t="t1_atack_tank09"
-    tm:m=[[0.300706, 0.0, -0.953717] [0.0, 1.0, 0.0] [0.953717, 0.0, 0.300706] [-5233.78, 1843.65, -21052.9]]
-    unit_class:t="ussr_bt7"
-    objLayer:i=1
-    closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
-    weapons:t=""
-    bullets0:t=""
-    bullets1:t=""
-    bullets2:t=""
-    bullets3:t=""
-    bulletsCount0:i=0
-    bulletsCount1:i=0
-    bulletsCount2:i=0
-    bulletsCount3:i=0
-    crewSkillK:r=0.0
-    applyAllMods:b=no
-
-    props{
-      army:i=1
-      count:i=2
-      formation_type:t="rows"
-      formation_div:i=1
-      formation_step:p2=40.0, 10.0
-      formation_noise:p2=0.4, 0.2
-      uniqueName:t=""
-      attack_type:t="fire_at_will"
-    }
-
-    way{
-
-      t1_atack_tank09_wp_01{
-        type:t="normal"
-        tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [-2833.25, 1652.02, -25571.3]]
-
-        props{
-          speed:r=30.0
-          moveType:t="MOVETO_STRAIGHT"
-          tas:b=no
-          shouldKeepFormation:b=no
-          canUsePathFinder:b=no
-        }
-      }
-    }
-  }
-
-  tracked_vehicles{
-    name:t="t1_atack_tank10"
-    tm:m=[[0.300706, 0.0, -0.953717] [0.0, 1.0, 0.0] [0.953717, 0.0, 0.300706] [-6269.02, 1843.65, -20887.0]]
-    unit_class:t="ussr_bt7"
-    objLayer:i=1
-    closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
-    weapons:t=""
-    bullets0:t=""
-    bullets1:t=""
-    bullets2:t=""
-    bullets3:t=""
-    bulletsCount0:i=0
-    bulletsCount1:i=0
-    bulletsCount2:i=0
-    bulletsCount3:i=0
-    crewSkillK:r=0.0
-    applyAllMods:b=no
-
-    props{
-      army:i=1
-      count:i=2
-      formation_type:t="rows"
-      formation_div:i=1
-      formation_step:p2=40.0, 10.0
-      formation_noise:p2=0.4, 0.2
-      uniqueName:t=""
-      attack_type:t="fire_at_will"
-    }
-
-    way{
-
-      t1_atack_tank10_wp_01{
-        type:t="normal"
-        tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [-4021.07, 1651.28, -25627.1]]
-
-        props{
-          speed:r=30.0
-          moveType:t="MOVETO_STRAIGHT"
-          tas:b=no
-          shouldKeepFormation:b=no
-          canUsePathFinder:b=no
-        }
-      }
-    }
-  }
-
-  tracked_vehicles{
     name:t="t1_atack_tank11"
-    tm:m=[[0.155438, 0.0, -0.987846] [0.0, 1.0, 0.0] [0.987846, 0.0, 0.155438] [-2228.48, 1843.65, -19996.2]]
+    tm:m=[[0.155438, 0.0, -0.987846] [0.0, 1.0, 0.0] [0.987846, 0.0, 0.155438] [-2228.48, 1925.38, -19996.2]]
     unit_class:t="ussr_bt7"
     objLayer:i=1
     closed_waypoints:b=no
@@ -5877,41 +5323,6 @@ units{
     }
   }
 
-  tracked_vehicles{
-    name:t="t2_def_tank23"
-    tm:m=[[-0.216423, -0.00262473, 0.976296] [-0.0121268, 0.999926, 0.0] [-0.976224, -0.0118394, -0.216439] [-2849.95, 1645.52, -26141.2]]
-    unit_class:t="germ_pzIIf"
-    objLayer:i=1
-    closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
-    weapons:t=""
-    bullets0:t=""
-    bullets1:t=""
-    bullets2:t=""
-    bullets3:t=""
-    bulletsCount0:i=0
-    bulletsCount1:i=0
-    bulletsCount2:i=0
-    bulletsCount3:i=0
-    crewSkillK:r=0.0
-    applyAllMods:b=no
-
-    props{
-      army:i=2
-      count:i=1
-      formation_type:t="rows"
-      formation_div:i=3
-      formation_step:p2=2.5, 2.0
-      formation_noise:p2=0.1, 0.1
-      uniqueName:t=""
-      attack_type:t="fire_at_will"
-    }
-
-    way{
-    }
-  }
-
   wheeled_vehicles{
     name:t="t1_atack_truck01"
     tm:m=[[0.34202, 0.0, -0.939693] [0.0, 1.0, 0.0] [0.939693, 0.0, 0.34202] [-3365.4, 1840.2, -20061.7]]
@@ -6104,9 +5515,529 @@ units{
     }
   }
 
+  wheeled_vehicles{
+    name:t="t2_def_tank03"
+    tm:m=[[-0.0871556, 0.0, 0.996195] [0.0, 1.0, 0.0] [-0.996195, 0.0, -0.0871556] [-4446.24, 1619.86, -26283.2]]
+    unit_class:t="germ_sdKfz_222"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  wheeled_vehicles{
+    name:t="t2_def_tank06"
+    tm:m=[[-0.0871556, 0.0, 0.996195] [0.0, 1.0, 0.0] [-0.996195, 0.0, -0.0871556] [-4182.39, 1622.07, -26260.3]]
+    unit_class:t="germ_sdKfz_222"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  wheeled_vehicles{
+    name:t="t2_def_tank12"
+    tm:m=[[-0.216343, -0.00645045, 0.976296] [-0.0298026, 0.999556, 0.0] [-0.975862, -0.0290962, -0.216439] [-1165.56, 1677.91, -25941.8]]
+    unit_class:t="germ_sdKfz_222"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  wheeled_vehicles{
+    name:t="t2_def_tank14"
+    tm:m=[[-0.216343, -0.00645045, 0.976296] [-0.0298026, 0.999556, 0.0] [-0.975862, -0.0290962, -0.216439] [-976.542, 1676.74, -25892.7]]
+    unit_class:t="germ_sdKfz_222"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  wheeled_vehicles{
+    name:t="t2_def_tank17"
+    tm:m=[[-0.216343, -0.00645045, 0.976296] [-0.0298026, 0.999556, 0.0] [-0.975862, -0.0290962, -0.216439] [-667.72, 1681.47, -25730.9]]
+    unit_class:t="germ_sdKfz_222"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  wheeled_vehicles{
+    name:t="t2_def_tank19"
+    tm:m=[[-0.0871556, 0.0239784, 0.995906] [0.0, 0.99971, -0.02407] [-0.996195, -0.00209783, -0.0871304] [-3275.6, 1627.94, -26165.4]]
+    unit_class:t="germ_sdKfz_222"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  wheeled_vehicles{
+    name:t="t2_def_tank20"
+    tm:m=[[-0.0871126, -0.00273806, 0.996195] [-0.0314157, 0.999506, 0.0] [-0.995703, -0.0312962, -0.0871556] [-1894.34, 1662.49, -25985.5]]
+    unit_class:t="germ_sdKfz_222"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  wheeled_vehicles{
+    name:t="t1_atack_tank06"
+    tm:m=[[0.155438, 0.0, -0.987846] [0.0, 1.0, 0.0] [0.987846, 0.0, 0.155438] [-2197.86, 1925.38, -20099.8]]
+    unit_class:t="ussr_ba10"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=2
+      formation_type:t="rows"
+      formation_div:i=1
+      formation_step:p2=40.0, 10.0
+      formation_noise:p2=0.4, 0.2
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+
+      t1_atack_tank06_wp_01{
+        type:t="normal"
+        tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [-1145.85, 1740.89, -25212.1]]
+
+        props{
+          speed:r=30.0
+          moveType:t="MOVETO_STRAIGHT"
+          tas:b=no
+          shouldKeepFormation:b=no
+          canUsePathFinder:b=no
+        }
+      }
+    }
+  }
+
+  wheeled_vehicles{
+    name:t="t1_atack_tank07"
+    tm:m=[[0.300706, 0.0, -0.953717] [0.0, 1.0, 0.0] [0.953717, 0.0, 0.300706] [-3323.81, 1843.65, -20349.6]]
+    unit_class:t="ussr_ba10"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=2
+      formation_type:t="rows"
+      formation_div:i=1
+      formation_step:p2=40.0, 10.0
+      formation_noise:p2=0.4, 0.2
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+
+      t1_atack_tank07_wp_01{
+        type:t="normal"
+        tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [-1961.22, 1730.34, -25538.9]]
+
+        props{
+          speed:r=30.0
+          moveType:t="MOVETO_STRAIGHT"
+          tas:b=no
+          shouldKeepFormation:b=no
+          canUsePathFinder:b=no
+        }
+      }
+    }
+  }
+
+  wheeled_vehicles{
+    name:t="t1_atack_tank08"
+    tm:m=[[0.300706, 0.0, -0.953717] [0.0, 1.0, 0.0] [0.953717, 0.0, 0.300706] [-4244.82, 1843.65, -20680.4]]
+    unit_class:t="ussr_ba10"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=2
+      formation_type:t="rows"
+      formation_div:i=1
+      formation_step:p2=40.0, 10.0
+      formation_noise:p2=0.4, 0.2
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+
+      t1_atack_tank08_wp_01{
+        type:t="normal"
+        tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [-2301.35, 1696.42, -25455.1]]
+
+        props{
+          speed:r=30.0
+          moveType:t="MOVETO_STRAIGHT"
+          tas:b=no
+          shouldKeepFormation:b=no
+          canUsePathFinder:b=no
+        }
+      }
+    }
+  }
+
+  wheeled_vehicles{
+    name:t="t1_atack_tank09"
+    tm:m=[[0.300706, 0.0, -0.953717] [0.0, 1.0, 0.0] [0.953717, 0.0, 0.300706] [-5233.78, 1843.65, -21052.9]]
+    unit_class:t="ussr_ba10"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=2
+      formation_type:t="rows"
+      formation_div:i=1
+      formation_step:p2=40.0, 10.0
+      formation_noise:p2=0.4, 0.2
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+
+      t1_atack_tank09_wp_01{
+        type:t="normal"
+        tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [-2833.25, 1652.02, -25571.3]]
+
+        props{
+          speed:r=30.0
+          moveType:t="MOVETO_STRAIGHT"
+          tas:b=no
+          shouldKeepFormation:b=no
+          canUsePathFinder:b=no
+        }
+      }
+    }
+  }
+
+  wheeled_vehicles{
+    name:t="t1_atack_tank10"
+    tm:m=[[0.300706, 0.0, -0.953717] [0.0, 1.0, 0.0] [0.953717, 0.0, 0.300706] [-6269.02, 1843.65, -20887.0]]
+    unit_class:t="ussr_ba10"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=2
+      formation_type:t="rows"
+      formation_div:i=1
+      formation_step:p2=40.0, 10.0
+      formation_noise:p2=0.4, 0.2
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+
+      t1_atack_tank10_wp_01{
+        type:t="normal"
+        tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [-4021.07, 1651.28, -25627.1]]
+
+        props{
+          speed:r=30.0
+          moveType:t="MOVETO_STRAIGHT"
+          tas:b=no
+          shouldKeepFormation:b=no
+          canUsePathFinder:b=no
+        }
+      }
+    }
+  }
+
+  wheeled_vehicles{
+    name:t="t2_def_tank23"
+    tm:m=[[-0.216423, -0.00262473, 0.976296] [-0.0121268, 0.999926, 0.0] [-0.976224, -0.0118394, -0.216439] [-2849.95, 1645.52, -26141.2]]
+    unit_class:t="germ_sdKfz_222"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
   infantry{
     name:t="t2_inf_01"
-    tm:m=[[-0.0436193, 0.0, 0.999048] [0.0, 1.0, 0.0] [-0.999048, 0.0, -0.0436193] [-4785.39, 1601.76, -26043.2]]
+    tm:m=[[-0.0436193, 0.0, 0.999048] [0.0, 1.0, 0.0] [-0.999048, 0.0, -0.0436193] [-4785.39, 1601.39, -26043.2]]
     unit_class:t="rifle_infantry"
     objLayer:i=1
     closed_waypoints:b=no
@@ -6143,7 +6074,7 @@ units{
 
   infantry{
     name:t="t2_inf_02"
-    tm:m=[[-0.0436193, 0.0, 0.999048] [0.0, 1.0, 0.0] [-0.999048, 0.0, -0.0436193] [-4637.69, 1612.79, -26027.6]]
+    tm:m=[[-0.0436193, 0.0, 0.999048] [0.0, 1.0, 0.0] [-0.999048, 0.0, -0.0436193] [-4637.69, 1614.03, -26027.6]]
     unit_class:t="rifle_infantry"
     objLayer:i=1
     closed_waypoints:b=no
@@ -6180,7 +6111,7 @@ units{
 
   infantry{
     name:t="t2_inf_03"
-    tm:m=[[-0.0436193, 0.0, 0.999048] [0.0, 1.0, 0.0] [-0.999048, 0.0, -0.0436193] [-4489.99, 1619.06, -26011.9]]
+    tm:m=[[-0.0436193, 0.0, 0.999048] [0.0, 1.0, 0.0] [-0.999048, 0.0, -0.0436193] [-4489.99, 1623.36, -26011.9]]
     unit_class:t="rifle_infantry"
     objLayer:i=1
     closed_waypoints:b=no
@@ -6217,7 +6148,7 @@ units{
 
   infantry{
     name:t="t2_inf_04"
-    tm:m=[[-0.0436193, 0.0, 0.999048] [0.0, 1.0, 0.0] [-0.999048, 0.0, -0.0436193] [-4342.29, 1623.73, -25996.3]]
+    tm:m=[[-0.0436193, 0.0, 0.999048] [0.0, 1.0, 0.0] [-0.999048, 0.0, -0.0436193] [-4342.29, 1627.22, -25996.3]]
     unit_class:t="rifle_infantry"
     objLayer:i=1
     closed_waypoints:b=no
@@ -6252,7 +6183,7 @@ units{
 
   infantry{
     name:t="t2_inf_05"
-    tm:m=[[-0.0436193, 0.0, 0.999048] [0.0, 1.0, 0.0] [-0.999048, 0.0, -0.0436193] [-4194.59, 1629.3, -25980.6]]
+    tm:m=[[-0.0436193, 0.0, 0.999048] [0.0, 1.0, 0.0] [-0.999048, 0.0, -0.0436193] [-4194.59, 1630.96, -25980.6]]
     unit_class:t="rifle_infantry"
     objLayer:i=1
     closed_waypoints:b=no
@@ -6287,7 +6218,7 @@ units{
 
   infantry{
     name:t="t2_inf_06"
-    tm:m=[[-0.0436193, 0.0, 0.999048] [0.0, 1.0, 0.0] [-0.999048, 0.0, -0.0436193] [-4046.89, 1632.21, -25965.0]]
+    tm:m=[[-0.0436193, 0.0, 0.999048] [0.0, 1.0, 0.0] [-0.999048, 0.0, -0.0436193] [-4046.89, 1634.11, -25965.0]]
     unit_class:t="rifle_infantry"
     objLayer:i=1
     closed_waypoints:b=no
@@ -6322,7 +6253,7 @@ units{
 
   infantry{
     name:t="t2_inf_07"
-    tm:m=[[-0.0436193, 0.0, 0.999048] [0.0, 1.0, 0.0] [-0.999048, 0.0, -0.0436193] [-3899.19, 1633.84, -25949.3]]
+    tm:m=[[-0.0436193, 0.0, 0.999048] [0.0, 1.0, 0.0] [-0.999048, 0.0, -0.0436193] [-3899.19, 1634.26, -25949.3]]
     unit_class:t="rifle_infantry"
     objLayer:i=1
     closed_waypoints:b=no
@@ -6357,7 +6288,7 @@ units{
 
   infantry{
     name:t="t2_inf_08"
-    tm:m=[[-0.0871169, -0.00259747, 0.996194] [-0.0298026, 0.999556, 0.0] [-0.995752, -0.0296892, -0.0871556] [-1522.21, 1650.06, -25700.2]]
+    tm:m=[[-0.0871169, -0.00259747, 0.996194] [-0.0298026, 0.999556, 0.0] [-0.995752, -0.0296892, -0.0871556] [-1522.21, 1581.89, -25700.2]]
     unit_class:t="rifle_infantry"
     objLayer:i=1
     closed_waypoints:b=no
@@ -6392,7 +6323,7 @@ units{
 
   infantry{
     name:t="t2_inf_09"
-    tm:m=[[-0.0871169, -0.00259747, 0.996194] [-0.0298026, 0.999556, 0.0] [-0.995752, -0.0296892, -0.0871556] [-1366.83, 1656.8, -25674.3]]
+    tm:m=[[-0.0871169, -0.00259747, 0.996194] [-0.0298026, 0.999556, 0.0] [-0.995752, -0.0296892, -0.0871556] [-1366.83, 1585.28, -25674.3]]
     unit_class:t="rifle_infantry"
     objLayer:i=1
     closed_waypoints:b=no
@@ -6427,7 +6358,7 @@ units{
 
   infantry{
     name:t="t2_inf_10"
-    tm:m=[[-0.0871169, -0.00259747, 0.996194] [-0.0298026, 0.999556, 0.0] [-0.995752, -0.0296892, -0.0871556] [-1211.44, 1663.54, -25648.5]]
+    tm:m=[[-0.0871169, -0.00259747, 0.996194] [-0.0298026, 0.999556, 0.0] [-0.995752, -0.0296892, -0.0871556] [-1211.44, 1587.73, -25648.5]]
     unit_class:t="rifle_infantry"
     objLayer:i=1
     closed_waypoints:b=no
@@ -6462,7 +6393,7 @@ units{
 
   infantry{
     name:t="t2_inf_11"
-    tm:m=[[-0.0871169, -0.00259747, 0.996194] [-0.0298026, 0.999556, 0.0] [-0.995752, -0.0296892, -0.0871556] [-1056.05, 1670.28, -25622.6]]
+    tm:m=[[-0.0871169, -0.00259747, 0.996194] [-0.0298026, 0.999556, 0.0] [-0.995752, -0.0296892, -0.0871556] [-1056.05, 1590.3, -25622.6]]
     unit_class:t="rifle_infantry"
     objLayer:i=1
     closed_waypoints:b=no
@@ -6497,7 +6428,7 @@ units{
 
   infantry{
     name:t="t2_inf_12"
-    tm:m=[[-0.0871169, -0.00259747, 0.996194] [-0.0298026, 0.999556, 0.0] [-0.995752, -0.0296892, -0.0871556] [-900.662, 1677.02, -25596.8]]
+    tm:m=[[-0.0871169, -0.00259747, 0.996194] [-0.0298026, 0.999556, 0.0] [-0.995752, -0.0296892, -0.0871556] [-900.662, 1592.64, -25596.8]]
     unit_class:t="rifle_infantry"
     objLayer:i=1
     closed_waypoints:b=no
@@ -6532,7 +6463,7 @@ units{
 
   infantry{
     name:t="t2_inf_13"
-    tm:m=[[-0.0871169, -0.00259747, 0.996194] [-0.0298026, 0.999556, 0.0] [-0.995752, -0.0296892, -0.0871556] [-745.274, 1683.76, -25570.9]]
+    tm:m=[[-0.0871169, -0.00259747, 0.996194] [-0.0298026, 0.999556, 0.0] [-0.995752, -0.0296892, -0.0871556] [-745.274, 1595.91, -25570.9]]
     unit_class:t="rifle_infantry"
     objLayer:i=1
     closed_waypoints:b=no
@@ -6567,7 +6498,7 @@ units{
 
   infantry{
     name:t="t2_inf_14"
-    tm:m=[[-0.0871169, -0.00259747, 0.996194] [-0.0298026, 0.999556, 0.0] [-0.995752, -0.0296892, -0.0871556] [-589.884, 1690.49, -25545.0]]
+    tm:m=[[-0.0871169, -0.00259747, 0.996194] [-0.0298026, 0.999556, 0.0] [-0.995752, -0.0296892, -0.0871556] [-589.884, 1598.04, -25545.0]]
     unit_class:t="rifle_infantry"
     objLayer:i=1
     closed_waypoints:b=no
@@ -6602,7 +6533,7 @@ units{
 
   infantry{
     name:t="t2_inf_15"
-    tm:m=[[-0.0436193, 0.0, 0.999048] [0.0, 1.0, 0.0] [-0.999048, 0.0, -0.0436193] [-3239.34, 1634.11, -25829.5]]
+    tm:m=[[-0.0436193, 0.0, 0.999048] [0.0, 1.0, 0.0] [-0.999048, 0.0, -0.0436193] [-3239.34, 1634.26, -25829.5]]
     unit_class:t="rifle_infantry"
     objLayer:i=1
     closed_waypoints:b=no
@@ -6637,7 +6568,7 @@ units{
 
   infantry{
     name:t="t2_inf_16"
-    tm:m=[[-0.0436193, 0.0, 0.999048] [0.0, 1.0, 0.0] [-0.999048, 0.0, -0.0436193] [-2988.87, 1631.1, -25892.5]]
+    tm:m=[[-0.0436193, 0.0, 0.999048] [0.0, 1.0, 0.0] [-0.999048, 0.0, -0.0436193] [-2988.87, 1634.26, -25892.5]]
     unit_class:t="rifle_infantry"
     objLayer:i=1
     closed_waypoints:b=no
@@ -6672,7 +6603,7 @@ units{
 
   infantry{
     name:t="t2_inf_17"
-    tm:m=[[-0.0436193, 0.0, 0.999048] [0.0, 1.0, 0.0] [-0.999048, 0.0, -0.0436193] [-2725.07, 1609.4, -25881.0]]
+    tm:m=[[-0.0436193, 0.0, 0.999048] [0.0, 1.0, 0.0] [-0.999048, 0.0, -0.0436193] [-2725.07, 1625.92, -25881.0]]
     unit_class:t="rifle_infantry"
     objLayer:i=1
     closed_waypoints:b=no
@@ -6707,7 +6638,7 @@ units{
 
   infantry{
     name:t="t2_inf_18"
-    tm:m=[[-0.0436193, 0.0, 0.999048] [0.0, 1.0, 0.0] [-0.999048, 0.0, -0.0436193] [-2124.88, 1657.19, -25790.9]]
+    tm:m=[[-0.0436193, 0.0, 0.999048] [0.0, 1.0, 0.0] [-0.999048, 0.0, -0.0436193] [-2124.88, 1576.65, -25790.9]]
     unit_class:t="rifle_infantry"
     objLayer:i=1
     closed_waypoints:b=no
@@ -6742,7 +6673,7 @@ units{
 
   infantry{
     name:t="t2_inf_19"
-    tm:m=[[-0.0436193, 0.0, 0.999048] [0.0, 1.0, 0.0] [-0.999048, 0.0, -0.0436193] [-1924.78, 1658.38, -25794.4]]
+    tm:m=[[-0.0436193, 0.0, 0.999048] [0.0, 1.0, 0.0] [-0.999048, 0.0, -0.0436193] [-1924.78, 1575.57, -25794.4]]
     unit_class:t="rifle_infantry"
     objLayer:i=1
     closed_waypoints:b=no
@@ -6777,7 +6708,7 @@ units{
 
   infantry{
     name:t="t2_inf_20"
-    tm:m=[[-0.0436193, 0.0, 0.999048] [0.0, 1.0, 0.0] [-0.999048, 0.0, -0.0436193] [-3115.79, 1634.31, -25852.3]]
+    tm:m=[[-0.0436193, 0.0, 0.999048] [0.0, 1.0, 0.0] [-0.999048, 0.0, -0.0436193] [-3115.79, 1634.26, -25852.3]]
     unit_class:t="rifle_infantry"
     objLayer:i=1
     closed_waypoints:b=no
@@ -6994,51 +6925,6 @@ areas{
   capture_zone01{
     type:t="Cylinder"
     tm:m=[[-1302.42, 0.0, 2044.38] [0.0, 1050.98, 0.0] [-2044.38, 0.0, -1302.42] [-2590.87, 1594.92, -25998.1]]
-    objLayer:i=0
-
-    props{
-    }
-  }
-
-  t2_bomb_area_01{
-    type:t="Sphere"
-    tm:m=[[-295.514, 0.0, 463.866] [0.0, 550.0, 0.0] [-463.866, 0.0, -295.514] [-12823.7, 1510.01, -32835.6]]
-    objLayer:i=0
-
-    props{
-    }
-  }
-
-  t2_bomb_area_02{
-    type:t="Sphere"
-    tm:m=[[-295.514, 0.0, 463.866] [0.0, 550.0, 0.0] [-463.866, 0.0, -295.514] [-6478.4, 1558.14, -34882.1]]
-    objLayer:i=0
-
-    props{
-    }
-  }
-
-  t2_bomb_area_03{
-    type:t="Sphere"
-    tm:m=[[44.8435, 0.0, 548.169] [0.0, 550.0, 0.0] [-548.169, 0.0, 44.8435] [-2844.76, 1506.99, -35345.8]]
-    objLayer:i=0
-
-    props{
-    }
-  }
-
-  t1_bomb_area_01{
-    type:t="Sphere"
-    tm:m=[[-295.514, 0.0, 463.866] [0.0, 550.0, 0.0] [-463.866, 0.0, -295.514] [-3944.09, 1840.48, -11967.9]]
-    objLayer:i=0
-
-    props{
-    }
-  }
-
-  t1_bomb_area_03{
-    type:t="Sphere"
-    tm:m=[[-295.514, 0.0, 463.866] [0.0, 550.0, 0.0] [-463.866, 0.0, -295.514] [3744.37, 2146.73, -15577.5]]
     objLayer:i=0
 
     props{

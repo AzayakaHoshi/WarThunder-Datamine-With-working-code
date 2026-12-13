@@ -41,6 +41,72 @@ imports{
 triggers{
   isCategory:b=yes
   is_enabled:b=yes
+
+  carriers_init_low{
+    is_enabled:b=yes
+    comments:t=""
+
+    props{
+      actionsType:t="PERFORM_ONE_BY_ONE"
+      conditionsType:t="ALL"
+      enableAfterComplete:b=no
+    }
+
+    events{
+
+      initMission{
+      }
+    }
+
+    conditions{
+    }
+
+    actions{
+
+      missionMarkAsRespawnPoint{
+        loc_name:t="missions/carriers_spawn"
+        radius:r=-1.0
+        target:t="t1_carriers_squad"
+        team:t="A"
+        isAirfield:b=yes
+        showOnMap:b=yes
+
+        tags{
+          carrier_take_off:b=yes
+        }
+      }
+
+      missionMarkAsRespawnPoint{
+        loc_name:t="missions/carriers_spawn"
+        radius:r=-1.0
+        target:t="t2_carriers_squad"
+        team:t="B"
+        isAirfield:b=yes
+        showOnMap:b=yes
+
+        tags{
+          carrier_take_off:b=yes
+        }
+      }
+
+      comment{
+        value:t="enabling surrender on enemy field landing"
+      }
+
+      airfieldSetProperties{
+        object:t="t1_carriers_squad"
+        enemySurrenderOnLanding:b=yes
+      }
+
+      airfieldSetProperties{
+        object:t="t2_carriers_squad"
+        enemySurrenderOnLanding:b=yes
+      }
+    }
+
+    else_actions{
+    }
+  }
 }
 
 mission_objectives{
@@ -110,7 +176,7 @@ units{
   ships{
     name:t="t1_carrier_02"
     tm:m=[[-7.15256e-07, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -7.15256e-07] [18319.2, 55.002, 659.424]]
-    unit_class:t="us_aircraftcarrier_lexington"
+    unit_class:t="us_aircraftcarrier_lexington_ai"
     closed_waypoints:b=yes
     isShipSpline:b=yes
     shipTurnRadius:r=100.0
@@ -173,8 +239,8 @@ units{
 
   ships{
     name:t="t1_carrier_01"
-    tm:m=[[0.999048, 0.0, -0.0436201] [0.0, 1.0, 0.0] [0.0436201, 0.0, 0.999048] [4603.54, 167.919, -18708.8]]
-    unit_class:t="jp_aircraftcarrier_shokaku"
+    tm:m=[[0.999048, 0.0, -0.0436201] [0.0, 1.0, 0.0] [0.0436201, 0.0, 0.999048] [-2675.57, 167.919, -18708.8]]
+    unit_class:t="jp_aircraftcarrier_shokaku_ai"
     closed_waypoints:b=yes
     isShipSpline:b=yes
     shipTurnRadius:r=100.0
@@ -238,7 +304,7 @@ units{
   ships{
     name:t="t2_carrier_01"
     tm:m=[[7.59959e-07, 0.0, 1.0] [0.0, 1.0, 0.0] [-1.0, 0.0, 7.59959e-07] [-15267.2, 54.9994, -5707.75]]
-    unit_class:t="us_aircraftcarrier_lexington"
+    unit_class:t="us_aircraftcarrier_lexington_ai"
     closed_waypoints:b=yes
     isShipSpline:b=yes
     shipTurnRadius:r=100.0
@@ -301,8 +367,8 @@ units{
 
   ships{
     name:t="t2_carrier_02"
-    tm:m=[[-0.999048, 0.0, -0.0436186] [0.0, 1.0, 0.0] [0.0436186, 0.0, -0.999048] [-6064.64, 54.998, 14943.4]]
-    unit_class:t="jp_aircraftcarrier_shokaku"
+    tm:m=[[-0.999048, 0.0, -0.0436186] [0.0, 1.0, 0.0] [0.0436186, 0.0, -0.999048] [3307.28, 54.998, 15236.9]]
+    unit_class:t="jp_aircraftcarrier_shokaku_ai"
     closed_waypoints:b=yes
     isShipSpline:b=yes
     shipTurnRadius:r=100.0
@@ -429,7 +495,7 @@ units{
 
   ships{
     name:t="t1_carrier_destroyer_03"
-    tm:m=[[0.999048, 0.0, -0.0436201] [0.0, 1.0, 0.0] [0.0436201, 0.0, 0.999048] [3886.98, 167.919, -18952.0]]
+    tm:m=[[0.999048, 0.0, -0.0436201] [0.0, 1.0, 0.0] [0.0436201, 0.0, 0.999048] [-3392.13, 167.919, -18952.0]]
     unit_class:t="jp_destroyer_fubuki"
     closed_waypoints:b=yes
     isShipSpline:b=yes
@@ -493,7 +559,7 @@ units{
 
   ships{
     name:t="t2_carrier_destroyer_02"
-    tm:m=[[-0.999048, 0.0, -0.0436186] [0.0, 1.0, 0.0] [0.0436186, 0.0, -0.999048] [-5162.71, 54.998, 14583.2]]
+    tm:m=[[-0.999048, 0.0, -0.0436186] [0.0, 1.0, 0.0] [0.0436186, 0.0, -0.999048] [4209.21, 54.998, 14876.7]]
     unit_class:t="jp_destroyer_fubuki"
     closed_waypoints:b=yes
     isShipSpline:b=yes
@@ -685,7 +751,7 @@ units{
 
   ships{
     name:t="t1_carrier_destroyer_04"
-    tm:m=[[0.999048, 0.0, -0.0436201] [0.0, 1.0, 0.0] [0.0436201, 0.0, 0.999048] [4015.97, 167.919, -18638.5]]
+    tm:m=[[0.999048, 0.0, -0.0436201] [0.0, 1.0, 0.0] [0.0436201, 0.0, 0.999048] [-3263.14, 167.919, -18638.5]]
     unit_class:t="jp_destroyer_fubuki"
     closed_waypoints:b=yes
     isShipSpline:b=yes
@@ -813,7 +879,7 @@ units{
 
   ships{
     name:t="t2_carrier_destroyer_01"
-    tm:m=[[-0.999048, 0.0, -0.0436186] [0.0, 1.0, 0.0] [0.0436186, 0.0, -0.999048] [-5194.67, 54.998, 15313.6]]
+    tm:m=[[-0.999048, 0.0, -0.0436186] [0.0, 1.0, 0.0] [0.0436186, 0.0, -0.999048] [4177.25, 54.998, 15607.1]]
     unit_class:t="jp_destroyer_fubuki"
     closed_waypoints:b=yes
     isShipSpline:b=yes

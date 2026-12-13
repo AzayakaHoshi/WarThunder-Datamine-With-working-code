@@ -221,7 +221,7 @@ mission_settings{
 imports{
 
   import_record{
-    file:t="gameData/missions/templates/base_logic_template.blk"
+    file:t="gamedata/missions/templates/base_logic_template.blk"
     importAreas:b=yes
     importUnits:b=yes
     importTriggers:b=yes
@@ -240,7 +240,7 @@ imports{
   }
 
   import_record{
-    file:t="gameData/missions/templates/land_units_move_template.blk"
+    file:t="gamedata/missions/templates/land_units_move_template.blk"
     importAreas:b=yes
     importUnits:b=yes
     importTriggers:b=yes
@@ -259,7 +259,7 @@ imports{
   }
 
   import_record{
-    file:t="gameData/missions/templates/air_templates/rb_air_spawns_template.blk"
+    file:t="gamedata/missions/templates/air_templates/rb_air_spawns_template.blk"
     importAreas:b=yes
     importUnits:b=yes
     importTriggers:b=yes
@@ -278,7 +278,7 @@ imports{
   }
 
   import_record{
-    file:t="gameData/missions/templates/air_templates/rb_air_subquest_units_template.blk"
+    file:t="gamedata/missions/cta/planes/historical/BfD/saipan/carriers_part.blk"
     importAreas:b=yes
     importUnits:b=yes
     importTriggers:b=yes
@@ -297,8 +297,7 @@ imports{
   }
 
   import_record{
-    file:t="gameData/missions/cta/planes/historical/BfD/saipan/carriers/template_carriers_low_rank.blk"
-    rankRange:ip2=0, 19
+    file:t="gamedata/missions/templates/air_templates/rb_air_subquest_units_template.blk"
     importAreas:b=yes
     importUnits:b=yes
     importTriggers:b=yes
@@ -317,8 +316,7 @@ imports{
   }
 
   import_record{
-    file:t="gameData/missions/cta/planes/historical/BfD/saipan/carriers/template_carriers_high_rank.blk"
-    rankRange:ip2=20, 50
+    file:t="gamedata/missions/templates/air_templates/aat_aaa_template.blk"
     importAreas:b=yes
     importUnits:b=yes
     importTriggers:b=yes
@@ -337,7 +335,7 @@ imports{
   }
 
   import_record{
-    file:t="gameData/missions/templates/air_templates/aat_aaa_template.blk"
+    file:t="gamedata/missions/templates/land_units_death_template.blk"
     importAreas:b=yes
     importUnits:b=yes
     importTriggers:b=yes
@@ -381,7 +379,12 @@ triggers{
 
     actions{
 
-      missionMarkAsRespawnPoint{
+      varSetBool{
+        value:b=yes
+        var:t="force_air_spawn"
+      }
+
+      __missionMarkAsRespawnPoint{
         loc_name:t="missions/air_spawn1"
         spawnEffect:b=no
         radius:r=650.0
@@ -413,7 +416,7 @@ triggers{
         }
       }
 
-      missionMarkAsRespawnPoint{
+      __missionMarkAsRespawnPoint{
         loc_name:t="missions/air_spawn1"
         spawnEffect:b=no
         radius:r=650.0
@@ -1950,192 +1953,6 @@ triggers{
     }
   }
 
-  t1_land_damaged{
-    is_enabled:b=yes
-    comments:t=""
-
-    props{
-      actionsType:t="PERFORM_ONE_BY_ONE"
-      conditionsType:t="ALL"
-      enableAfterComplete:b=yes
-    }
-
-    events{
-
-      periodicEvent{
-        time:r=1.0
-      }
-    }
-
-    conditions{
-
-      unitWhenCountMatches{
-        object_type:t="isKilled"
-        object_marking:i=0
-        func:t="more"
-        value:i=0
-        object_var_name:t=""
-        object_var_comp_op:t="equal"
-        object:t="t1_quest_units_squad"
-        object_var_value:i=0
-        var:t="t1_land_death_counter"
-      }
-    }
-
-    actions{
-
-      gameMPChangeScore{
-        value:i=-100
-        valueSystem:t="amount"
-        team:t="A"
-      }
-
-      varModify{
-        operator:t="add"
-        value:r=1.0
-        var:t="t1_land_death_counter"
-      }
-    }
-
-    else_actions{
-    }
-  }
-
-  t2_land_damaged{
-    is_enabled:b=yes
-    comments:t=""
-
-    props{
-      actionsType:t="PERFORM_ONE_BY_ONE"
-      conditionsType:t="ALL"
-      enableAfterComplete:b=yes
-    }
-
-    events{
-
-      periodicEvent{
-        time:r=1.0
-      }
-    }
-
-    conditions{
-
-      unitWhenCountMatches{
-        object_type:t="isKilled"
-        object_marking:i=0
-        func:t="more"
-        value:i=0
-        object_var_name:t=""
-        object_var_comp_op:t="equal"
-        object:t="t2_quest_units_squad"
-        object_var_value:i=0
-        var:t="t2_land_death_counter"
-      }
-    }
-
-    actions{
-
-      gameMPChangeScore{
-        value:i=-100
-        valueSystem:t="amount"
-        team:t="B"
-      }
-
-      varModify{
-        operator:t="add"
-        value:r=1.0
-        var:t="t2_land_death_counter"
-      }
-    }
-
-    else_actions{
-    }
-  }
-
-  t1_all_land_destroyed{
-    is_enabled:b=yes
-    comments:t=""
-
-    props{
-      actionsType:t="PERFORM_ONE_BY_ONE"
-      conditionsType:t="ALL"
-      enableAfterComplete:b=no
-    }
-
-    events{
-
-      periodicEvent{
-        time:r=1.0
-      }
-    }
-
-    conditions{
-
-      unitWhenCountMatches{
-        object_type:t="isActive"
-        object_marking:i=0
-        func:t="less"
-        value:i=1
-        object_var_name:t=""
-        object_var_comp_op:t="equal"
-        object:t="t1_quest_units_squad"
-        object_var_value:i=0
-      }
-    }
-
-    actions{
-
-      triggerEnable{
-        target:t="t1_loose"
-      }
-    }
-
-    else_actions{
-    }
-  }
-
-  t2_all_land_destroyed{
-    is_enabled:b=yes
-    comments:t=""
-
-    props{
-      actionsType:t="PERFORM_ONE_BY_ONE"
-      conditionsType:t="ALL"
-      enableAfterComplete:b=no
-    }
-
-    events{
-
-      periodicEvent{
-        time:r=1.0
-      }
-    }
-
-    conditions{
-
-      unitWhenCountMatches{
-        object_type:t="isActive"
-        object_marking:i=0
-        func:t="less"
-        value:i=1
-        object_var_name:t=""
-        object_var_comp_op:t="equal"
-        object:t="t2_quest_units_squad"
-        object_var_value:i=0
-      }
-    }
-
-    actions{
-
-      triggerEnable{
-        target:t="t2_loose"
-      }
-    }
-
-    else_actions{
-    }
-  }
-
   t1_lcvp_sq_damaged{
     is_enabled:b=yes
     comments:t=""
@@ -2163,7 +1980,6 @@ triggers{
         object_var_name:t=""
         object_var_comp_op:t="equal"
         object:t="t1_lcvp_sq"
-        object_var_value:i=0
         var:t="t1_lcvp_death_counter"
       }
     }
@@ -2367,8 +2183,6 @@ mission_objectives{
 variables{
   timer:i=0
   players_counter:i=0
-  t2_land_death_counter:i=0
-  t1_land_death_counter:i=0
   t1_lcvp_death_counter:i=0
   t1_lcvp_airfield_death_counter:i=0
   t1_cur_lcvp_deaths:i=0
@@ -5966,8 +5780,8 @@ units{
       squad_members:t="t2_trucks_squad"
       squad_members:t="t2_heavy_units_squad"
       squad_members:t="t2_bunkers_squad"
-      squad_members:t="t2_carriers_squad"
       squad_members:t="t2_carrier_destroyers_squad"
+      squad_members:t="t2_carriers_squad"
       object_marking:i=0
     }
   }
@@ -5979,8 +5793,8 @@ units{
     props{
       squad_members:t="t1_tanks_sq"
       squad_members:t="t1_destroyer_sq"
-      squad_members:t="t1_carriers_squad"
       squad_members:t="t1_carrier_destroyers_squad"
+      squad_members:t="t1_carriers_squad"
       object_marking:i=0
     }
   }
@@ -9249,7 +9063,7 @@ areas{
     }
   }
 
-  "main_airfield "{
+  main_airfield{
     type:t="Cylinder"
     tm:m=[[702.924, 0.0, 0.0] [0.0, 308.6, 0.0] [0.0, 0.0, 702.924] [4473.1, 93.25, 3959.9]]
     objLayer:i=0

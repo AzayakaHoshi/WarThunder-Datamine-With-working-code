@@ -75,6 +75,14 @@ triggers{
         value:t="counting active batles amount (for other templates)"
       }
 
+      comment{
+        value:t="turning ON collision with RI"
+      }
+
+      comment{
+        value:t="settting limits"
+      }
+
       unitSetVar{
         object_var_name:t="aaa"
         object:t="lbt_battle_t1_battle_squad"
@@ -112,6 +120,100 @@ triggers{
 
       triggerEnable{
         target:t="lbt_counter_restart"
+      }
+
+      unitSetProperties{
+        object:t="lbt_battle_t1_battle_squad"
+        object:t="lbt_battle_t2_battle_squad"
+        movementTraceRI:b=yes
+      }
+
+      varSetInt{
+        value:i=1
+        var:t="lbt_row_02"
+        var:t="lbt_row_03"
+        var:t="lbt_row_04"
+        var:t="lbt_row_05"
+        var:t="lbt_row_06"
+        var:t="lbt_row_07"
+        var:t="lbt_row_08"
+      }
+
+      varModify{
+        operator:t="add"
+        value:r=1.0
+        var:t="lbt_row_02"
+        var:t="lbt_row_03"
+        var:t="lbt_row_04"
+        var:t="lbt_row_05"
+        var:t="lbt_row_06"
+        var:t="lbt_row_07"
+        var:t="lbt_row_08"
+        use_variable:b=yes
+        var_value:t="flt_zones_in_row"
+      }
+
+      varModify{
+        operator:t="add"
+        value:r=1.0
+        var:t="lbt_row_03"
+        var:t="lbt_row_04"
+        var:t="lbt_row_05"
+        var:t="lbt_row_06"
+        var:t="lbt_row_07"
+        var:t="lbt_row_08"
+        use_variable:b=yes
+        var_value:t="flt_zones_in_row"
+      }
+
+      varModify{
+        operator:t="add"
+        value:r=1.0
+        var:t="lbt_row_04"
+        var:t="lbt_row_05"
+        var:t="lbt_row_06"
+        var:t="lbt_row_07"
+        var:t="lbt_row_08"
+        use_variable:b=yes
+        var_value:t="flt_zones_in_row"
+      }
+
+      varModify{
+        operator:t="add"
+        value:r=1.0
+        var:t="lbt_row_05"
+        var:t="lbt_row_06"
+        var:t="lbt_row_07"
+        var:t="lbt_row_08"
+        use_variable:b=yes
+        var_value:t="flt_zones_in_row"
+      }
+
+      varModify{
+        operator:t="add"
+        value:r=1.0
+        var:t="lbt_row_06"
+        var:t="lbt_row_07"
+        var:t="lbt_row_08"
+        use_variable:b=yes
+        var_value:t="flt_zones_in_row"
+      }
+
+      varModify{
+        operator:t="add"
+        value:r=1.0
+        var:t="lbt_row_07"
+        var:t="lbt_row_08"
+        use_variable:b=yes
+        var_value:t="flt_zones_in_row"
+      }
+
+      varModify{
+        operator:t="add"
+        value:r=1.0
+        var:t="lbt_row_08"
+        use_variable:b=yes
+        var_value:t="flt_zones_in_row"
       }
     }
 
@@ -1363,7 +1465,7 @@ triggers{
           }
 
           missionDestroyArea{
-            target_type:t="ALL"
+            target_type:t="destructible_rendinst"
             area:t="@lbt_battle_t1_spawn_name"
             area:t="@lbt_battle_t2_spawn_name"
             area:t="@lbt_battle_central_area_name"
@@ -2789,6 +2891,7 @@ triggers{
             target_var_comp_op:t="equal"
             target_var_value:i=0
             target_var_name:t=""
+            shouldKeepAirFormation:b=yes
             object:t="@lbt_battle_t1_tank_name"
             object:t="@lbt_battle_t1_acar_name"
             target_type:t="isActive"
@@ -2819,6 +2922,7 @@ triggers{
             target_var_comp_op:t="equal"
             target_var_value:i=0
             target_var_name:t=""
+            shouldKeepAirFormation:b=yes
             object:t="@lbt_battle_t2_tank_name"
             object:t="@lbt_battle_t2_acar_name"
             target_type:t="isActive"
@@ -2830,12 +2934,12 @@ triggers{
 
           unitSetIndication{
             set:b=yes
+            target:t="@lbt_battle_t1_army_squad_name"
+            target:t="@lbt_battle_t2_army_squad_name"
             target_marking:i=0
             object_var_name:t=""
             object_var_comp_op:t="equal"
             object_var_value:i=0
-            target:t="@lbt_battle_t1_army_squad_name"
-            target:t="@lbt_battle_t2_army_squad_name"
             team:t="Both"
           }
 
@@ -4205,7 +4309,14 @@ triggers{
         }
 
         triggerEnable{
-          target:t="lbt_heat_zero_army_check"
+          target:t="lbt_heat_zone_own_limit_check_01"
+          target:t="lbt_heat_zone_own_limit_check_02"
+          target:t="lbt_heat_zone_own_limit_check_03"
+          target:t="lbt_heat_zone_own_limit_check_04"
+          target:t="lbt_heat_zone_own_limit_check_05"
+          target:t="lbt_heat_zone_own_limit_check_06"
+          target:t="lbt_heat_zone_own_limit_check_07"
+          target:t="lbt_heat_zone_own_limit_check_08"
         }
       }
 
@@ -4218,6 +4329,504 @@ triggers{
         triggerEnable{
           target:t="lbt_heat_zone_restart"
         }
+      }
+    }
+
+    lbt_heat_zone_own_limit_check_01{
+      is_enabled:b=no
+      comments:t=""
+
+      props{
+        actionsType:t="PERFORM_ONE_BY_ONE"
+        conditionsType:t="ALL"
+        enableAfterComplete:b=no
+      }
+
+      events{
+
+        periodicEvent{
+          time:r=1.0
+        }
+      }
+
+      conditions{
+
+        varCompareInt{
+          var_value:t="lbt_heat_cur_idx"
+          value:i=0
+          comparasion_func:t="less"
+          var_value_other:t="lbt_row_02"
+        }
+      }
+
+      actions{
+
+        comment{
+          value:t="idx is  from row_01"
+        }
+
+        triggerDisable{
+          target:t="lbt_heat_zone_own_limit_check_02"
+          target:t="lbt_heat_zone_own_limit_check_03"
+          target:t="lbt_heat_zone_own_limit_check_04"
+          target:t="lbt_heat_zone_own_limit_check_05"
+          target:t="lbt_heat_zone_own_limit_check_06"
+          target:t="lbt_heat_zone_own_limit_check_07"
+          target:t="lbt_heat_zone_own_limit_check_08"
+        }
+
+        varSetInt{
+          value:i=1
+          var:t="lbt_own_col"
+        }
+
+        triggerEnable{
+          target:t="lbt_heat_zero_army_check"
+        }
+      }
+
+      else_actions{
+      }
+    }
+
+    lbt_heat_zone_own_limit_check_02{
+      is_enabled:b=no
+      comments:t=""
+
+      props{
+        actionsType:t="PERFORM_ONE_BY_ONE"
+        conditionsType:t="ALL"
+        enableAfterComplete:b=no
+      }
+
+      events{
+
+        periodicEvent{
+          time:r=1.0
+        }
+      }
+
+      conditions{
+
+        varCompareInt{
+          var_value:t="lbt_heat_cur_idx"
+          value:i=0
+          comparasion_func:t="notLess"
+          var_value_other:t="lbt_row_02"
+        }
+
+        varCompareInt{
+          var_value:t="lbt_heat_cur_idx"
+          value:i=0
+          comparasion_func:t="less"
+          var_value_other:t="lbt_row_03"
+        }
+      }
+
+      actions{
+
+        comment{
+          value:t="idx is  from row_01"
+        }
+
+        varSetInt{
+          value:i=2
+          var:t="lbt_own_col"
+        }
+
+        triggerDisable{
+          target:t="lbt_heat_zone_own_limit_check_01"
+          target:t="lbt_heat_zone_own_limit_check_03"
+          target:t="lbt_heat_zone_own_limit_check_04"
+          target:t="lbt_heat_zone_own_limit_check_05"
+          target:t="lbt_heat_zone_own_limit_check_06"
+          target:t="lbt_heat_zone_own_limit_check_07"
+          target:t="lbt_heat_zone_own_limit_check_08"
+        }
+
+        triggerEnable{
+          target:t="lbt_heat_zero_army_check"
+        }
+      }
+
+      else_actions{
+      }
+    }
+
+    lbt_heat_zone_own_limit_check_03{
+      is_enabled:b=no
+      comments:t=""
+
+      props{
+        actionsType:t="PERFORM_ONE_BY_ONE"
+        conditionsType:t="ALL"
+        enableAfterComplete:b=no
+      }
+
+      events{
+
+        periodicEvent{
+          time:r=1.0
+        }
+      }
+
+      conditions{
+
+        varCompareInt{
+          var_value:t="lbt_heat_cur_idx"
+          value:i=0
+          comparasion_func:t="notLess"
+          var_value_other:t="lbt_row_03"
+        }
+
+        varCompareInt{
+          var_value:t="lbt_heat_cur_idx"
+          value:i=0
+          comparasion_func:t="less"
+          var_value_other:t="lbt_row_04"
+        }
+      }
+
+      actions{
+
+        comment{
+          value:t="idx is  from row_01"
+        }
+
+        triggerDisable{
+          target:t="lbt_heat_zone_own_limit_check_01"
+          target:t="lbt_heat_zone_own_limit_check_02"
+          target:t="lbt_heat_zone_own_limit_check_04"
+          target:t="lbt_heat_zone_own_limit_check_05"
+          target:t="lbt_heat_zone_own_limit_check_06"
+          target:t="lbt_heat_zone_own_limit_check_07"
+          target:t="lbt_heat_zone_own_limit_check_08"
+        }
+
+        varSetInt{
+          value:i=3
+          var:t="lbt_own_col"
+        }
+
+        triggerEnable{
+          target:t="lbt_heat_zero_army_check"
+        }
+      }
+
+      else_actions{
+      }
+    }
+
+    lbt_heat_zone_own_limit_check_04{
+      is_enabled:b=no
+      comments:t=""
+
+      props{
+        actionsType:t="PERFORM_ONE_BY_ONE"
+        conditionsType:t="ALL"
+        enableAfterComplete:b=no
+      }
+
+      events{
+
+        periodicEvent{
+          time:r=1.0
+        }
+      }
+
+      conditions{
+
+        varCompareInt{
+          var_value:t="lbt_heat_cur_idx"
+          value:i=0
+          comparasion_func:t="notLess"
+          var_value_other:t="lbt_row_04"
+        }
+
+        varCompareInt{
+          var_value:t="lbt_heat_cur_idx"
+          value:i=0
+          comparasion_func:t="less"
+          var_value_other:t="lbt_row_05"
+        }
+      }
+
+      actions{
+
+        comment{
+          value:t="idx is  from row_01"
+        }
+
+        triggerDisable{
+          target:t="lbt_heat_zone_own_limit_check_01"
+          target:t="lbt_heat_zone_own_limit_check_02"
+          target:t="lbt_heat_zone_own_limit_check_03"
+          target:t="lbt_heat_zone_own_limit_check_05"
+          target:t="lbt_heat_zone_own_limit_check_06"
+          target:t="lbt_heat_zone_own_limit_check_07"
+          target:t="lbt_heat_zone_own_limit_check_08"
+        }
+
+        varSetInt{
+          value:i=4
+          var:t="lbt_own_col"
+        }
+
+        triggerEnable{
+          target:t="lbt_heat_zero_army_check"
+        }
+      }
+
+      else_actions{
+      }
+    }
+
+    lbt_heat_zone_own_limit_check_05{
+      is_enabled:b=no
+      comments:t=""
+
+      props{
+        actionsType:t="PERFORM_ONE_BY_ONE"
+        conditionsType:t="ALL"
+        enableAfterComplete:b=no
+      }
+
+      events{
+
+        periodicEvent{
+          time:r=1.0
+        }
+      }
+
+      conditions{
+
+        varCompareInt{
+          var_value:t="lbt_heat_cur_idx"
+          value:i=0
+          comparasion_func:t="notLess"
+          var_value_other:t="lbt_row_05"
+        }
+
+        varCompareInt{
+          var_value:t="lbt_heat_cur_idx"
+          value:i=0
+          comparasion_func:t="less"
+          var_value_other:t="lbt_row_06"
+        }
+      }
+
+      actions{
+
+        comment{
+          value:t="idx is  from row_01"
+        }
+
+        triggerDisable{
+          target:t="lbt_heat_zone_own_limit_check_01"
+          target:t="lbt_heat_zone_own_limit_check_02"
+          target:t="lbt_heat_zone_own_limit_check_03"
+          target:t="lbt_heat_zone_own_limit_check_04"
+          target:t="lbt_heat_zone_own_limit_check_06"
+          target:t="lbt_heat_zone_own_limit_check_07"
+          target:t="lbt_heat_zone_own_limit_check_08"
+        }
+
+        varSetInt{
+          value:i=5
+          var:t="lbt_own_col"
+        }
+
+        triggerEnable{
+          target:t="lbt_heat_zero_army_check"
+        }
+      }
+
+      else_actions{
+      }
+    }
+
+    lbt_heat_zone_own_limit_check_06{
+      is_enabled:b=no
+      comments:t=""
+
+      props{
+        actionsType:t="PERFORM_ONE_BY_ONE"
+        conditionsType:t="ALL"
+        enableAfterComplete:b=no
+      }
+
+      events{
+
+        periodicEvent{
+          time:r=1.0
+        }
+      }
+
+      conditions{
+
+        varCompareInt{
+          var_value:t="lbt_heat_cur_idx"
+          value:i=0
+          comparasion_func:t="notLess"
+          var_value_other:t="lbt_row_06"
+        }
+
+        varCompareInt{
+          var_value:t="lbt_heat_cur_idx"
+          value:i=0
+          comparasion_func:t="less"
+          var_value_other:t="lbt_row_07"
+        }
+      }
+
+      actions{
+
+        comment{
+          value:t="idx is  from row_01"
+        }
+
+        triggerDisable{
+          target:t="lbt_heat_zone_own_limit_check_01"
+          target:t="lbt_heat_zone_own_limit_check_02"
+          target:t="lbt_heat_zone_own_limit_check_03"
+          target:t="lbt_heat_zone_own_limit_check_04"
+          target:t="lbt_heat_zone_own_limit_check_05"
+          target:t="lbt_heat_zone_own_limit_check_07"
+          target:t="lbt_heat_zone_own_limit_check_08"
+        }
+
+        varSetInt{
+          value:i=6
+          var:t="lbt_own_col"
+        }
+
+        triggerEnable{
+          target:t="lbt_heat_zero_army_check"
+        }
+      }
+
+      else_actions{
+      }
+    }
+
+    lbt_heat_zone_own_limit_check_07{
+      is_enabled:b=no
+      comments:t=""
+
+      props{
+        actionsType:t="PERFORM_ONE_BY_ONE"
+        conditionsType:t="ALL"
+        enableAfterComplete:b=no
+      }
+
+      events{
+
+        periodicEvent{
+          time:r=1.0
+        }
+      }
+
+      conditions{
+
+        varCompareInt{
+          var_value:t="lbt_heat_cur_idx"
+          value:i=0
+          comparasion_func:t="notLess"
+          var_value_other:t="lbt_row_07"
+        }
+
+        varCompareInt{
+          var_value:t="lbt_heat_cur_idx"
+          value:i=0
+          comparasion_func:t="less"
+          var_value_other:t="lbt_row_08"
+        }
+      }
+
+      actions{
+
+        comment{
+          value:t="idx is  from row_01"
+        }
+
+        triggerDisable{
+          target:t="lbt_heat_zone_own_limit_check_01"
+          target:t="lbt_heat_zone_own_limit_check_02"
+          target:t="lbt_heat_zone_own_limit_check_03"
+          target:t="lbt_heat_zone_own_limit_check_04"
+          target:t="lbt_heat_zone_own_limit_check_05"
+          target:t="lbt_heat_zone_own_limit_check_06"
+          target:t="lbt_heat_zone_own_limit_check_08"
+        }
+
+        varSetInt{
+          value:i=7
+          var:t="lbt_own_col"
+        }
+
+        triggerEnable{
+          target:t="lbt_heat_zero_army_check"
+        }
+      }
+
+      else_actions{
+      }
+    }
+
+    lbt_heat_zone_own_limit_check_08{
+      is_enabled:b=no
+      comments:t=""
+
+      props{
+        actionsType:t="PERFORM_ONE_BY_ONE"
+        conditionsType:t="ALL"
+        enableAfterComplete:b=no
+      }
+
+      events{
+
+        periodicEvent{
+          time:r=1.0
+        }
+      }
+
+      conditions{
+
+        varCompareInt{
+          var_value:t="lbt_heat_cur_idx"
+          value:i=0
+          comparasion_func:t="notLess"
+          var_value_other:t="lbt_row_08"
+        }
+      }
+
+      actions{
+
+        comment{
+          value:t="idx is  from row_01"
+        }
+
+        triggerDisable{
+          target:t="lbt_heat_zone_own_limit_check_01"
+          target:t="lbt_heat_zone_own_limit_check_02"
+          target:t="lbt_heat_zone_own_limit_check_03"
+          target:t="lbt_heat_zone_own_limit_check_04"
+          target:t="lbt_heat_zone_own_limit_check_05"
+          target:t="lbt_heat_zone_own_limit_check_06"
+          target:t="lbt_heat_zone_own_limit_check_07"
+        }
+
+        varSetInt{
+          value:i=8
+          var:t="lbt_own_col"
+        }
+
+        triggerEnable{
+          target:t="lbt_heat_zero_army_check"
+        }
+      }
+
+      else_actions{
       }
     }
 
@@ -4780,7 +5389,7 @@ triggers{
         }
 
         comment{
-          value:t="sravnivaem armii"
+          value:t="checking limits"
         }
 
         varSetInt{
@@ -4807,7 +5416,14 @@ triggers{
         }
 
         triggerEnable{
-          target:t="lbt_heat_zone_left_army_check"
+          target:t="lbt_heat_zone_left_limit_check_01"
+          target:t="lbt_heat_zone_left_limit_check_02"
+          target:t="lbt_heat_zone_left_limit_check_03"
+          target:t="lbt_heat_zone_left_limit_check_04"
+          target:t="lbt_heat_zone_left_limit_check_05"
+          target:t="lbt_heat_zone_left_limit_check_06"
+          target:t="lbt_heat_zone_left_limit_check_07"
+          target:t="lbt_heat_zone_left_limit_check_08"
         }
       }
 
@@ -4815,6 +5431,554 @@ triggers{
 
         comment{
           value:t="idem proveryat~' yachejku sprava"
+        }
+
+        triggerEnable{
+          target:t="lbt_heat_zone_right_exist"
+        }
+      }
+    }
+
+    lbt_heat_zone_left_limit_check_01{
+      is_enabled:b=no
+      comments:t=""
+
+      props{
+        actionsType:t="PERFORM_ONE_BY_ONE"
+        conditionsType:t="ALL"
+        enableAfterComplete:b=no
+      }
+
+      events{
+
+        periodicEvent{
+          time:r=1.0
+        }
+      }
+
+      conditions{
+
+        varCompareInt{
+          var_value:t="lbt_heat_left_idx"
+          value:i=0
+          comparasion_func:t="less"
+          var_value_other:t="lbt_row_02"
+        }
+      }
+
+      actions{
+
+        comment{
+          value:t="idx is  from row_01"
+        }
+
+        triggerDisable{
+          target:t="lbt_heat_zone_left_limit_check_02"
+          target:t="lbt_heat_zone_left_limit_check_03"
+          target:t="lbt_heat_zone_left_limit_check_04"
+          target:t="lbt_heat_zone_left_limit_check_05"
+          target:t="lbt_heat_zone_left_limit_check_06"
+          target:t="lbt_heat_zone_left_limit_check_07"
+          target:t="lbt_heat_zone_left_limit_check_08"
+        }
+
+        varSetInt{
+          value:i=1
+          var:t="lbt_left_col"
+        }
+
+        triggerEnable{
+          target:t="lbt_heat_zone_left_limits_compare"
+        }
+      }
+
+      else_actions{
+      }
+    }
+
+    lbt_heat_zone_left_limit_check_02{
+      is_enabled:b=no
+      comments:t=""
+
+      props{
+        actionsType:t="PERFORM_ONE_BY_ONE"
+        conditionsType:t="ALL"
+        enableAfterComplete:b=no
+      }
+
+      events{
+
+        periodicEvent{
+          time:r=1.0
+        }
+      }
+
+      conditions{
+
+        varCompareInt{
+          var_value:t="lbt_heat_left_idx"
+          value:i=0
+          comparasion_func:t="notLess"
+          var_value_other:t="lbt_row_02"
+        }
+
+        varCompareInt{
+          var_value:t="lbt_heat_left_idx"
+          value:i=0
+          comparasion_func:t="less"
+          var_value_other:t="lbt_row_03"
+        }
+      }
+
+      actions{
+
+        comment{
+          value:t="idx is  from row_02"
+        }
+
+        triggerDisable{
+          target:t="lbt_heat_zone_left_limit_check_01"
+          target:t="lbt_heat_zone_left_limit_check_03"
+          target:t="lbt_heat_zone_left_limit_check_04"
+          target:t="lbt_heat_zone_left_limit_check_05"
+          target:t="lbt_heat_zone_left_limit_check_06"
+          target:t="lbt_heat_zone_left_limit_check_07"
+          target:t="lbt_heat_zone_left_limit_check_08"
+        }
+
+        varSetInt{
+          value:i=2
+          var:t="lbt_left_col"
+        }
+
+        triggerEnable{
+          target:t="lbt_heat_zone_left_limits_compare"
+        }
+      }
+
+      else_actions{
+      }
+    }
+
+    lbt_heat_zone_left_limit_check_03{
+      is_enabled:b=no
+      comments:t=""
+
+      props{
+        actionsType:t="PERFORM_ONE_BY_ONE"
+        conditionsType:t="ALL"
+        enableAfterComplete:b=no
+      }
+
+      events{
+
+        periodicEvent{
+          time:r=1.0
+        }
+      }
+
+      conditions{
+
+        varCompareInt{
+          var_value:t="lbt_heat_left_idx"
+          value:i=0
+          comparasion_func:t="notLess"
+          var_value_other:t="lbt_row_03"
+        }
+
+        varCompareInt{
+          var_value:t="lbt_heat_left_idx"
+          value:i=0
+          comparasion_func:t="less"
+          var_value_other:t="lbt_row_04"
+        }
+      }
+
+      actions{
+
+        comment{
+          value:t="idx is  from row_03"
+        }
+
+        triggerDisable{
+          target:t="lbt_heat_zone_left_limit_check_01"
+          target:t="lbt_heat_zone_left_limit_check_02"
+          target:t="lbt_heat_zone_left_limit_check_04"
+          target:t="lbt_heat_zone_left_limit_check_05"
+          target:t="lbt_heat_zone_left_limit_check_06"
+          target:t="lbt_heat_zone_left_limit_check_07"
+          target:t="lbt_heat_zone_left_limit_check_08"
+        }
+
+        varSetInt{
+          value:i=3
+          var:t="lbt_left_col"
+        }
+
+        triggerEnable{
+          target:t="lbt_heat_zone_left_limits_compare"
+        }
+      }
+
+      else_actions{
+      }
+    }
+
+    lbt_heat_zone_left_limit_check_04{
+      is_enabled:b=no
+      comments:t=""
+
+      props{
+        actionsType:t="PERFORM_ONE_BY_ONE"
+        conditionsType:t="ALL"
+        enableAfterComplete:b=no
+      }
+
+      events{
+
+        periodicEvent{
+          time:r=1.0
+        }
+      }
+
+      conditions{
+
+        varCompareInt{
+          var_value:t="lbt_heat_left_idx"
+          value:i=0
+          comparasion_func:t="notLess"
+          var_value_other:t="lbt_row_04"
+        }
+
+        varCompareInt{
+          var_value:t="lbt_heat_left_idx"
+          value:i=0
+          comparasion_func:t="less"
+          var_value_other:t="lbt_row_05"
+        }
+      }
+
+      actions{
+
+        comment{
+          value:t="idx is  from row_04"
+        }
+
+        triggerDisable{
+          target:t="lbt_heat_zone_left_limit_check_01"
+          target:t="lbt_heat_zone_left_limit_check_02"
+          target:t="lbt_heat_zone_left_limit_check_03"
+          target:t="lbt_heat_zone_left_limit_check_05"
+          target:t="lbt_heat_zone_left_limit_check_06"
+          target:t="lbt_heat_zone_left_limit_check_07"
+          target:t="lbt_heat_zone_left_limit_check_08"
+        }
+
+        varSetInt{
+          value:i=5
+          var:t="lbt_left_col"
+        }
+
+        triggerEnable{
+          target:t="lbt_heat_zone_left_limits_compare"
+        }
+      }
+
+      else_actions{
+      }
+    }
+
+    lbt_heat_zone_left_limit_check_05{
+      is_enabled:b=no
+      comments:t=""
+
+      props{
+        actionsType:t="PERFORM_ONE_BY_ONE"
+        conditionsType:t="ALL"
+        enableAfterComplete:b=no
+      }
+
+      events{
+
+        periodicEvent{
+          time:r=1.0
+        }
+      }
+
+      conditions{
+
+        varCompareInt{
+          var_value:t="lbt_heat_left_idx"
+          value:i=0
+          comparasion_func:t="notLess"
+          var_value_other:t="lbt_row_05"
+        }
+
+        varCompareInt{
+          var_value:t="lbt_heat_left_idx"
+          value:i=0
+          comparasion_func:t="less"
+          var_value_other:t="lbt_row_06"
+        }
+      }
+
+      actions{
+
+        comment{
+          value:t="idx is  from row_05"
+        }
+
+        triggerDisable{
+          target:t="lbt_heat_zone_left_limit_check_01"
+          target:t="lbt_heat_zone_left_limit_check_02"
+          target:t="lbt_heat_zone_left_limit_check_03"
+          target:t="lbt_heat_zone_left_limit_check_04"
+          target:t="lbt_heat_zone_left_limit_check_06"
+          target:t="lbt_heat_zone_left_limit_check_07"
+          target:t="lbt_heat_zone_left_limit_check_08"
+        }
+
+        varSetInt{
+          value:i=5
+          var:t="lbt_left_col"
+        }
+
+        triggerEnable{
+          target:t="lbt_heat_zone_left_limits_compare"
+        }
+      }
+
+      else_actions{
+      }
+    }
+
+    lbt_heat_zone_left_limit_check_06{
+      is_enabled:b=no
+      comments:t=""
+
+      props{
+        actionsType:t="PERFORM_ONE_BY_ONE"
+        conditionsType:t="ALL"
+        enableAfterComplete:b=no
+      }
+
+      events{
+
+        periodicEvent{
+          time:r=1.0
+        }
+      }
+
+      conditions{
+
+        varCompareInt{
+          var_value:t="lbt_heat_left_idx"
+          value:i=0
+          comparasion_func:t="notLess"
+          var_value_other:t="lbt_row_06"
+        }
+
+        varCompareInt{
+          var_value:t="lbt_heat_left_idx"
+          value:i=0
+          comparasion_func:t="less"
+          var_value_other:t="lbt_row_07"
+        }
+      }
+
+      actions{
+
+        comment{
+          value:t="idx is  from row_06"
+        }
+
+        triggerDisable{
+          target:t="lbt_heat_zone_left_limit_check_01"
+          target:t="lbt_heat_zone_left_limit_check_02"
+          target:t="lbt_heat_zone_left_limit_check_03"
+          target:t="lbt_heat_zone_left_limit_check_04"
+          target:t="lbt_heat_zone_left_limit_check_05"
+          target:t="lbt_heat_zone_left_limit_check_07"
+          target:t="lbt_heat_zone_left_limit_check_08"
+        }
+
+        varSetInt{
+          value:i=6
+          var:t="lbt_left_col"
+        }
+
+        triggerEnable{
+          target:t="lbt_heat_zone_left_limits_compare"
+        }
+      }
+
+      else_actions{
+      }
+    }
+
+    lbt_heat_zone_left_limit_check_07{
+      is_enabled:b=no
+      comments:t=""
+
+      props{
+        actionsType:t="PERFORM_ONE_BY_ONE"
+        conditionsType:t="ALL"
+        enableAfterComplete:b=no
+      }
+
+      events{
+
+        periodicEvent{
+          time:r=1.0
+        }
+      }
+
+      conditions{
+
+        varCompareInt{
+          var_value:t="lbt_heat_left_idx"
+          value:i=0
+          comparasion_func:t="notLess"
+          var_value_other:t="lbt_row_07"
+        }
+
+        varCompareInt{
+          var_value:t="lbt_heat_left_idx"
+          value:i=0
+          comparasion_func:t="less"
+          var_value_other:t="lbt_row_08"
+        }
+      }
+
+      actions{
+
+        comment{
+          value:t="idx is  from row_07"
+        }
+
+        triggerDisable{
+          target:t="lbt_heat_zone_left_limit_check_01"
+          target:t="lbt_heat_zone_left_limit_check_02"
+          target:t="lbt_heat_zone_left_limit_check_03"
+          target:t="lbt_heat_zone_left_limit_check_04"
+          target:t="lbt_heat_zone_left_limit_check_05"
+          target:t="lbt_heat_zone_left_limit_check_06"
+          target:t="lbt_heat_zone_left_limit_check_08"
+        }
+
+        varSetInt{
+          value:i=7
+          var:t="lbt_left_col"
+        }
+
+        triggerEnable{
+          target:t="lbt_heat_zone_left_limits_compare"
+        }
+      }
+
+      else_actions{
+      }
+    }
+
+    lbt_heat_zone_left_limit_check_08{
+      is_enabled:b=no
+      comments:t=""
+
+      props{
+        actionsType:t="PERFORM_ONE_BY_ONE"
+        conditionsType:t="ALL"
+        enableAfterComplete:b=no
+      }
+
+      events{
+
+        periodicEvent{
+          time:r=1.0
+        }
+      }
+
+      conditions{
+
+        varCompareInt{
+          var_value:t="lbt_heat_left_idx"
+          value:i=0
+          comparasion_func:t="notLess"
+          var_value_other:t="lbt_row_08"
+        }
+      }
+
+      actions{
+
+        comment{
+          value:t="idx is  from row_02"
+        }
+
+        triggerDisable{
+          target:t="lbt_heat_zone_left_limit_check_01"
+          target:t="lbt_heat_zone_left_limit_check_02"
+          target:t="lbt_heat_zone_left_limit_check_03"
+          target:t="lbt_heat_zone_left_limit_check_04"
+          target:t="lbt_heat_zone_left_limit_check_05"
+          target:t="lbt_heat_zone_left_limit_check_06"
+          target:t="lbt_heat_zone_left_limit_check_07"
+        }
+
+        varSetInt{
+          value:i=8
+          var:t="lbt_left_col"
+        }
+
+        triggerEnable{
+          target:t="lbt_heat_zone_left_limits_compare"
+        }
+      }
+
+      else_actions{
+      }
+    }
+
+    lbt_heat_zone_left_limits_compare{
+      is_enabled:b=no
+      comments:t=""
+
+      props{
+        actionsType:t="PERFORM_ONE_BY_ONE"
+        conditionsType:t="ALL"
+        enableAfterComplete:b=no
+      }
+
+      events{
+
+        periodicEvent{
+          time:r=1.0
+        }
+      }
+
+      conditions{
+
+        varCompareInt{
+          var_value:t="lbt_left_col"
+          value:i=0
+          comparasion_func:t="equal"
+          var_value_other:t="lbt_own_col"
+        }
+      }
+
+      actions{
+
+        comment{
+          value:t="cols are same, can continue"
+        }
+
+        triggerEnable{
+          target:t="lbt_heat_zone_left_army_check"
+        }
+      }
+
+      else_actions{
+
+        comment{
+          value:t="different cols so need to chek right"
         }
 
         triggerEnable{
@@ -5029,7 +6193,7 @@ triggers{
         }
 
         comment{
-          value:t="sravnivaem armii"
+          value:t="checking limits"
         }
 
         varSetInt{
@@ -5056,7 +6220,14 @@ triggers{
         }
 
         triggerEnable{
-          target:t="lbt_heat_zone_right_army_check"
+          target:t="lbt_heat_zone_right_limit_check_01"
+          target:t="lbt_heat_zone_right_limit_check_02"
+          target:t="lbt_heat_zone_right_limit_check_03"
+          target:t="lbt_heat_zone_right_limit_check_04"
+          target:t="lbt_heat_zone_right_limit_check_05"
+          target:t="lbt_heat_zone_right_limit_check_06"
+          target:t="lbt_heat_zone_right_limit_check_07"
+          target:t="lbt_heat_zone_right_limit_check_08"
         }
       }
 
@@ -5064,6 +6235,554 @@ triggers{
 
         comment{
           value:t="idem proveryat~' yachejku sverhu"
+        }
+
+        triggerEnable{
+          target:t="lbt_heat_zone_upper_exist"
+        }
+      }
+    }
+
+    lbt_heat_zone_right_limit_check_01{
+      is_enabled:b=no
+      comments:t=""
+
+      props{
+        actionsType:t="PERFORM_ONE_BY_ONE"
+        conditionsType:t="ALL"
+        enableAfterComplete:b=no
+      }
+
+      events{
+
+        periodicEvent{
+          time:r=1.0
+        }
+      }
+
+      conditions{
+
+        varCompareInt{
+          var_value:t="lbt_heat_right_idx"
+          value:i=0
+          comparasion_func:t="less"
+          var_value_other:t="lbt_row_02"
+        }
+      }
+
+      actions{
+
+        comment{
+          value:t="idx is  from row_01"
+        }
+
+        triggerDisable{
+          target:t="lbt_heat_zone_right_limit_check_02"
+          target:t="lbt_heat_zone_right_limit_check_03"
+          target:t="lbt_heat_zone_right_limit_check_04"
+          target:t="lbt_heat_zone_right_limit_check_05"
+          target:t="lbt_heat_zone_right_limit_check_06"
+          target:t="lbt_heat_zone_right_limit_check_07"
+          target:t="lbt_heat_zone_right_limit_check_08"
+        }
+
+        varSetInt{
+          value:i=1
+          var:t="lbt_right_col"
+        }
+
+        triggerEnable{
+          target:t="lbt_heat_zone_right_limits_compare"
+        }
+      }
+
+      else_actions{
+      }
+    }
+
+    lbt_heat_zone_right_limit_check_02{
+      is_enabled:b=no
+      comments:t=""
+
+      props{
+        actionsType:t="PERFORM_ONE_BY_ONE"
+        conditionsType:t="ALL"
+        enableAfterComplete:b=no
+      }
+
+      events{
+
+        periodicEvent{
+          time:r=1.0
+        }
+      }
+
+      conditions{
+
+        varCompareInt{
+          var_value:t="lbt_heat_right_idx"
+          value:i=0
+          comparasion_func:t="notLess"
+          var_value_other:t="lbt_row_02"
+        }
+
+        varCompareInt{
+          var_value:t="lbt_heat_right_idx"
+          value:i=0
+          comparasion_func:t="less"
+          var_value_other:t="lbt_row_03"
+        }
+      }
+
+      actions{
+
+        comment{
+          value:t="idx is  from row_02"
+        }
+
+        triggerDisable{
+          target:t="lbt_heat_zone_right_limit_check_01"
+          target:t="lbt_heat_zone_right_limit_check_03"
+          target:t="lbt_heat_zone_right_limit_check_04"
+          target:t="lbt_heat_zone_right_limit_check_05"
+          target:t="lbt_heat_zone_right_limit_check_06"
+          target:t="lbt_heat_zone_right_limit_check_07"
+          target:t="lbt_heat_zone_right_limit_check_08"
+        }
+
+        varSetInt{
+          value:i=2
+          var:t="lbt_right_col"
+        }
+
+        triggerEnable{
+          target:t="lbt_heat_zone_right_limits_compare"
+        }
+      }
+
+      else_actions{
+      }
+    }
+
+    lbt_heat_zone_right_limit_check_03{
+      is_enabled:b=no
+      comments:t=""
+
+      props{
+        actionsType:t="PERFORM_ONE_BY_ONE"
+        conditionsType:t="ALL"
+        enableAfterComplete:b=no
+      }
+
+      events{
+
+        periodicEvent{
+          time:r=1.0
+        }
+      }
+
+      conditions{
+
+        varCompareInt{
+          var_value:t="lbt_heat_right_idx"
+          value:i=0
+          comparasion_func:t="notLess"
+          var_value_other:t="lbt_row_03"
+        }
+
+        varCompareInt{
+          var_value:t="lbt_heat_right_idx"
+          value:i=0
+          comparasion_func:t="less"
+          var_value_other:t="lbt_row_04"
+        }
+      }
+
+      actions{
+
+        comment{
+          value:t="idx is  from row_03"
+        }
+
+        triggerDisable{
+          target:t="lbt_heat_zone_right_limit_check_01"
+          target:t="lbt_heat_zone_right_limit_check_02"
+          target:t="lbt_heat_zone_right_limit_check_04"
+          target:t="lbt_heat_zone_right_limit_check_05"
+          target:t="lbt_heat_zone_right_limit_check_06"
+          target:t="lbt_heat_zone_right_limit_check_07"
+          target:t="lbt_heat_zone_right_limit_check_08"
+        }
+
+        varSetInt{
+          value:i=3
+          var:t="lbt_right_col"
+        }
+
+        triggerEnable{
+          target:t="lbt_heat_zone_right_limits_compare"
+        }
+      }
+
+      else_actions{
+      }
+    }
+
+    lbt_heat_zone_right_limit_check_04{
+      is_enabled:b=no
+      comments:t=""
+
+      props{
+        actionsType:t="PERFORM_ONE_BY_ONE"
+        conditionsType:t="ALL"
+        enableAfterComplete:b=no
+      }
+
+      events{
+
+        periodicEvent{
+          time:r=1.0
+        }
+      }
+
+      conditions{
+
+        varCompareInt{
+          var_value:t="lbt_heat_right_idx"
+          value:i=0
+          comparasion_func:t="notLess"
+          var_value_other:t="lbt_row_04"
+        }
+
+        varCompareInt{
+          var_value:t="lbt_heat_right_idx"
+          value:i=0
+          comparasion_func:t="less"
+          var_value_other:t="lbt_row_05"
+        }
+      }
+
+      actions{
+
+        comment{
+          value:t="idx is  from row_04"
+        }
+
+        triggerDisable{
+          target:t="lbt_heat_zone_right_limit_check_01"
+          target:t="lbt_heat_zone_right_limit_check_02"
+          target:t="lbt_heat_zone_right_limit_check_03"
+          target:t="lbt_heat_zone_right_limit_check_05"
+          target:t="lbt_heat_zone_right_limit_check_06"
+          target:t="lbt_heat_zone_right_limit_check_07"
+          target:t="lbt_heat_zone_right_limit_check_08"
+        }
+
+        varSetInt{
+          value:i=5
+          var:t="lbt_right_col"
+        }
+
+        triggerEnable{
+          target:t="lbt_heat_zone_right_limits_compare"
+        }
+      }
+
+      else_actions{
+      }
+    }
+
+    lbt_heat_zone_right_limit_check_05{
+      is_enabled:b=no
+      comments:t=""
+
+      props{
+        actionsType:t="PERFORM_ONE_BY_ONE"
+        conditionsType:t="ALL"
+        enableAfterComplete:b=no
+      }
+
+      events{
+
+        periodicEvent{
+          time:r=1.0
+        }
+      }
+
+      conditions{
+
+        varCompareInt{
+          var_value:t="lbt_heat_right_idx"
+          value:i=0
+          comparasion_func:t="notLess"
+          var_value_other:t="lbt_row_05"
+        }
+
+        varCompareInt{
+          var_value:t="lbt_heat_right_idx"
+          value:i=0
+          comparasion_func:t="less"
+          var_value_other:t="lbt_row_06"
+        }
+      }
+
+      actions{
+
+        comment{
+          value:t="idx is  from row_05"
+        }
+
+        triggerDisable{
+          target:t="lbt_heat_zone_right_limit_check_01"
+          target:t="lbt_heat_zone_right_limit_check_02"
+          target:t="lbt_heat_zone_right_limit_check_03"
+          target:t="lbt_heat_zone_right_limit_check_04"
+          target:t="lbt_heat_zone_right_limit_check_06"
+          target:t="lbt_heat_zone_right_limit_check_07"
+          target:t="lbt_heat_zone_right_limit_check_08"
+        }
+
+        varSetInt{
+          value:i=5
+          var:t="lbt_right_col"
+        }
+
+        triggerEnable{
+          target:t="lbt_heat_zone_right_limits_compare"
+        }
+      }
+
+      else_actions{
+      }
+    }
+
+    lbt_heat_zone_right_limit_check_06{
+      is_enabled:b=no
+      comments:t=""
+
+      props{
+        actionsType:t="PERFORM_ONE_BY_ONE"
+        conditionsType:t="ALL"
+        enableAfterComplete:b=no
+      }
+
+      events{
+
+        periodicEvent{
+          time:r=1.0
+        }
+      }
+
+      conditions{
+
+        varCompareInt{
+          var_value:t="lbt_heat_right_idx"
+          value:i=0
+          comparasion_func:t="notLess"
+          var_value_other:t="lbt_row_06"
+        }
+
+        varCompareInt{
+          var_value:t="lbt_heat_right_idx"
+          value:i=0
+          comparasion_func:t="less"
+          var_value_other:t="lbt_row_07"
+        }
+      }
+
+      actions{
+
+        comment{
+          value:t="idx is  from row_06"
+        }
+
+        triggerDisable{
+          target:t="lbt_heat_zone_right_limit_check_01"
+          target:t="lbt_heat_zone_right_limit_check_02"
+          target:t="lbt_heat_zone_right_limit_check_03"
+          target:t="lbt_heat_zone_right_limit_check_04"
+          target:t="lbt_heat_zone_right_limit_check_05"
+          target:t="lbt_heat_zone_right_limit_check_07"
+          target:t="lbt_heat_zone_right_limit_check_08"
+        }
+
+        varSetInt{
+          value:i=6
+          var:t="lbt_right_col"
+        }
+
+        triggerEnable{
+          target:t="lbt_heat_zone_right_limits_compare"
+        }
+      }
+
+      else_actions{
+      }
+    }
+
+    lbt_heat_zone_right_limit_check_07{
+      is_enabled:b=no
+      comments:t=""
+
+      props{
+        actionsType:t="PERFORM_ONE_BY_ONE"
+        conditionsType:t="ALL"
+        enableAfterComplete:b=no
+      }
+
+      events{
+
+        periodicEvent{
+          time:r=1.0
+        }
+      }
+
+      conditions{
+
+        varCompareInt{
+          var_value:t="lbt_heat_right_idx"
+          value:i=0
+          comparasion_func:t="notLess"
+          var_value_other:t="lbt_row_07"
+        }
+
+        varCompareInt{
+          var_value:t="lbt_heat_right_idx"
+          value:i=0
+          comparasion_func:t="less"
+          var_value_other:t="lbt_row_08"
+        }
+      }
+
+      actions{
+
+        comment{
+          value:t="idx is  from row_07"
+        }
+
+        triggerDisable{
+          target:t="lbt_heat_zone_right_limit_check_01"
+          target:t="lbt_heat_zone_right_limit_check_02"
+          target:t="lbt_heat_zone_right_limit_check_03"
+          target:t="lbt_heat_zone_right_limit_check_04"
+          target:t="lbt_heat_zone_right_limit_check_05"
+          target:t="lbt_heat_zone_right_limit_check_06"
+          target:t="lbt_heat_zone_right_limit_check_08"
+        }
+
+        varSetInt{
+          value:i=7
+          var:t="lbt_right_col"
+        }
+
+        triggerEnable{
+          target:t="lbt_heat_zone_right_limits_compare"
+        }
+      }
+
+      else_actions{
+      }
+    }
+
+    lbt_heat_zone_right_limit_check_08{
+      is_enabled:b=no
+      comments:t=""
+
+      props{
+        actionsType:t="PERFORM_ONE_BY_ONE"
+        conditionsType:t="ALL"
+        enableAfterComplete:b=no
+      }
+
+      events{
+
+        periodicEvent{
+          time:r=1.0
+        }
+      }
+
+      conditions{
+
+        varCompareInt{
+          var_value:t="lbt_heat_right_idx"
+          value:i=0
+          comparasion_func:t="notLess"
+          var_value_other:t="lbt_row_08"
+        }
+      }
+
+      actions{
+
+        comment{
+          value:t="idx is  from row_02"
+        }
+
+        triggerDisable{
+          target:t="lbt_heat_zone_right_limit_check_01"
+          target:t="lbt_heat_zone_right_limit_check_02"
+          target:t="lbt_heat_zone_right_limit_check_03"
+          target:t="lbt_heat_zone_right_limit_check_04"
+          target:t="lbt_heat_zone_right_limit_check_05"
+          target:t="lbt_heat_zone_right_limit_check_06"
+          target:t="lbt_heat_zone_right_limit_check_07"
+        }
+
+        varSetInt{
+          value:i=8
+          var:t="lbt_right_col"
+        }
+
+        triggerEnable{
+          target:t="lbt_heat_zone_right_limits_compare"
+        }
+      }
+
+      else_actions{
+      }
+    }
+
+    lbt_heat_zone_right_limits_compare{
+      is_enabled:b=no
+      comments:t=""
+
+      props{
+        actionsType:t="PERFORM_ONE_BY_ONE"
+        conditionsType:t="ALL"
+        enableAfterComplete:b=no
+      }
+
+      events{
+
+        periodicEvent{
+          time:r=1.0
+        }
+      }
+
+      conditions{
+
+        varCompareInt{
+          var_value:t="lbt_right_col"
+          value:i=0
+          comparasion_func:t="equal"
+          var_value_other:t="lbt_own_col"
+        }
+      }
+
+      actions{
+
+        comment{
+          value:t="cols are same, can continue"
+        }
+
+        triggerEnable{
+          target:t="lbt_heat_zone_right_army_check"
+        }
+      }
+
+      else_actions{
+
+        comment{
+          value:t="different cols so need to chek right"
         }
 
         triggerEnable{
@@ -6959,12 +8678,12 @@ triggers{
 
         unitSetIndication{
           set:b=no
+          target:t="@lbt_end_t1_battle_squad_name"
+          target:t="@lbt_end_t2_battle_squad_name"
           target_marking:i=0
           object_var_name:t=""
           object_var_comp_op:t="equal"
           object_var_value:i=0
-          target:t="@lbt_end_t1_battle_squad_name"
-          target:t="@lbt_end_t2_battle_squad_name"
         }
 
         unitSetProperties{
@@ -7069,7 +8788,7 @@ triggers{
         }
 
         comment{
-          value:t="proveryaem razreshena li kontr ataka"
+          value:t="check counter attack "
         }
 
         varSetBool{
@@ -7093,6 +8812,12 @@ triggers{
 
         triggerEnable{
           target:t="lbt_counter_attack_t1_check_enable"
+        }
+
+        varSetRandomInt{
+          var:t="lbt_counter_attack_t1_main_chance"
+          from:i=0
+          to_not_including:i=100
         }
       }
 
@@ -7154,7 +8879,7 @@ triggers{
         }
 
         comment{
-          value:t="proveryaem razreshena li kontr ataka"
+          value:t="check counter attack "
         }
 
         varSetBool{
@@ -7178,6 +8903,12 @@ triggers{
 
         triggerEnable{
           target:t="lbt_counter_attack_t2_check_enable"
+        }
+
+        varSetRandomInt{
+          var:t="lbt_counter_attack_t2_main_chance"
+          from:i=0
+          to_not_including:i=100
         }
       }
 
@@ -8255,6 +9986,13 @@ triggers{
           value:b=yes
           comparasion_func:t="equal"
         }
+
+        varCompareInt{
+          var_value:t="lbt_counter_attack_t1_main_chance"
+          value:i=0
+          comparasion_func:t="more"
+          var_value_other:t="lbt_counter_attack_t1_base_chance"
+        }
       }
 
       actions{
@@ -8303,6 +10041,13 @@ triggers{
           var_value:t="lbt_counter_attack_t2_is_enable"
           value:b=yes
           comparasion_func:t="equal"
+        }
+
+        varCompareInt{
+          var_value:t="lbt_counter_attack_t2_main_chance"
+          value:i=0
+          comparasion_func:t="more"
+          var_value_other:t="lbt_counter_attack_t2_base_chance"
         }
       }
 
@@ -8746,8 +10491,12 @@ variables{
   lbt_game_mode:t="pvp"
   lbt_end_t1_result_counter:r=0.0
   lbt_end_t2_result_counter:r=0.0
-  lbt_counter_attack_t1_is_enable:b=no
-  lbt_counter_attack_t2_is_enable:b=no
+  lbt_counter_attack_t1_is_enable:b=yes
+  lbt_counter_attack_t2_is_enable:b=yes
+  lbt_counter_attack_t1_base_chance:i=50
+  lbt_counter_attack_t2_base_chance:i=50
+  lbt_counter_attack_t1_main_chance:i=0
+  lbt_counter_attack_t2_main_chance:i=0
   lbt_counter_attack_t1_heat_var_name:t=""
   lbt_counter_attack_t2_heat_var_name:t=""
   lbt_heat_battle_check_idx:i=0
@@ -8772,6 +10521,16 @@ variables{
   lbt_heat_bottom_heat_var_name:t=""
   lbt_heat_right_border_check_idx:i=0
   lbt_heat_left_border_check_idx:i=0
+  lbt_row_02:i=0
+  lbt_row_03:i=0
+  lbt_row_04:i=0
+  lbt_row_05:i=0
+  lbt_row_06:i=0
+  lbt_row_07:i=0
+  lbt_row_08:i=0
+  lbt_own_col:i=0
+  lbt_left_col:i=0
+  lbt_right_col:i=0
 }
 
 dialogs{

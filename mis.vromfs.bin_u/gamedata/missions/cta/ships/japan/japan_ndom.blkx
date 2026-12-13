@@ -88,10 +88,10 @@ mission_settings{
   mission{
     level:t="levels/avn_japan.bin"
     type:t="domination"
-    restoreType:t="attempts"
-    optionalTakeOff:b=no
     environment:t="Day"
     weather:t="hazy"
+    is_subs_play:b=no
+    spawnAtPeriscopeDepth:b=yes
     locName:t="missions/_NDom;japan_port/name"
     locDesc:t="japan_port/desc;missions/_NDom/desc"
     scoreLimit:i=20000
@@ -100,9 +100,11 @@ mission_settings{
     ctaCaptureZoneEqualPenaltyMul:r=0.0
     ctaCaptureZoneDiffPenaltyExp:r=0.3
     randomSpawnTeams:b=yes
+    showTacticalMapCellSize:b=yes
     country_axis:t="germany"
     country_allies:t="ussr"
-    showTacticalMapCellSize:b=yes
+    restoreType:t="attempts"
+    optionalTakeOff:b=no
 
     allowedUnitTypes{
       isAirplanesAllowed:b=yes
@@ -208,68 +210,76 @@ mission_settings{
 imports{
 
   import_record{
-    file:t="gameData/missions/templates/navy_templates/ndom_template.blk"
+    file:t="gamedata/missions/templates/navy_templates/ndom_template.blk"
     importAreas:b=yes
     importUnits:b=yes
     importTriggers:b=yes
     importMissionObjectives:b=yes
     importWayPoints:b=yes
+    importDialogs:b=yes
     showAreas:b=yes
     showUnits:b=yes
     showTriggers:b=yes
     showMissionObjectives:b=yes
     showWayPoints:b=yes
+    showDialogs:b=yes
 
     excludes{
     }
   }
 
   import_record{
-    file:t="gameData/missions/templates/navy_templates/ship_base_logic.blk"
+    file:t="gamedata/missions/templates/navy_templates/ship_base_logic.blk"
     importAreas:b=yes
     importUnits:b=yes
     importTriggers:b=yes
     importMissionObjectives:b=yes
     importWayPoints:b=yes
+    importDialogs:b=yes
     showAreas:b=yes
     showUnits:b=yes
     showTriggers:b=yes
     showMissionObjectives:b=yes
     showWayPoints:b=yes
+    showDialogs:b=yes
 
     excludes{
     }
   }
 
   import_record{
-    file:t="gameData/missions/cta/ships/japan/spotareas/japan_NDom_spotareas_template.blk"
+    file:t="gamedata/missions/cta/ships/japan/spotareas/japan_NDom_spotareas_template.blk"
     importAreas:b=yes
     importUnits:b=yes
     importTriggers:b=yes
     importMissionObjectives:b=yes
     importWayPoints:b=yes
+    importDialogs:b=yes
     showAreas:b=yes
     showUnits:b=yes
     showTriggers:b=yes
     showMissionObjectives:b=yes
     showWayPoints:b=yes
+    showDialogs:b=yes
 
     excludes{
     }
   }
 
   import_record{
-    file:t="gameData/missions/cta/ships/japan/template_japan_air_spawn.blk"
+    file:t="gamedata/missions/cta/ships/japan/template_japan_air_spawn.blk"
     importAreas:b=yes
     importUnits:b=yes
     importTriggers:b=yes
     importMissionObjectives:b=yes
     importWayPoints:b=yes
+    importDialogs:b=yes
     showAreas:b=yes
     showUnits:b=yes
     showTriggers:b=yes
     showMissionObjectives:b=yes
     showWayPoints:b=yes
+    showDialogs:b=yes
 
     excludes{
     }
@@ -279,6 +289,162 @@ imports{
 triggers{
   isCategory:b=yes
   is_enabled:b=yes
+
+  check_subs{
+    is_enabled:b=yes
+    comments:t=""
+
+    props{
+      actionsType:t="PERFORM_ONE_BY_ONE"
+      conditionsType:t="ALL"
+      enableAfterComplete:b=no
+    }
+
+    events{
+
+      initMission{
+      }
+    }
+
+    conditions{
+    }
+
+    actions{
+
+      varSetBool{
+        value:b=yes
+        var:t="is_subs_play"
+        fromDescriptor:t="is_subs_play"
+      }
+
+      triggerEnable{
+        target:t="add_extra_spawn_points"
+      }
+    }
+
+    else_actions{
+    }
+  }
+
+  add_extra_spawn_points{
+    is_enabled:b=no
+    comments:t=""
+
+    props{
+      actionsType:t="PERFORM_ONE_BY_ONE"
+      conditionsType:t="ALL"
+      enableAfterComplete:b=no
+    }
+
+    events{
+
+      initMission{
+      }
+    }
+
+    conditions{
+
+      varCompareBool{
+        var_value:t="is_subs_play"
+        value:b=yes
+        comparasion_func:t="equal"
+      }
+    }
+
+    actions{
+
+      varSetString{
+        value:t=""
+        var:t="t1_sub_spawn_name"
+        input_var:t="modename"
+      }
+
+      varSetString{
+        value:t=""
+        var:t="t2_sub_spawn_name"
+        input_var:t="modename"
+      }
+
+      varAddString{
+        value:t="t1_sub_spawn"
+        digits:i=0
+        var:t="t1_sub_spawn_name"
+      }
+
+      varAddString{
+        value:t="t2_sub_spawn"
+        digits:i=0
+        var:t="t2_sub_spawn_name"
+      }
+
+      missionCreateRespawnBasesByTemplate{
+        loc_name:t="missions/spawn_submarine"
+        spawnEffect:b=no
+        offset:p3=0.0, 0.0, 0.0
+        radius:r=-1.0
+        target:t="@t1_sub_spawn_name"
+        postfix:t=""
+        isStrictSpawn:b=no
+        isAirfield:b=no
+        isUnit:b=no
+        varMaxBasesCount:t="spawn_num"
+        createRandomBase:b=yes
+        useExisting:b=no
+        isIndividual:b=yes
+        removeAreas:b=no
+        canSpawnOnNeutral:b=no
+        showOnMap:b=yes
+        team:t="A"
+
+        tags{
+          ship:b=yes
+          boat:b=no
+          type_frigate:b=no
+          type_destroyer:b=no
+          type_light_cruiser:b=no
+          type_heavy_cruiser:b=no
+          type_battlecruiser:b=no
+          type_battleship:b=no
+          type_submarine:b=yes
+        }
+      }
+
+      missionCreateRespawnBasesByTemplate{
+        loc_name:t="missions/spawn_submarine"
+        spawnEffect:b=no
+        offset:p3=0.0, 0.0, 0.0
+        radius:r=-1.0
+        target:t="@t2_sub_spawn_name"
+        postfix:t=""
+        isStrictSpawn:b=no
+        isAirfield:b=no
+        isUnit:b=no
+        varMaxBasesCount:t="spawn_num"
+        createRandomBase:b=yes
+        useExisting:b=no
+        isIndividual:b=yes
+        removeAreas:b=no
+        canSpawnOnNeutral:b=no
+        showOnMap:b=yes
+        team:t="B"
+
+        tags{
+          ship:b=yes
+          boat:b=no
+          type_frigate:b=no
+          type_destroyer:b=no
+          type_light_cruiser:b=no
+          type_heavy_cruiser:b=no
+          type_battlecruiser:b=no
+          type_battleship:b=no
+          type_submarine:b=yes
+        }
+      }
+    }
+
+    else_actions{
+    }
+  }
 }
 
 mission_objectives{
@@ -287,6 +453,9 @@ mission_objectives{
 }
 
 variables{
+  is_subs_play:b=no
+  t1_sub_spawn_name:t=""
+  t2_sub_spawn_name:t=""
 }
 
 dialogs{
@@ -317,6 +486,8 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
 
     props{
       army:i=2
@@ -338,10 +509,10 @@ units{
     tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [2939.21, 47.2988, -1273.6]]
 
     props{
-      object_marking:i=0
       squad_members:t="ndom_buoy_circle_01"
       squad_members:t="ndom_buoy_circle_02"
       squad_members:t="ndom_buoy_circle_03"
+      object_marking:i=0
     }
   }
 }

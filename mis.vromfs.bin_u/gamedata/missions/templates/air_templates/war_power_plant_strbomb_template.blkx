@@ -1,0 +1,3846 @@
+selected_tag:t=""
+bin_dump_file:t=""
+
+mission_settings{
+
+  player{
+    army:i=1
+  }
+
+  player_teamB{
+    army:i=2
+  }
+
+  mission{
+    level:t="levels/guadalcanal.bin"
+    type:t="domination"
+    environment:t="Day"
+    weather:t="clear"
+    restoreType:t="attempts"
+    optionalTakeOff:b=no
+  }
+
+  atmosphere{
+    pressure:r=760.0
+    temperature:r=0.0
+  }
+
+  spectator_points{
+  }
+}
+
+imports{
+
+  import_record{
+    file:t="gamedata/missions/templates/player_unit_template.blk"
+    importAreas:b=yes
+    importUnits:b=yes
+    importTriggers:b=yes
+    importMissionObjectives:b=yes
+    importWayPoints:b=yes
+    importDialogs:b=yes
+    showAreas:b=yes
+    showUnits:b=yes
+    showTriggers:b=yes
+    showMissionObjectives:b=yes
+    showWayPoints:b=yes
+    showDialogs:b=yes
+
+    excludes{
+    }
+  }
+
+  import_record{
+    file:t="gamedata/missions/templates/ww_no_attackers_template.blk"
+    importAreas:b=yes
+    importUnits:b=yes
+    importTriggers:b=yes
+    importMissionObjectives:b=yes
+    importWayPoints:b=yes
+    importDialogs:b=yes
+    showAreas:b=yes
+    showUnits:b=yes
+    showTriggers:b=yes
+    showMissionObjectives:b=yes
+    showWayPoints:b=yes
+    showDialogs:b=yes
+
+    excludes{
+    }
+  }
+
+  import_record{
+    file:t="gamedata/missions/templates/air_templates/war_common_strbomb_template.blk"
+    importAreas:b=yes
+    importUnits:b=yes
+    importTriggers:b=yes
+    importMissionObjectives:b=yes
+    importWayPoints:b=yes
+    importDialogs:b=yes
+    showAreas:b=yes
+    showUnits:b=yes
+    showTriggers:b=yes
+    showMissionObjectives:b=yes
+    showWayPoints:b=yes
+    showDialogs:b=yes
+
+    excludes{
+    }
+  }
+}
+
+triggers{
+  isCategory:b=yes
+  is_enabled:b=yes
+
+  war_oil_refinery_strbomb_template{
+    isCategory:b=yes
+    is_enabled:b=yes
+
+    t1_target{
+      isCategory:b=yes
+      is_enabled:b=yes
+
+      t1_target_init_set_variables{
+        is_enabled:b=yes
+        comments:t=""
+
+        props{
+          actionsType:t="PERFORM_ONE_BY_ONE"
+          conditionsType:t="ALL"
+          enableAfterComplete:b=no
+        }
+
+        events{
+
+          initMission{
+          }
+        }
+
+        conditions{
+        }
+
+        actions{
+
+          varSetString{
+            value:t=""
+            var:t="casualties_unit_name"
+            fromDescriptor:t="buildingUnitName"
+          }
+
+          varSetInt{
+            value:i=82
+            var:t="t1_target_count_initial"
+            var:t="t1_target_count_active"
+            fromDescriptor:t="buildingCount"
+          }
+
+          varSetInt{
+            value:i=12
+            var:t="t1_cover_spaa_count"
+            fromDescriptor:t="SPAACount"
+          }
+
+          varSetInt{
+            value:i=6
+            var:t="t1_cover_sam_count"
+            fromDescriptor:t="SAMCount"
+          }
+
+          getUnitsCount{
+            target:t="@t1_target_unit_squad_name"
+            target_type:t="any"
+            var:t="t1_target_count_excess"
+          }
+
+          varModify{
+            operator:t="subAB"
+            value:r=0.0
+            var:t="t1_target_count_excess"
+            use_variable:b=yes
+            var_value:t="t1_target_count_initial"
+          }
+
+          varModify{
+            operator:t="add"
+            value:r=0.0
+            var:t="t1_cover_total_count"
+            use_variable:b=yes
+            var_value:t="t1_cover_spaa_count"
+          }
+
+          varModify{
+            operator:t="add"
+            value:r=0.0
+            var:t="t1_cover_total_count"
+            use_variable:b=yes
+            var_value:t="t1_cover_sam_count"
+          }
+
+          triggerEnable{
+            target:t="t1_target_init_sleep_units"
+          }
+        }
+
+        else_actions{
+        }
+      }
+
+      t1_target_init_sleep_units{
+        is_enabled:b=no
+        comments:t=""
+
+        props{
+          actionsType:t="PERFORM_ONE_BY_ONE"
+          conditionsType:t="ALL"
+          enableAfterComplete:b=no
+        }
+
+        events{
+
+          initMission{
+          }
+        }
+
+        conditions{
+        }
+
+        actions{
+
+          unitPutToSleep{
+            target:t="@t1_target_unit_squad_name"
+            target:t="@t1_target_objectgroup_squad_name"
+            target:t="@t1_cover_spaa_basis_01_squad_name"
+            target:t="t1_cover_spaa_squad"
+            target:t="t1_cover_sam_squad"
+          }
+
+          unitSetStealth{
+            set:b=yes
+            radius:r=0.0
+            target:t="@t1_target_unit_squad_name"
+          }
+
+          triggerEnable{
+            target:t="t1_target_init_wakeup_og"
+          }
+        }
+
+        else_actions{
+        }
+      }
+
+      t1_target_init_wakeup_og{
+        is_enabled:b=no
+        comments:t=""
+
+        props{
+          actionsType:t="PERFORM_ONE_BY_ONE"
+          conditionsType:t="ALL"
+          enableAfterComplete:b=no
+        }
+
+        events{
+
+          initMission{
+          }
+        }
+
+        conditions{
+        }
+
+        actions{
+
+          unitWakeUp{
+            target:t="@t1_target_objectgroup_squad_name"
+            numToWakeUp:i=1
+            order:t="random"
+          }
+
+          triggerEnable{
+            target:t="t1_target_init_create_target"
+          }
+        }
+
+        else_actions{
+        }
+      }
+
+      t1_target_init_create_target{
+        is_enabled:b=no
+        comments:t=""
+
+        props{
+          actionsType:t="PERFORM_ONE_BY_ONE"
+          conditionsType:t="ALL"
+          enableAfterComplete:b=no
+        }
+
+        events{
+
+          initMission{
+          }
+        }
+
+        conditions{
+        }
+
+        actions{
+
+          unitSpawnOnObjectGroup{
+            type:t="bombtarget_administrative_building_01_a"
+            object:t="bombtarget_administrative_building_01_a_squad"
+            object_type:t="isDelayed"
+            target:t="@t1_target_objectgroup_squad_name"
+            objects_group_object_type:t="isActive"
+          }
+
+          unitSpawnOnObjectGroup{
+            type:t="bombtarget_administrative_building_02_a"
+            object:t="bombtarget_administrative_building_02_a_squad"
+            object_type:t="isDelayed"
+            target:t="@t1_target_objectgroup_squad_name"
+            objects_group_object_type:t="isActive"
+          }
+
+          unitSpawnOnObjectGroup{
+            type:t="bombtarget_administrative_building_03_a"
+            object:t="bombtarget_administrative_building_03_a_squad"
+            object_type:t="isDelayed"
+            target:t="@t1_target_objectgroup_squad_name"
+            objects_group_object_type:t="isActive"
+          }
+
+          unitSpawnOnObjectGroup{
+            type:t="bombtarget_administrative_building_04_a"
+            object:t="bombtarget_administrative_building_04_a_squad"
+            object_type:t="isDelayed"
+            target:t="@t1_target_objectgroup_squad_name"
+            objects_group_object_type:t="isActive"
+          }
+
+          unitSpawnOnObjectGroup{
+            type:t="bombtarget_administrative_building_05_a"
+            object:t="bombtarget_administrative_building_05_a_squad"
+            object_type:t="isDelayed"
+            target:t="@t1_target_objectgroup_squad_name"
+            objects_group_object_type:t="isActive"
+          }
+
+          unitSpawnOnObjectGroup{
+            type:t="bombtarget_administrative_building_06_a"
+            object:t="bombtarget_administrative_building_06_a_squad"
+            object_type:t="isDelayed"
+            target:t="@t1_target_objectgroup_squad_name"
+            objects_group_object_type:t="isActive"
+          }
+
+          unitSpawnOnObjectGroup{
+            type:t="bombtarget_administrative_building_07_a"
+            object:t="bombtarget_administrative_building_07_a_squad"
+            object_type:t="isDelayed"
+            target:t="@t1_target_objectgroup_squad_name"
+            objects_group_object_type:t="isActive"
+          }
+
+          unitSpawnOnObjectGroup{
+            type:t="bombtarget_administrative_building_08_a"
+            object:t="bombtarget_administrative_building_08_a_squad"
+            object_type:t="isDelayed"
+            target:t="@t1_target_objectgroup_squad_name"
+            objects_group_object_type:t="isActive"
+          }
+
+          unitSpawnOnObjectGroup{
+            type:t="bombtarget_administrative_building_09_a"
+            object:t="bombtarget_administrative_building_09_a_squad"
+            object_type:t="isDelayed"
+            target:t="@t1_target_objectgroup_squad_name"
+            objects_group_object_type:t="isActive"
+          }
+
+          unitSpawnOnObjectGroup{
+            type:t="bombtarget_factory_01_a"
+            object:t="bombtarget_factory_01_a_squad"
+            object_type:t="isDelayed"
+            target:t="@t1_target_objectgroup_squad_name"
+            objects_group_object_type:t="isActive"
+          }
+
+          unitSpawnOnObjectGroup{
+            type:t="bombtarget_oil_storage_05_a"
+            object:t="bombtarget_oil_storage_05_a_squad"
+            object_type:t="isDelayed"
+            target:t="@t1_target_objectgroup_squad_name"
+            objects_group_object_type:t="isActive"
+          }
+
+          unitSpawnOnObjectGroup{
+            type:t="bombtarget_vent_structure_01_a"
+            object:t="bombtarget_vent_structure_01_a_squad"
+            object_type:t="isDelayed"
+            target:t="@t1_target_objectgroup_squad_name"
+            objects_group_object_type:t="isActive"
+          }
+
+          unitSpawnOnObjectGroup{
+            type:t="bombtarget_cooling_tower_01_a"
+            object:t="bombtarget_cooling_tower_01_a_squad"
+            object_type:t="isDelayed"
+            target:t="@t1_target_objectgroup_squad_name"
+            objects_group_object_type:t="isActive"
+          }
+
+          unitSpawnOnObjectGroup{
+            type:t="bombtarget_chimney_01_a"
+            object:t="bombtarget_chimney_01_a_squad"
+            object_type:t="isDelayed"
+            target:t="@t1_target_objectgroup_squad_name"
+            objects_group_object_type:t="isActive"
+          }
+
+          unitSpawnOnObjectGroup{
+            type:t="bombtarget_chimney_02_a"
+            object:t="bombtarget_chimney_02_a_squad"
+            object_type:t="isDelayed"
+            target:t="@t1_target_objectgroup_squad_name"
+            objects_group_object_type:t="isActive"
+          }
+
+          getOwnArea{
+            name:t="@t1_target_objectgroup_squad_name"
+            template:t="t1_target_cover_area_"
+            out_var:t="t1_target_cover_area_name"
+            objects_group_object_type:t="isActive"
+          }
+
+          missionShowMapIcon{
+            show:b=yes
+            team:t="A"
+            iconName:t="ui/gameuiskin#army_building_power_plant.svg"
+            areaName:t="@t1_target_cover_area_name"
+            colorCode:t="Team A"
+            scale:r=1.2
+          }
+
+          triggerEnable{
+            target:t="t1_target_init_spawn_spaa"
+          }
+        }
+
+        else_actions{
+        }
+      }
+
+      t1_target_init_spawn_spaa{
+        is_enabled:b=no
+        comments:t=""
+
+        props{
+          actionsType:t="PERFORM_ONE_BY_ONE"
+          conditionsType:t="ALL"
+          enableAfterComplete:b=no
+        }
+
+        events{
+
+          initMission{
+          }
+        }
+
+        conditions{
+
+          objectGroupWhenInArea{
+            object_type:t="isDelayed"
+            check_objects:t="any"
+            object:t="@t1_cover_spaa_basis_01_squad_name"
+            target:t="@t1_target_cover_area_name"
+          }
+        }
+
+        actions{
+
+          unitWakeUp{
+            target:t="@t1_cover_spaa_basis_01_squad_name"
+            useForTriggerFiltered:b=yes
+            varNameNumToWakeUp:t="t1_cover_spaa_count"
+            order:t="randomShuffled"
+          }
+
+          unitSpawnOnObjectGroup{
+            type:t="unit"
+            object:t="t1_cover_spaa_squad"
+            object_type:t="isDelayed"
+            target:t="@t1_cover_spaa_basis_01_squad_name"
+            objects_group_object_type:t="isActive"
+            useForTriggerFiltered:b=yes
+            filterWhom:t="target"
+          }
+
+          unitSetProperties{
+            object:t="t1_cover_spaa_squad"
+            targetAir:b=yes
+            targetGnd:b=no
+            maxDeviationAngle:r=5.0
+            useSearchRadar:b=no
+            targetChangeInterval:r=5.0
+            targetChangeProb:r=0.5
+            ChainfireTime:r=2.0
+            DelayAfterShoot:r=0.2
+          }
+
+          triggerEnable{
+            target:t="t1_target_init_spawn_sam"
+          }
+        }
+
+        else_actions{
+        }
+      }
+
+      t1_target_init_spawn_sam{
+        is_enabled:b=no
+        comments:t=""
+
+        props{
+          actionsType:t="PERFORM_ONE_BY_ONE"
+          conditionsType:t="ALL"
+          enableAfterComplete:b=no
+        }
+
+        events{
+
+          initMission{
+          }
+        }
+
+        conditions{
+
+          objectGroupWhenInArea{
+            object_type:t="isDelayed"
+            check_objects:t="any"
+            object:t="@t1_cover_spaa_basis_01_squad_name"
+            target:t="@t1_target_cover_area_name"
+          }
+        }
+
+        actions{
+
+          unitWakeUp{
+            target:t="@t1_cover_spaa_basis_01_squad_name"
+            useForTriggerFiltered:b=yes
+            varNameNumToWakeUp:t="t1_cover_sam_count"
+            order:t="randomShuffled"
+          }
+
+          unitSpawnOnObjectGroup{
+            type:t="unit"
+            object:t="t1_cover_sam_squad"
+            object_type:t="isDelayed"
+            target:t="@t1_cover_spaa_basis_01_squad_name"
+            objects_group_object_type:t="isActive"
+            useForTriggerFiltered:b=yes
+            filterWhom:t="target"
+          }
+
+          unitSetProperties{
+            object:t="t1_cover_sam_squad"
+            targetAir:b=yes
+            targetGnd:b=no
+            useSearchRadar:b=no
+            targetChangeInterval:r=5.0
+            targetChangeProb:r=0.5
+          }
+
+          triggerEnable{
+            target:t="t1_target_status_update_count"
+            target:t="t1_casualties_calc"
+            target:t="t1_objective_failed"
+            target:t="t1_target_init_destroy_excess"
+          }
+        }
+
+        else_actions{
+        }
+      }
+
+      t1_target_init_destroy_excess{
+        is_enabled:b=no
+        comments:t=""
+
+        props{
+          actionsType:t="PERFORM_ONE_BY_ONE"
+          conditionsType:t="ALL"
+          enableAfterComplete:b=no
+        }
+
+        events{
+
+          periodicEvent{
+            time:r=0.01
+          }
+        }
+
+        conditions{
+        }
+
+        actions{
+
+          unitDamage{
+            power:r=1.0
+            useEffect:b=no
+            countEffects:i=1
+            delay:p2=1.0, 1.0
+            offset:p3=0.0, 0.0, 0.0
+            radiusOffset:p2=10.0, 15.0
+            target:t="@t1_target_unit_squad_name"
+            randomTargetsCountVar:t="t1_target_count_excess"
+            doExplosion:b=yes
+            target_type:t="isAlive"
+          }
+        }
+
+        else_actions{
+        }
+      }
+
+      t1_objective_failed{
+        is_enabled:b=no
+        comments:t=""
+
+        props{
+          actionsType:t="PERFORM_ONE_BY_ONE"
+          conditionsType:t="ALL"
+          enableAfterComplete:b=no
+        }
+
+        events{
+
+          timeExpires{
+            time:r=1.0
+          }
+        }
+
+        conditions{
+
+          unitWhenCountMatches{
+            object_type:t="isAlive"
+            object_marking:i=0
+            object_var_name:t=""
+            object_var_comp_op:t="equal"
+            func:t="equal"
+            value:i=0
+            object:t="@t1_target_unit_squad_name"
+          }
+        }
+
+        actions{
+
+          moSetObjectiveStatus{
+            target:t="mission_objective_power_plant_strbomb_defence"
+            status:i=3
+            object_marking:i=0
+            object_var_comp_op:t="equal"
+            object_var_name:t=""
+            team:t="A"
+          }
+
+          moSetObjectiveStatus{
+            target:t="mission_objective_power_plant_strbomb_attack"
+            status:i=2
+            object_marking:i=0
+            object_var_comp_op:t="equal"
+            object_var_name:t=""
+            team:t="B"
+          }
+
+          gameMPChangeScore{
+            value:i=-100
+            valueSystem:t="percentage"
+            team:t="A"
+          }
+        }
+
+        else_actions{
+        }
+      }
+    }
+
+    t1_air_defence{
+      isCategory:b=yes
+      is_enabled:b=yes
+
+      t1_air_defence_radar_enable{
+        is_enabled:b=yes
+        comments:t=""
+
+        props{
+          actionsType:t="PERFORM_ONE_BY_ONE"
+          conditionsType:t="ALL"
+          enableAfterComplete:b=yes
+        }
+
+        events{
+
+          periodicEvent{
+            time:r=1.0
+          }
+        }
+
+        conditions{
+
+          unitWhenEnemyNear{
+            object_type:t="isAlive"
+            object_marking:i=0
+            object_var_name:t=""
+            object_var_comp_op:t="equal"
+            object_var_value:i=0
+            distance:r=13000.0
+            check_objects:t="any"
+            object:t="t1_cover_spaa_squad"
+            object:t="t1_cover_sam_squad"
+            math:t="2D"
+          }
+        }
+
+        actions{
+
+          unitSetProperties{
+            object:t="t1_cover_spaa_squad"
+            object:t="t1_cover_sam_squad"
+            useForTriggerFiltered:b=yes
+            useSearchRadar:b=yes
+          }
+        }
+
+        else_actions{
+        }
+      }
+
+      t1_air_defence_radar_disable{
+        is_enabled:b=yes
+        comments:t=""
+
+        props{
+          actionsType:t="PERFORM_ONE_BY_ONE"
+          conditionsType:t="ALL"
+          enableAfterComplete:b=yes
+        }
+
+        events{
+
+          periodicEvent{
+            time:r=1.0
+          }
+        }
+
+        conditions{
+
+          unitWhenEnemyNear{
+            object_type:t="isAlive"
+            object_marking:i=0
+            object_var_name:t=""
+            object_var_comp_op:t="equal"
+            object_var_value:i=0
+            distance:r=13000.0
+            check_objects:t="any"
+            object:t="t1_cover_spaa_squad"
+            object:t="t1_cover_sam_squad"
+            math:t="notNear2D"
+          }
+        }
+
+        actions{
+
+          unitSetProperties{
+            object:t="t1_cover_spaa_squad"
+            object:t="t1_cover_sam_squad"
+            useForTriggerFiltered:b=yes
+            useSearchRadar:b=no
+          }
+        }
+
+        else_actions{
+        }
+      }
+    }
+  }
+}
+
+mission_objectives{
+  isCategory:b=yes
+  is_enabled:b=yes
+
+  mission_objective_power_plant_strbomb_defence{
+    is_enabled:b=yes
+    comments:t=""
+    type:t="abstractMissionObjective"
+
+    props{
+      isPrimary:b=yes
+      timeLimit:i=3600
+      team:t="A"
+    }
+
+    onSuccess{
+    }
+
+    onFailed{
+    }
+  }
+
+  mission_objective_power_plant_strbomb_attack{
+    is_enabled:b=yes
+    comments:t=""
+    type:t="abstractMissionObjective"
+
+    props{
+      isPrimary:b=yes
+      timeLimit:i=3600
+      team:t="B"
+    }
+
+    onSuccess{
+    }
+
+    onFailed{
+    }
+  }
+}
+
+variables{
+}
+
+dialogs{
+}
+
+airfields{
+}
+
+effects{
+}
+
+units{
+
+  structures{
+    name:t="bombtarget_administrative_building_01_a_01"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [1757.05, 5.8675, -431.083]]
+    unit_class:t="bombtarget_administrative_building_01_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_administrative_building_02_a_01"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [1757.05, 5.8675, -340.75]]
+    unit_class:t="bombtarget_administrative_building_02_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_administrative_building_03_a_01"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [1757.05, 5.8675, -276.0]]
+    unit_class:t="bombtarget_administrative_building_03_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_administrative_building_03_a_02"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [1788.7, 5.8675, -276.0]]
+    unit_class:t="bombtarget_administrative_building_03_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_administrative_building_03_a_03"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [1820.35, 5.8675, -276.0]]
+    unit_class:t="bombtarget_administrative_building_03_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_administrative_building_03_a_04"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [1852.0, 5.8675, -276.0]]
+    unit_class:t="bombtarget_administrative_building_03_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_administrative_building_04_a_01"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [1757.05, 5.8675, -199.5]]
+    unit_class:t="bombtarget_administrative_building_04_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_administrative_building_04_a_02"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [1795.45, 5.8675, -199.5]]
+    unit_class:t="bombtarget_administrative_building_04_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_administrative_building_04_a_03"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [1833.85, 5.8675, -199.5]]
+    unit_class:t="bombtarget_administrative_building_04_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_administrative_building_05_a_01"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [1757.05, 5.8675, -137.7]]
+    unit_class:t="bombtarget_administrative_building_05_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_administrative_building_05_a_02"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [1792.9, 5.8675, -137.7]]
+    unit_class:t="bombtarget_administrative_building_05_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_administrative_building_05_a_03"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [1828.75, 5.8675, -137.7]]
+    unit_class:t="bombtarget_administrative_building_05_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_administrative_building_05_a_04"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [1864.6, 5.8675, -137.7]]
+    unit_class:t="bombtarget_administrative_building_05_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_administrative_building_05_a_05"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [1900.45, 5.8675, -137.7]]
+    unit_class:t="bombtarget_administrative_building_05_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_administrative_building_06_a_01"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [1757.05, 5.8675, -70.95]]
+    unit_class:t="bombtarget_administrative_building_06_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_administrative_building_06_a_02"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [1791.55, 5.8675, -70.95]]
+    unit_class:t="bombtarget_administrative_building_06_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_administrative_building_07_a_01"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [1757.05, 5.8675, -1.3]]
+    unit_class:t="bombtarget_administrative_building_07_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_administrative_building_07_a_02"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [1795.75, 5.8675, -1.3]]
+    unit_class:t="bombtarget_administrative_building_07_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_administrative_building_07_a_03"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [1834.45, 5.8675, -1.3]]
+    unit_class:t="bombtarget_administrative_building_07_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_factory_01_a_01"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [1757.05, 5.8675, 121.45]]
+    unit_class:t="bombtarget_factory_01_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_factory_01_a_02"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [1800.75, 5.8675, 121.45]]
+    unit_class:t="bombtarget_factory_01_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_oil_storage_05_a_01"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [1757.05, 5.8675, 172.3]]
+    unit_class:t="bombtarget_oil_storage_05_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_oil_storage_05_a_02"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [1796.65, 5.8675, 172.3]]
+    unit_class:t="bombtarget_oil_storage_05_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_oil_storage_05_a_03"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [1836.25, 5.8675, 172.3]]
+    unit_class:t="bombtarget_oil_storage_05_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_oil_storage_05_a_04"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [1875.85, 5.8675, 172.3]]
+    unit_class:t="bombtarget_oil_storage_05_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_oil_storage_05_a_05"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [1915.45, 5.8675, 172.3]]
+    unit_class:t="bombtarget_oil_storage_05_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_oil_storage_05_a_06"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [1955.05, 5.8675, 172.3]]
+    unit_class:t="bombtarget_oil_storage_05_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_vent_structure_01_a_01"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [1757.05, 5.8675, 224.4]]
+    unit_class:t="bombtarget_vent_structure_01_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_vent_structure_01_a_02"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [1781.14, 5.8675, 224.4]]
+    unit_class:t="bombtarget_vent_structure_01_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_vent_structure_01_a_03"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [1805.22, 5.8675, 224.4]]
+    unit_class:t="bombtarget_vent_structure_01_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_vent_structure_01_a_04"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [1829.3, 5.8675, 224.4]]
+    unit_class:t="bombtarget_vent_structure_01_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_vent_structure_01_a_05"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [1853.39, 5.8675, 224.4]]
+    unit_class:t="bombtarget_vent_structure_01_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_vent_structure_01_a_06"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [1877.47, 5.8675, 224.4]]
+    unit_class:t="bombtarget_vent_structure_01_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_vent_structure_01_a_07"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [1901.56, 5.8675, 224.4]]
+    unit_class:t="bombtarget_vent_structure_01_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_vent_structure_01_a_08"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [1925.64, 5.8675, 224.4]]
+    unit_class:t="bombtarget_vent_structure_01_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_vent_structure_01_a_09"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [1949.73, 5.8675, 224.4]]
+    unit_class:t="bombtarget_vent_structure_01_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_vent_structure_01_a_10"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [1973.81, 5.8675, 224.4]]
+    unit_class:t="bombtarget_vent_structure_01_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_vent_structure_01_a_11"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [1997.9, 5.8675, 224.4]]
+    unit_class:t="bombtarget_vent_structure_01_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_vent_structure_01_a_12"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [2021.98, 5.8675, 224.4]]
+    unit_class:t="bombtarget_vent_structure_01_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_vent_structure_01_a_13"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [2046.07, 5.8675, 224.4]]
+    unit_class:t="bombtarget_vent_structure_01_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_vent_structure_01_a_14"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [2070.15, 5.8675, 224.4]]
+    unit_class:t="bombtarget_vent_structure_01_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_vent_structure_01_a_15"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [2094.24, 5.8675, 224.4]]
+    unit_class:t="bombtarget_vent_structure_01_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_vent_structure_01_a_16"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [2118.32, 5.8675, 224.4]]
+    unit_class:t="bombtarget_vent_structure_01_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_vent_structure_01_a_17"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [2142.41, 5.8675, 224.4]]
+    unit_class:t="bombtarget_vent_structure_01_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_administrative_building_01_a_02"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [1784.85, 5.8675, -431.083]]
+    unit_class:t="bombtarget_administrative_building_01_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_administrative_building_05_a_06"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [1934.75, 5.8675, -137.7]]
+    unit_class:t="bombtarget_administrative_building_05_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_administrative_building_07_a_04"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [1866.2, 5.8675, -1.3]]
+    unit_class:t="bombtarget_administrative_building_07_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_administrative_building_07_a_05"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [1897.95, 5.8675, -1.3]]
+    unit_class:t="bombtarget_administrative_building_07_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_administrative_building_07_a_06"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [1929.7, 5.8675, -1.3]]
+    unit_class:t="bombtarget_administrative_building_07_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_administrative_building_07_a_07"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [1961.45, 5.8675, -1.3]]
+    unit_class:t="bombtarget_administrative_building_07_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_administrative_building_07_a_08"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [1993.2, 5.8675, -1.3]]
+    unit_class:t="bombtarget_administrative_building_07_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_administrative_building_07_a_09"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [2024.95, 5.8675, -1.3]]
+    unit_class:t="bombtarget_administrative_building_07_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_factory_01_a_03"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [1835.75, 5.8675, 121.45]]
+    unit_class:t="bombtarget_factory_01_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_factory_01_a_04"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [1870.75, 5.8675, 121.45]]
+    unit_class:t="bombtarget_factory_01_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_oil_storage_05_a_07"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [1985.75, 5.8675, 172.3]]
+    unit_class:t="bombtarget_oil_storage_05_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_oil_storage_05_a_08"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [2016.45, 5.8675, 172.3]]
+    unit_class:t="bombtarget_oil_storage_05_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_oil_storage_05_a_09"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [2047.15, 5.8675, 172.3]]
+    unit_class:t="bombtarget_oil_storage_05_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_oil_storage_05_a_10"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [2079.3, 5.8675, 172.3]]
+    unit_class:t="bombtarget_oil_storage_05_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_administrative_building_08_a_01"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [1757.05, 5.8675, 33.5]]
+    unit_class:t="bombtarget_administrative_building_08_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_administrative_building_08_a_02"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [1791.15, 5.8675, 33.5]]
+    unit_class:t="bombtarget_administrative_building_08_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_administrative_building_08_a_03"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [1825.25, 5.8675, 33.5]]
+    unit_class:t="bombtarget_administrative_building_08_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_administrative_building_08_a_04"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [1859.35, 5.8675, 33.5]]
+    unit_class:t="bombtarget_administrative_building_08_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_administrative_building_09_a_01"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [1757.05, 5.8675, 69.1]]
+    unit_class:t="bombtarget_administrative_building_09_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_administrative_building_09_a_02"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [1796.5, 5.8675, 69.1]]
+    unit_class:t="bombtarget_administrative_building_09_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_administrative_building_09_a_03"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [1835.95, 5.8675, 69.1]]
+    unit_class:t="bombtarget_administrative_building_09_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_administrative_building_09_a_04"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [1875.4, 5.8675, 69.1]]
+    unit_class:t="bombtarget_administrative_building_09_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_administrative_building_09_a_05"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [1914.85, 5.8675, 69.1]]
+    unit_class:t="bombtarget_administrative_building_09_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_administrative_building_09_a_06"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [1954.3, 5.8675, 69.1]]
+    unit_class:t="bombtarget_administrative_building_09_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_cooling_tower_01_a_01"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [1757.05, 5.8675, 267.2]]
+    unit_class:t="bombtarget_cooling_tower_01_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_cooling_tower_01_a_02"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [1789.25, 5.8675, 267.2]]
+    unit_class:t="bombtarget_cooling_tower_01_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_cooling_tower_01_a_03"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [1821.45, 5.8675, 267.2]]
+    unit_class:t="bombtarget_cooling_tower_01_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_cooling_tower_01_a_04"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [1853.65, 5.8675, 267.2]]
+    unit_class:t="bombtarget_cooling_tower_01_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_chimney_01_a_01"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [1757.05, 5.8675, 316.45]]
+    unit_class:t="bombtarget_chimney_01_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_chimney_01_a_02"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [1790.75, 5.8675, 316.45]]
+    unit_class:t="bombtarget_chimney_01_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_chimney_01_a_03"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [1824.45, 5.8675, 316.45]]
+    unit_class:t="bombtarget_chimney_01_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_chimney_01_a_04"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [1858.15, 5.8675, 316.45]]
+    unit_class:t="bombtarget_chimney_01_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_chimney_02_a_01"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [1757.05, 5.8675, 352.4]]
+    unit_class:t="bombtarget_chimney_02_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_chimney_02_a_02"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [1792.85, 5.8675, 352.4]]
+    unit_class:t="bombtarget_chimney_02_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_chimney_02_a_03"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [1828.65, 5.8675, 352.4]]
+    unit_class:t="bombtarget_chimney_02_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_chimney_02_a_04"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [1864.45, 5.8675, 352.4]]
+    unit_class:t="bombtarget_chimney_02_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_chimney_02_a_05"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [1900.25, 5.8675, 352.4]]
+    unit_class:t="bombtarget_chimney_02_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  structures{
+    name:t="bombtarget_chimney_02_a_06"
+    tm:m=[[-3.97364e-08, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, -3.97364e-08] [1936.05, 5.8675, 352.4]]
+    unit_class:t="bombtarget_chimney_02_a"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      isDelayed:b=yes
+    }
+
+    way{
+    }
+  }
+
+  squad{
+    name:t="bombtarget_administrative_building_01_a_squad"
+    tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [1703.95, 5.8675, -431.083]]
+
+    props{
+      squad_members:t="bombtarget_administrative_building_01_a_01"
+      squad_members:t="bombtarget_administrative_building_01_a_02"
+    }
+  }
+
+  squad{
+    name:t="bombtarget_administrative_building_02_a_squad"
+    tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [1692.5, 5.8675, -340.75]]
+
+    props{
+      squad_members:t="bombtarget_administrative_building_02_a_01"
+    }
+  }
+
+  squad{
+    name:t="bombtarget_administrative_building_03_a_squad"
+    tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [1687.6, 5.8675, -276.0]]
+
+    props{
+      squad_members:t="bombtarget_administrative_building_03_a_01"
+      squad_members:t="bombtarget_administrative_building_03_a_02"
+      squad_members:t="bombtarget_administrative_building_03_a_03"
+      squad_members:t="bombtarget_administrative_building_03_a_04"
+    }
+  }
+
+  squad{
+    name:t="bombtarget_administrative_building_04_a_squad"
+    tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [1696.75, 5.8675, -199.5]]
+
+    props{
+      squad_members:t="bombtarget_administrative_building_04_a_01"
+      squad_members:t="bombtarget_administrative_building_04_a_02"
+      squad_members:t="bombtarget_administrative_building_04_a_03"
+    }
+  }
+
+  squad{
+    name:t="bombtarget_administrative_building_05_a_squad"
+    tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [1696.6, 5.8675, -137.7]]
+
+    props{
+      squad_members:t="bombtarget_administrative_building_05_a_05"
+      squad_members:t="bombtarget_administrative_building_05_a_01"
+      squad_members:t="bombtarget_administrative_building_05_a_02"
+      squad_members:t="bombtarget_administrative_building_05_a_03"
+      squad_members:t="bombtarget_administrative_building_05_a_04"
+      squad_members:t="bombtarget_administrative_building_05_a_06"
+    }
+  }
+
+  squad{
+    name:t="bombtarget_administrative_building_06_a_squad"
+    tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [1699.35, 5.8675, -70.95]]
+
+    props{
+      squad_members:t="bombtarget_administrative_building_06_a_01"
+      squad_members:t="bombtarget_administrative_building_06_a_02"
+    }
+  }
+
+  squad{
+    name:t="bombtarget_administrative_building_07_a_squad"
+    tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [1699.8, 5.8675, -1.3]]
+
+    props{
+      squad_members:t="bombtarget_administrative_building_07_a_01"
+      squad_members:t="bombtarget_administrative_building_07_a_02"
+      squad_members:t="bombtarget_administrative_building_07_a_03"
+      squad_members:t="bombtarget_administrative_building_07_a_04"
+      squad_members:t="bombtarget_administrative_building_07_a_05"
+      squad_members:t="bombtarget_administrative_building_07_a_06"
+      squad_members:t="bombtarget_administrative_building_07_a_07"
+      squad_members:t="bombtarget_administrative_building_07_a_08"
+      squad_members:t="bombtarget_administrative_building_07_a_09"
+    }
+  }
+
+  squad{
+    name:t="bombtarget_factory_01_a_squad"
+    tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [1698.0, 5.8675, 121.45]]
+
+    props{
+      squad_members:t="bombtarget_factory_01_a_02"
+      squad_members:t="bombtarget_factory_01_a_01"
+      squad_members:t="bombtarget_factory_01_a_03"
+      squad_members:t="bombtarget_factory_01_a_04"
+    }
+  }
+
+  squad{
+    name:t="bombtarget_oil_storage_05_a_squad"
+    tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [1705.7, 5.8675, 172.3]]
+
+    props{
+      squad_members:t="bombtarget_oil_storage_05_a_01"
+      squad_members:t="bombtarget_oil_storage_05_a_02"
+      squad_members:t="bombtarget_oil_storage_05_a_03"
+      squad_members:t="bombtarget_oil_storage_05_a_04"
+      squad_members:t="bombtarget_oil_storage_05_a_05"
+      squad_members:t="bombtarget_oil_storage_05_a_06"
+      squad_members:t="bombtarget_oil_storage_05_a_07"
+      squad_members:t="bombtarget_oil_storage_05_a_08"
+      squad_members:t="bombtarget_oil_storage_05_a_09"
+      squad_members:t="bombtarget_oil_storage_05_a_10"
+    }
+  }
+
+  squad{
+    name:t="t1_target_unit_squad"
+    tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [1569.05, 5.8675, 236.6]]
+
+    props{
+      squad_members:t="bombtarget_administrative_building_01_a_squad"
+      squad_members:t="bombtarget_administrative_building_02_a_squad"
+      squad_members:t="bombtarget_administrative_building_03_a_squad"
+      squad_members:t="bombtarget_administrative_building_04_a_squad"
+      squad_members:t="bombtarget_administrative_building_05_a_squad"
+      squad_members:t="bombtarget_administrative_building_06_a_squad"
+      squad_members:t="bombtarget_administrative_building_07_a_squad"
+      squad_members:t="bombtarget_factory_01_a_squad"
+      squad_members:t="bombtarget_oil_storage_05_a_squad"
+      squad_members:t="bombtarget_vent_structure_01_a_squad"
+      squad_members:t="bombtarget_administrative_building_08_a_squad"
+      squad_members:t="bombtarget_administrative_building_09_a_squad"
+      squad_members:t="bombtarget_cooling_tower_01_a_squad"
+      squad_members:t="bombtarget_chimney_01_a_squad"
+      squad_members:t="bombtarget_chimney_02_a_squad"
+    }
+  }
+
+  squad{
+    name:t="bombtarget_vent_structure_01_a_squad"
+    tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [1721.32, 5.8675, 224.4]]
+
+    props{
+      squad_members:t="bombtarget_vent_structure_01_a_01"
+      squad_members:t="bombtarget_vent_structure_01_a_02"
+      squad_members:t="bombtarget_vent_structure_01_a_03"
+      squad_members:t="bombtarget_vent_structure_01_a_04"
+      squad_members:t="bombtarget_vent_structure_01_a_05"
+      squad_members:t="bombtarget_vent_structure_01_a_06"
+      squad_members:t="bombtarget_vent_structure_01_a_07"
+      squad_members:t="bombtarget_vent_structure_01_a_08"
+      squad_members:t="bombtarget_vent_structure_01_a_09"
+      squad_members:t="bombtarget_vent_structure_01_a_10"
+      squad_members:t="bombtarget_vent_structure_01_a_11"
+      squad_members:t="bombtarget_vent_structure_01_a_12"
+      squad_members:t="bombtarget_vent_structure_01_a_13"
+      squad_members:t="bombtarget_vent_structure_01_a_14"
+      squad_members:t="bombtarget_vent_structure_01_a_15"
+      squad_members:t="bombtarget_vent_structure_01_a_16"
+      squad_members:t="bombtarget_vent_structure_01_a_17"
+    }
+  }
+
+  squad{
+    name:t="bombtarget_administrative_building_08_a_squad"
+    tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [1704.15, 5.8675, 33.5]]
+
+    props{
+      squad_members:t="bombtarget_administrative_building_08_a_04"
+      squad_members:t="bombtarget_administrative_building_08_a_01"
+      squad_members:t="bombtarget_administrative_building_08_a_02"
+      squad_members:t="bombtarget_administrative_building_08_a_03"
+    }
+  }
+
+  squad{
+    name:t="bombtarget_administrative_building_09_a_squad"
+    tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [1705.8, 5.8675, 69.1]]
+
+    props{
+      squad_members:t="bombtarget_administrative_building_09_a_01"
+      squad_members:t="bombtarget_administrative_building_09_a_02"
+      squad_members:t="bombtarget_administrative_building_09_a_03"
+      squad_members:t="bombtarget_administrative_building_09_a_04"
+      squad_members:t="bombtarget_administrative_building_09_a_05"
+      squad_members:t="bombtarget_administrative_building_09_a_06"
+    }
+  }
+
+  squad{
+    name:t="bombtarget_cooling_tower_01_a_squad"
+    tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [1714.9, 5.8675, 267.2]]
+
+    props{
+      squad_members:t="bombtarget_cooling_tower_01_a_01"
+      squad_members:t="bombtarget_cooling_tower_01_a_02"
+      squad_members:t="bombtarget_cooling_tower_01_a_03"
+      squad_members:t="bombtarget_cooling_tower_01_a_04"
+    }
+  }
+
+  squad{
+    name:t="bombtarget_chimney_01_a_squad"
+    tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [1719.2, 5.8675, 316.45]]
+
+    props{
+      squad_members:t="bombtarget_chimney_01_a_01"
+      squad_members:t="bombtarget_chimney_01_a_02"
+      squad_members:t="bombtarget_chimney_01_a_03"
+      squad_members:t="bombtarget_chimney_01_a_04"
+    }
+  }
+
+  squad{
+    name:t="bombtarget_chimney_02_a_squad"
+    tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [1716.35, 5.8675, 352.4]]
+
+    props{
+      squad_members:t="bombtarget_chimney_02_a_01"
+      squad_members:t="bombtarget_chimney_02_a_02"
+      squad_members:t="bombtarget_chimney_02_a_03"
+      squad_members:t="bombtarget_chimney_02_a_04"
+      squad_members:t="bombtarget_chimney_02_a_05"
+      squad_members:t="bombtarget_chimney_02_a_06"
+    }
+  }
+}
+
+areas{
+}
+
+objLayers{
+}
+
+wayPoints{
+}

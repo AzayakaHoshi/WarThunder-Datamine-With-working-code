@@ -163,8 +163,6 @@ triggers{
         control:t="ID_ACTION_BAR_ITEM_4"
         control:t="ID_ACTION_BAR_ITEM_5"
         control:t="AXIS_ZOOM"
-        control:t="ID_TOGGLE_VIEW_GM"
-        control:t="ID_TOGGLE_VIEW"
         control:t="ID_ZOOM"
         control:t="ID_ZOOM_TOGGLE"
         control:t="ID_TARGET_CAMERA"
@@ -1176,6 +1174,12 @@ triggers{
         effShootingRate:r=0.0
       }
 
+      unitSetProperties{
+        object:t="@player"
+        attack_type:t="fire_at_will"
+        effShootingRate:r=1.0
+      }
+
       varSetInt{
         value:i=0
         var:t="i"
@@ -1255,6 +1259,10 @@ triggers{
         shouldKeepFormation:b=no
         teleportHeightValue:r=1000.0
         horizontalDirectionForTeleport:b=yes
+        target_var_name:t=""
+        target_var_comp_op:t="equal"
+        target_var_value:i=0
+        shouldKeepAirFormation:b=yes
         object:t="pl_column_sq"
         object_type:t="isNotMarked"
       }
@@ -1404,12 +1412,12 @@ triggers{
         var:t="time_since_last_kill"
       }
 
-      unitSetProperties{
+      __unitSetProperties{
+        object:t="pl_column_sq"
         object_marking:i=0
         object_var_name:t=""
         object_var_comp_op:t="equal"
         object_var_value:i=0
-        object:t="pl_column_sq"
         accuracy:r=0.0
         maxDeviationAngle:r=5.0
         effShootingRate:r=0.0
@@ -1485,6 +1493,11 @@ triggers{
         accuracy:r=0.0
         maxDeviationAngle:r=1.0
         effShootingRate:r=0.0
+      }
+
+      unitSetProperties{
+        object:t="@player"
+        effShootingRate:r=1.0
       }
 
       varSetInt{
@@ -2379,6 +2392,13 @@ triggers{
 
     actions{
 
+      unitSetProperties{
+        object:t="@player"
+        attack_type:t="fire_at_will"
+        accuracy:r=1.0
+        effShootingRate:r=1.0
+      }
+
       bigQueryAddRecord{
         name:t="tutorial_tank_action_arcade"
         params:t="task 5/12: flanking done"
@@ -3129,6 +3149,18 @@ triggers{
         airEffShootingRate:r=0.0
       }
 
+      unitSetProperties{
+        object:t="@player"
+        object_marking:i=0
+        object_var_name:t=""
+        object_var_comp_op:t="equal"
+        object_var_value:i=0
+        accuracy:r=1.0
+        airAccuracy:r=1.0
+        effShootingRate:r=1.0
+        airEffShootingRate:r=1.0
+      }
+
       moAddMissionObjective{
         target:t="karantan_tutorial_05_repel_air_attack"
         object_var_comp_op:t="equal"
@@ -3763,6 +3795,12 @@ triggers{
 
       playerLockTarget{
         target:t="@player"
+      }
+
+      unitSetProperties{
+        object:t="@player"
+        accuracy:r=1.0
+        effShootingRate:r=1.0
       }
 
       triggerEnable{
@@ -5283,12 +5321,13 @@ triggers{
       }
 
       unitSetProperties{
+        object:t="@player"
         object_marking:i=0
         object_var_name:t=""
         object_var_comp_op:t="equal"
         object_var_value:i=0
-        object:t="@player"
         isImmortal:b=no
+        effShootingRate:r=1.0
       }
 
       triggerEnable{
@@ -5391,6 +5430,7 @@ triggers{
 
       triggerEnable{
         target:t="hint_text_weak_spots"
+        target:t="enable_view"
       }
 
       triggerEnable{
@@ -5490,10 +5530,8 @@ triggers{
 
     actions{
 
-      gameMPChangeScore{
-        value:i=-25
-        valueSystem:t="percentage"
-        team:t="B"
+      missionCompleted{
+        timer:b=no
       }
     }
 
@@ -7381,7 +7419,6 @@ triggers{
           direction_amp:r=0.0
           flat_offs:p3=0.0, 0.0, 0.0
           zoom:r=0.0
-          frequency:r=1.0
           linear_at_vel:p3=6.9, 0.0, 9.33
           linear_eye_vel:p3=6.5, 0.0, 9.0
           linear_at_accel:r=0.0
@@ -7399,6 +7436,8 @@ triggers{
           fov_accel:r=0.0
           mustHaveGui:b=no
           min_cam_alt:r=1.0
+          distance:r=30.0
+          splineSpeed:r=100.0
           linear_at:p3=0.01, -1.0, 0.01
           linear_eye:p3=0.0, 0.0, 0.0
           delayPlayer:b=yes
@@ -7485,7 +7524,7 @@ triggers{
         }
 
         wait{
-          time:r=1.0
+          time:r=5.0
         }
 
         triggerActivate{
@@ -7723,7 +7762,7 @@ triggers{
         }
 
         wait{
-          time:r=1.0
+          time:r=5.0
         }
 
         missionStopCutscene{
@@ -7918,7 +7957,7 @@ triggers{
         }
 
         wait{
-          time:r=2.0
+          time:r=5.0
         }
 
         __missionPlayDialogue{
@@ -8196,7 +8235,7 @@ triggers{
         }
 
         wait{
-          time:r=1.0
+          time:r=5.0
         }
 
         missionPlayDialogue{
@@ -8321,7 +8360,7 @@ triggers{
         }
 
         wait{
-          time:r=1.0
+          time:r=5.0
         }
 
         missionStopCutscene{

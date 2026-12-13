@@ -61,6 +61,11 @@ triggers{
       }
 
       varSetString{
+        value:t="armada_02"
+        var:t="tmp_units"
+      }
+
+      varSetString{
         value:t="target_rank_"
         var:t="target_rank_tmp"
       }
@@ -186,6 +191,11 @@ triggers{
         fromDescriptor:t="aircraft_ship_name"
       }
 
+      varSetString{
+        value:t="flight_point01"
+        var:t="flight_point_spawn_name"
+      }
+
       triggerEnable{
         target:t="ship_spawn"
       }
@@ -196,9 +206,6 @@ triggers{
 
       triggerEnable{
         target:t="spawn_plane"
-        target:t="spawn_plane2"
-        target:t="spawn_plane3"
-        target:t="spawn_plane4"
       }
 
       missionSetFade{
@@ -233,6 +240,13 @@ triggers{
 
       wait{
         time:r=0.1
+      }
+
+      varAddString{
+        value:t=""
+        digits:i=0
+        var:t="flight_point_spawn_name"
+        input_var:t="target_rank"
       }
     }
 
@@ -319,6 +333,7 @@ triggers{
         object_var_comp_op:t="equal"
         object_var_value:i=0
         isImmortal:b=yes
+        startFullSpeed:b=yes
         speed:r=50.0
         lockSpeed:b=yes
       }
@@ -505,17 +520,24 @@ triggers{
       varAddString{
         value:t=""
         digits:i=0
+        var:t="air_target05"
+        input_var:t="target_rank"
+      }
+
+      varAddString{
+        value:t=""
+        digits:i=0
         var:t="bdt_balance_level_tmp"
         input_var:t="target_rank"
       }
 
       triggerEnable{
-        target:t="unit_mode_idle"
+        target:t="unit_mode_ship"
       }
 
       triggerEnable{
         target:t="change_air_spawn"
-        target:t="check_hydroplane"
+        target:t="make_airfield_rank"
       }
 
       triggerEnable{
@@ -585,6 +607,67 @@ triggers{
     }
   }
 
+  make_airfield_rank{
+    is_enabled:b=no
+    comments:t=""
+
+    props{
+      actionsType:t="PERFORM_ONE_BY_ONE"
+      conditionsType:t="ALL"
+      enableAfterComplete:b=no
+    }
+
+    events{
+
+      periodicEvent{
+        time:r=0.01
+      }
+    }
+
+    conditions{
+
+      varCompareInt{
+        var_value:t="target_rank_index"
+        value:i=1
+        comparasion_func:t="equal"
+      }
+    }
+
+    actions{
+
+      varSetString{
+        value:t="airfield_low"
+        var:t="airfield_spawn"
+      }
+
+      varSetString{
+        value:t="airfield_spawnpoint_low"
+        var:t="airfield_spawn_reload"
+      }
+
+      triggerEnable{
+        target:t="check_hydroplane"
+      }
+    }
+
+    else_actions{
+
+      varSetString{
+        value:t="airfield_high"
+        var:t="airfield_spawn"
+      }
+
+      varSetString{
+        value:t="airfield_spawnpoint_high"
+        var:t="airfield_spawn_reload"
+      }
+
+      triggerEnable{
+        target:t="check_hydroplane"
+      }
+    }
+  }
+
   check_hydroplane{
     is_enabled:b=no
     comments:t=""
@@ -650,7 +733,6 @@ triggers{
 
       triggerEnable{
         target:t="check_helicopter"
-        target:t="make_airfield_rank"
       }
     }
   }
@@ -798,59 +880,6 @@ triggers{
     }
   }
 
-  make_airfield_rank{
-    is_enabled:b=no
-    comments:t=""
-
-    props{
-      actionsType:t="PERFORM_ONE_BY_ONE"
-      conditionsType:t="ALL"
-      enableAfterComplete:b=no
-    }
-
-    events{
-
-      periodicEvent{
-        time:r=0.01
-      }
-    }
-
-    conditions{
-
-      varCompareInt{
-        var_value:t="target_rank_index"
-        value:i=1
-        comparasion_func:t="equal"
-      }
-    }
-
-    actions{
-
-      varSetString{
-        value:t="airfield_low"
-        var:t="airfield_spawn"
-      }
-
-      varSetString{
-        value:t="airfield_spawnpoint_low"
-        var:t="airfield_spawn_reload"
-      }
-    }
-
-    else_actions{
-
-      varSetString{
-        value:t="airfield_high"
-        var:t="airfield_spawn"
-      }
-
-      varSetString{
-        value:t="airfield_spawnpoint_high"
-        var:t="airfield_spawn_reload"
-      }
-    }
-  }
-
   init_carrier{
     is_enabled:b=no
     comments:t=""
@@ -895,7 +924,15 @@ triggers{
       }
 
       triggerEnable{
+        target:t="spawn_tmp_units"
+      }
+
+      triggerEnable{
         target:t="check_spawn_reload"
+      }
+
+      wait{
+        time:r=0.1
       }
 
       wait{
@@ -905,15 +942,15 @@ triggers{
       waitUnits{
       }
 
-      missionSetFade{
-        mode:t="fadeIn"
-        color:p3=0.0, 0.0, 0.0
-        time:r=0.1
-      }
-
       spawnOnAirfield{
         runwayName:t="@airfield_spawn"
         objects:t="@player"
+      }
+
+      missionSetFade{
+        mode:t="fadeIn"
+        color:p3=0.0, 0.0, 0.0
+        time:r=0.2
       }
     }
 
@@ -921,6 +958,10 @@ triggers{
 
       triggerEnable{
         target:t="end_carrier_air"
+      }
+
+      triggerEnable{
+        target:t="glide_settings"
       }
 
       triggerEnable{
@@ -937,7 +978,7 @@ triggers{
       missionSetFade{
         mode:t="fadeIn"
         color:p3=0.0, 0.0, 0.0
-        time:r=0.1
+        time:r=0.2
       }
 
       wait{
@@ -972,6 +1013,10 @@ triggers{
     }
 
     actions{
+
+      triggerEnable{
+        target:t="spawn_tmp_units"
+      }
 
       wait{
         time:r=3.0
@@ -1024,9 +1069,72 @@ triggers{
         object:t="@player"
         target:t="@air_spawn"
       }
+
+      triggerEnable{
+        target:t="glide_settings"
+      }
     }
 
     else_actions{
+    }
+  }
+
+  glide_settings{
+    is_enabled:b=no
+    comments:t=""
+
+    props{
+      actionsType:t="PERFORM_ONE_BY_ONE"
+      conditionsType:t="ANY"
+      enableAfterComplete:b=no
+    }
+
+    events{
+
+      periodicEvent{
+        time:r=0.01
+      }
+    }
+
+    conditions{
+
+      varCompareString{
+        var_value:t="air_spawn"
+        value:t="spawn_area07_high"
+        comparasion_func:t="equal"
+      }
+
+      varCompareString{
+        var_value:t="air_spawn"
+        value:t="spawn_area07_low"
+        comparasion_func:t="equal"
+      }
+    }
+
+    actions{
+
+      wait{
+        time:r=0.5
+      }
+
+      unitSetProperties{
+        object:t="@player"
+        speed:r=450.0
+      }
+
+      unitSetControls{
+        controls:t="power"
+        value:r=0.5
+        force:b=yes
+        objects:t="@player"
+      }
+    }
+
+    else_actions{
+
+      triggerDisable{
+        target:t="glide_settings"
+      }
     }
   }
 
@@ -1115,6 +1223,176 @@ triggers{
     }
   }
 
+  unit_mode_ship{
+    is_enabled:b=no
+    comments:t=""
+
+    props{
+      actionsType:t="PERFORM_ONE_BY_ONE"
+      conditionsType:t="ALL"
+      enableAfterComplete:b=no
+    }
+
+    events{
+
+      periodicEvent{
+        time:r=0.01
+      }
+    }
+
+    conditions{
+    }
+
+    actions{
+
+      varSetInt{
+        value:i=1
+        var:t="tank_num"
+      }
+
+      varSetInt{
+        value:i=0
+        var:t="tank_spawn_number"
+      }
+
+      varSetString{
+        value:t="target_tanks_ship_squad_"
+        var:t="target_tanks_squad"
+      }
+
+      varSetString{
+        value:t="target_tank_ship_"
+        var:t="target_tank_status"
+      }
+
+      varSetString{
+        value:t="tank_spawn_ship_area"
+        var:t="target_tank_spawn_status"
+      }
+
+      varSetString{
+        value:t="unit_mode_ship_move"
+        var:t="mode_trigger"
+      }
+
+      varAddString{
+        value:t=""
+        digits:i=0
+        var:t="target_tanks_squad"
+        input_var:t="target_rank"
+      }
+
+      varAddString{
+        value:t=""
+        digits:i=0
+        var:t="target_tank_status"
+        input_var:t="target_rank"
+      }
+
+      varSetBool{
+        value:b=no
+        var:t="is_move_unit"
+      }
+
+      varSetBool{
+        value:b=no
+        var:t="is_attack_unit"
+      }
+
+      triggerEnable{
+        target:t="name_assemble"
+      }
+    }
+
+    else_actions{
+    }
+  }
+
+  unit_mode_ship_move{
+    is_enabled:b=no
+    comments:t=""
+
+    props{
+      actionsType:t="PERFORM_ONE_BY_ONE"
+      conditionsType:t="ALL"
+      enableAfterComplete:b=no
+    }
+
+    events{
+
+      periodicEvent{
+        time:r=0.01
+      }
+    }
+
+    conditions{
+    }
+
+    actions{
+
+      varSetInt{
+        value:i=3
+        var:t="tank_num"
+      }
+
+      varSetInt{
+        value:i=0
+        var:t="tank_spawn_number"
+      }
+
+      varSetString{
+        value:t="target_tanks_move_squad_"
+        var:t="target_tanks_squad"
+      }
+
+      varSetString{
+        value:t="target_tank_move_"
+        var:t="target_tank_status"
+      }
+
+      varSetString{
+        value:t="tank_spawn_move_area"
+        var:t="target_tank_spawn_status"
+      }
+
+      varSetString{
+        value:t="unit_mode_idle"
+        var:t="mode_trigger"
+      }
+
+      varAddString{
+        value:t=""
+        digits:i=0
+        var:t="target_tanks_squad"
+        input_var:t="target_rank"
+      }
+
+      varAddString{
+        value:t=""
+        digits:i=0
+        var:t="target_tank_status"
+        input_var:t="target_rank"
+      }
+
+      varSetBool{
+        value:b=yes
+        var:t="is_move_unit"
+      }
+
+      varSetBool{
+        value:b=no
+        var:t="is_attack_unit"
+      }
+
+      triggerEnable{
+        target:t="name_assemble"
+      }
+    }
+
+    else_actions{
+    }
+  }
+
   unit_mode_idle{
     is_enabled:b=no
     comments:t=""
@@ -1142,6 +1420,11 @@ triggers{
         var:t="tank_num"
       }
 
+      varSetInt{
+        value:i=0
+        var:t="tank_spawn_number"
+      }
+
       varSetString{
         value:t="target_tanks_idle_squad_"
         var:t="target_tanks_squad"
@@ -1153,13 +1436,13 @@ triggers{
       }
 
       varSetString{
-        value:t="unit_mode_attack"
-        var:t="mode_trigger"
+        value:t="tank_spawn_idle_area"
+        var:t="target_tank_spawn_status"
       }
 
       varSetString{
-        value:t="tank_spawn_idle_area"
-        var:t="target_tank_spawn_status"
+        value:t="unit_mode_attack"
+        var:t="mode_trigger"
       }
 
       varAddString{
@@ -1328,91 +1611,6 @@ triggers{
       }
 
       varSetString{
-        value:t="unit_mode_ship"
-        var:t="mode_trigger"
-      }
-
-      varAddString{
-        value:t=""
-        digits:i=0
-        var:t="target_tanks_squad"
-        input_var:t="target_rank"
-      }
-
-      varAddString{
-        value:t=""
-        digits:i=0
-        var:t="target_tank_status"
-        input_var:t="target_rank"
-      }
-
-      varSetBool{
-        value:b=yes
-        var:t="is_move_unit"
-      }
-
-      varSetBool{
-        value:b=no
-        var:t="is_attack_unit"
-      }
-
-      triggerEnable{
-        target:t="name_assemble"
-      }
-    }
-
-    else_actions{
-    }
-  }
-
-  unit_mode_ship{
-    is_enabled:b=no
-    comments:t=""
-
-    props{
-      actionsType:t="PERFORM_ONE_BY_ONE"
-      conditionsType:t="ALL"
-      enableAfterComplete:b=no
-    }
-
-    events{
-
-      periodicEvent{
-        time:r=0.01
-      }
-    }
-
-    conditions{
-    }
-
-    actions{
-
-      varSetInt{
-        value:i=1
-        var:t="tank_num"
-      }
-
-      varSetInt{
-        value:i=0
-        var:t="tank_spawn_number"
-      }
-
-      varSetString{
-        value:t="target_tanks_ship_squad_"
-        var:t="target_tanks_squad"
-      }
-
-      varSetString{
-        value:t="target_tank_ship_"
-        var:t="target_tank_status"
-      }
-
-      varSetString{
-        value:t="tank_spawn_ship_area"
-        var:t="target_tank_spawn_status"
-      }
-
-      varSetString{
         value:t="tick_killed"
         var:t="mode_trigger"
       }
@@ -1432,7 +1630,7 @@ triggers{
       }
 
       varSetBool{
-        value:b=no
+        value:b=yes
         var:t="is_move_unit"
       }
 
@@ -1762,7 +1960,7 @@ triggers{
     events{
 
       periodicEvent{
-        time:r=1.0
+        time:r=0.01
       }
     }
 
@@ -1776,6 +1974,10 @@ triggers{
     }
 
     actions{
+
+      wait{
+        time:r=1.0
+      }
 
       varSetString{
         value:t="way_points_"
@@ -1800,11 +2002,6 @@ triggers{
 
       triggerEnable{
         target:t="check_attack_unit"
-      }
-
-      __missionSetTimeSpeed{
-        speed:r=0.0
-        realtimeTriggers:b=no
       }
     }
 
@@ -1890,7 +2087,7 @@ triggers{
     events{
 
       periodicEvent{
-        time:r=1.0
+        time:r=0.1
       }
     }
 
@@ -1902,26 +2099,55 @@ triggers{
       }
 
       objectExists{
-        target:t="flight_point01"
+        target:t="@flight_point_spawn_name"
         type:t="area"
       }
     }
 
     actions{
 
+      unitSetProperties{
+        object:t="@air_target01"
+        cannotShoot:b=yes
+      }
+
       unitRespawn{
         delay:r=0.0
         offset:p3=0.0, 0.0, 0.0
         object:t="@air_target01"
-        target:t="flight_point01"
+        target:t="@flight_point_spawn_name"
       }
 
       wait{
         time:r=0.2
       }
 
+      varSetString{
+        value:t="flight_way_points_01"
+        var:t="flight_way_name"
+      }
+
+      varSetString{
+        value:t="flight_point02"
+        var:t="flight_point_spawn_name"
+      }
+
+      varAddString{
+        value:t=""
+        digits:i=0
+        var:t="flight_way_name"
+        input_var:t="target_rank"
+      }
+
+      varAddString{
+        value:t=""
+        digits:i=0
+        var:t="flight_point_spawn_name"
+        input_var:t="target_rank"
+      }
+
       unitSetRoute{
-        route:t="flight_way_points_01"
+        route:t="@flight_way_name"
         object_var_name:t=""
         object_var_comp_op:t="equal"
         teleportToStart:b=yes
@@ -1935,6 +2161,7 @@ triggers{
 
       triggerEnable{
         target:t="respawn_plane"
+        target:t="spawn_plane2"
       }
     }
 
@@ -1955,7 +2182,7 @@ triggers{
     events{
 
       periodicEvent{
-        time:r=1.0
+        time:r=0.1
       }
     }
 
@@ -1967,26 +2194,55 @@ triggers{
       }
 
       objectExists{
-        target:t="flight_point02"
+        target:t="@flight_point_spawn_name"
         type:t="area"
       }
     }
 
     actions{
 
+      unitSetProperties{
+        object:t="@air_target02"
+        cannotShoot:b=yes
+      }
+
       unitRespawn{
         delay:r=0.0
         offset:p3=0.0, 0.0, 0.0
         object:t="@air_target02"
-        target:t="flight_point02"
+        target:t="@flight_point_spawn_name"
       }
 
       wait{
         time:r=0.2
       }
 
+      varSetString{
+        value:t="flight_way_points_02"
+        var:t="flight_way_name"
+      }
+
+      varSetString{
+        value:t="flight_point03"
+        var:t="flight_point_spawn_name"
+      }
+
+      varAddString{
+        value:t=""
+        digits:i=0
+        var:t="flight_way_name"
+        input_var:t="target_rank"
+      }
+
+      varAddString{
+        value:t=""
+        digits:i=0
+        var:t="flight_point_spawn_name"
+        input_var:t="target_rank"
+      }
+
       unitSetRoute{
-        route:t="flight_way_points_02"
+        route:t="@flight_way_name"
         object_var_name:t=""
         object_var_comp_op:t="equal"
         teleportToStart:b=yes
@@ -2000,6 +2256,7 @@ triggers{
 
       triggerEnable{
         target:t="respawn_plane2"
+        target:t="spawn_plane3"
       }
     }
 
@@ -2020,7 +2277,7 @@ triggers{
     events{
 
       periodicEvent{
-        time:r=1.0
+        time:r=0.1
       }
     }
 
@@ -2032,26 +2289,55 @@ triggers{
       }
 
       objectExists{
-        target:t="flight_point03"
+        target:t="@flight_point_spawn_name"
         type:t="area"
       }
     }
 
     actions{
 
+      unitSetProperties{
+        object:t="@air_target03"
+        cannotShoot:b=yes
+      }
+
       unitRespawn{
         delay:r=0.0
         offset:p3=0.0, 0.0, 0.0
         object:t="@air_target03"
-        target:t="flight_point03"
+        target:t="@flight_point_spawn_name"
       }
 
       wait{
         time:r=0.2
       }
 
+      varSetString{
+        value:t="flight_way_points_03"
+        var:t="flight_way_name"
+      }
+
+      varSetString{
+        value:t="flight_point04"
+        var:t="flight_point_spawn_name"
+      }
+
+      varAddString{
+        value:t=""
+        digits:i=0
+        var:t="flight_way_name"
+        input_var:t="target_rank"
+      }
+
+      varAddString{
+        value:t=""
+        digits:i=0
+        var:t="flight_point_spawn_name"
+        input_var:t="target_rank"
+      }
+
       unitSetRoute{
-        route:t="flight_way_points_03"
+        route:t="@flight_way_name"
         object_var_name:t=""
         object_var_comp_op:t="equal"
         teleportToStart:b=yes
@@ -2065,6 +2351,7 @@ triggers{
 
       triggerEnable{
         target:t="respawn_plane3"
+        target:t="spawn_plane4"
       }
     }
 
@@ -2085,7 +2372,7 @@ triggers{
     events{
 
       periodicEvent{
-        time:r=1.0
+        time:r=0.1
       }
     }
 
@@ -2097,26 +2384,55 @@ triggers{
       }
 
       objectExists{
-        target:t="flight_point04"
+        target:t="@flight_point_spawn_name"
         type:t="area"
       }
     }
 
     actions{
 
+      unitSetProperties{
+        object:t="@air_target04"
+        cannotShoot:b=yes
+      }
+
       unitRespawn{
         delay:r=0.0
         offset:p3=0.0, 0.0, 0.0
         object:t="@air_target04"
-        target:t="flight_point04"
+        target:t="@flight_point_spawn_name"
       }
 
       wait{
         time:r=0.2
       }
 
+      varSetString{
+        value:t="flight_way_points_04"
+        var:t="flight_way_name"
+      }
+
+      varSetString{
+        value:t="flight_point05"
+        var:t="flight_point_spawn_name"
+      }
+
+      varAddString{
+        value:t=""
+        digits:i=0
+        var:t="flight_way_name"
+        input_var:t="target_rank"
+      }
+
+      varAddString{
+        value:t=""
+        digits:i=0
+        var:t="flight_point_spawn_name"
+        input_var:t="target_rank"
+      }
+
       unitSetRoute{
-        route:t="flight_way_points_04"
+        route:t="@flight_way_name"
         object_var_name:t=""
         object_var_comp_op:t="equal"
         teleportToStart:b=yes
@@ -2130,6 +2446,89 @@ triggers{
 
       triggerEnable{
         target:t="respawn_plane4"
+        target:t="spawn_plane5"
+      }
+    }
+
+    else_actions{
+    }
+  }
+
+  spawn_plane5{
+    is_enabled:b=no
+    comments:t=""
+
+    props{
+      actionsType:t="PERFORM_ONE_BY_ONE"
+      conditionsType:t="ALL"
+      enableAfterComplete:b=no
+    }
+
+    events{
+
+      periodicEvent{
+        time:r=0.1
+      }
+    }
+
+    conditions{
+
+      objectExists{
+        target:t="@air_target05"
+        type:t="unit"
+      }
+
+      objectExists{
+        target:t="@flight_point_spawn_name"
+        type:t="area"
+      }
+    }
+
+    actions{
+
+      unitSetProperties{
+        object:t="@air_target05"
+        cannotShoot:b=yes
+      }
+
+      unitRespawn{
+        delay:r=0.0
+        offset:p3=0.0, 0.0, 0.0
+        object:t="@air_target05"
+        target:t="@flight_point_spawn_name"
+      }
+
+      wait{
+        time:r=0.2
+      }
+
+      varSetString{
+        value:t="flight_way_points_05"
+        var:t="flight_way_name"
+      }
+
+      varAddString{
+        value:t=""
+        digits:i=0
+        var:t="flight_way_name"
+        input_var:t="target_rank"
+      }
+
+      unitSetRoute{
+        route:t="@flight_way_name"
+        object_var_name:t=""
+        object_var_comp_op:t="equal"
+        teleportToStart:b=no
+        object:t="@air_target05"
+      }
+
+      unitSetIndication{
+        set:b=yes
+        target:t="@air_target05"
+      }
+
+      triggerEnable{
+        target:t="respawn_plane5"
       }
     }
 
@@ -2335,7 +2734,7 @@ triggers{
 
       unitWhenStatus{
         object_type:t="isInactive"
-        check_objects:t="any"
+        check_objects:t="all"
         object_marking:i=0
         object_var_name:t=""
         object_var_comp_op:t="equal"
@@ -2360,11 +2759,23 @@ triggers{
         target:t="@air_target01"
       }
 
+      varSetString{
+        value:t="flight_point01"
+        var:t="flight_point_spawn_name"
+      }
+
+      varAddString{
+        value:t=""
+        digits:i=0
+        var:t="flight_point_spawn_name"
+        input_var:t="target_rank"
+      }
+
       unitRespawn{
         delay:r=1.0
         offset:p3=0.0, 0.0, 0.0
         object:t="@air_target01"
-        target:t="flight_point01"
+        target:t="@flight_point_spawn_name"
       }
 
       unitSetIndication{
@@ -2398,7 +2809,7 @@ triggers{
 
       unitWhenStatus{
         object_type:t="isInactive"
-        check_objects:t="any"
+        check_objects:t="all"
         object_marking:i=0
         object_var_name:t=""
         object_var_comp_op:t="equal"
@@ -2423,11 +2834,23 @@ triggers{
         target:t="@air_target02"
       }
 
+      varSetString{
+        value:t="flight_point02"
+        var:t="flight_point_spawn_name"
+      }
+
+      varAddString{
+        value:t=""
+        digits:i=0
+        var:t="flight_point_spawn_name"
+        input_var:t="target_rank"
+      }
+
       unitRespawn{
         delay:r=1.0
         offset:p3=0.0, 0.0, 0.0
         object:t="@air_target02"
-        target:t="flight_point02"
+        target:t="@flight_point_spawn_name"
       }
 
       unitSetIndication{
@@ -2461,7 +2884,7 @@ triggers{
 
       unitWhenStatus{
         object_type:t="isInactive"
-        check_objects:t="any"
+        check_objects:t="all"
         object_marking:i=0
         object_var_name:t=""
         object_var_comp_op:t="equal"
@@ -2486,11 +2909,23 @@ triggers{
         target:t="@air_target03"
       }
 
+      varSetString{
+        value:t="flight_point03"
+        var:t="flight_point_spawn_name"
+      }
+
+      varAddString{
+        value:t=""
+        digits:i=0
+        var:t="flight_point_spawn_name"
+        input_var:t="target_rank"
+      }
+
       unitRespawn{
         delay:r=1.0
         offset:p3=0.0, 0.0, 0.0
         object:t="@air_target03"
-        target:t="flight_point03"
+        target:t="@flight_point_spawn_name"
       }
 
       unitSetIndication{
@@ -2524,7 +2959,7 @@ triggers{
 
       unitWhenStatus{
         object_type:t="isInactive"
-        check_objects:t="any"
+        check_objects:t="all"
         object_marking:i=0
         object_var_name:t=""
         object_var_comp_op:t="equal"
@@ -2549,16 +2984,103 @@ triggers{
         target:t="@air_target04"
       }
 
+      varSetString{
+        value:t="flight_point04"
+        var:t="flight_point_spawn_name"
+      }
+
+      varAddString{
+        value:t=""
+        digits:i=0
+        var:t="flight_point_spawn_name"
+        input_var:t="target_rank"
+      }
+
       unitRespawn{
         delay:r=1.0
         offset:p3=0.0, 0.0, 0.0
         object:t="@air_target04"
-        target:t="flight_point04"
+        target:t="@flight_point_spawn_name"
       }
 
       unitSetIndication{
         set:b=yes
         target:t="@air_target04"
+      }
+    }
+
+    else_actions{
+    }
+  }
+
+  respawn_plane5{
+    is_enabled:b=no
+    comments:t=""
+
+    props{
+      actionsType:t="PERFORM_ONE_BY_ONE"
+      conditionsType:t="ALL"
+      enableAfterComplete:b=yes
+    }
+
+    events{
+
+      periodicEvent{
+        time:r=1.0
+      }
+    }
+
+    conditions{
+
+      unitWhenStatus{
+        object_type:t="isInactive"
+        check_objects:t="all"
+        object_marking:i=0
+        object_var_name:t=""
+        object_var_comp_op:t="equal"
+        object_var_value:i=0
+        target_type:t="isAlive"
+        check_period:r=1.0
+        object:t="@air_target05"
+      }
+    }
+
+    actions{
+
+      wait{
+        time:r=5.0
+      }
+
+      wait{
+        time:r=1.0
+      }
+
+      unitPutToSleep{
+        target:t="@air_target05"
+      }
+
+      varSetString{
+        value:t="flight_point05"
+        var:t="flight_point_spawn_name"
+      }
+
+      varAddString{
+        value:t=""
+        digits:i=0
+        var:t="flight_point_spawn_name"
+        input_var:t="target_rank"
+      }
+
+      unitRespawn{
+        delay:r=1.0
+        offset:p3=0.0, 0.0, 0.0
+        object:t="@air_target05"
+        target:t="@flight_point_spawn_name"
+      }
+
+      unitSetIndication{
+        set:b=yes
+        target:t="@air_target05"
       }
     }
 
@@ -2696,6 +3218,49 @@ triggers{
       }
     }
   }
+
+  spawn_tmp_units{
+    is_enabled:b=no
+    comments:t=""
+
+    props{
+      actionsType:t="PERFORM_ONE_BY_ONE"
+      conditionsType:t="ALL"
+      enableAfterComplete:b=no
+    }
+
+    events{
+
+      periodicEvent{
+        time:r=0.01
+      }
+    }
+
+    conditions{
+
+      varCompareInt{
+        var_value:t="tmp_units_count"
+        value:i=0
+        comparasion_func:t="more"
+      }
+    }
+
+    actions{
+
+      unitSetProperties{
+        object:t="@tmp_units"
+        isDelayed:b=no
+      }
+
+      spawnOnAirfield{
+        runwayName:t="@airfield_spawn"
+        objects:t="@tmp_units"
+      }
+    }
+
+    else_actions{
+    }
+  }
 }
 
 mission_objectives{
@@ -2724,6 +3289,7 @@ variables{
   air_target02:t="flight_target02_"
   air_target03:t="flight_target03_"
   air_target04:t="flight_target04_"
+  air_target05:t="flight_target05_"
   target_tank_status:t=""
   name_assemble_trigger:t="check_exist"
   aircraft_ship_name:t=""
@@ -2748,6 +3314,9 @@ variables{
   bdt_balance_level_low:i=1
   bdt_balance_level_high:i=50
   bdt_balance_level_tmp:t="bdt_balance_level_"
+  tmp_units:t=""
+  flight_point_spawn_name:t=""
+  flight_way_name:t=""
 }
 
 dialogs{
