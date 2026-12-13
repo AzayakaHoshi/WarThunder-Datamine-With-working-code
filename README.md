@@ -2,7 +2,7 @@
 Updated to version 2.61.0.71 (days before spectre 35 update)
 
 ## Description
-Using [kotiq's wt-tools](https://github.com/kotiq/wt-tools) and automation to update this Repository
+Using [WT Open Source Foundation]([https://github.com/kotiq/wt-tools](https://github.com/Warthunder-Open-Source-Foundation/wt_ext_cli)) and automation to update this Repository
 If you have any questions you can join [Avarik's server](https://discord.gg/H2SRCxtTGg) and request the CDK enjoyer role.
 My discord name is Shinoa or Azayaka
 
