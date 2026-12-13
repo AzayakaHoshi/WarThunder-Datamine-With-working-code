@@ -38,7 +38,8 @@ triggers{
 
     events{
 
-      initMission{
+      periodicEvent{
+        time:r=1.0
       }
     }
 
@@ -46,6 +47,23 @@ triggers{
     }
 
     actions{
+
+      unitSetProperties{
+        object:t="t1_def_aaa_mid_squad"
+        object:t="t2_def_aaa_mid_squad"
+        object_marking:i=0
+        object_var_name:t=""
+        object_var_comp_op:t="equal"
+        object_var_value:i=0
+        accuracy:r=0.9
+        checkVisibilityTarget:b=yes
+        effShootingRate:r=1.0
+        airEffShootingRate:r=1.0
+        useSearchRadar:b=yes
+        fireRandom:b=yes
+        targetChangeInterval:r=5.0
+        targetChangeProb:r=0.25
+      }
     }
 
     else_actions{
@@ -59,6 +77,7 @@ mission_objectives{
 }
 
 variables{
+  is_mid_air_spawn:b=no
 }
 
 dialogs{
@@ -73,18 +92,6 @@ effects{
 units{
 
   objectGroups{
-    name:t="t1_airfield_mid"
-    tm:m=[[0.242515, 0.0, -0.970148] [0.0, 1.0, 0.0] [0.970148, 0.0, 0.242515] [-17048.1, 115.21, -13889.8]]
-    unit_class:t="dynaf_pg_1line_ground"
-    objLayer:i=2
-
-    props{
-      army:i=1
-      active:b=yes
-    }
-  }
-
-  objectGroups{
     name:t="t2_airfield_mid"
     tm:m=[[0.0709399, 0.0, 0.997481] [0.0, 1.0, 0.0] [-0.997481, 0.0, 0.0709399] [-12386.8, 584.651, 28226.5]]
     unit_class:t="dynaf_pg_1line_ground"
@@ -97,8 +104,8 @@ units{
   }
 
   objectGroups{
-    name:t="t1_airfield_mid_reload"
-    tm:m=[[-0.0848423, 0.0, -0.996395] [0.0, 1.0, 0.0] [0.996395, 0.0, -0.0848423] [-18676.5, 135.302, -4914.39]]
+    name:t="t1_airfield_mid"
+    tm:m=[[0.242515, 0.0, -0.970148] [0.0, 1.0, 0.0] [0.970148, 0.0, 0.242515] [-17048.1, 115.21, -13889.8]]
     unit_class:t="dynaf_pg_1line_ground"
     objLayer:i=2
 
@@ -108,15 +115,453 @@ units{
     }
   }
 
-  objectGroups{
-    name:t="t2_airfield_mid_reload"
-    tm:m=[[0.583117, 0.0, 0.812389] [0.0, 1.0, 0.0] [-0.812389, 0.0, 0.583117] [-16907.4, 329.602, 21234.0]]
-    unit_class:t="dynaf_pg_1line_ground"
-    objLayer:i=2
+  air_defence{
+    name:t="t2_aaa_mid_light_01"
+    tm:m=[[0.0383629, 0.0, 0.999262] [0.0, 1.0, 0.0] [-0.999262, 0.0, 0.0383629] [-11393.6, 627.1, 29321.5]]
+    unit_class:t="germ_37mm_flak43_airfield"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
 
     props{
       army:i=2
-      active:b=yes
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  air_defence{
+    name:t="t2_aaa_mid_heavy_01"
+    tm:m=[[0.0383629, 0.0, 0.999262] [0.0, 1.0, 0.0] [-0.999262, 0.0, 0.0383629] [-12690.0, 610.932, 28659.7]]
+    unit_class:t="germ_88mm_flak36"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  air_defence{
+    name:t="t2_aaa_mid_light_02"
+    tm:m=[[0.00526217, 0.0, -0.999985] [0.0, 1.0, 0.0] [0.999985, 0.0, 0.00526217] [-12842.8, 624.918, 28487.7]]
+    unit_class:t="germ_37mm_flak43_airfield"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  air_defence{
+    name:t="t2_aaa_mid_light_03"
+    tm:m=[[0.0383629, 0.0, 0.999262] [0.0, 1.0, 0.0] [-0.999262, 0.0, 0.0383629] [-11595.0, 628.76, 27309.7]]
+    unit_class:t="germ_37mm_flak43_airfield"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  air_defence{
+    name:t="t2_aaa_mid_light_04"
+    tm:m=[[0.178828, 0.0, -0.983878] [0.0, 1.0, 0.0] [0.983878, 0.0, 0.178828] [-12914.3, 628.345, 27790.8]]
+    unit_class:t="germ_37mm_flak43_airfield"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  air_defence{
+    name:t="t2_aaa_mid_heavy_02"
+    tm:m=[[0.00526217, 0.0, -0.999985] [0.0, 1.0, 0.0] [0.999985, 0.0, 0.00526217] [-11615.8, 629.116, 28423.2]]
+    unit_class:t="germ_88mm_flak36"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=2
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  air_defence{
+    name:t="t1_aaa_mid_light_01"
+    tm:m=[[0.154853, 0.0, 0.987937] [0.0, 1.0, 0.0] [-0.987937, 0.0, 0.154853] [-17289.5, 167.099, -14631.2]]
+    unit_class:t="us_40mm_bofors_airfield"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  air_defence{
+    name:t="t1_aaa_mid_heavy_01"
+    tm:m=[[0.154853, 0.0, 0.987937] [0.0, 1.0, 0.0] [-0.987937, 0.0, 0.154853] [-16493.1, 167.911, -14690.6]]
+    unit_class:t="us_90mm_m1"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  air_defence{
+    name:t="t1_aaa_mid_light_02"
+    tm:m=[[-0.1978, 0.0, -0.98024] [0.0, 1.0, 0.0] [0.98024, 0.0, -0.1978] [-16681.9, 168.034, -13751.9]]
+    unit_class:t="us_40mm_bofors_airfield"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  air_defence{
+    name:t="t1_aaa_mid_light_03"
+    tm:m=[[0.154853, 0.0, 0.987937] [0.0, 1.0, 0.0] [-0.987937, 0.0, 0.154853] [-17687.2, 167.242, -13193.8]]
+    unit_class:t="us_40mm_bofors_airfield"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  air_defence{
+    name:t="t1_aaa_mid_light_04"
+    tm:m=[[-0.111611, 0.0, -0.993753] [0.0, 1.0, 0.0] [0.993753, 0.0, -0.111611] [-16896.4, 168.477, -13028.8]]
+    unit_class:t="us_40mm_bofors_airfield"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  air_defence{
+    name:t="t1_aaa_mid_heavy_02"
+    tm:m=[[-0.1978, 0.0, -0.98024] [0.0, 1.0, 0.0] [0.98024, 0.0, -0.1978] [-17511.2, 166.485, -13809.1]]
+    unit_class:t="us_90mm_m1"
+    objLayer:i=1
+    closed_waypoints:b=no
+    isShipSpline:b=no
+    shipTurnRadius:r=100.0
+    weapons:t=""
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
+    crewSkillK:r=0.0
+    applyAllMods:b=no
+
+    props{
+      army:i=1
+      count:i=1
+      formation_type:t="rows"
+      formation_div:i=3
+      formation_step:p2=2.5, 2.0
+      formation_noise:p2=0.1, 0.1
+      uniqueName:t=""
+      attack_type:t="fire_at_will"
+    }
+
+    way{
+    }
+  }
+
+  squad{
+    name:t="t2_def_aaa_mid_squad"
+    tm:m=[[-0.0707393, 0.0, -0.997495] [0.0, 1.0, 0.0] [0.997495, 0.0, -0.0707393] [-34180.7, 231.493, 15152.8]]
+
+    props{
+      squad_members:t="t2_aaa_mid_light_01"
+      squad_members:t="t2_aaa_mid_light_02"
+      squad_members:t="t2_aaa_mid_light_03"
+      squad_members:t="t2_aaa_mid_light_04"
+      squad_members:t="t2_aaa_mid_heavy_01"
+      squad_members:t="t2_aaa_mid_heavy_02"
+      object_marking:i=0
+    }
+  }
+
+  squad{
+    name:t="t1_def_aaa_mid_squad"
+    tm:m=[[0.18637, 0.0, 0.982479] [0.0, 1.0, 0.0] [-0.982479, 0.0, 0.18637] [-9670.87, 554.407, -17112.8]]
+
+    props{
+      squad_members:t="t1_aaa_mid_light_01"
+      squad_members:t="t1_aaa_mid_light_02"
+      squad_members:t="t1_aaa_mid_light_03"
+      squad_members:t="t1_aaa_mid_light_04"
+      squad_members:t="t1_aaa_mid_heavy_01"
+      squad_members:t="t1_aaa_mid_heavy_02"
+      object_marking:i=0
     }
   }
 }
@@ -312,15 +757,6 @@ areas{
     type:t="Box"
     tm:m=[[58000.0, 0.0, -0.000272311] [0.0, 1000.0, 0.0] [0.000272311, 0.0, 58000.0] [-18377.3, 468.85, 7875.0]]
     objLayer:i=4
-
-    props{
-    }
-  }
-
-  airfields_reload_area_12km{
-    type:t="Sphere"
-    tm:m=[[-23800.2, 0.0, -3091.1] [0.0, 24000.1, 0.0] [3091.1, 0.0, -23800.2] [-18377.3, 847.5, 7875.0]]
-    objLayer:i=3
 
     props{
     }

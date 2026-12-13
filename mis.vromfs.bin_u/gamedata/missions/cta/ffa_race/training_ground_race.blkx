@@ -919,6 +919,112 @@ triggers{
         value:r=1.0
         var:t="players_online_int"
       }
+
+      triggerEnable{
+        target:t="delayed_players_remove"
+        target:t="delayed_players_removal_stop"
+      }
+    }
+
+    else_actions{
+    }
+  }
+
+  delayed_players_remove{
+    is_enabled:b=no
+    comments:t=""
+
+    props{
+      actionsType:t="PERFORM_ONE_BY_ONE"
+      conditionsType:t="ALL"
+      enableAfterComplete:b=yes
+    }
+
+    events{
+
+      periodicEvent{
+        time:r=0.01
+      }
+    }
+
+    conditions{
+
+      unitWhenStatus{
+        object_type:t="isMarked"
+        check_objects:t="any"
+        object_marking:i=0
+        object_var_name:t=""
+        object_var_comp_op:t="equal"
+        object_var_value:i=0
+        check_period:r=1.0
+        object:t="players_squad"
+        force_check_delayed:b=yes
+        unit_type_ex:t="isDelayed"
+        target_marking_var:t="delayed_marker_int"
+      }
+    }
+
+    actions{
+
+      unitMark{
+        target_marking:i=0
+        target:t="players_squad"
+        useForTriggerFiltered:b=yes
+      }
+
+      varModify{
+        operator:t="add"
+        value:r=1.0
+        var:t="delayed_marker_int"
+      }
+    }
+
+    else_actions{
+
+      varModify{
+        operator:t="add"
+        value:r=1.0
+        var:t="delayed_marker_int"
+      }
+    }
+  }
+
+  delayed_players_removal_stop{
+    is_enabled:b=no
+    comments:t=""
+
+    props{
+      actionsType:t="PERFORM_ONE_BY_ONE"
+      conditionsType:t="ALL"
+      enableAfterComplete:b=no
+    }
+
+    events{
+
+      periodicEvent{
+        time:r=0.01
+      }
+    }
+
+    conditions{
+
+      varCompareInt{
+        var_value:t="delayed_marker_int"
+        value:i=4
+        comparasion_func:t="more"
+      }
+    }
+
+    actions{
+
+      triggerDisable{
+        target:t="delayed_players_remove"
+      }
+
+      varSetInt{
+        value:i=1
+        var:t="delayed_marker_int"
+      }
     }
 
     else_actions{
@@ -7027,6 +7133,7 @@ variables{
   player06_range_hint_str:t=""
   player07_range_hint_str:t=""
   player08_range_hint_str:t=""
+  delayed_marker_int:i=1
 }
 
 dialogs{

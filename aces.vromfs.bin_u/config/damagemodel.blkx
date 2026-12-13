@@ -31,15 +31,14 @@ cumulativePierceDispersion:r=0.05
 minSecondaryShatterAngleFromArmor:r=15.0
 shattersMinSolidArmorThicknessMult:r=0.5
 splashPenetrationPrecheck:b=yes
+useInInAirDistanceForSolidArmor:b=no
 groundArmorCaliberThreshold:r=0.075
 shatterProbeDist:r=0.1
-usedArmorOverlap:r=0.1
 minArmorOverlap:r=0.3
-maxArmorOverlap:r=0.8
 defaultExplosionOffset:r=0.05
 shellIntegrityAfterExplosionByExplosiveMass:p4=75.0, 400.0, 0.35, 0.85
-boilerSplashDamageType:t="explosion"
 defaultCaliberToArmorForGuiPenetrationTable:r=1.25
+secondaryShattersCountLimitForTest:i=30
 simpleCriticalDamageTester:b=yes
 massKineticRange:r=7.0
 massKineticHitPowerK:r=0.0
@@ -106,7 +105,6 @@ caliberDestroyAfterRicochet:r=0.019
 minFreeCrewIntegrity:r=-1.0
 visualShattersDistance:r=200.0
 visualShattersInnerRadius:r=0.05
-visualShattersCountUnitScale:r=0.0
 tankEngineSelfExtinguishChance:r=0.0
 tankFuelSelfExtinguishChance:r=0.0
 tankTranmissionSelfExtinguishChance:r=0.0
@@ -138,15 +136,15 @@ aircraftToGroundCollisionDamageType:t="collision"
 aircraftToAircraftCollisionDamageType:t="collision"
 enableWheelBreakage:b=yes
 dependentDamagePartsAutoLinkage:b=yes
-weaponReloadWhileRepairBreachesMult:r=0.0
-weaponReloadWhileUnwateringMult:r=0.0
-weaponReloadWhileRepairMult:r=0.0
-weaponReloadWhileExtinguishMult:r=0.0
+weaponReloadWhileRepairBreachesMult:r=0.25
+weaponReloadWhileUnwateringMult:r=0.25
+weaponReloadWhileRepairMult:r=0.25
+weaponReloadWhileExtinguishMult:r=0.25
 shipboardDamageControlWeight:p3=1.0, 1.1, 1.2
 criticalBuoyancy:r=0.5
 enableUnderwaterBombExplosionScale:b=no
 caliberForDamageAfterWaterRicochet:r=0.0127
-defaultFuseOnWaterProbability:r=0.0
+defaultFuseOnWaterProbability:r=0.5
 shipDestroyedBridgeSteeringMult:r=0.1
 useSyncBulletTrace:b=yes
 useSyncRocketTrace:b=yes
@@ -154,11 +152,12 @@ useSyncTorpedoTrace:b=yes
 useParallelBulletQuery:b=yes
 enableGroundRicochet:b=yes
 enableWaterRicochet:b=yes
+traceWeaponsWithDM:b=yes
 saveHitCaliberThreshold:r=20.0
 saveHitFrequencyThreshold:r=1.0
 saveHitEffectiveMG:b=yes
 saveHitIneffective:b=yes
-saveHitIneffectiveExplosion:b=yes
+saveHitIneffectiveExplosion:b=no
 saveHitIneffectiveSupport:b=no
 saveHitSabot:b=no
 
@@ -209,38 +208,35 @@ penetrationByExplosiveMassModifier{
 }
 
 kineticEnergyToDamage{
-  p0:p2=100.0, 2.0
-  p1:p2=2000.0, 2.8
-  p2:p2=3000.0, 5.0
-  p3:p2=15000.0, 10.0
-  p4:p2=30000.0, 15.0
-  p5:p2=60000.0, 25.0
-  p6:p2=80000.0, 40.0
-  p7:p2=110000.0, 60.0
-  p8:p2=300000.0, 70.0
-  p9:p2=400000.0, 75.0
-  p10:p2=500000.0, 80.0
-  p11:p2=650000.0, 110.0
-  p12:p2=1100000.0, 150.0
-  p13:p2=1300000.0, 200.0
-  p14:p2=1800000.0, 230.0
-  p15:p2=2200000.0, 240.0
-  p16:p2=3000000.0, 300.0
-  p17:p2=4000000.0, 320.0
-  p18:p2=5000000.0, 350.0
-  p19:p2=8000000.0, 370.0
-  p20:p2=10000000.0, 750.0
-  p21:p2=12000000.0, 900.0
-  p22:p2=15000000.0, 3000.0
-  p23:p2=20000000.0, 4000.0
-  p24:p2=30000000.0, 5000.0
-  p25:p2=50000000.0, 6500.0
-  p26:p2=100000000.0, 8000.0
-  p27:p2=150000000.0, 11000.0
-  p28:p2=200000000.0, 15000.0
-  p29:p2=250000000.0, 18500.0
-  p30:p2=300000000.0, 20000.0
-  p31:p2=500000000.0, 40000.0
+  p0:p2=3000.0, 5.0
+  p1:p2=15000.0, 10.0
+  p2:p2=30000.0, 15.0
+  p3:p2=60000.0, 25.0
+  p4:p2=80000.0, 40.0
+  p5:p2=110000.0, 60.0
+  p6:p2=300000.0, 70.0
+  p7:p2=400000.0, 75.0
+  p8:p2=500000.0, 80.0
+  p9:p2=650000.0, 110.0
+  p10:p2=1100000.0, 150.0
+  p11:p2=1300000.0, 200.0
+  p12:p2=1800000.0, 230.0
+  p13:p2=2200000.0, 240.0
+  p14:p2=3000000.0, 300.0
+  p15:p2=4000000.0, 320.0
+  p16:p2=5000000.0, 350.0
+  p17:p2=8000000.0, 370.0
+  p17:p2=10000000.0, 750.0
+  p18:p2=12000000.0, 900.0
+  p19:p2=15000000.0, 3000.0
+  p20:p2=20000000.0, 4000.0
+  p21:p2=30000000.0, 5000.0
+  p22:p2=50000000.0, 6500.0
+  p23:p2=100000000.0, 8000.0
+  p24:p2=150000000.0, 11000.0
+  p25:p2=200000000.0, 15000.0
+  p26:p2=250000000.0, 18500.0
+  p27:p2=300000000.0, 20000.0
 }
 
 subcaliberDamageMass{
@@ -253,56 +249,42 @@ subcaliberDamageMass{
 traceStrategy{
 
   pattern0{
-    minCaliber:r=10.0
+    caliber:r=10.0
     circleCount:i=1
     pointCount:i=3
   }
 
   pattern1{
-    minCaliber:r=20.0
+    caliber:r=20.0
     circleCount:i=1
     pointCount:i=4
   }
 
   pattern2{
-    minCaliber:r=35.0
+    caliber:r=35.0
     circleCount:i=1
     pointCount:i=6
   }
 
   pattern3{
-    minCaliber:r=85.0
+    caliber:r=85.0
     circleCount:i=2
     pointCount:i=6
   }
 
   pattern4{
-    minCaliber:r=140.0
+    caliber:r=140.0
     circleCount:i=3
     pointCount:i=5
   }
 }
 
 splash{
+  voxelBoxResolution:i=80
+  minVoxelSize:r=0.02
+  minObstacleSize:r=0.02
+  thicknessMapEnabled:b=yes
   pushOutCenter:b=yes
-  underwaterPenetrationScale:r=1.25
-  underwaterDamageScale:r=1.5
-  underwaterRadiusScale:p2=1.0, 1.2
-
-  voxelMap{
-    voxelBoxResolution:i=80
-    minVoxelSize:r=0.02
-    minObstacleSize:r=0.02
-  }
-
-  thicknessMap{
-    enabled:b=yes
-    resolution:i=32
-    minVoxelSize:r=0.1
-    relLimits:p2=0.1, 6.0
-    minObstacleSize:r=0.02
-    faceNormalMinCosine:r=0.1
-  }
 
   squashArmorAnglesScale{
     p0:p2=0.0, 1.0
@@ -327,11 +309,6 @@ fire{
 
 shatter{
   maxDistForMaxPenetrationTest:r=0.01
-  underwaterDamageScale:r=1.0
-  underwaterPenetrationScale:r=1.0
-  underwaterCountScale:r=1.0
-  underwaterRadiusScale:r=0.5
-  statisticalShatterAgainstShells:b=no
 }
 
 kineticDamage{
@@ -352,34 +329,6 @@ shatterDamage{
 
 secondaryShatterDamage{
   damageType:t="secondaryShatter"
-}
-
-throttleToBoilerPressure{
-  p0:p2=0.0, 0.0
-  p1:p2=1.0, 0.1
-  p2:p2=2.0, 0.3
-  p3:p2=3.0, 0.5
-  p4:p2=4.0, 0.8
-  p5:p2=5.0, 1.0
-}
-
-throttleToOverpressureGrowth{
-  p0:p2=0.0, -0.3
-  p1:p2=1.0, 0.05
-  p2:p2=2.0, 0.066
-  p3:p2=3.0, 0.1
-  p4:p2=4.0, 0.142
-  p5:p2=5.0, 0.2
-}
-
-boilerPressureToSplashParams{
-  p0:p4=0.0, 0.0, 0.0, 0.0
-  p1:p4=1500.0, 8.5, 10.0, 1000.0
-  p2:p4=3000.0, 8.5, 10.0, 2000.0
-  p3:p4=5000.0, 8.0, 12.0, 3000.0
-  p4:p4=8000.0, 9.0, 26.0, 4000.0
-  p5:p4=10000.0, 10.0, 26.0, 5000.0
-  p6:p4=15000.0, 20.0, 35.0, 7500.0
 }
 
 ricochetPresets{
@@ -2645,23 +2594,7 @@ repairTanks{
     hpForRepair:r=0.7
   }
 
-  autoloader_01_dm{
-    speed:r=1.2
-    completely:b=yes
-    modRequired:b=no
-    partRepairHp:r=1.0
-    hpForRepair:r=0.7
-  }
-
   power_system_dm{
-    speed:r=1.2
-    completely:b=yes
-    modRequired:b=no
-    partRepairHp:r=1.0
-    hpForRepair:r=0.7
-  }
-
-  power_system_01_dm{
     speed:r=1.2
     completely:b=yes
     modRequired:b=no
@@ -2677,27 +2610,7 @@ repairTanks{
     hpForRepair:r=0.7
   }
 
-  auxiliary_power_unit_dm{
-    speed:r=1.3
-    completely:b=yes
-    modRequired:b=no
-    partRepairHp:r=1.0
-    hpForRepair:r=0.7
-  }
-
   turret_hydraulics_dm{
-    speed:r=1.3
-    completely:b=yes
-    modRequired:b=no
-  }
-
-  turret_hydraulics_01_dm{
-    speed:r=1.3
-    completely:b=yes
-    modRequired:b=no
-  }
-
-  turret_hydraulics_02_dm{
     speed:r=1.3
     completely:b=yes
     modRequired:b=no
@@ -2766,11 +2679,6 @@ healingCrew{
     completely:b=yes
   }
 
-  loader_03_dm{
-    speed:r=2.0
-    completely:b=yes
-  }
-
   machine_gunner_dm{
     speed:r=2.0
     completely:b=yes
@@ -2782,56 +2690,6 @@ healingCrew{
   }
 
   machine_gunner_02_dm{
-    speed:r=2.0
-    completely:b=yes
-  }
-
-  machine_gunner_03_dm{
-    speed:r=2.0
-    completely:b=yes
-  }
-
-  machine_gunner_04_dm{
-    speed:r=2.0
-    completely:b=yes
-  }
-
-  machine_gunner_05_dm{
-    speed:r=2.0
-    completely:b=yes
-  }
-
-  machine_gunner_06_dm{
-    speed:r=2.0
-    completely:b=yes
-  }
-
-  machine_gunner_07_dm{
-    speed:r=2.0
-    completely:b=yes
-  }
-
-  machine_gunner_08_dm{
-    speed:r=2.0
-    completely:b=yes
-  }
-
-  machine_gunner_09_dm{
-    speed:r=2.0
-    completely:b=yes
-  }
-
-  machine_gunner_10_dm{
-    speed:r=2.0
-    completely:b=yes
-  }
-
-  machine_gunner_11_dm{
-    speed:r=2.0
-    completely:b=yes
-  }
-
-  machine_gunner_12_dm{
     speed:r=2.0
     completely:b=yes
   }
@@ -3081,12 +2939,6 @@ repairShips{
     completely:b=yes
   }
 
-  pump_dm{
-    speed:r=25.0
-    partRepairHp:r=1.0
-    completely:b=yes
-  }
-
   pump_01_dm{
     speed:r=25.0
     partRepairHp:r=1.0
@@ -3236,102 +3088,102 @@ repairShips{
   }
 
   main_caliber_turret_01_dm{
-    speed:r=9.0
+    speed:r=11.0
     completely:b=yes
   }
 
   main_caliber_turret_02_dm{
-    speed:r=9.0
+    speed:r=11.0
     completely:b=yes
   }
 
   main_caliber_turret_03_dm{
-    speed:r=9.0
+    speed:r=11.0
     completely:b=yes
   }
 
   main_caliber_turret_04_dm{
-    speed:r=9.0
+    speed:r=11.0
     completely:b=yes
   }
 
   main_caliber_turret_05_dm{
-    speed:r=9.0
+    speed:r=11.0
     completely:b=yes
   }
 
   main_caliber_turret_06_dm{
-    speed:r=9.0
+    speed:r=11.0
     completely:b=yes
   }
 
   main_caliber_turret_07_dm{
-    speed:r=9.0
+    speed:r=11.0
     completely:b=yes
   }
 
   main_caliber_turret_08_dm{
-    speed:r=9.0
+    speed:r=11.0
     completely:b=yes
   }
 
   main_caliber_turret_09_dm{
-    speed:r=9.0
+    speed:r=11.0
     completely:b=yes
   }
 
   main_caliber_turret_10_dm{
-    speed:r=9.0
+    speed:r=11.0
     completely:b=yes
   }
 
   main_caliber_turret_11_dm{
-    speed:r=9.0
+    speed:r=11.0
     completely:b=yes
   }
 
   main_caliber_turret_12_dm{
-    speed:r=9.0
+    speed:r=11.0
     completely:b=yes
   }
 
   main_caliber_turret_13_dm{
-    speed:r=9.0
+    speed:r=11.0
     completely:b=yes
   }
 
   main_caliber_turret_14_dm{
-    speed:r=9.0
+    speed:r=11.0
     completely:b=yes
   }
 
   main_caliber_turret_15_dm{
-    speed:r=9.0
+    speed:r=11.0
     completely:b=yes
   }
 
   main_caliber_turret_16_dm{
-    speed:r=9.0
+    speed:r=11.0
     completely:b=yes
   }
 
   main_caliber_turret_17_dm{
-    speed:r=9.0
+    speed:r=11.0
     completely:b=yes
   }
 
   main_caliber_turret_18_dm{
-    speed:r=9.0
+    speed:r=11.0
     completely:b=yes
   }
 
   main_caliber_turret_19_dm{
-    speed:r=9.0
+    speed:r=11.0
     completely:b=yes
   }
 
   main_caliber_turret_20_dm{
-    speed:r=9.0
+    speed:r=11.0
     completely:b=yes
   }
 
@@ -3511,177 +3363,177 @@ repairShips{
   }
 
   auxiliary_caliber_turret_01_dm{
-    speed:r=12.0
+    speed:r=15.0
     completely:b=yes
   }
 
   auxiliary_caliber_turret_02_dm{
-    speed:r=12.0
+    speed:r=15.0
     completely:b=yes
   }
 
   auxiliary_caliber_turret_03_dm{
-    speed:r=12.0
+    speed:r=15.0
     completely:b=yes
   }
 
   auxiliary_caliber_turret_04_dm{
-    speed:r=12.0
+    speed:r=15.0
     completely:b=yes
   }
 
   auxiliary_caliber_turret_05_dm{
-    speed:r=12.0
+    speed:r=15.0
     completely:b=yes
   }
 
   auxiliary_caliber_turret_06_dm{
-    speed:r=12.0
+    speed:r=15.0
     completely:b=yes
   }
 
   auxiliary_caliber_turret_07_dm{
-    speed:r=12.0
+    speed:r=15.0
     completely:b=yes
   }
 
   auxiliary_caliber_turret_08_dm{
-    speed:r=12.0
+    speed:r=15.0
     completely:b=yes
   }
 
   auxiliary_caliber_turret_09_dm{
-    speed:r=12.0
+    speed:r=15.0
     completely:b=yes
   }
 
   auxiliary_caliber_turret_10_dm{
-    speed:r=12.0
+    speed:r=15.0
     completely:b=yes
   }
 
   auxiliary_caliber_turret_11_dm{
-    speed:r=12.0
+    speed:r=15.0
     completely:b=yes
   }
 
   auxiliary_caliber_turret_12_dm{
-    speed:r=12.0
+    speed:r=15.0
     completely:b=yes
   }
 
   auxiliary_caliber_turret_13_dm{
-    speed:r=12.0
+    speed:r=15.0
     completely:b=yes
   }
 
   auxiliary_caliber_turret_14_dm{
-    speed:r=12.0
+    speed:r=15.0
     completely:b=yes
   }
 
   auxiliary_caliber_turret_15_dm{
-    speed:r=12.0
+    speed:r=15.0
     completely:b=yes
   }
 
   auxiliary_caliber_turret_16_dm{
-    speed:r=12.0
+    speed:r=15.0
     completely:b=yes
   }
 
   auxiliary_caliber_turret_17_dm{
-    speed:r=12.0
+    speed:r=15.0
     completely:b=yes
   }
 
   auxiliary_caliber_turret_18_dm{
-    speed:r=12.0
+    speed:r=15.0
     completely:b=yes
   }
 
   auxiliary_caliber_turret_19_dm{
-    speed:r=12.0
+    speed:r=15.0
     completely:b=yes
   }
 
   auxiliary_caliber_turret_20_dm{
-    speed:r=12.0
+    speed:r=15.0
     completely:b=yes
   }
 
   auxiliary_caliber_turret_21_dm{
-    speed:r=12.0
+    speed:r=15.0
     completely:b=yes
   }
 
   auxiliary_caliber_turret_22_dm{
-    speed:r=12.0
+    speed:r=15.0
     completely:b=yes
   }
 
   auxiliary_caliber_turret_23_dm{
-    speed:r=12.0
+    speed:r=15.0
     completely:b=yes
   }
 
   auxiliary_caliber_turret_24_dm{
-    speed:r=12.0
+    speed:r=15.0
     completely:b=yes
   }
 
   auxiliary_caliber_turret_25_dm{
-    speed:r=12.0
+    speed:r=15.0
     completely:b=yes
   }
 
   auxiliary_caliber_turret_26_dm{
-    speed:r=12.0
+    speed:r=15.0
     completely:b=yes
   }
 
   auxiliary_caliber_turret_27_dm{
-    speed:r=12.0
+    speed:r=15.0
     completely:b=yes
   }
 
   auxiliary_caliber_turret_28_dm{
-    speed:r=12.0
+    speed:r=15.0
     completely:b=yes
   }
 
   auxiliary_caliber_turret_29_dm{
-    speed:r=12.0
+    speed:r=15.0
     completely:b=yes
   }
 
   auxiliary_caliber_turret_30_dm{
-    speed:r=12.0
+    speed:r=15.0
     completely:b=yes
   }
 
   auxiliary_caliber_turret_31_dm{
-    speed:r=12.0
+    speed:r=15.0
     completely:b=yes
   }
 
   auxiliary_caliber_turret_32_dm{
-    speed:r=12.0
+    speed:r=15.0
     completely:b=yes
   }
 
   auxiliary_caliber_turret_33_dm{
-    speed:r=12.0
+    speed:r=15.0
     completely:b=yes
   }
 
   auxiliary_caliber_turret_34_dm{
-    speed:r=12.0
+    speed:r=15.0
     completely:b=yes
   }
 
   auxiliary_caliber_turret_35_dm{
-    speed:r=12.0
+    speed:r=15.0
     completely:b=yes
   }
 
@@ -4105,782 +3957,422 @@ repairShips{
     modRequired:b=yes
   }
 
-  aa_gun_71_dm{
-    speed:r=4.0
-    completely:b=yes
-    modRequired:b=yes
-  }
-
-  aa_gun_72_dm{
-    speed:r=4.0
-    completely:b=yes
-    modRequired:b=yes
-  }
-
-  aa_gun_73_dm{
-    speed:r=4.0
-    completely:b=yes
-    modRequired:b=yes
-  }
-
-  aa_gun_74_dm{
-    speed:r=4.0
-    completely:b=yes
-    modRequired:b=yes
-  }
-
-  aa_gun_75_dm{
-    speed:r=4.0
-    completely:b=yes
-    modRequired:b=yes
-  }
-
-  aa_gun_76_dm{
-    speed:r=4.0
-    completely:b=yes
-    modRequired:b=yes
-  }
-
-  aa_gun_77_dm{
-    speed:r=4.0
-    completely:b=yes
-    modRequired:b=yes
-  }
-
-  aa_gun_78_dm{
-    speed:r=4.0
-    completely:b=yes
-    modRequired:b=yes
-  }
-
-  aa_gun_79_dm{
-    speed:r=4.0
-    completely:b=yes
-    modRequired:b=yes
-  }
-
-  aa_gun_80_dm{
-    speed:r=4.0
-    completely:b=yes
-    modRequired:b=yes
-  }
-
-  aa_gun_81_dm{
-    speed:r=4.0
-    completely:b=yes
-    modRequired:b=yes
-  }
-
-  aa_gun_82_dm{
-    speed:r=4.0
-    completely:b=yes
-    modRequired:b=yes
-  }
-
-  aa_gun_83_dm{
-    speed:r=4.0
-    completely:b=yes
-    modRequired:b=yes
-  }
-
-  aa_gun_84_dm{
-    speed:r=4.0
-    completely:b=yes
-    modRequired:b=yes
-  }
-
-  aa_gun_85_dm{
-    speed:r=4.0
-    completely:b=yes
-    modRequired:b=yes
-  }
-
-  aa_gun_86_dm{
-    speed:r=4.0
-    completely:b=yes
-    modRequired:b=yes
-  }
-
-  aa_gun_87_dm{
-    speed:r=4.0
-    completely:b=yes
-    modRequired:b=yes
-  }
-
-  aa_gun_88_dm{
-    speed:r=4.0
-    completely:b=yes
-    modRequired:b=yes
-  }
-
-  aa_gun_89_dm{
-    speed:r=4.0
-    completely:b=yes
-    modRequired:b=yes
-  }
-
-  aa_gun_90_dm{
-    speed:r=4.0
-    completely:b=yes
-    modRequired:b=yes
-  }
-
-  aa_gun_91_dm{
-    speed:r=4.0
-    completely:b=yes
-    modRequired:b=yes
-  }
-
-  aa_gun_92_dm{
-    speed:r=4.0
-    completely:b=yes
-    modRequired:b=yes
-  }
-
-  aa_gun_93_dm{
-    speed:r=4.0
-    completely:b=yes
-    modRequired:b=yes
-  }
-
-  aa_gun_94_dm{
-    speed:r=4.0
-    completely:b=yes
-    modRequired:b=yes
-  }
-
-  aa_gun_95_dm{
-    speed:r=4.0
-    completely:b=yes
-    modRequired:b=yes
-  }
-
-  aa_gun_96_dm{
-    speed:r=4.0
-    completely:b=yes
-    modRequired:b=yes
-  }
-
-  aa_gun_97_dm{
-    speed:r=4.0
-    completely:b=yes
-    modRequired:b=yes
-  }
-
-  aa_gun_98_dm{
-    speed:r=4.0
-    completely:b=yes
-    modRequired:b=yes
-  }
-
-  aa_gun_99_dm{
-    speed:r=4.0
-    completely:b=yes
-    modRequired:b=yes
-  }
-
-  aa_gun_100_dm{
-    speed:r=4.0
-    completely:b=yes
-    modRequired:b=yes
-  }
-
   aa_turret_01_dm{
-    speed:r=4.0
+    speed:r=3.0
     completely:b=yes
     modRequired:b=yes
   }
 
   aa_turret_02_dm{
-    speed:r=4.0
+    speed:r=3.0
     completely:b=yes
     modRequired:b=yes
   }
 
   aa_turret_03_dm{
-    speed:r=4.0
+    speed:r=3.0
     completely:b=yes
     modRequired:b=yes
   }
 
   aa_turret_04_dm{
-    speed:r=4.0
+    speed:r=3.0
     completely:b=yes
     modRequired:b=yes
   }
 
   aa_turret_05_dm{
-    speed:r=4.0
+    speed:r=3.0
     completely:b=yes
     modRequired:b=yes
   }
 
   aa_turret_06_dm{
-    speed:r=4.0
+    speed:r=3.0
     completely:b=yes
     modRequired:b=yes
   }
 
   aa_turret_07_dm{
-    speed:r=4.0
+    speed:r=3.0
     completely:b=yes
     modRequired:b=yes
   }
 
   aa_turret_08_dm{
-    speed:r=4.0
+    speed:r=3.0
     completely:b=yes
     modRequired:b=yes
   }
 
   aa_turret_09_dm{
-    speed:r=4.0
+    speed:r=3.0
     completely:b=yes
     modRequired:b=yes
   }
 
   aa_turret_10_dm{
-    speed:r=4.0
+    speed:r=3.0
     completely:b=yes
     modRequired:b=yes
   }
 
   aa_turret_11_dm{
-    speed:r=4.0
+    speed:r=3.0
     completely:b=yes
     modRequired:b=yes
   }
 
   aa_turret_12_dm{
-    speed:r=4.0
+    speed:r=3.0
     completely:b=yes
     modRequired:b=yes
   }
 
   aa_turret_13_dm{
-    speed:r=4.0
+    speed:r=3.0
     completely:b=yes
     modRequired:b=yes
   }
 
   aa_turret_14_dm{
-    speed:r=4.0
+    speed:r=3.0
     completely:b=yes
     modRequired:b=yes
   }
 
   aa_turret_15_dm{
-    speed:r=4.0
+    speed:r=3.0
     completely:b=yes
     modRequired:b=yes
   }
 
   aa_turret_16_dm{
-    speed:r=4.0
+    speed:r=3.0
     completely:b=yes
     modRequired:b=yes
   }
 
   aa_turret_17_dm{
-    speed:r=4.0
+    speed:r=3.0
     completely:b=yes
     modRequired:b=yes
   }
 
   aa_turret_18_dm{
-    speed:r=4.0
+    speed:r=3.0
     completely:b=yes
     modRequired:b=yes
   }
 
   aa_turret_19_dm{
-    speed:r=4.0
+    speed:r=3.0
     completely:b=yes
     modRequired:b=yes
   }
 
   aa_turret_20_dm{
-    speed:r=4.0
+    speed:r=3.0
     completely:b=yes
     modRequired:b=yes
   }
 
   aa_turret_21_dm{
-    speed:r=4.0
+    speed:r=3.0
     completely:b=yes
     modRequired:b=yes
   }
 
   aa_turret_22_dm{
-    speed:r=4.0
+    speed:r=3.0
     completely:b=yes
     modRequired:b=yes
   }
 
   aa_turret_23_dm{
-    speed:r=4.0
+    speed:r=3.0
     completely:b=yes
     modRequired:b=yes
   }
 
   aa_turret_24_dm{
-    speed:r=4.0
+    speed:r=3.0
     completely:b=yes
     modRequired:b=yes
   }
 
   aa_turret_25_dm{
-    speed:r=4.0
+    speed:r=3.0
     completely:b=yes
     modRequired:b=yes
   }
 
   aa_turret_26_dm{
-    speed:r=4.0
+    speed:r=3.0
     completely:b=yes
     modRequired:b=yes
   }
 
   aa_turret_27_dm{
-    speed:r=4.0
+    speed:r=3.0
     completely:b=yes
     modRequired:b=yes
   }
 
   aa_turret_28_dm{
-    speed:r=4.0
+    speed:r=3.0
     completely:b=yes
     modRequired:b=yes
   }
 
   aa_turret_29_dm{
-    speed:r=4.0
+    speed:r=3.0
     completely:b=yes
     modRequired:b=yes
   }
 
   aa_turret_30_dm{
-    speed:r=4.0
+    speed:r=3.0
     completely:b=yes
     modRequired:b=yes
   }
 
   aa_turret_31_dm{
-    speed:r=4.0
+    speed:r=3.0
     completely:b=yes
     modRequired:b=yes
   }
 
   aa_turret_32_dm{
-    speed:r=4.0
+    speed:r=3.0
     completely:b=yes
     modRequired:b=yes
   }
 
   aa_turret_33_dm{
-    speed:r=4.0
+    speed:r=3.0
     completely:b=yes
     modRequired:b=yes
   }
 
   aa_turret_34_dm{
-    speed:r=4.0
+    speed:r=3.0
     completely:b=yes
     modRequired:b=yes
   }
 
   aa_turret_35_dm{
-    speed:r=4.0
+    speed:r=3.0
     completely:b=yes
     modRequired:b=yes
   }
 
   aa_turret_36_dm{
-    speed:r=4.0
+    speed:r=3.0
     completely:b=yes
     modRequired:b=yes
   }
 
   aa_turret_37_dm{
-    speed:r=4.0
+    speed:r=3.0
     completely:b=yes
     modRequired:b=yes
   }
 
   aa_turret_38_dm{
-    speed:r=4.0
+    speed:r=3.0
     completely:b=yes
     modRequired:b=yes
   }
 
   aa_turret_39_dm{
-    speed:r=4.0
+    speed:r=3.0
     completely:b=yes
     modRequired:b=yes
   }
 
   aa_turret_40_dm{
-    speed:r=4.0
+    speed:r=3.0
     completely:b=yes
     modRequired:b=yes
   }
 
   aa_turret_41_dm{
-    speed:r=4.0
+    speed:r=3.0
     completely:b=yes
     modRequired:b=yes
   }
 
   aa_turret_42_dm{
-    speed:r=4.0
+    speed:r=3.0
     completely:b=yes
     modRequired:b=yes
   }
 
   aa_turret_43_dm{
-    speed:r=4.0
+    speed:r=3.0
     completely:b=yes
     modRequired:b=yes
   }
 
   aa_turret_44_dm{
-    speed:r=4.0
+    speed:r=3.0
     completely:b=yes
     modRequired:b=yes
   }
 
   aa_turret_45_dm{
-    speed:r=4.0
+    speed:r=3.0
     completely:b=yes
     modRequired:b=yes
   }
 
   aa_turret_46_dm{
-    speed:r=4.0
+    speed:r=3.0
     completely:b=yes
     modRequired:b=yes
   }
 
   aa_turret_47_dm{
-    speed:r=4.0
+    speed:r=3.0
     completely:b=yes
     modRequired:b=yes
   }
 
   aa_turret_48_dm{
-    speed:r=4.0
+    speed:r=3.0
     completely:b=yes
     modRequired:b=yes
   }
 
   aa_turret_49_dm{
-    speed:r=4.0
+    speed:r=3.0
     completely:b=yes
     modRequired:b=yes
   }
 
   aa_turret_50_dm{
-    speed:r=4.0
+    speed:r=3.0
     completely:b=yes
     modRequired:b=yes
   }
 
   aa_turret_51_dm{
-    speed:r=4.0
+    speed:r=3.0
     completely:b=yes
     modRequired:b=yes
   }
 
   aa_turret_52_dm{
-    speed:r=4.0
+    speed:r=3.0
     completely:b=yes
     modRequired:b=yes
   }
 
   aa_turret_53_dm{
-    speed:r=4.0
+    speed:r=3.0
     completely:b=yes
     modRequired:b=yes
   }
 
   aa_turret_54_dm{
-    speed:r=4.0
+    speed:r=3.0
     completely:b=yes
     modRequired:b=yes
   }
 
   aa_turret_55_dm{
-    speed:r=4.0
+    speed:r=3.0
     completely:b=yes
     modRequired:b=yes
   }
 
   aa_turret_56_dm{
-    speed:r=4.0
+    speed:r=3.0
     completely:b=yes
     modRequired:b=yes
   }
 
   aa_turret_57_dm{
-    speed:r=4.0
+    speed:r=3.0
     completely:b=yes
     modRequired:b=yes
   }
 
   aa_turret_58_dm{
-    speed:r=4.0
+    speed:r=3.0
     completely:b=yes
     modRequired:b=yes
   }
 
   aa_turret_59_dm{
-    speed:r=4.0
+    speed:r=3.0
     completely:b=yes
     modRequired:b=yes
   }
 
   aa_turret_60_dm{
-    speed:r=4.0
+    speed:r=3.0
     completely:b=yes
     modRequired:b=yes
   }
 
   aa_turret_61_dm{
-    speed:r=4.0
+    speed:r=3.0
     completely:b=yes
     modRequired:b=yes
   }
 
   aa_turret_62_dm{
-    speed:r=4.0
+    speed:r=3.0
     completely:b=yes
     modRequired:b=yes
   }
 
   aa_turret_63_dm{
-    speed:r=4.0
+    speed:r=3.0
     completely:b=yes
     modRequired:b=yes
   }
 
   aa_turret_64_dm{
-    speed:r=4.0
+    speed:r=3.0
     completely:b=yes
     modRequired:b=yes
   }
 
   aa_turret_65_dm{
-    speed:r=4.0
+    speed:r=3.0
     completely:b=yes
     modRequired:b=yes
   }
 
   aa_turret_66_dm{
-    speed:r=4.0
+    speed:r=3.0
     completely:b=yes
     modRequired:b=yes
   }
 
   aa_turret_67_dm{
-    speed:r=4.0
+    speed:r=3.0
     completely:b=yes
     modRequired:b=yes
   }
 
   aa_turret_68_dm{
-    speed:r=4.0
+    speed:r=3.0
     completely:b=yes
     modRequired:b=yes
   }
 
   aa_turret_69_dm{
-    speed:r=4.0
+    speed:r=3.0
     completely:b=yes
     modRequired:b=yes
   }
 
   aa_turret_70_dm{
-    speed:r=4.0
-    completely:b=yes
-    modRequired:b=yes
-  }
-
-  aa_turret_71_dm{
-    speed:r=4.0
-    completely:b=yes
-    modRequired:b=yes
-  }
-
-  aa_turret_72_dm{
-    speed:r=4.0
-    completely:b=yes
-    modRequired:b=yes
-  }
-
-  aa_turret_73_dm{
-    speed:r=4.0
-    completely:b=yes
-    modRequired:b=yes
-  }
-
-  aa_turret_74_dm{
-    speed:r=4.0
-    completely:b=yes
-    modRequired:b=yes
-  }
-
-  aa_turret_75_dm{
-    speed:r=4.0
-    completely:b=yes
-    modRequired:b=yes
-  }
-
-  aa_turret_76_dm{
-    speed:r=4.0
-    completely:b=yes
-    modRequired:b=yes
-  }
-
-  aa_turret_77_dm{
-    speed:r=4.0
-    completely:b=yes
-    modRequired:b=yes
-  }
-
-  aa_turret_78_dm{
-    speed:r=4.0
-    completely:b=yes
-    modRequired:b=yes
-  }
-
-  aa_turret_79_dm{
-    speed:r=4.0
-    completely:b=yes
-    modRequired:b=yes
-  }
-
-  aa_turret_80_dm{
-    speed:r=4.0
-    completely:b=yes
-    modRequired:b=yes
-  }
-
-  aa_turret_81_dm{
-    speed:r=4.0
-    completely:b=yes
-    modRequired:b=yes
-  }
-
-  aa_turret_82_dm{
-    speed:r=4.0
-    completely:b=yes
-    modRequired:b=yes
-  }
-
-  aa_turret_83_dm{
-    speed:r=4.0
-    completely:b=yes
-    modRequired:b=yes
-  }
-
-  aa_turret_84_dm{
-    speed:r=4.0
-    completely:b=yes
-    modRequired:b=yes
-  }
-
-  aa_turret_85_dm{
-    speed:r=4.0
-    completely:b=yes
-    modRequired:b=yes
-  }
-
-  aa_turret_86_dm{
-    speed:r=4.0
-    completely:b=yes
-    modRequired:b=yes
-  }
-
-  aa_turret_87_dm{
-    speed:r=4.0
-    completely:b=yes
-    modRequired:b=yes
-  }
-
-  aa_turret_88_dm{
-    speed:r=4.0
-    completely:b=yes
-    modRequired:b=yes
-  }
-
-  aa_turret_89_dm{
-    speed:r=4.0
-    completely:b=yes
-    modRequired:b=yes
-  }
-
-  aa_turret_90_dm{
-    speed:r=4.0
-    completely:b=yes
-    modRequired:b=yes
-  }
-
-  aa_turret_91_dm{
-    speed:r=4.0
-    completely:b=yes
-    modRequired:b=yes
-  }
-
-  aa_turret_92_dm{
-    speed:r=4.0
-    completely:b=yes
-    modRequired:b=yes
-  }
-
-  aa_turret_93_dm{
-    speed:r=4.0
-    completely:b=yes
-    modRequired:b=yes
-  }
-
-  aa_turret_94_dm{
-    speed:r=4.0
-    completely:b=yes
-    modRequired:b=yes
-  }
-
-  aa_turret_95_dm{
-    speed:r=4.0
-    completely:b=yes
-    modRequired:b=yes
-  }
-
-  aa_turret_96_dm{
-    speed:r=4.0
-    completely:b=yes
-    modRequired:b=yes
-  }
-
-  aa_turret_97_dm{
-    speed:r=4.0
-    completely:b=yes
-    modRequired:b=yes
-  }
-
-  aa_turret_98_dm{
-    speed:r=4.0
-    completely:b=yes
-    modRequired:b=yes
-  }
-
-  aa_turret_99_dm{
-    speed:r=4.0
-    completely:b=yes
-    modRequired:b=yes
-  }
-
-  aa_turret_100_dm{
-    speed:r=4.0
+    speed:r=3.0
     completely:b=yes
     modRequired:b=yes
   }
@@ -5553,18 +5045,21 @@ repairShips{
     speed:r=17.0
     partRepairHp:r=1.0
     completely:b=yes
+    modRequired:b=no
   }
 
   bridge_01_dm{
     speed:r=17.0
     partRepairHp:r=1.0
     completely:b=yes
+    modRequired:b=no
   }
 
   bridge_02_dm{
     speed:r=17.0
     partRepairHp:r=1.0
     completely:b=yes
+    modRequired:b=no
   }
 
   ammunition_storage_aux_01_dm{
@@ -5947,76 +5442,6 @@ repairShips{
     completely:b=no
   }
 
-  fire_director_16_dm{
-    speed:r=5.0
-    partRepairHp:r=1.0
-    hpForRepair:r=0.7
-    completely:b=no
-  }
-
-  fire_director_17_dm{
-    speed:r=5.0
-    partRepairHp:r=1.0
-    hpForRepair:r=0.7
-    completely:b=no
-  }
-
-  fire_director_18_dm{
-    speed:r=5.0
-    partRepairHp:r=1.0
-    hpForRepair:r=0.7
-    completely:b=no
-  }
-
-  fire_director_19_dm{
-    speed:r=5.0
-    partRepairHp:r=1.0
-    hpForRepair:r=0.7
-    completely:b=no
-  }
-
-  fire_director_20_dm{
-    speed:r=5.0
-    partRepairHp:r=1.0
-    hpForRepair:r=0.7
-    completely:b=no
-  }
-
-  fire_director_21_dm{
-    speed:r=5.0
-    partRepairHp:r=1.0
-    hpForRepair:r=0.7
-    completely:b=no
-  }
-
-  fire_director_22_dm{
-    speed:r=5.0
-    partRepairHp:r=1.0
-    hpForRepair:r=0.7
-    completely:b=no
-  }
-
-  fire_director_23_dm{
-    speed:r=5.0
-    partRepairHp:r=1.0
-    hpForRepair:r=0.7
-    completely:b=no
-  }
-
-  fire_director_24_dm{
-    speed:r=5.0
-    partRepairHp:r=1.0
-    hpForRepair:r=0.7
-    completely:b=no
-  }
-
-  fire_director_25_dm{
-    speed:r=5.0
-    partRepairHp:r=1.0
-    hpForRepair:r=0.7
-    completely:b=no
-  }
-
   fire_director_mount_01_dm{
     speed:r=5.0
     partRepairHp:r=1.0
@@ -6116,76 +5541,6 @@ repairShips{
   }
 
   fire_director_mount_15_dm{
-    speed:r=5.0
-    partRepairHp:r=1.0
-    hpForRepair:r=0.7
-    completely:b=no
-  }
-
-  fire_director_mount_16_dm{
-    speed:r=5.0
-    partRepairHp:r=1.0
-    hpForRepair:r=0.7
-    completely:b=no
-  }
-
-  fire_director_mount_17_dm{
-    speed:r=5.0
-    partRepairHp:r=1.0
-    hpForRepair:r=0.7
-    completely:b=no
-  }
-
-  fire_director_mount_18_dm{
-    speed:r=5.0
-    partRepairHp:r=1.0
-    hpForRepair:r=0.7
-    completely:b=no
-  }
-
-  fire_director_mount_19_dm{
-    speed:r=5.0
-    partRepairHp:r=1.0
-    hpForRepair:r=0.7
-    completely:b=no
-  }
-
-  fire_director_mount_20_dm{
-    speed:r=5.0
-    partRepairHp:r=1.0
-    hpForRepair:r=0.7
-    completely:b=no
-  }
-
-  fire_director_mount_21_dm{
-    speed:r=5.0
-    partRepairHp:r=1.0
-    hpForRepair:r=0.7
-    completely:b=no
-  }
-
-  fire_director_mount_22_dm{
-    speed:r=5.0
-    partRepairHp:r=1.0
-    hpForRepair:r=0.7
-    completely:b=no
-  }
-
-  fire_director_mount_23_dm{
-    speed:r=5.0
-    partRepairHp:r=1.0
-    hpForRepair:r=0.7
-    completely:b=no
-  }
-
-  fire_director_mount_24_dm{
-    speed:r=5.0
-    partRepairHp:r=1.0
-    hpForRepair:r=0.7
-    completely:b=no
-  }
-
-  fire_director_mount_25_dm{
     speed:r=5.0
     partRepairHp:r=1.0
     hpForRepair:r=0.7
@@ -6720,191 +6075,6 @@ repairShips{
     hpForRepair:r=0.85
     completely:b=no
   }
-
-  air_tank_01_dm{
-    speed:r=2.2
-    completely:b=yes
-    onlySurfaceRepair:b=yes
-  }
-
-  air_tank_02_dm{
-    speed:r=2.2
-    completely:b=yes
-    onlySurfaceRepair:b=yes
-  }
-
-  air_tank_03_dm{
-    speed:r=2.2
-    completely:b=yes
-    onlySurfaceRepair:b=yes
-  }
-
-  air_tank_04_dm{
-    speed:r=2.2
-    completely:b=yes
-    onlySurfaceRepair:b=yes
-  }
-
-  ballast_tank_01_dm{
-    speed:r=2.2
-    completely:b=yes
-    onlySurfaceRepair:b=yes
-  }
-
-  ballast_tank_02_dm{
-    speed:r=2.2
-    completely:b=yes
-    onlySurfaceRepair:b=yes
-  }
-
-  ballast_tank_03_dm{
-    speed:r=2.2
-    completely:b=yes
-    onlySurfaceRepair:b=yes
-  }
-
-  ballast_tank_04_dm{
-    speed:r=2.2
-    completely:b=yes
-    onlySurfaceRepair:b=yes
-  }
-
-  ballast_tank_05_dm{
-    speed:r=2.2
-    completely:b=yes
-    onlySurfaceRepair:b=yes
-  }
-
-  ballast_tank_06_dm{
-    speed:r=2.2
-    completely:b=yes
-    onlySurfaceRepair:b=yes
-  }
-
-  ballast_tank_07_dm{
-    speed:r=2.2
-    completely:b=yes
-    onlySurfaceRepair:b=yes
-  }
-
-  ballast_tank_08_dm{
-    speed:r=2.2
-    completely:b=yes
-    onlySurfaceRepair:b=yes
-  }
-
-  ballast_tank_09_dm{
-    speed:r=2.2
-    completely:b=yes
-    onlySurfaceRepair:b=yes
-  }
-
-  ballast_tank_10_dm{
-    speed:r=2.2
-    completely:b=yes
-    onlySurfaceRepair:b=yes
-  }
-
-  ballast_tank_11_dm{
-    speed:r=2.2
-    completely:b=yes
-    onlySurfaceRepair:b=yes
-  }
-
-  ballast_tank_12_dm{
-    speed:r=2.2
-    completely:b=yes
-    onlySurfaceRepair:b=yes
-  }
-
-  ballast_tank_13_dm{
-    speed:r=2.2
-    completely:b=yes
-    onlySurfaceRepair:b=yes
-  }
-
-  ballast_tank_14_dm{
-    speed:r=2.2
-    completely:b=yes
-    onlySurfaceRepair:b=yes
-  }
-
-  ballast_tank_15_dm{
-    speed:r=2.2
-    completely:b=yes
-    onlySurfaceRepair:b=yes
-  }
-
-  battery_01_dm{
-    speed:r=3.0
-    completely:b=yes
-  }
-
-  battery_02_dm{
-    speed:r=3.0
-    completely:b=yes
-  }
-
-  battery_03_dm{
-    speed:r=3.0
-    completely:b=yes
-  }
-
-  battery_04_dm{
-    speed:r=3.0
-    completely:b=yes
-  }
-
-  periscope_dm{
-    speed:r=1.0
-    completely:b=yes
-  }
-
-  hydroplane_gear_01_dm{
-    speed:r=1.0
-    completely:b=yes
-  }
-
-  hydroplane_gear_02_dm{
-    speed:r=1.0
-    completely:b=yes
-  }
-
-  electric_engine_01_dm{
-    speed:r=2.2
-    completely:b=yes
-    onlySurfaceRepair:b=yes
-  }
-
-  electric_engine_02_dm{
-    speed:r=2.2
-    completely:b=yes
-    onlySurfaceRepair:b=yes
-  }
-
-  electric_engine_03_dm{
-    speed:r=2.2
-    completely:b=yes
-    onlySurfaceRepair:b=yes
-  }
-
-  electric_engine_04_dm{
-    speed:r=2.2
-    completely:b=yes
-    onlySurfaceRepair:b=yes
-  }
-
-  electric_engine_05_dm{
-    speed:r=2.2
-    completely:b=yes
-    onlySurfaceRepair:b=yes
-  }
-
-  electric_engine_06_dm{
-    speed:r=2.2
-    completely:b=yes
-    onlySurfaceRepair:b=yes
-  }
 }
 
 secondaryShattersWithoutPenetration{
@@ -7212,18 +6382,6 @@ explPatchTypes{
       stretchAircraft:b=yes
     }
 
-    heat_bomblet_penetration{
-      stretch:b=no
-      breach:b=yes
-      stretchAircraft:b=yes
-    }
-
-    heat_bomblet_non_penetration{
-      stretch:b=no
-      breach:b=yes
-      stretchAircraft:b=yes
-    }
-
     kinetic_sabot_penetration{
       stretch:b=yes
       breach:b=yes
@@ -7307,7 +6465,7 @@ explPatchTypes{
 bulletDecals{
 
   ap{
-    bullets:t="ap, ac_shell_tank, apbc_tank, apbc_usa_tank, apds_tank, apds_early_tank, apds_autocannon, apds_l15_tank , apc_tank, aphe_tank, aphebc_tank, apcbc_tank, ap_tank,ap_large_caliber_tank, tp_tank, practice_tank, shrapnel_tank, ahead_tank, ahead, ap_i, ap_i_ball, ap_i_ball_M8, ap_i_t_ball, ap_i_t_ball_M20, ap_i_t, apc_t, ap_t_ball, ap_ball, ap_ball_M2, apc_solid_medium_caliber_tank, apcbc_solid_medium_caliber_tank,aphe, aphe_t, sap_hei_tank, sap_hei, sap_hei_t, sap_hei_t_m_pzgr, sap_tank, sapi, sapbc_tank, common_tank, special_common_tank, sapcbc_tank, sapbc_flat_nose_tank, apcr_i_ball_bs41, ap_t, ke_bomb, ball, ball_M2, ball_shell, ball_t_shell, slap, slap_t, apt_ball, apds_he_i_ball, pele_t, tphv_tank"
+    bullets:t="ap, ac_shell_tank, apbc_tank, apbc_usa_tank, apds_tank, apds_early_tank, apds_autocannon, apds_l15_tank , apc_tank, aphe_tank, aphebc_tank, apcbc_tank, ap_tank,ap_large_caliber_tank, tp_tank, practice_tank, shrapnel_tank, ahead_tank, napalm_tank, ap_i, ap_i_ball, ap_i_ball_M8, ap_i_t_ball, ap_i_t_ball_M20, ap_i_t, apc_t, ap_t_ball, ap_ball, ap_ball_M2, apc_solid_medium_caliber_tank, apcbc_solid_medium_caliber_tank,aphe, aphe_t, sap_hei_tank, sap_hei, sap_hei_t, sap_tank, sapi, sapbc_tank, common_tank, special_common_tank, sapcbc_tank, sapbc_flat_nose_tank, apcr_i_ball_bs41, ap_t, ke_bomb, ball, ball_M2, ball_shell, ball_t_shell, slap, slap_t, apt_ball, apds_he_i_ball, pele_t, tphv_tank"
     pierce:t="kinetic_penetration"
     stop:t="kinetic_non_penetration"
     ricochet:t="kinetic_ricochet"
@@ -7346,15 +6504,6 @@ bulletDecals{
     breach:t="explosive_penetration_bombs"
   }
 
-  heat_cluster_bomb{
-    bullets:t="heat_cluster_bomb"
-    pierce:t="heat_bomblet_penetration"
-    stop:t="heat_bomblet_non_penetration"
-    ricochet:t="kinetic_ricochet"
-    pierceAngled:t="heat_bomblet_penetration"
-    stopAngled:t="heat_bomblet_non_penetration"
-  }
-
   hesh{
     bullets:t="hesh_tank"
     pierce:t="explosive_penetration"
@@ -7388,20 +6537,6 @@ bulletDecals{
     stop:t="explosive_non_penetration"
     ricochet:t="kinetic_ricochet"
     breach:t="explosive_penetration"
-  }
-
-  snowball{
-    bullets:t="snowball_tank"
-    pierce:t="explosive_penetration"
-    stop:t="explosive_non_penetration"
-    ricochet:t="kinetic_ricochet"
-    pierceAngled:t="explosive_penetration_angled"
-    stopAngled:t="explosive_non_penetration_angled"
-  }
-
-  napalm{
-    bullets:t="napalm_tank"
-    disabled:b=yes
   }
 }
 
@@ -7555,50 +6690,6 @@ caliberToDistanceInWater{
   row:p2=0.41, 33.0
 }
 
-shipDamageControl{
-  switchPresetCooldown:r=30.0
-  shipboardDamageControlWeight:p3=1.0, 1.5, 2.0
-
-  sets{
-
-    set1{
-      n1:t="repair"
-      n2:t="extinguish"
-      n3:t="unwater"
-    }
-
-    set2{
-      n1:t="repair"
-      n2:t="unwater"
-      n3:t="extinguish"
-    }
-
-    set3{
-      n1:t="extinguish"
-      n2:t="repair"
-      n3:t="unwater"
-    }
-
-    set4{
-      n1:t="extinguish"
-      n2:t="unwater"
-      n3:t="repair"
-    }
-
-    set5{
-      n1:t="unwater"
-      n2:t="repair"
-      n3:t="extinguish"
-    }
-
-    set6{
-      n1:t="unwater"
-      n2:t="extinguish"
-      n3:t="repair"
-    }
-  }
-}
-
 defaultKineticDamageProps{
   damageType:t="generic"
 }
@@ -7681,10 +6772,6 @@ bulletTypes{
   }
 
   he_frag_t_ball{
-    modelName:t="tank_bullet_he"
-  }
-
-  he_frag_ball{
     modelName:t="tank_bullet_he"
   }
 
@@ -7816,12 +6903,12 @@ bulletTypes{
 
   he_vt{
     modelName:t="tank_bullet_he"
-    gbufferModelName:t="tank_shell_he_vt"
+    gbufferModelName:t="tank_shell_he"
   }
 
   he_tf{
     modelName:t="tank_bullet_he"
-    gbufferModelName:t="tank_shell_he_tf"
+    gbufferModelName:t="tank_shell_he"
   }
 
   he_frag_i{
@@ -7926,7 +7013,7 @@ bulletTypes{
 
   aphe_tank{
     modelName:t="tank_bullet_aphe"
-    gbufferModelName:t="tank_shell_ap"
+    gbufferModelName:t="tank_shell_apbc"
     afterHitModelName:t="tank_shell_apbc_destr"
     explodedModelName:t="tank_bullet_apbc_shard"
   }
@@ -7940,14 +7027,14 @@ bulletTypes{
 
   apcbc_tank{
     modelName:t="tank_bullet_apcbc"
-    gbufferModelName:t="tank_shell_apcbc"
+    gbufferModelName:t="tank_shell_apbc"
     afterHitModelName:t="tank_shell_apbc_destr"
     explodedModelName:t="tank_bullet_apbc_shard"
   }
 
   ap_tank{
     modelName:t="tank_bullet_ap"
-    gbufferModelName:t="tank_shell_ap"
+    gbufferModelName:t="tank_shell_apbc"
     afterHitModelName:t="tank_shell_apbc_destr"
     explodedModelName:t="tank_bullet_apbc_shard"
   }
@@ -7961,7 +7048,7 @@ bulletTypes{
 
   ap_large_caliber_tank{
     modelName:t="tank_bullet_ap"
-    gbufferModelName:t="tank_shell_ap"
+    gbufferModelName:t="tank_shell_apbc"
     afterHitModelName:t="tank_shell_apbc_destr"
     explodedModelName:t="tank_bullet_apbc_shard"
   }
@@ -7975,7 +7062,7 @@ bulletTypes{
 
   apcbc_solid_medium_caliber_tank{
     modelName:t="tank_bullet_apcbc"
-    gbufferModelName:t="tank_shell_apcbc"
+    gbufferModelName:t="tank_shell_apbc"
     afterHitModelName:t="tank_shell_apbc_destr"
     explodedModelName:t="tank_bullet_apbc_shard"
   }
@@ -7987,25 +7074,25 @@ bulletTypes{
 
   sap_hei_tank{
     modelName:t="tank_bullet_he"
-    gbufferModelName:t="tank_shell_sap"
+    gbufferModelName:t="tank_shell_he"
   }
 
   sap_tank{
     modelName:t="tank_bullet_aphe"
-    gbufferModelName:t="tank_shell_sap"
-    afterHitModelName:t="tank_shell_sap"
+    gbufferModelName:t="tank_shell_apbc"
+    afterHitModelName:t="tank_shell_apbc_destr"
     explodedModelName:t="tank_bullet_apbc_shard"
   }
 
   sapbc_tank{
     modelName:t="tank_bullet_he"
-    gbufferModelName:t="tank_shell_sap"
+    gbufferModelName:t="tank_shell_he"
   }
 
   sapcbc_tank{
     modelName:t="tank_bullet_apcbc"
-    gbufferModelName:t="tank_shell_sap"
-    afterHitModelName:t="tank_shell_sap"
+    gbufferModelName:t="tank_shell_apbc"
+    afterHitModelName:t="tank_shell_apbc_destr"
   }
 
   sapbc_flat_nose_tank{
@@ -8017,12 +7104,12 @@ bulletTypes{
 
   common_tank{
     modelName:t="tank_bullet_he"
-    gbufferModelName:t="tank_shell_sap"
+    gbufferModelName:t="tank_shell_he"
   }
 
   special_common_tank{
     modelName:t="tank_bullet_he"
-    gbufferModelName:t="tank_shell_sap"
+    gbufferModelName:t="tank_shell_he"
   }
 
   heat_grenade_tank{
@@ -8081,7 +7168,7 @@ bulletTypes{
 
   he_frag_tank{
     modelName:t="tank_shell_he"
-    gbufferModelName:t="tank_shell_he_ww2"
+    gbufferModelName:t="tank_shell_he"
   }
 
   he_frag_vog{
@@ -8096,17 +7183,17 @@ bulletTypes{
 
   he_frag_radio_fuse{
     modelName:t="tank_bullet_he"
-    gbufferModelName:t="tank_shell_he_vt"
+    gbufferModelName:t="tank_shell_he"
   }
 
   he_frag_dist_fuse{
     modelName:t="tank_bullet_he"
-    gbufferModelName:t="tank_shell_he_tf"
+    gbufferModelName:t="tank_shell_he"
   }
 
   he_frag_base_fuse_tank{
     modelName:t="tank_bullet_he"
-    gbufferModelName:t="tank_shell_sap"
+    gbufferModelName:t="tank_shell_he"
   }
 
   he_grenade_tank{
@@ -8164,11 +7251,6 @@ bulletTypes{
     gbufferModelName:t="tank_shell_shrapnel"
   }
 
-  ahead{
-    modelName:t="tank_bullet_shrapnel"
-    gbufferModelName:t="tank_shell_shrapnel"
-  }
-
   napalm_tank{
   }
 
@@ -8180,21 +7262,11 @@ bulletTypes{
   he_bomb{
   }
 
-  heat_cluster_bomb{
-  }
-
   rocket_aircraft{
   }
 
   ke_bomb{
   }
-}
-
-clusterMunition{
-  impactAngle:r=75.0
-  maxElongation:r=3.0
-  openingTime:r=0.5
-  maxDirectHits:i=1
 }
 
 riExplosionSplashDamageMod{
@@ -8221,12 +7293,6 @@ xrayFilter{
     showArmorParts:b=yes
   }
 
-  spall_liner{
-    isTank:b=yes
-    partClass:t="spall_liner_NN"
-    partClass:t="nbc_liner_NN"
-  }
-
   weapon{
     isTank:b=yes
     partClass:t="gun"
@@ -8240,23 +7306,15 @@ xrayFilter{
     partClass:t="gun_barrel"
   }
 
-  autoloader{
-    isTank:b=yes
-    partClass:t="autoloader"
-  }
-
   ammo{
-    isTank:b=yes
-    isShip:b=yes
     showDecorators:b=yes
     partClass:t="ammo"
+    partClass:t="autoloader"
     partClass:t="elevator_NN"
     partClass:t="ammunition_storage"
   }
 
   propulsion{
-    isTank:b=yes
-    isShip:b=yes
     partClass:t="engine"
     partClass:t="transmission"
     partClass:t="driver_controls"
@@ -8275,8 +7333,6 @@ xrayFilter{
   }
 
   fuel{
-    isTank:b=yes
-    isShip:b=yes
     partClass:t="fuel"
     partClass:t="coal_bunker_NN"
   }
@@ -8307,7 +7363,6 @@ xrayFilter{
     partClass:t="drive_turret_v"
     partClass:t="gun_trunnion"
     partClass:t="turret_hydraulics"
-    partClass:t="turret_hydraulics_NN"
   }
 
   electronic{
@@ -8318,8 +7373,6 @@ xrayFilter{
     partClass:t="radio_station"
     partClass:t="radio_station_NN"
     partClass:t="counter_measure"
-    partClass:t="slip_ring"
-    partClass:t="auxiliary_power_unit"
   }
 
   torpedoes_ship{
@@ -8362,95 +7415,5 @@ xrayFilter{
   damage_control_ship{
     isShip:b=yes
     partClass:t="pump"
-    partClass:t="at_bulge_NN"
-  }
-
-  crew_ship{
-    isShip:b=yes
-    partClass:t="compartment_NN"
-  }
-
-  armor_air{
-    isTank:b=no
-    isShip:b=no
-    isAir:b=yes
-    showViewerArmorParts:b=yes
-  }
-
-  crew_air{
-    isTank:b=no
-    isShip:b=no
-    isAir:b=yes
-    partClass:t="pilot"
-    partClass:t="aircraft_gunner"
-  }
-
-  propulsion_air{
-    isTank:b=no
-    isShip:b=no
-    isAir:b=yes
-    partClass:t="aircraft_engine"
-    partClass:t="aircraft_transmission"
-    partClass:t="aircraft_engine_shaft"
-    partClass:t="aircraft_propeller_shaft"
-  }
-
-  fuel_air{
-    isTank:b=no
-    isShip:b=no
-    isAir:b=yes
-    partClass:t="tank"
-    partClass:t="oil"
-    partClass:t="water"
-  }
-
-  weapon_air{
-    isTank:b=no
-    isShip:b=no
-    isAir:b=yes
-    partClass:t="aircraft_gun"
-    partClass:t="gun"
-    partClass:t="charge"
-  }
-
-  sensors_air{
-    isTank:b=no
-    isShip:b=no
-    isAir:b=yes
-    partClass:t="sensor"
-    partClass:t="optic_blockN"
-  }
-
-  avionics_air{
-    isTank:b=no
-    isShip:b=no
-    isAir:b=yes
-    partClass:t="cockpit_controlN"
-    partClass:t="cockpit_countrolN"
-    partClass:t="electronic_blockN"
-    partClass:t="ircmN"
-    partClass:t="apuN"
-  }
-
-  controls_air{
-    isTank:b=no
-    isShip:b=no
-    isAir:b=yes
-    partClass:t="wingcontrol"
-    partClass:t="tailcontrol"
-    partClass:t="sweep_wing"
-  }
-
-  structure_air{
-    isTank:b=no
-    isShip:b=no
-    isAir:b=yes
-    partClass:t="spar"
-    partClass:t="spar_l"
-    partClass:t="spar_r"
-    partClass:t="spar1_l"
-    partClass:t="spar1_r"
-    partClass:t="spar2_l"
-    partClass:t="spar2_r"
   }
 }

@@ -3,6 +3,11 @@ bin_dump_file:t=""
 
 mission_settings{
 
+  atmosphere{
+    pressure:r=760.0
+    temperature:r=0.0
+  }
+
   player{
     army:i=1
     wing:t="t1_player01"
@@ -47,20 +52,20 @@ mission_settings{
   mission{
     level:t="levels/air_race_phiphi_islands.bin"
     type:t="domination"
+    restoreType:t="attempts"
+    optionalTakeOff:b=no
     environment:t="Day"
     weather:t="hazy"
     killLimit:i=10
-    gt_race:b=yes
-    openDiffLevels:b=yes
     timeLimit:i=30
-    country_axis:t="germany"
-    country_allies:t="ussr"
+    gt_race:b=yes
     raceLaps:i=2
     raceWinners:i=1
     raceForceCannotShoot:b=yes
-    restoreType:t="attempts"
+    country_axis:t="germany"
+    country_allies:t="ussr"
     difficulty:t=""
-    optionalTakeOff:b=no
+    openDiffLevels:b=yes
 
     missionType{
       _Dom:b=no
@@ -77,11 +82,6 @@ mission_settings{
       _Conq3:b=no
       _Conq4:b=no
     }
-  }
-
-  atmosphere{
-    pressure:r=760.0
-    temperature:r=0.0
   }
 
   spectator_points{
@@ -120,9 +120,9 @@ triggers{
       unitSetProperties{
         object:t="all_units_squad"
         accuracy:r=0.2
-        effShootingRate:r=0.0
         speed:r=40.0
         lockSpeed:b=yes
+        effShootingRate:r=0.0
       }
 
       unitSetProperties{
@@ -210,7 +210,14 @@ triggers{
       missionMarkAsRespawnPoint{
         loc_name:t="missions/spawn_random"
         spawnEffect:b=no
+        isAirfield:b=no
+        isUnit:b=no
+        offset:p3=0.0, 0.0, 0.0
+        isStrictSpawn:b=yes
         radius:r=-1.0
+        useExisting:b=no
+        canSpawnOnNeutral:b=no
+        showOnMap:b=yes
         target:t="spawn01"
         target:t="spawn02"
         target:t="spawn03"
@@ -244,28 +251,12 @@ triggers{
         target:t="spawn31"
         target:t="spawn32"
         team:t="Both"
-        isStrictSpawn:b=yes
-        isAirfield:b=no
-        isUnit:b=no
-        useExisting:b=no
-        canSpawnOnNeutral:b=no
-        showOnMap:b=yes
 
         tags{
           tank:b=no
           artillery:b=no
           aaa:b=no
         }
-      }
-
-      varSetBool{
-        value:b=yes
-        var:t="isHalloween"
-        fromDescriptor:t="isHalloween"
-      }
-
-      triggerEnable{
-        target:t="set_halloween"
       }
     }
 
@@ -321,7 +312,6 @@ triggers{
         reverse:b=no
         defaultTimeToDisableWeapon:r=35.0
         isPathClosed:b=yes
-        tankRace:b=no
       }
 
       triggerEnable{
@@ -387,7 +377,6 @@ triggers{
         reverse:b=yes
         defaultTimeToDisableWeapon:r=35.0
         isPathClosed:b=yes
-        tankRace:b=no
       }
 
       triggerEnable{
@@ -453,7 +442,6 @@ triggers{
         reverse:b=no
         defaultTimeToDisableWeapon:r=35.0
         isPathClosed:b=yes
-        tankRace:b=no
       }
 
       triggerEnable{
@@ -519,7 +507,6 @@ triggers{
         reverse:b=yes
         defaultTimeToDisableWeapon:r=35.0
         isPathClosed:b=yes
-        tankRace:b=no
       }
 
       triggerEnable{
@@ -562,9 +549,6 @@ triggers{
         object_marking:i=0
         target_type:t="isAlive"
         check_period:r=1.0
-        object_var_name:t=""
-        object_var_comp_op:t="equal"
-        object_var_value:i=0
         object:t="players_squad"
       }
     }
@@ -573,10 +557,6 @@ triggers{
 
       triggerEnable{
         target:t="race_start_timer"
-      }
-
-      missionForceMusic{
-        evName:t="halloween_race"
       }
     }
 
@@ -624,12 +604,6 @@ triggers{
         action:t="show"
         shouldFadeOut:b=no
         time:r=-1.0
-        isOverFade:b=no
-        priority:i=0
-        target_marking:i=0
-        object_var_name:t=""
-        object_var_comp_op:t="equal"
-        object_var_value:i=0
         shouldBlink:b=no
       }
 
@@ -726,12 +700,6 @@ triggers{
         action:t="hideCur"
         shouldFadeOut:b=no
         time:r=-1.0
-        isOverFade:b=no
-        priority:i=0
-        target_marking:i=0
-        object_var_name:t=""
-        object_var_comp_op:t="equal"
-        object_var_value:i=0
         shouldBlink:b=no
       }
 
@@ -797,8 +765,6 @@ triggers{
         object_type:t="isAlive"
         object_marking:i=0
         check_objects:t="any"
-        object_var_name:t=""
-        object_var_comp_op:t="equal"
         object:t="players_squad"
         target:t="death_trap_area"
       }
@@ -850,8 +816,6 @@ triggers{
         object_type:t="isAlive"
         object_marking:i=0
         check_objects:t="all"
-        object_var_name:t=""
-        object_var_comp_op:t="equal"
         object:t="players_squad"
         target:t="death_trap_area"
       }
@@ -864,42 +828,6 @@ triggers{
         attack_type:t="hold_fire"
         accuracy:r=1.0
         effShootingRate:r=1.0
-      }
-    }
-
-    else_actions{
-    }
-  }
-
-  set_halloween{
-    is_enabled:b=no
-    comments:t=""
-
-    props{
-      actionsType:t="PERFORM_ONE_BY_ONE"
-      conditionsType:t="ALL"
-      enableAfterComplete:b=no
-    }
-
-    events{
-
-      initMission{
-      }
-    }
-
-    conditions{
-
-      varCompareBool{
-        var_value:t="isHalloween"
-        value:b=yes
-        comparasion_func:t="equal"
-      }
-    }
-
-    actions{
-
-      missionForceMusic{
-        evName:t="halloween_race"
       }
     }
 
@@ -936,7 +864,6 @@ mission_objectives{
 variables{
   start_timer_int:i=20
   start_hint_id_str:t="hints/ffa_race_starts_in_"
-  isHalloween:b=yes
 }
 
 dialogs{
@@ -953,10 +880,8 @@ units{
   armada{
     name:t="t1_player01"
     tm:m=[[-0.0773547, 0.0, -0.997004] [0.0, 1.0, 0.0] [0.997004, 0.0, -0.0773547] [203.465, 466.687, 2963.55]]
-    unit_class:t="spitfire_ix"
     closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
+    unit_class:t="spitfire_ix"
     weapons:t=""
     bullets0:t=""
     bullets1:t=""
@@ -966,8 +891,6 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
-    crewSkillK:r=0.0
-    applyAllMods:b=no
 
     props{
       army:i=1
@@ -1000,10 +923,8 @@ units{
   armada{
     name:t="t1_player02"
     tm:m=[[-0.953717, 0.0, 0.300706] [0.0, 1.0, 0.0] [-0.300706, 0.0, -0.953717] [-6339.9, 6069.5, 3656.2]]
-    unit_class:t="dummy_plane"
     closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
+    unit_class:t="dummy_plane"
     weapons:t=""
     bullets0:t=""
     bullets1:t=""
@@ -1013,8 +934,6 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
-    crewSkillK:r=0.0
-    applyAllMods:b=no
 
     props{
       army:i=2
@@ -1047,10 +966,8 @@ units{
   armada{
     name:t="t1_player03"
     tm:m=[[-0.953717, 0.0, 0.300706] [0.0, 1.0, 0.0] [-0.300706, 0.0, -0.953717] [-6369.97, 6069.5, 3560.83]]
-    unit_class:t="dummy_plane"
     closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
+    unit_class:t="dummy_plane"
     weapons:t=""
     bullets0:t=""
     bullets1:t=""
@@ -1060,8 +977,6 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
-    crewSkillK:r=0.0
-    applyAllMods:b=no
 
     props{
       army:i=2
@@ -1094,10 +1009,8 @@ units{
   armada{
     name:t="t1_player04"
     tm:m=[[-0.953717, 0.0, 0.300706] [0.0, 1.0, 0.0] [-0.300706, 0.0, -0.953717] [-6400.04, 6069.5, 3465.46]]
-    unit_class:t="dummy_plane"
     closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
+    unit_class:t="dummy_plane"
     weapons:t=""
     bullets0:t=""
     bullets1:t=""
@@ -1107,8 +1020,6 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
-    crewSkillK:r=0.0
-    applyAllMods:b=no
 
     props{
       army:i=2
@@ -1141,10 +1052,8 @@ units{
   armada{
     name:t="t1_player05"
     tm:m=[[-0.953717, 0.0, 0.300706] [0.0, 1.0, 0.0] [-0.300706, 0.0, -0.953717] [-6430.11, 6069.5, 3370.08]]
-    unit_class:t="dummy_plane"
     closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
+    unit_class:t="dummy_plane"
     weapons:t=""
     bullets0:t=""
     bullets1:t=""
@@ -1154,8 +1063,6 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
-    crewSkillK:r=0.0
-    applyAllMods:b=no
 
     props{
       army:i=2
@@ -1188,10 +1095,8 @@ units{
   armada{
     name:t="t1_player06"
     tm:m=[[-0.953717, 0.0, 0.300706] [0.0, 1.0, 0.0] [-0.300706, 0.0, -0.953717] [-6460.18, 6069.5, 3274.71]]
-    unit_class:t="dummy_plane"
     closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
+    unit_class:t="dummy_plane"
     weapons:t=""
     bullets0:t=""
     bullets1:t=""
@@ -1201,8 +1106,6 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
-    crewSkillK:r=0.0
-    applyAllMods:b=no
 
     props{
       army:i=2
@@ -1235,10 +1138,8 @@ units{
   armada{
     name:t="t1_player07"
     tm:m=[[-0.953717, 0.0, 0.300706] [0.0, 1.0, 0.0] [-0.300706, 0.0, -0.953717] [-6490.26, 6069.5, 3179.34]]
-    unit_class:t="dummy_plane"
     closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
+    unit_class:t="dummy_plane"
     weapons:t=""
     bullets0:t=""
     bullets1:t=""
@@ -1248,8 +1149,6 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
-    crewSkillK:r=0.0
-    applyAllMods:b=no
 
     props{
       army:i=2
@@ -1282,10 +1181,8 @@ units{
   armada{
     name:t="t1_player08"
     tm:m=[[-0.953717, 0.0, 0.300706] [0.0, 1.0, 0.0] [-0.300706, 0.0, -0.953717] [-6418.35, 6069.5, 3193.9]]
-    unit_class:t="dummy_plane"
     closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
+    unit_class:t="dummy_plane"
     weapons:t=""
     bullets0:t=""
     bullets1:t=""
@@ -1295,8 +1192,6 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
-    crewSkillK:r=0.0
-    applyAllMods:b=no
 
     props{
       army:i=2
@@ -1329,10 +1224,8 @@ units{
   armada{
     name:t="t1_player09"
     tm:m=[[-0.953717, 0.0, 0.300706] [0.0, 1.0, 0.0] [-0.300706, 0.0, -0.953717] [-6340.4, 6069.5, 3687.85]]
-    unit_class:t="dummy_plane"
     closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
+    unit_class:t="dummy_plane"
     weapons:t=""
     bullets0:t=""
     bullets1:t=""
@@ -1342,8 +1235,6 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
-    crewSkillK:r=0.0
-    applyAllMods:b=no
 
     props{
       army:i=2
@@ -1376,10 +1267,8 @@ units{
   armada{
     name:t="t1_player10"
     tm:m=[[-0.953717, 0.0, 0.300706] [0.0, 1.0, 0.0] [-0.300706, 0.0, -0.953717] [-6344.3, 6069.5, 3738.75]]
-    unit_class:t="dummy_plane"
     closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
+    unit_class:t="dummy_plane"
     weapons:t=""
     bullets0:t=""
     bullets1:t=""
@@ -1389,8 +1278,6 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
-    crewSkillK:r=0.0
-    applyAllMods:b=no
 
     props{
       army:i=2
@@ -1423,10 +1310,8 @@ units{
   armada{
     name:t="t1_player11"
     tm:m=[[-0.953717, 0.0, 0.300706] [0.0, 1.0, 0.0] [-0.300706, 0.0, -0.953717] [-6345.55, 6069.5, 3784.9]]
-    unit_class:t="dummy_plane"
     closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
+    unit_class:t="dummy_plane"
     weapons:t=""
     bullets0:t=""
     bullets1:t=""
@@ -1436,8 +1321,6 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
-    crewSkillK:r=0.0
-    applyAllMods:b=no
 
     props{
       army:i=2
@@ -1470,10 +1353,8 @@ units{
   armada{
     name:t="t1_player12"
     tm:m=[[-0.953717, 0.0, 0.300706] [0.0, 1.0, 0.0] [-0.300706, 0.0, -0.953717] [-6358.3, 6069.5, 3851.1]]
-    unit_class:t="dummy_plane"
     closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
+    unit_class:t="dummy_plane"
     weapons:t=""
     bullets0:t=""
     bullets1:t=""
@@ -1483,8 +1364,6 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
-    crewSkillK:r=0.0
-    applyAllMods:b=no
 
     props{
       army:i=2
@@ -1517,10 +1396,8 @@ units{
   armada{
     name:t="t1_player13"
     tm:m=[[-0.953717, 0.0, 0.300706] [0.0, 1.0, 0.0] [-0.300706, 0.0, -0.953717] [-6357.4, 6069.5, 3926.0]]
-    unit_class:t="dummy_plane"
     closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
+    unit_class:t="dummy_plane"
     weapons:t=""
     bullets0:t=""
     bullets1:t=""
@@ -1530,8 +1407,6 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
-    crewSkillK:r=0.0
-    applyAllMods:b=no
 
     props{
       army:i=2
@@ -1564,10 +1439,8 @@ units{
   armada{
     name:t="t1_player14"
     tm:m=[[-0.953717, 0.0, 0.300706] [0.0, 1.0, 0.0] [-0.300706, 0.0, -0.953717] [-6357.4, 6069.5, 3978.5]]
-    unit_class:t="dummy_plane"
     closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
+    unit_class:t="dummy_plane"
     weapons:t=""
     bullets0:t=""
     bullets1:t=""
@@ -1577,8 +1450,6 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
-    crewSkillK:r=0.0
-    applyAllMods:b=no
 
     props{
       army:i=2
@@ -1611,10 +1482,8 @@ units{
   armada{
     name:t="t1_player15"
     tm:m=[[-0.953717, 0.0, 0.300706] [0.0, 1.0, 0.0] [-0.300706, 0.0, -0.953717] [-6356.7, 6069.5, 4035.75]]
-    unit_class:t="dummy_plane"
     closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
+    unit_class:t="dummy_plane"
     weapons:t=""
     bullets0:t=""
     bullets1:t=""
@@ -1624,8 +1493,6 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
-    crewSkillK:r=0.0
-    applyAllMods:b=no
 
     props{
       army:i=2
@@ -1658,10 +1525,8 @@ units{
   armada{
     name:t="t1_player16"
     tm:m=[[-0.953717, 0.0, 0.300706] [0.0, 1.0, 0.0] [-0.300706, 0.0, -0.953717] [-6357.3, 6069.5, 4106.15]]
-    unit_class:t="dummy_plane"
     closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
+    unit_class:t="dummy_plane"
     weapons:t=""
     bullets0:t=""
     bullets1:t=""
@@ -1671,8 +1536,6 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
-    crewSkillK:r=0.0
-    applyAllMods:b=no
 
     props{
       army:i=2
@@ -1705,10 +1568,8 @@ units{
   armada{
     name:t="t1_player17"
     tm:m=[[-0.953717, 0.0, 0.300706] [0.0, 1.0, 0.0] [-0.300706, 0.0, -0.953717] [-6368.5, 6069.5, 4186.85]]
-    unit_class:t="dummy_plane"
     closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
+    unit_class:t="dummy_plane"
     weapons:t=""
     bullets0:t=""
     bullets1:t=""
@@ -1718,8 +1579,6 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
-    crewSkillK:r=0.0
-    applyAllMods:b=no
 
     props{
       army:i=2
@@ -1752,10 +1611,8 @@ units{
   armada{
     name:t="t2_player01"
     tm:m=[[-0.953717, 0.0, 0.300706] [0.0, 1.0, 0.0] [-0.300706, 0.0, -0.953717] [-6206.55, 6069.5, 4009.6]]
-    unit_class:t="dummy_plane"
     closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
+    unit_class:t="dummy_plane"
     weapons:t=""
     bullets0:t=""
     bullets1:t=""
@@ -1765,8 +1622,6 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
-    crewSkillK:r=0.0
-    applyAllMods:b=no
 
     props{
       army:i=2
@@ -1799,10 +1654,8 @@ units{
   armada{
     name:t="t2_player02"
     tm:m=[[-0.953717, 0.0, 0.300706] [0.0, 1.0, 0.0] [-0.300706, 0.0, -0.953717] [-6209.5, 6069.5, 4029.0]]
-    unit_class:t="dummy_plane"
     closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
+    unit_class:t="dummy_plane"
     weapons:t=""
     bullets0:t=""
     bullets1:t=""
@@ -1812,8 +1665,6 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
-    crewSkillK:r=0.0
-    applyAllMods:b=no
 
     props{
       army:i=2
@@ -1846,10 +1697,8 @@ units{
   armada{
     name:t="t2_player03"
     tm:m=[[-0.953717, 0.0, 0.300706] [0.0, 1.0, 0.0] [-0.300706, 0.0, -0.953717] [-6209.25, 6069.5, 4095.6]]
-    unit_class:t="dummy_plane"
     closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
+    unit_class:t="dummy_plane"
     weapons:t=""
     bullets0:t=""
     bullets1:t=""
@@ -1859,8 +1708,6 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
-    crewSkillK:r=0.0
-    applyAllMods:b=no
 
     props{
       army:i=2
@@ -1893,10 +1740,8 @@ units{
   armada{
     name:t="t2_player04"
     tm:m=[[-0.953717, 0.0, 0.300706] [0.0, 1.0, 0.0] [-0.300706, 0.0, -0.953717] [-6210.3, 6069.5, 4123.9]]
-    unit_class:t="dummy_plane"
     closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
+    unit_class:t="dummy_plane"
     weapons:t=""
     bullets0:t=""
     bullets1:t=""
@@ -1906,8 +1751,6 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
-    crewSkillK:r=0.0
-    applyAllMods:b=no
 
     props{
       army:i=2
@@ -1940,10 +1783,8 @@ units{
   armada{
     name:t="t2_player05"
     tm:m=[[-0.953717, 0.0, 0.300706] [0.0, 1.0, 0.0] [-0.300706, 0.0, -0.953717] [-6221.35, 6069.5, 4175.55]]
-    unit_class:t="dummy_plane"
     closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
+    unit_class:t="dummy_plane"
     weapons:t=""
     bullets0:t=""
     bullets1:t=""
@@ -1953,8 +1794,6 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
-    crewSkillK:r=0.0
-    applyAllMods:b=no
 
     props{
       army:i=2
@@ -1987,10 +1826,8 @@ units{
   armada{
     name:t="t2_player06"
     tm:m=[[-0.953717, 0.0, 0.300706] [0.0, 1.0, 0.0] [-0.300706, 0.0, -0.953717] [-6229.0, 6069.5, 4209.75]]
-    unit_class:t="dummy_plane"
     closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
+    unit_class:t="dummy_plane"
     weapons:t=""
     bullets0:t=""
     bullets1:t=""
@@ -2000,8 +1837,6 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
-    crewSkillK:r=0.0
-    applyAllMods:b=no
 
     props{
       army:i=2
@@ -2034,10 +1869,8 @@ units{
   armada{
     name:t="t2_player07"
     tm:m=[[-0.953717, 0.0, 0.300706] [0.0, 1.0, 0.0] [-0.300706, 0.0, -0.953717] [-6241.35, 6069.5, 4258.55]]
-    unit_class:t="dummy_plane"
     closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
+    unit_class:t="dummy_plane"
     weapons:t=""
     bullets0:t=""
     bullets1:t=""
@@ -2047,8 +1880,6 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
-    crewSkillK:r=0.0
-    applyAllMods:b=no
 
     props{
       army:i=2
@@ -2081,10 +1912,8 @@ units{
   armada{
     name:t="t2_player08"
     tm:m=[[-0.953717, 0.0, 0.300706] [0.0, 1.0, 0.0] [-0.300706, 0.0, -0.953717] [-6257.15, 6069.5, 4329.35]]
-    unit_class:t="dummy_plane"
     closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
+    unit_class:t="dummy_plane"
     weapons:t=""
     bullets0:t=""
     bullets1:t=""
@@ -2094,8 +1923,6 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
-    crewSkillK:r=0.0
-    applyAllMods:b=no
 
     props{
       army:i=2
@@ -2128,10 +1955,8 @@ units{
   armada{
     name:t="t2_player09"
     tm:m=[[-0.953717, 0.0, 0.300706] [0.0, 1.0, 0.0] [-0.300706, 0.0, -0.953717] [-6269.15, 6069.5, 4402.1]]
-    unit_class:t="dummy_plane"
     closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
+    unit_class:t="dummy_plane"
     weapons:t=""
     bullets0:t=""
     bullets1:t=""
@@ -2141,8 +1966,6 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
-    crewSkillK:r=0.0
-    applyAllMods:b=no
 
     props{
       army:i=2
@@ -2175,10 +1998,8 @@ units{
   armada{
     name:t="t2_player10"
     tm:m=[[-0.953717, 0.0, 0.300706] [0.0, 1.0, 0.0] [-0.300706, 0.0, -0.953717] [-6279.7, 6069.5, 4465.35]]
-    unit_class:t="dummy_plane"
     closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
+    unit_class:t="dummy_plane"
     weapons:t=""
     bullets0:t=""
     bullets1:t=""
@@ -2188,8 +2009,6 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
-    crewSkillK:r=0.0
-    applyAllMods:b=no
 
     props{
       army:i=2
@@ -2222,10 +2041,8 @@ units{
   armada{
     name:t="t2_player11"
     tm:m=[[-0.953717, 0.0, 0.300706] [0.0, 1.0, 0.0] [-0.300706, 0.0, -0.953717] [-6293.55, 6069.5, 4516.2]]
-    unit_class:t="dummy_plane"
     closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
+    unit_class:t="dummy_plane"
     weapons:t=""
     bullets0:t=""
     bullets1:t=""
@@ -2235,8 +2052,6 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
-    crewSkillK:r=0.0
-    applyAllMods:b=no
 
     props{
       army:i=2
@@ -2269,10 +2084,8 @@ units{
   armada{
     name:t="t2_player12"
     tm:m=[[-0.953717, 0.0, 0.300706] [0.0, 1.0, 0.0] [-0.300706, 0.0, -0.953717] [-6303.8, 6069.5, 4565.75]]
-    unit_class:t="dummy_plane"
     closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
+    unit_class:t="dummy_plane"
     weapons:t=""
     bullets0:t=""
     bullets1:t=""
@@ -2282,8 +2095,6 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
-    crewSkillK:r=0.0
-    applyAllMods:b=no
 
     props{
       army:i=2
@@ -2316,10 +2127,8 @@ units{
   armada{
     name:t="t2_player13"
     tm:m=[[-0.953717, 0.0, 0.300706] [0.0, 1.0, 0.0] [-0.300706, 0.0, -0.953717] [-6315.75, 6069.5, 4609.15]]
-    unit_class:t="dummy_plane"
     closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
+    unit_class:t="dummy_plane"
     weapons:t=""
     bullets0:t=""
     bullets1:t=""
@@ -2329,8 +2138,6 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
-    crewSkillK:r=0.0
-    applyAllMods:b=no
 
     props{
       army:i=2
@@ -2363,10 +2170,8 @@ units{
   armada{
     name:t="t2_player14"
     tm:m=[[-0.953717, 0.0, 0.300706] [0.0, 1.0, 0.0] [-0.300706, 0.0, -0.953717] [-6330.25, 6069.5, 4662.6]]
-    unit_class:t="dummy_plane"
     closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
+    unit_class:t="dummy_plane"
     weapons:t=""
     bullets0:t=""
     bullets1:t=""
@@ -2376,8 +2181,6 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
-    crewSkillK:r=0.0
-    applyAllMods:b=no
 
     props{
       army:i=2
@@ -2410,10 +2213,8 @@ units{
   armada{
     name:t="t2_player15"
     tm:m=[[-0.953717, 0.0, 0.300706] [0.0, 1.0, 0.0] [-0.300706, 0.0, -0.953717] [-6345.0, 6069.5, 4717.05]]
-    unit_class:t="dummy_plane"
     closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
+    unit_class:t="dummy_plane"
     weapons:t=""
     bullets0:t=""
     bullets1:t=""
@@ -2423,8 +2224,6 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
-    crewSkillK:r=0.0
-    applyAllMods:b=no
 
     props{
       army:i=2
@@ -2457,10 +2256,8 @@ units{
   armada{
     name:t="t2_player16"
     tm:m=[[-0.953717, 0.0, 0.300706] [0.0, 1.0, 0.0] [-0.300706, 0.0, -0.953717] [-6357.35, 6069.5, 4784.3]]
-    unit_class:t="dummy_plane"
     closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
+    unit_class:t="dummy_plane"
     weapons:t=""
     bullets0:t=""
     bullets1:t=""
@@ -2470,8 +2267,6 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
-    crewSkillK:r=0.0
-    applyAllMods:b=no
 
     props{
       army:i=2
@@ -2504,12 +2299,10 @@ units{
   tankModels{
     name:t="t1_environment_tank_01"
     tm:m=[[0.766044, 0.0, 0.642788] [0.0, 1.0, 0.0] [-0.642788, 0.0, 0.766044] [-1549.0, 98.2096, 2540.35]]
-    unit_class:t="germ_pzkpfw_IV_ausf_C"
-    objLayer:i=1
     closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
+    unit_class:t="germ_pzkpfw_IV_ausf_C"
     weapons:t="germ_pzkpfw_IV_ausf_C_default"
+    objLayer:i=1
     bullets0:t=""
     bullets1:t=""
     bullets2:t=""
@@ -2518,8 +2311,6 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
-    crewSkillK:r=0.0
-    applyAllMods:b=no
 
     props{
       army:i=2
@@ -2539,12 +2330,10 @@ units{
   tankModels{
     name:t="t2_environment_tank_01"
     tm:m=[[-0.819152, 0.0, -0.573576] [0.0, 1.0, 0.0] [0.573576, 0.0, -0.819152] [-1280.2, 141.565, 2917.15]]
-    unit_class:t="ussr_t_34_1941"
-    objLayer:i=1
     closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
+    unit_class:t="ussr_t_34_1941"
     weapons:t="ussr_t_34_1941_default"
+    objLayer:i=1
     bullets0:t=""
     bullets1:t=""
     bullets2:t=""
@@ -2553,8 +2342,6 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
-    crewSkillK:r=0.0
-    applyAllMods:b=no
 
     props{
       army:i=1
@@ -2574,12 +2361,10 @@ units{
   tankModels{
     name:t="t1_environment_tank_02"
     tm:m=[[0.965926, 0.0, -0.258819] [0.0, 1.0, 0.0] [0.258819, 0.0, 0.965926] [-1757.9, 60.9706, 2128.35]]
-    unit_class:t="germ_pzkpfw_IV_ausf_C"
-    objLayer:i=1
     closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
+    unit_class:t="germ_pzkpfw_IV_ausf_C"
     weapons:t="germ_pzkpfw_IV_ausf_C_default"
+    objLayer:i=1
     bullets0:t=""
     bullets1:t=""
     bullets2:t=""
@@ -2588,8 +2373,6 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
-    crewSkillK:r=0.0
-    applyAllMods:b=no
 
     props{
       army:i=2
@@ -2631,12 +2414,10 @@ units{
   tankModels{
     name:t="t2_environment_tank_02"
     tm:m=[[-0.887011, 0.0, 0.461749] [0.0, 1.0, 0.0] [-0.461749, 0.0, -0.887011] [-1238.95, 8.71382, 1968.6]]
-    unit_class:t="ussr_t_34_1941"
-    objLayer:i=1
     closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
+    unit_class:t="ussr_t_34_1941"
     weapons:t="ussr_t_34_1941_default"
+    objLayer:i=1
     bullets0:t=""
     bullets1:t=""
     bullets2:t=""
@@ -2645,8 +2426,6 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
-    crewSkillK:r=0.0
-    applyAllMods:b=no
 
     props{
       army:i=1
@@ -2688,12 +2467,10 @@ units{
   tankModels{
     name:t="t1_environment_tank_03"
     tm:m=[[0.642788, 0.0, -0.766044] [0.0, 1.0, 0.0] [0.766044, 0.0, 0.642788] [-2087.45, 53.3458, 1871.3]]
-    unit_class:t="germ_pzkpfw_IV_ausf_C"
-    objLayer:i=1
     closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
+    unit_class:t="germ_pzkpfw_IV_ausf_C"
     weapons:t="germ_pzkpfw_IV_ausf_C_default"
+    objLayer:i=1
     bullets0:t=""
     bullets1:t=""
     bullets2:t=""
@@ -2702,8 +2479,6 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
-    crewSkillK:r=0.0
-    applyAllMods:b=no
 
     props{
       army:i=2
@@ -2756,12 +2531,10 @@ units{
   tankModels{
     name:t="t2_environment_tank_03"
     tm:m=[[-0.887011, 0.0, 0.461749] [0.0, 1.0, 0.0] [-0.461749, 0.0, -0.887011] [-1483.23, 35.9257, 1469.51]]
-    unit_class:t="ussr_t_34_1941"
-    objLayer:i=1
     closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
+    unit_class:t="ussr_t_34_1941"
     weapons:t="ussr_t_34_1941_default"
+    objLayer:i=1
     bullets0:t=""
     bullets1:t=""
     bullets2:t=""
@@ -2770,8 +2543,6 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
-    crewSkillK:r=0.0
-    applyAllMods:b=no
 
     props{
       army:i=1
@@ -2824,8 +2595,21 @@ units{
   squad{
     name:t="players_squad"
     tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [-9342.0, 1064.2, 9153.15]]
+    closed_waypoints:b=no
+    unit_class:t=""
+    weapons:t=""
+    objLayer:i=3
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
 
     props{
+      object_marking:i=0
       squad_members:t="t1_player01"
       squad_members:t="t1_player02"
       squad_members:t="t1_player03"
@@ -2859,48 +2643,107 @@ units{
       squad_members:t="t2_player14"
       squad_members:t="t2_player15"
       squad_members:t="t2_player16"
-      object_marking:i=0
+    }
+
+    way{
     }
   }
 
   squad{
     name:t="t1_env_tanks"
     tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [-844.25, 637.5, -1384.05]]
+    closed_waypoints:b=no
+    unit_class:t=""
+    weapons:t=""
+    objLayer:i=3
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
 
     props{
+      object_marking:i=0
       squad_members:t="t1_environment_tank_01"
       squad_members:t="t1_environment_tank_02"
       squad_members:t="t1_environment_tank_03"
-      object_marking:i=0
+    }
+
+    way{
     }
   }
 
   squad{
     name:t="t2_env_tanks"
     tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [-645.25, 588.2, -473.15]]
+    closed_waypoints:b=no
+    unit_class:t=""
+    weapons:t=""
+    objLayer:i=3
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
 
     props{
+      object_marking:i=0
       squad_members:t="t2_environment_tank_01"
       squad_members:t="t2_environment_tank_02"
       squad_members:t="t2_environment_tank_03"
-      object_marking:i=0
+    }
+
+    way{
     }
   }
 
   squad{
     name:t="all_units_squad"
     tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [-1559.15, 642.6, -993.7]]
+    closed_waypoints:b=no
+    unit_class:t=""
+    weapons:t=""
+    objLayer:i=3
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
 
     props{
+      object_marking:i=0
       squad_members:t="t1_env_tanks"
       squad_members:t="t2_env_tanks"
-      object_marking:i=0
+    }
+
+    way{
     }
   }
 
   squad{
     name:t="air_defence_squad"
     tm:m=[[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [-1568.26, 75.4336, -196.468]]
+    closed_waypoints:b=no
+    unit_class:t=""
+    weapons:t=""
+    objLayer:i=3
+    bullets0:t=""
+    bullets1:t=""
+    bullets2:t=""
+    bullets3:t=""
+    bulletsCount0:i=0
+    bulletsCount1:i=0
+    bulletsCount2:i=0
+    bulletsCount3:i=0
 
     props{
       squad_members:t="evil_air_defence01"
@@ -2918,17 +2761,18 @@ units{
       squad_members:t="evil_air_defence13"
       squad_members:t="evil_air_defence14"
     }
+
+    way{
+    }
   }
 
   air_defence{
     name:t="evil_air_defence01"
     tm:m=[[0.95886, 0.0, -0.283879] [0.0, 1.0, 0.0] [0.283879, 0.0, 0.95886] [-359.391, 97.4559, 2496.29]]
-    unit_class:t="germ_88mm_flak36"
-    objLayer:i=1
     closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
+    unit_class:t="germ_88mm_flak36"
     weapons:t=""
+    objLayer:i=1
     bullets0:t=""
     bullets1:t=""
     bullets2:t=""
@@ -2937,8 +2781,6 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
-    crewSkillK:r=0.0
-    applyAllMods:b=no
 
     props{
       army:i=2
@@ -2958,12 +2800,10 @@ units{
   air_defence{
     name:t="evil_air_defence02"
     tm:m=[[-0.999737, 0.0, -0.0229523] [0.0, 1.0, 0.0] [0.0229523, 0.0, -0.999737] [740.428, 50.1072, 931.917]]
-    unit_class:t="germ_88mm_flak36"
-    objLayer:i=1
     closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
+    unit_class:t="germ_88mm_flak36"
     weapons:t=""
+    objLayer:i=1
     bullets0:t=""
     bullets1:t=""
     bullets2:t=""
@@ -2972,8 +2812,6 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
-    crewSkillK:r=0.0
-    applyAllMods:b=no
 
     props{
       army:i=2
@@ -2993,12 +2831,10 @@ units{
   air_defence{
     name:t="evil_air_defence03"
     tm:m=[[-0.119822, 0.0, -0.992795] [0.0, 1.0, 0.0] [0.992795, 0.0, -0.119822] [1179.93, 63.9767, 2075.51]]
-    unit_class:t="germ_88mm_flak36"
-    objLayer:i=1
     closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
+    unit_class:t="germ_88mm_flak36"
     weapons:t=""
+    objLayer:i=1
     bullets0:t=""
     bullets1:t=""
     bullets2:t=""
@@ -3007,8 +2843,6 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
-    crewSkillK:r=0.0
-    applyAllMods:b=no
 
     props{
       army:i=2
@@ -3028,12 +2862,10 @@ units{
   air_defence{
     name:t="evil_air_defence04"
     tm:m=[[0.406706, 0.0, 0.913559] [0.0, 1.0, 0.0] [-0.913559, 0.0, 0.406706] [2667.86, 63.9764, 562.804]]
-    unit_class:t="germ_88mm_flak36"
-    objLayer:i=1
     closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
+    unit_class:t="germ_88mm_flak36"
     weapons:t=""
+    objLayer:i=1
     bullets0:t=""
     bullets1:t=""
     bullets2:t=""
@@ -3042,8 +2874,6 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
-    crewSkillK:r=0.0
-    applyAllMods:b=no
 
     props{
       army:i=2
@@ -3063,12 +2893,10 @@ units{
   air_defence{
     name:t="evil_air_defence05"
     tm:m=[[0.998777, 0.0, 0.0494438] [0.0, 1.0, 0.0] [-0.0494438, 0.0, 0.998777] [2412.82, 141.695, -643.409]]
-    unit_class:t="germ_88mm_flak36"
-    objLayer:i=1
     closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
+    unit_class:t="germ_88mm_flak36"
     weapons:t=""
+    objLayer:i=1
     bullets0:t=""
     bullets1:t=""
     bullets2:t=""
@@ -3077,8 +2905,6 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
-    crewSkillK:r=0.0
-    applyAllMods:b=no
 
     props{
       army:i=2
@@ -3098,12 +2924,10 @@ units{
   air_defence{
     name:t="evil_air_defence06"
     tm:m=[[0.155091, 0.0, -0.9879] [0.0, 1.0, 0.0] [0.9879, 0.0, 0.155091] [2906.75, 182.627, -1829.81]]
-    unit_class:t="germ_88mm_flak36"
-    objLayer:i=1
     closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
+    unit_class:t="germ_88mm_flak36"
     weapons:t=""
+    objLayer:i=1
     bullets0:t=""
     bullets1:t=""
     bullets2:t=""
@@ -3112,8 +2936,6 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
-    crewSkillK:r=0.0
-    applyAllMods:b=no
 
     props{
       army:i=2
@@ -3133,12 +2955,10 @@ units{
   air_defence{
     name:t="evil_air_defence07"
     tm:m=[[0.0420762, 0.0, -0.999114] [0.0, 1.0, 0.0] [0.999114, 0.0, 0.0420762] [879.8, 247.461, -2056.09]]
-    unit_class:t="germ_88mm_flak36"
-    objLayer:i=1
     closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
+    unit_class:t="germ_88mm_flak36"
     weapons:t=""
+    objLayer:i=1
     bullets0:t=""
     bullets1:t=""
     bullets2:t=""
@@ -3147,8 +2967,6 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
-    crewSkillK:r=0.0
-    applyAllMods:b=no
 
     props{
       army:i=2
@@ -3168,12 +2986,10 @@ units{
   air_defence{
     name:t="evil_air_defence08"
     tm:m=[[-0.909181, 0.0, -0.416402] [0.0, 1.0, 0.0] [0.416402, 0.0, -0.909181] [835.693, 146.289, -951.806]]
-    unit_class:t="germ_88mm_flak36"
-    objLayer:i=1
     closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
+    unit_class:t="germ_88mm_flak36"
     weapons:t=""
+    objLayer:i=1
     bullets0:t=""
     bullets1:t=""
     bullets2:t=""
@@ -3182,8 +2998,6 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
-    crewSkillK:r=0.0
-    applyAllMods:b=no
 
     props{
       army:i=2
@@ -3203,12 +3017,10 @@ units{
   air_defence{
     name:t="evil_air_defence09"
     tm:m=[[-0.909181, 0.0, -0.416402] [0.0, 1.0, 0.0] [0.416402, 0.0, -0.909181] [-1143.36, 251.659, -1451.96]]
-    unit_class:t="germ_88mm_flak36"
-    objLayer:i=1
     closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
+    unit_class:t="germ_88mm_flak36"
     weapons:t=""
+    objLayer:i=1
     bullets0:t=""
     bullets1:t=""
     bullets2:t=""
@@ -3217,8 +3029,6 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
-    crewSkillK:r=0.0
-    applyAllMods:b=no
 
     props{
       army:i=2
@@ -3238,12 +3048,10 @@ units{
   air_defence{
     name:t="evil_air_defence10"
     tm:m=[[-0.559486, 0.0, 0.82884] [0.0, 1.0, 0.0] [-0.82884, 0.0, -0.559486] [-1895.2, 263.144, -2461.07]]
-    unit_class:t="germ_88mm_flak36"
-    objLayer:i=1
     closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
+    unit_class:t="germ_88mm_flak36"
     weapons:t=""
+    objLayer:i=1
     bullets0:t=""
     bullets1:t=""
     bullets2:t=""
@@ -3252,8 +3060,6 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
-    crewSkillK:r=0.0
-    applyAllMods:b=no
 
     props{
       army:i=2
@@ -3273,12 +3079,10 @@ units{
   air_defence{
     name:t="evil_air_defence11"
     tm:m=[[-0.143892, 0.0, 0.989593] [0.0, 1.0, 0.0] [-0.989593, 0.0, -0.143892] [-1058.84, 62.4447, 309.913]]
-    unit_class:t="germ_88mm_flak36"
-    objLayer:i=1
     closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
+    unit_class:t="germ_88mm_flak36"
     weapons:t=""
+    objLayer:i=1
     bullets0:t=""
     bullets1:t=""
     bullets2:t=""
@@ -3287,8 +3091,6 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
-    crewSkillK:r=0.0
-    applyAllMods:b=no
 
     props{
       army:i=2
@@ -3308,12 +3110,10 @@ units{
   air_defence{
     name:t="evil_air_defence12"
     tm:m=[[0.253659, 0.0, -0.967294] [0.0, 1.0, 0.0] [0.967294, 0.0, 0.253659] [-2431.18, 217.07, 2696.31]]
-    unit_class:t="germ_88mm_flak36"
-    objLayer:i=1
     closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
+    unit_class:t="germ_88mm_flak36"
     weapons:t=""
+    objLayer:i=1
     bullets0:t=""
     bullets1:t=""
     bullets2:t=""
@@ -3322,8 +3122,6 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
-    crewSkillK:r=0.0
-    applyAllMods:b=no
 
     props{
       army:i=2
@@ -3343,12 +3141,10 @@ units{
   air_defence{
     name:t="evil_air_defence13"
     tm:m=[[-0.999801, 0.0, -0.0199456] [0.0, 1.0, 0.0] [0.0199456, 0.0, -0.999801] [-2091.89, 65.0009, -406.864]]
-    unit_class:t="germ_88mm_flak36"
-    objLayer:i=1
     closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
+    unit_class:t="germ_88mm_flak36"
     weapons:t=""
+    objLayer:i=1
     bullets0:t=""
     bullets1:t=""
     bullets2:t=""
@@ -3357,8 +3153,6 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
-    crewSkillK:r=0.0
-    applyAllMods:b=no
 
     props{
       army:i=2
@@ -3378,12 +3172,10 @@ units{
   air_defence{
     name:t="evil_air_defence14"
     tm:m=[[0.999754, 0.0, -0.0222027] [0.0, 1.0, 0.0] [0.0222027, 0.0, 0.999754] [971.904, 48.2331, 817.663]]
-    unit_class:t="germ_88mm_flak36"
-    objLayer:i=1
     closed_waypoints:b=no
-    isShipSpline:b=no
-    shipTurnRadius:r=100.0
+    unit_class:t="germ_88mm_flak36"
     weapons:t=""
+    objLayer:i=1
     bullets0:t=""
     bullets1:t=""
     bullets2:t=""
@@ -3392,8 +3184,6 @@ units{
     bulletsCount1:i=0
     bulletsCount2:i=0
     bulletsCount3:i=0
-    crewSkillK:r=0.0
-    applyAllMods:b=no
 
     props{
       army:i=2
