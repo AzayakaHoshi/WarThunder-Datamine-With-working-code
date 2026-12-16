@@ -17,6 +17,7 @@ memoryPCLowMode:i = 190
 memoryPCHighMode:i = 260
 isFixedPool:b = false
 occlusionInit:b = true
+occlusionCPUInit:b = false
 occlusionFarAttenuation:r = 100
 cockpitVolumeMultMinValue:r = 0.1
 soundSpeed:r = 400
@@ -39,7 +40,6 @@ controlStickLimits:p2 = 0.217, 0.1
 throttleStickLimits:p2 = 0.868, 0.1
 pedalsLimits:p2 = 0.217, 0.1
 minShotStep:r = 0.04
-minShotStepConsoles:r = 0.08
 maxUnitNearbyDist:r = 100
 maxAltFallBullets:r = 20
 maxSpeedFallBullets:r = 50
@@ -332,6 +332,16 @@ banks {
 				optional:b = true
 			}
 			event_snowballs.assets {
+				async:b = true
+				preload:b = false
+				optional:b = true
+			}
+			showroom {
+				async:b = true
+				preload:b = false
+				optional:b = true
+			}
+			showroom.assets {
 				async:b = true
 				preload:b = false
 				optional:b = true
@@ -928,6 +938,7 @@ misc_effects {
 	art_sound_start_height:r = 1000
 	art_sound_start_min_height:r = 200
 	art_sound_start_radius:r = 600
+	shipSinkMaxDist:r = 1000
 	pathGui:t = "aircraft/gui"
 	pathGuiEvents:t = "aircraft/gui"
 	voiceMessagePath:t = "/voice%i/%s_%i"
@@ -943,6 +954,7 @@ misc_effects {
 	infantryEffectsPath:t = "infantry/effects"
 	infantryEffectsAiPath:t = "infantry/effects/ai"
 	levelAmbientUnderwater:t = "naval/ambient"
+	underWaterAmbientEvent:t = "underwater"
 	pathAmbientGround:t = "ground/ambient"
 	pathAI:t = "aircraft/effects/ai"
 	pathTanks:t = "ground/effects"
@@ -1189,6 +1201,7 @@ misc_effects {
 	eventRocketPassByInf:t = "rocket_passby"
 	eventPeriscopeUps:t = "anniversary_11/effects/periscope_up"
 	eventPeriscopeDowns:t = "anniversary_11/effects/periscope_down"
+	eventSubmarineTorpedoLaunch:t = "anniversary_11/effects/torpedo_launch"
 	eventEmergencyDepthChange:t = "event/anniversary_11/effects/alarm_emergency"
 	eventEmergencyBlow:t = "event/anniversary_11/effects/blow"
 	windAcelerateSpeed:r = 0.1
@@ -1204,8 +1217,6 @@ misc_effects {
 	passByDistRange:p2 = 0, 300
 	tree_fall:t = "tree_fall"
 	tree_creak:t = "tree_creak"
-	tree_creakDist:r = 50
-	tree_fallDist:r = 50
 	minMaxCaliber:p2 = 0.01, 0.4
 	eventBoosterEngine:t = "engineBooster"
 	eventBoosterCockpitEngine:t = "engineBooster_cockpit"
@@ -1692,7 +1703,7 @@ human_gun_enemy {
 		}
 		lod_1 {
 			radius:r = 130
-			maxSounds:i = 4
+			maxSounds:i = 12
 		}
 		lod_2 {
 			radius:r = 300
@@ -1719,12 +1730,8 @@ human_gun_oneshot_enemy {
 			maxSounds:i = 4
 		}
 		lod_1 {
-			radius:r = 130
-			maxSounds:i = 4
-		}
-		lod_2 {
 			radius:r = 300
-			maxSounds:i = 4
+			maxSounds:i = 12
 		}
 	}
 }
@@ -2727,6 +2734,78 @@ engine05_f404_WEP_ai {
 		eventBack:t = "engine05_f404_WEP_ai"
 		eventSurround:t = ""
 		eventLod1:t = "engine05_f404_WEP_ai"
+		rpmSmooth:r = 0.014
+		loadScale:r = 6
+		loadSmooth:r = 0.05
+		distSmooth:r = 0.9
+		distScaleOnNotHero:r = 1
+	}
+	cockpit {
+		path:t = "aircraft/engines"
+		event_cockpit_l:t = "engine05_cockpit_l"
+		event_cockpit_r:t = "engine05_cockpit_r"
+		leftPos:p3 = 0.5, 1, 5
+		rightPos:p3 = 0.5, 1, -5
+		rpmSmooth:r = 0.02
+		loadScale:r = 6
+		loadSmooth:r = 0.05
+		distSmooth:r = 0.9
+	}
+}
+engine05_f135_ai {
+	effects {
+		path:t = "aircraft/engines"
+		wep:t = "engine_wep"
+		overheatOutside:t = "engine_overheat_camera"
+		overheatCockpit:t = "engine_overheat_cockpit"
+		dive:t = "engine_dive"
+		timeFallingDown:r = 2
+		engineVolumeOnOverheat:r = 0.8
+		eventStart:t = "engine_jet_ai_start"
+		eventStop:t = "engine_jet_ai_stop"
+	}
+	outside {
+		path:t = "aircraft/engines"
+		eventFront:t = ""
+		eventBack:t = "engine05_f135_ai"
+		eventSurround:t = ""
+		eventLod1:t = "engine05_f135_ai"
+		rpmSmooth:r = 0.014
+		loadScale:r = 6
+		loadSmooth:r = 0.05
+		distSmooth:r = 0.9
+		distScaleOnNotHero:r = 1
+	}
+	cockpit {
+		path:t = "aircraft/engines"
+		event_cockpit_l:t = "engine05_cockpit_l"
+		event_cockpit_r:t = "engine05_cockpit_r"
+		leftPos:p3 = 0.5, 1, 5
+		rightPos:p3 = 0.5, 1, -5
+		rpmSmooth:r = 0.02
+		loadScale:r = 6
+		loadSmooth:r = 0.05
+		distSmooth:r = 0.9
+	}
+}
+engine05_j35_ai {
+	effects {
+		path:t = "aircraft/engines"
+		wep:t = "engine_wep"
+		overheatOutside:t = "engine_overheat_camera"
+		overheatCockpit:t = "engine_overheat_cockpit"
+		dive:t = "engine_dive"
+		timeFallingDown:r = 2
+		engineVolumeOnOverheat:r = 0.8
+		eventStart:t = "engine_jet_ai_start"
+		eventStop:t = "engine_jet_ai_stop"
+	}
+	outside {
+		path:t = "aircraft/engines"
+		eventFront:t = ""
+		eventBack:t = "engine05_j35_ai"
+		eventSurround:t = ""
+		eventLod1:t = "engine05_j35_ai"
 		rpmSmooth:r = 0.014
 		loadScale:r = 6
 		loadSmooth:r = 0.05
@@ -6890,7 +6969,7 @@ engine_hp_12 {
 }
 engine_g01 {
 	effects {
-		path:t = "event/april_fools_2026/engine"
+		path:t = "ground/engines/nkl_26"
 		wep:t = ""
 		overheatOutside:t = ""
 		overheatCockpit:t = ""
@@ -6901,7 +6980,7 @@ engine_g01 {
 		eventStop:t = "engine_stop"
 	}
 	outside {
-		path:t = "event/april_fools_2026/engine"
+		path:t = "ground/engines/nkl_26"
 		eventFront:t = ""
 		eventBack:t = "engine"
 		eventSurround:t = ""
@@ -6914,7 +6993,7 @@ engine_g01 {
 		offsetPos:p3 = -1, 1, 0
 	}
 	cockpit {
-		path:t = "event/april_fools_2026/engine"
+		path:t = "ground/engines/nkl_26"
 		event_cockpit_l:t = "engine_interior"
 		event_start_cockpit_l:t = "engine_start_interior"
 		event_stop_cockpit_l:t = "engine_stop_interior"
@@ -6922,12 +7001,12 @@ engine_g01 {
 	}
 	ai {
 		effects {
-			path:t = "event/april_fools_2026/engine/ai"
+			path:t = "ground/engines/ai/nkl_26"
 			eventStart:t = "engine_start"
 			eventStop:t = "engine_stop"
 		}
 		outside {
-			path:t = "event/april_fools_2026/engine/ai"
+			path:t = "ground/engines/ai/nkl_26"
 			eventBack:t = "engine"
 			rpmSmooth:r = 1
 			loadScale:r = 6
@@ -8596,6 +8675,96 @@ engine05_f404_WEP {
 		event_start_cockpit_r:t = "engine05_f404_start_cockpit_r"
 		event_stop_cockpit_l:t = "engine05_f404_stop_cockpit_l"
 		event_stop_cockpit_r:t = "engine05_f404_stop_cockpit_r"
+		leftPos:p3 = -0.5, 1, 5
+		rightPos:p3 = -0.5, 1, -5
+		rpmSmooth:r = 0.01
+		loadScale:r = 1
+		loadSmooth:r = 0.05
+		distSmooth:r = 0.9
+	}
+}
+engine05_f135 {
+	startTimeout:r = 13
+	stopTimeout:r = 0.1
+	effects {
+		path:t = "aircraft/engines"
+		wep:t = "engine_wep"
+		overheatOutside:t = "engine_overheat_camera"
+		overheatCockpit:t = "engine_overheat_cockpit"
+		dive:t = "engine_dive"
+		timeFallingDown:r = 2
+		engineVolumeOnOverheat:r = 0.8
+		eventStart:t = "engine05_f135_start"
+		eventStop:t = "engine05_f135_stop"
+	}
+	outside {
+		path:t = "aircraft/engines"
+		eventFront:t = ""
+		eventBack:t = "engine05_f135"
+		eventSurround:t = ""
+		eventLod1:t = "engine05_f135"
+		rpmType:t = "jetTrue"
+		rpmBias:r = -2473
+		rpmScale:r = 4667
+		rpmSmooth:r = 0.01
+		loadScale:r = 1
+		loadSmooth:r = 0.005
+		distSmooth:r = 0.9
+		distScaleOnNotHero:r = 0.8
+	}
+	cockpit {
+		path:t = "aircraft/engines"
+		event_cockpit_l:t = "engine05_f135_cockpit_l"
+		event_cockpit_r:t = "engine05_f135_cockpit_r"
+		event_start_cockpit_l:t = "engine05_f135_start_cockpit_l"
+		event_start_cockpit_r:t = "engine05_f135_start_cockpit_r"
+		event_stop_cockpit_l:t = "engine05_f135_stop_cockpit_l"
+		event_stop_cockpit_r:t = "engine05_f135_stop_cockpit_r"
+		leftPos:p3 = -0.5, 1, 5
+		rightPos:p3 = -0.5, 1, -5
+		rpmSmooth:r = 0.01
+		loadScale:r = 1
+		loadSmooth:r = 0.05
+		distSmooth:r = 0.9
+	}
+}
+engine05_j35 {
+	startTimeout:r = 13
+	stopTimeout:r = 0.1
+	effects {
+		path:t = "aircraft/engines"
+		wep:t = "engine_wep"
+		overheatOutside:t = "engine_overheat_camera"
+		overheatCockpit:t = "engine_overheat_cockpit"
+		dive:t = "engine_dive"
+		timeFallingDown:r = 2
+		engineVolumeOnOverheat:r = 0.8
+		eventStart:t = "engine05_j35_start"
+		eventStop:t = "engine05_j35_stop"
+	}
+	outside {
+		path:t = "aircraft/engines"
+		eventFront:t = ""
+		eventBack:t = "engine05_j35"
+		eventSurround:t = ""
+		eventLod1:t = "engine05_j35"
+		rpmType:t = "jetTrue"
+		rpmBias:r = -2473
+		rpmScale:r = 4667
+		rpmSmooth:r = 0.01
+		loadScale:r = 1
+		loadSmooth:r = 0.005
+		distSmooth:r = 0.9
+		distScaleOnNotHero:r = 0.8
+	}
+	cockpit {
+		path:t = "aircraft/engines"
+		event_cockpit_l:t = "engine05_j35_cockpit_l"
+		event_cockpit_r:t = "engine05_j35_cockpit_r"
+		event_start_cockpit_l:t = "engine05_j35_start_cockpit_l"
+		event_start_cockpit_r:t = "engine05_j35_start_cockpit_r"
+		event_stop_cockpit_l:t = "engine05_j35_stop_cockpit_l"
+		event_stop_cockpit_r:t = "engine05_j35_stop_cockpit_r"
 		leftPos:p3 = -0.5, 1, 5
 		rightPos:p3 = -0.5, 1, -5
 		rpmSmooth:r = 0.01
@@ -15780,6 +15949,55 @@ engine_mctav6 {
 		}
 	}
 }
+engine_mctav6_front {
+	effects {
+		path:t = "ground/engines/mcta_v6"
+		wep:t = ""
+		overheatOutside:t = ""
+		overheatCockpit:t = ""
+		dive:t = "engine_dive"
+		timeFallingDown:r = 2
+		engineVolumeOnOverheat:r = 0.8
+		eventStart:t = "engine_start"
+		eventStop:t = "engine_stop"
+	}
+	outside {
+		path:t = "ground/engines/mcta_v6"
+		eventFront:t = ""
+		eventBack:t = "engine"
+		eventSurround:t = ""
+		eventLod1:t = "engine"
+		rpmSmooth:r = 1
+		loadScale:r = 6
+		loadSmooth:r = 0.05
+		distSmooth:r = 0.9
+		distScaleOnNotHero:r = 1
+		offsetPos:p3 = 2, 1, 0
+	}
+	cockpit {
+		path:t = "ground/engines/mcta_v6"
+		event_cockpit_l:t = "engine_interior"
+		event_start_cockpit_l:t = "engine_start_interior"
+		event_stop_cockpit_l:t = "engine_stop_interior"
+		leftPos:p3 = -1, 1, 0
+	}
+	ai {
+		effects {
+			path:t = "ground/engines/ai/mcta_v6"
+			eventStart:t = "engine_start"
+			eventStop:t = "engine_stop"
+		}
+		outside {
+			path:t = "ground/engines/ai/mcta_v6"
+			eventBack:t = "engine"
+			rpmSmooth:r = 1
+			loadScale:r = 6
+			loadSmooth:r = 0.05
+			distSmooth:r = 0.9
+			distScaleOnNotHero:r = 1
+		}
+	}
+}
 engine_fv721 {
 	effects {
 		path:t = "ground/engines/fv721"
@@ -19762,25 +19980,31 @@ speechSound {
 		}
 	}
 	targetEvents {
-		Vehicle:t = "vehicle"
-		"Armored Car":t = "armoredCar"
-		APC:t = "APC"
-		BMP:t = "BMP"
-		SPAA:t = "SPAA"
-		MLRS:t = "MLRS"
-		T-34:t = "T34"
-		T-64:t = "T64"
-		T-72:t = "T72"
-		T-80:t = "T80"
-		Abrams:t = "abrams"
-		M1A1:t = "abrams"
-		M1A2:t = "abrams"
-		IPM:t = "abrams"
-		Merkava:t = "merkava"
-		Panther:t = "panther"
-		Tiger:t = "tiger"
-		Leopard:t = "leopard"
-		Leclerc:t = "leclerc"
+		exp_SPAA:t = "SPAA"
+		*_truck_*:t = "vehicle"
+		*_apc_m113:t = "APC"
+		ussr_apc_btr_152:t = "APC"
+		*_bmp_*:t = "BMP"
+		ussr_gaz_mm_72k_without_crew:t = "SPAA"
+		ussr_strela_1m:t = "SPAA"
+		*mlrs*:t = "MLRS"
+		ussr_bm_*:t = "MLRS"
+		germ_panzerwerfer_42:t = "MLRS"
+		*_t_34*:t = "T34"
+		cn_type_58:t = "T34"
+		*_t_64*:t = "T64"
+		*_t_72*:t = "T72"
+		germ_kpz_t72m1:t = "T72"
+		*_t_80*:t = "T80"
+		*_abrams*:t = "abrams"
+		us_m1a1_hc_usmc*:t = "abrams"
+		cn_m1a2t:t = "abrams"
+		*_merkava_*:t = "merkava"
+		*_pzkpfw_V_*:t = "panther"
+		germ_panther_II*:t = "panther"
+		*_pzkpfw_VI_*:t = "tiger"
+		*_leopard_*:t = "leopard"
+		*_leclerc_*:t = "leclerc"
 	}
 	heavyVehicle {
 		projectPath:t = "dialogs_crew_ground"

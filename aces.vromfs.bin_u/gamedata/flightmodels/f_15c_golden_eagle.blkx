@@ -3011,6 +3011,7 @@ cockpit {
 				type:t = "AN/APG-67"
 				type:t = "AN/APG-76 / AN/ASX-1"
 				type:t = "AN/APG-79"
+				type:t = "AN/APG-81"
 				type:t = "AN/APG-83"
 				type:t = "Thales RDY"
 				type:t = "N019"
@@ -3025,6 +3026,7 @@ cockpit {
 				type:t = "Type 1473"
 				type:t = "KLJ-10A"
 				type:t = "KLJ-16"
+				type:t = "KLJ-35"
 				type:t = "ELTA EL/M-2001B"
 				type:t = "ELTA EL/M-2052"
 				type:t = "PS-37"
@@ -3125,6 +3127,16 @@ cockpit {
 				type:t = "AN/APG-65"
 				type:t = "AN/APG-67"
 				type:t = "AN/APG-79"
+			}
+			group {
+				name:t = "F-35"
+				detectLaunch:b = true
+				type:t = "AN/APG-81"
+			}
+			group {
+				name:t = "J-35"
+				detectLaunch:b = true
+				type:t = "KLJ-35"
 			}
 			group {
 				name:t = "Tornado F"
@@ -3393,6 +3405,14 @@ cockpit {
 				group:t = "F-18"
 			}
 			targetsDirectionGroup {
+				text:t = "F35"
+				group:t = "F-35"
+			}
+			targetsDirectionGroup {
+				text:t = "J35"
+				group:t = "J-35"
+			}
+			targetsDirectionGroup {
 				text:t = "TRF"
 				group:t = "Tornado F"
 			}
@@ -3523,10 +3543,12 @@ cockpit {
 				group:t = "F-15"
 				group:t = "F-16"
 				group:t = "F-18"
+				group:t = "F-35"
 				group:t = "Tornado F"
 				group:t = "Mirage 2000"
 				group:t = "J-39"
 				group:t = "JF-17"
+				group:t = "J-35"
 				group:t = "ARH"
 			}
 			targetsPresenceGroup {
@@ -3612,13 +3634,14 @@ cockpit {
 		}
 		display {
 			textureArea:p4 = 0.5, 0.5, 1, 1
-			cameraFromTargetingPod:b = true
 			page {
 				type:t = "thermal"
+				cameraFromTargetingPod:b = true
 				turretIdx:i = 0
 			}
 			page {
 				type:t = "target_tracking"
+				cameraFromTargetingPod:b = true
 				turretIdx:i = 0
 			}
 			page {
@@ -3676,13 +3699,14 @@ cockpit {
 		}
 		display {
 			textureArea:p4 = 0, 0.5, 0.5, 1
-			cameraFromShell:b = true
 			page {
 				type:t = "thermal"
+				cameraFromShell:b = true
 				turretIdx:i = 0
 			}
 			page {
 				type:t = "target_tracking"
+				cameraFromShell:b = true
 				turretIdx:i = 0
 			}
 			page {
@@ -3922,6 +3946,10 @@ weapon_presets {
 	preset {
 		name:t = "f_15c_golden_eagle_aim_9m"
 		blk:t = "gamedata/flightModels/weaponPresets/f_15c_golden_eagle_aim_9m.blk"
+	}
+	preset {
+		name:t = "f_15c_golden_eagle_aim_9x"
+		blk:t = "gamedata/flightModels/weaponPresets/f_15c_golden_eagle_aim_9x.blk"
 	}
 	preset {
 		name:t = "f_15c_golden_eagle_aim_120c"
@@ -4222,6 +4250,22 @@ WeaponSlots {
 			}
 		}
 		WeaponPreset {
+			iconType:t = "missile_type_c_air_to_air"
+			name:t = "aim_9x_slot1"
+			ShowNodes {
+				node:t = "pylon_1"
+				node:t = "lau_7_001"
+			}
+			Weapon {
+				trigger:t = "aam"
+				blk:t = "gamedata/weapons/rocketGuns/us_aim9x_block_2_sidewinder_default.blk"
+				emitter:t = "aim_9_001"
+				bullets:i = 1
+				external:b = true
+				separate:b = true
+			}
+		}
+		WeaponPreset {
 			iconType:t = "missile_type_f_air_to_air_midrange"
 			name:t = "aim_120a_slot1"
 			reqModification:t = "us_aim_120c"
@@ -4341,6 +4385,33 @@ WeaponSlots {
 				external:b = true
 				separate:b = true
 				blk:t = "gamedata/weapons/rocketGuns/us_aim9m_sidewinder_default.blk"
+				emitter:t = "aim_9_001"
+				bullets:i = 1
+			}
+		}
+		WeaponPreset {
+			iconType:t = "missile_type_c_air_to_air_ltc_pod"
+			name:t = "aim_9x_slot1_bol"
+			ShowNodes {
+				node:t = "pylon_1"
+				node:t = "lau_128_bol_001"
+			}
+			Weapon {
+				reqModification:t = "uk_ltc_bol"
+				trigger:t = "countermeasures"
+				blk:t = "gamedata/weapons/rocketGuns/countermeasure_split_launcher_jet_bol.blk"
+				emitter:t = "emtr_flare3"
+				bullets:i = 160
+				external:b = true
+				separate:b = false
+				mass:r = 12
+				bulletsCartridge:i = 1
+			}
+			Weapon {
+				trigger:t = "aam"
+				external:b = true
+				separate:b = true
+				blk:t = "gamedata/weapons/rocketGuns/us_aim9x_block_2_sidewinder_default.blk"
 				emitter:t = "aim_9_001"
 				bullets:i = 1
 			}
@@ -4674,8 +4745,16 @@ WeaponSlots {
 				preset:t = "aim_120a_slot1"
 			}
 			BannedWeaponPreset {
+				slot:i = 1
+				preset:t = "aim_120a_slot1_bol"
+			}
+			BannedWeaponPreset {
 				slot:i = 3
 				preset:t = "aim_120a_slot3_default"
+			}
+			BannedWeaponPreset {
+				slot:i = 3
+				preset:t = "aim_120a_slot3_default_bol"
 			}
 		}
 		WeaponPreset {
@@ -4823,6 +4902,10 @@ WeaponSlots {
 			}
 			BannedWeaponPreset {
 				slot:i = 1
+				preset:t = "aim_9x_slot1"
+			}
+			BannedWeaponPreset {
+				slot:i = 1
 				preset:t = "aim_120a_slot1"
 			}
 			BannedWeaponPreset {
@@ -4834,12 +4917,40 @@ WeaponSlots {
 				preset:t = "aim_120d_slot1"
 			}
 			BannedWeaponPreset {
+				slot:i = 1
+				preset:t = "aim_9l_default_bol"
+			}
+			BannedWeaponPreset {
+				slot:i = 1
+				preset:t = "aim_9m_slot1_bol"
+			}
+			BannedWeaponPreset {
+				slot:i = 1
+				preset:t = "aim_9x_slot1_bol"
+			}
+			BannedWeaponPreset {
+				slot:i = 1
+				preset:t = "aim_120a_slot1_bol"
+			}
+			BannedWeaponPreset {
+				slot:i = 1
+				preset:t = "aim_120c_slot1_bol"
+			}
+			BannedWeaponPreset {
+				slot:i = 1
+				preset:t = "aim_120d_slot1_bol"
+			}
+			BannedWeaponPreset {
 				slot:i = 3
 				preset:t = "aim_9l_slot3"
 			}
 			BannedWeaponPreset {
 				slot:i = 3
 				preset:t = "aim_9m_slot3"
+			}
+			BannedWeaponPreset {
+				slot:i = 3
+				preset:t = "aim_9x_slot3"
 			}
 			BannedWeaponPreset {
 				slot:i = 3
@@ -4852,6 +4963,30 @@ WeaponSlots {
 			BannedWeaponPreset {
 				slot:i = 3
 				preset:t = "aim_120d_slot3_default"
+			}
+			BannedWeaponPreset {
+				slot:i = 3
+				preset:t = "aim_9l_slot3_bol"
+			}
+			BannedWeaponPreset {
+				slot:i = 3
+				preset:t = "aim_9m_slot3_bol"
+			}
+			BannedWeaponPreset {
+				slot:i = 3
+				preset:t = "aim_9x_slot3_bol"
+			}
+			BannedWeaponPreset {
+				slot:i = 3
+				preset:t = "aim_120a_slot3_default_bol"
+			}
+			BannedWeaponPreset {
+				slot:i = 3
+				preset:t = "aim_120c_slot3_default_bol"
+			}
+			BannedWeaponPreset {
+				slot:i = 3
+				preset:t = "aim_120d_slot3_default_bol"
 			}
 		}
 		WeaponPreset {
@@ -4885,6 +5020,10 @@ WeaponSlots {
 			}
 			BannedWeaponPreset {
 				slot:i = 1
+				preset:t = "aim_9x_slot1"
+			}
+			BannedWeaponPreset {
+				slot:i = 1
 				preset:t = "aim_120a_slot1"
 			}
 			BannedWeaponPreset {
@@ -4896,12 +5035,40 @@ WeaponSlots {
 				preset:t = "aim_120d_slot1"
 			}
 			BannedWeaponPreset {
+				slot:i = 1
+				preset:t = "aim_9l_default_bol"
+			}
+			BannedWeaponPreset {
+				slot:i = 1
+				preset:t = "aim_9m_slot1_bol"
+			}
+			BannedWeaponPreset {
+				slot:i = 1
+				preset:t = "aim_9x_slot1_bol"
+			}
+			BannedWeaponPreset {
+				slot:i = 1
+				preset:t = "aim_120a_slot1_bol"
+			}
+			BannedWeaponPreset {
+				slot:i = 1
+				preset:t = "aim_120c_slot1_bol"
+			}
+			BannedWeaponPreset {
+				slot:i = 1
+				preset:t = "aim_120d_slot1_bol"
+			}
+			BannedWeaponPreset {
 				slot:i = 3
 				preset:t = "aim_9l_slot3"
 			}
 			BannedWeaponPreset {
 				slot:i = 3
 				preset:t = "aim_9m_slot3"
+			}
+			BannedWeaponPreset {
+				slot:i = 3
+				preset:t = "aim_9x_slot3"
 			}
 			BannedWeaponPreset {
 				slot:i = 3
@@ -4914,6 +5081,30 @@ WeaponSlots {
 			BannedWeaponPreset {
 				slot:i = 3
 				preset:t = "aim_120d_slot3_default"
+			}
+			BannedWeaponPreset {
+				slot:i = 3
+				preset:t = "aim_9l_slot3_bol"
+			}
+			BannedWeaponPreset {
+				slot:i = 3
+				preset:t = "aim_9m_slot3_bol"
+			}
+			BannedWeaponPreset {
+				slot:i = 3
+				preset:t = "aim_9x_slot3_bol"
+			}
+			BannedWeaponPreset {
+				slot:i = 3
+				preset:t = "aim_120a_slot3_default_bol"
+			}
+			BannedWeaponPreset {
+				slot:i = 3
+				preset:t = "aim_120c_slot3_default_bol"
+			}
+			BannedWeaponPreset {
+				slot:i = 3
+				preset:t = "aim_120d_slot3_default_bol"
 			}
 		}
 		WeaponPreset {
@@ -4946,6 +5137,10 @@ WeaponSlots {
 			}
 			BannedWeaponPreset {
 				slot:i = 1
+				preset:t = "aim_9x_slot1"
+			}
+			BannedWeaponPreset {
+				slot:i = 1
 				preset:t = "aim_120a_slot1"
 			}
 			BannedWeaponPreset {
@@ -4957,12 +5152,40 @@ WeaponSlots {
 				preset:t = "aim_120d_slot1"
 			}
 			BannedWeaponPreset {
+				slot:i = 1
+				preset:t = "aim_9l_default_bol"
+			}
+			BannedWeaponPreset {
+				slot:i = 1
+				preset:t = "aim_9m_slot1_bol"
+			}
+			BannedWeaponPreset {
+				slot:i = 1
+				preset:t = "aim_9x_slot1_bol"
+			}
+			BannedWeaponPreset {
+				slot:i = 1
+				preset:t = "aim_120a_slot1_bol"
+			}
+			BannedWeaponPreset {
+				slot:i = 1
+				preset:t = "aim_120c_slot1_bol"
+			}
+			BannedWeaponPreset {
+				slot:i = 1
+				preset:t = "aim_120d_slot1_bol"
+			}
+			BannedWeaponPreset {
 				slot:i = 3
 				preset:t = "aim_9l_slot3"
 			}
 			BannedWeaponPreset {
 				slot:i = 3
 				preset:t = "aim_9m_slot3"
+			}
+			BannedWeaponPreset {
+				slot:i = 3
+				preset:t = "aim_9x_slot3"
 			}
 			BannedWeaponPreset {
 				slot:i = 3
@@ -4975,6 +5198,30 @@ WeaponSlots {
 			BannedWeaponPreset {
 				slot:i = 3
 				preset:t = "aim_120d_slot3_default"
+			}
+			BannedWeaponPreset {
+				slot:i = 3
+				preset:t = "aim_9l_slot3_bol"
+			}
+			BannedWeaponPreset {
+				slot:i = 3
+				preset:t = "aim_9m_slot3_bol"
+			}
+			BannedWeaponPreset {
+				slot:i = 3
+				preset:t = "aim_9x_slot3_bol"
+			}
+			BannedWeaponPreset {
+				slot:i = 3
+				preset:t = "aim_120a_slot3_default_bol"
+			}
+			BannedWeaponPreset {
+				slot:i = 3
+				preset:t = "aim_120c_slot3_default_bol"
+			}
+			BannedWeaponPreset {
+				slot:i = 3
+				preset:t = "aim_120d_slot3_default_bol"
 			}
 		}
 		WeaponPreset {
@@ -5070,6 +5317,23 @@ WeaponSlots {
 			Weapon {
 				trigger:t = "aam"
 				blk:t = "gamedata/weapons/rocketGuns/us_aim9m_sidewinder.blk"
+				emitter:t = "aim_9_002"
+				bullets:i = 1
+				external:b = true
+				separate:b = true
+			}
+		}
+		WeaponPreset {
+			iconType:t = "missile_type_c_air_to_air"
+			name:t = "aim_9x_slot3"
+			reqModification:t = "us_aim_9x_block_2"
+			ShowNodes {
+				node:t = "pylon_1"
+				node:t = "lau_7_002"
+			}
+			Weapon {
+				trigger:t = "aam"
+				blk:t = "gamedata/weapons/rocketGuns/us_aim9x_block_2_sidewinder.blk"
 				emitter:t = "aim_9_002"
 				bullets:i = 1
 				external:b = true
@@ -5199,6 +5463,34 @@ WeaponSlots {
 			}
 		}
 		WeaponPreset {
+			iconType:t = "missile_type_c_air_to_air_ltc_pod"
+			name:t = "aim_9x_slot3_bol"
+			ShowNodes {
+				node:t = "pylon_1"
+				node:t = "lau_128_bol_002"
+			}
+			Weapon {
+				reqModification:t = "uk_ltc_bol"
+				trigger:t = "countermeasures"
+				blk:t = "gamedata/weapons/rocketGuns/countermeasure_split_launcher_jet_bol.blk"
+				emitter:t = "emtr_flare4"
+				bullets:i = 160
+				external:b = true
+				separate:b = false
+				mass:r = 12
+				bulletsCartridge:i = 1
+			}
+			Weapon {
+				reqModification:t = "us_aim_9x_block_2"
+				trigger:t = "aam"
+				external:b = true
+				separate:b = true
+				blk:t = "gamedata/weapons/rocketGuns/us_aim9x_block_2_sidewinder.blk"
+				emitter:t = "aim_9_002"
+				bullets:i = 1
+			}
+		}
+		WeaponPreset {
 			iconType:t = "missile_type_f_air_to_air_midrange_ltc_pod"
 			name:t = "aim_120a_slot3_default_bol"
 			ShowNodes {
@@ -5291,11 +5583,12 @@ WeaponSlots {
 			reqModification:t = "us_aim_9m"
 			Weapon {
 				trigger:t = "aam"
-				blk:t = "gamedata/weapons/rocketGuns/us_aim7m_sparrow_f_15.blk"
+				blk:t = "gamedata/weapons/rocketGuns/us_aim7m_sparrow_f_15_ejection.blk"
 				emitter:t = "aim_7e_003"
 				bullets:i = 1
 				external:b = true
 				separate:b = true
+				pylonEjectionVel:p3 = 0, -2, 2
 			}
 			BannedWeaponPreset {
 				slot:i = 6
@@ -5395,11 +5688,12 @@ WeaponSlots {
 			}
 			Weapon {
 				trigger:t = "aam"
-				blk:t = "gamedata/weapons/rocketGuns/us_aim7m_sparrow_f_15.blk"
+				blk:t = "gamedata/weapons/rocketGuns/us_aim7m_sparrow_f_15_ejection.blk"
 				emitter:t = "aim_7e_007"
 				bullets:i = 1
 				external:b = true
 				separate:b = true
+				pylonEjectionVel:p3 = 0, -3, 0
 			}
 			DependentWeaponPreset {
 				slot:i = 6
@@ -5416,11 +5710,12 @@ WeaponSlots {
 			reqModification:t = "us_aim_120c"
 			Weapon {
 				trigger:t = "aam"
-				blk:t = "gamedata/weapons/rocketGuns/us_aim_120a.blk"
+				blk:t = "gamedata/weapons/rocketGuns/us_aim_120a_ejection.blk"
 				emitter:t = "aim_7e_003"
 				bullets:i = 1
 				external:b = true
 				separate:b = true
+				pylonEjectionVel:p3 = 0, -2, 2
 			}
 			BannedWeaponPreset {
 				slot:i = 6
@@ -5520,11 +5815,12 @@ WeaponSlots {
 			}
 			Weapon {
 				trigger:t = "aam"
-				blk:t = "gamedata/weapons/rocketGuns/us_aim_120a.blk"
+				blk:t = "gamedata/weapons/rocketGuns/us_aim_120a_ejection.blk"
 				emitter:t = "aim_7e_007"
 				bullets:i = 1
 				external:b = true
 				separate:b = true
+				pylonEjectionVel:p3 = 0, -3, 0
 			}
 			DependentWeaponPreset {
 				slot:i = 6
@@ -5541,11 +5837,12 @@ WeaponSlots {
 			reqModification:t = "us_aim_120c"
 			Weapon {
 				trigger:t = "aam"
-				blk:t = "gamedata/weapons/rocketGuns/us_aim_120c_5.blk"
+				blk:t = "gamedata/weapons/rocketGuns/us_aim_120c_5_ejection.blk"
 				emitter:t = "aim_7e_003"
 				bullets:i = 1
 				external:b = true
 				separate:b = true
+				pylonEjectionVel:p3 = 0, -2, 2
 			}
 			BannedWeaponPreset {
 				slot:i = 6
@@ -5642,11 +5939,12 @@ WeaponSlots {
 			reqModification:t = "us_aim_120d"
 			Weapon {
 				trigger:t = "aam"
-				blk:t = "gamedata/weapons/rocketGuns/us_aim_120d.blk"
+				blk:t = "gamedata/weapons/rocketGuns/us_aim_120d_ejection.blk"
 				emitter:t = "aim_7e_003"
 				bullets:i = 1
 				external:b = true
 				separate:b = true
+				pylonEjectionVel:p3 = 0, -2, 2
 			}
 			BannedWeaponPreset {
 				slot:i = 6
@@ -5746,11 +6044,12 @@ WeaponSlots {
 			}
 			Weapon {
 				trigger:t = "aam"
-				blk:t = "gamedata/weapons/rocketGuns/us_aim_120a.blk"
+				blk:t = "gamedata/weapons/rocketGuns/us_aim_120a_ejection.blk"
 				emitter:t = "aim_7e_007"
 				bullets:i = 1
 				external:b = true
 				separate:b = true
+				pylonEjectionVel:p3 = 0, -3, 0
 			}
 			DependentWeaponPreset {
 				slot:i = 6
@@ -5770,11 +6069,12 @@ WeaponSlots {
 			}
 			Weapon {
 				trigger:t = "aam"
-				blk:t = "gamedata/weapons/rocketGuns/us_aim_120c_5.blk"
+				blk:t = "gamedata/weapons/rocketGuns/us_aim_120c_5_ejection.blk"
 				emitter:t = "aim_7e_007"
 				bullets:i = 1
 				external:b = true
 				separate:b = true
+				pylonEjectionVel:p3 = 0, -3, 0
 			}
 			DependentWeaponPreset {
 				slot:i = 6
@@ -5794,11 +6094,12 @@ WeaponSlots {
 			}
 			Weapon {
 				trigger:t = "aam"
-				blk:t = "gamedata/weapons/rocketGuns/us_aim_120d.blk"
+				blk:t = "gamedata/weapons/rocketGuns/us_aim_120d_ejection.blk"
 				emitter:t = "aim_7e_007"
 				bullets:i = 1
 				external:b = true
 				separate:b = true
+				pylonEjectionVel:p3 = 0, -3, 0
 			}
 			DependentWeaponPreset {
 				slot:i = 6
@@ -5821,11 +6122,12 @@ WeaponSlots {
 			reqModification:t = "us_aim_9m"
 			Weapon {
 				trigger:t = "aam"
-				blk:t = "gamedata/weapons/rocketGuns/us_aim7m_sparrow_f_15.blk"
+				blk:t = "gamedata/weapons/rocketGuns/us_aim7m_sparrow_f_15_ejection.blk"
 				emitter:t = "aim_7e_001"
 				bullets:i = 1
 				external:b = true
 				separate:b = true
+				pylonEjectionVel:p3 = 0, -2, 2
 			}
 			BannedWeaponPreset {
 				slot:i = 6
@@ -5925,11 +6227,12 @@ WeaponSlots {
 			}
 			Weapon {
 				trigger:t = "aam"
-				blk:t = "gamedata/weapons/rocketGuns/us_aim7m_sparrow_f_15.blk"
+				blk:t = "gamedata/weapons/rocketGuns/us_aim7m_sparrow_f_15_ejection.blk"
 				emitter:t = "aim_7e_005"
 				bullets:i = 1
 				external:b = true
 				separate:b = true
+				pylonEjectionVel:p3 = 0, -3, 0
 			}
 			DependentWeaponPreset {
 				slot:i = 6
@@ -5946,11 +6249,12 @@ WeaponSlots {
 			reqModification:t = "us_aim_120c"
 			Weapon {
 				trigger:t = "aam"
-				blk:t = "gamedata/weapons/rocketGuns/us_aim_120a.blk"
+				blk:t = "gamedata/weapons/rocketGuns/us_aim_120a_ejection.blk"
 				emitter:t = "aim_7e_001"
 				bullets:i = 1
 				external:b = true
 				separate:b = true
+				pylonEjectionVel:p3 = 0, -2, 2
 			}
 			BannedWeaponPreset {
 				slot:i = 6
@@ -6047,11 +6351,12 @@ WeaponSlots {
 			reqModification:t = "us_aim_120c"
 			Weapon {
 				trigger:t = "aam"
-				blk:t = "gamedata/weapons/rocketGuns/us_aim_120c_5.blk"
+				blk:t = "gamedata/weapons/rocketGuns/us_aim_120c_5_ejection.blk"
 				emitter:t = "aim_7e_001"
 				bullets:i = 1
 				external:b = true
 				separate:b = true
+				pylonEjectionVel:p3 = 0, -2, 2
 			}
 			BannedWeaponPreset {
 				slot:i = 6
@@ -6148,11 +6453,12 @@ WeaponSlots {
 			reqModification:t = "us_aim_120d"
 			Weapon {
 				trigger:t = "aam"
-				blk:t = "gamedata/weapons/rocketGuns/us_aim_120d.blk"
+				blk:t = "gamedata/weapons/rocketGuns/us_aim_120d_ejection.blk"
 				emitter:t = "aim_7e_001"
 				bullets:i = 1
 				external:b = true
 				separate:b = true
+				pylonEjectionVel:p3 = 0, -2, 2
 			}
 			BannedWeaponPreset {
 				slot:i = 6
@@ -6252,11 +6558,12 @@ WeaponSlots {
 			}
 			Weapon {
 				trigger:t = "aam"
-				blk:t = "gamedata/weapons/rocketGuns/us_aim_120a.blk"
+				blk:t = "gamedata/weapons/rocketGuns/us_aim_120a_ejection.blk"
 				emitter:t = "aim_7e_005"
 				bullets:i = 1
 				external:b = true
 				separate:b = true
+				pylonEjectionVel:p3 = 0, -3, 0
 			}
 			DependentWeaponPreset {
 				slot:i = 6
@@ -6276,11 +6583,12 @@ WeaponSlots {
 			}
 			Weapon {
 				trigger:t = "aam"
-				blk:t = "gamedata/weapons/rocketGuns/us_aim_120c_5.blk"
+				blk:t = "gamedata/weapons/rocketGuns/us_aim_120c_5_ejection.blk"
 				emitter:t = "aim_7e_005"
 				bullets:i = 1
 				external:b = true
 				separate:b = true
+				pylonEjectionVel:p3 = 0, -3, 0
 			}
 			DependentWeaponPreset {
 				slot:i = 6
@@ -6300,11 +6608,12 @@ WeaponSlots {
 			}
 			Weapon {
 				trigger:t = "aam"
-				blk:t = "gamedata/weapons/rocketGuns/us_aim_120d.blk"
+				blk:t = "gamedata/weapons/rocketGuns/us_aim_120d_ejection.blk"
 				emitter:t = "aim_7e_005"
 				bullets:i = 1
 				external:b = true
 				separate:b = true
+				pylonEjectionVel:p3 = 0, -3, 0
 			}
 			DependentWeaponPreset {
 				slot:i = 6
@@ -7291,11 +7600,12 @@ WeaponSlots {
 			reqModification:t = "us_aim_9m"
 			Weapon {
 				trigger:t = "aam"
-				blk:t = "gamedata/weapons/rocketGuns/us_aim7m_sparrow_f_15.blk"
+				blk:t = "gamedata/weapons/rocketGuns/us_aim7m_sparrow_f_15_ejection.blk"
 				emitter:t = "aim_7e_002"
 				bullets:i = 1
 				external:b = true
 				separate:b = true
+				pylonEjectionVel:p3 = 0, -2, -2
 			}
 			BannedWeaponPreset {
 				slot:i = 6
@@ -7395,11 +7705,12 @@ WeaponSlots {
 			}
 			Weapon {
 				trigger:t = "aam"
-				blk:t = "gamedata/weapons/rocketGuns/us_aim7m_sparrow_f_15.blk"
+				blk:t = "gamedata/weapons/rocketGuns/us_aim7m_sparrow_f_15_ejection.blk"
 				emitter:t = "aim_7e_006"
 				bullets:i = 1
 				external:b = true
 				separate:b = true
+				pylonEjectionVel:p3 = 0, -3, 0
 			}
 			DependentWeaponPreset {
 				slot:i = 6
@@ -7416,11 +7727,12 @@ WeaponSlots {
 			reqModification:t = "us_aim_120c"
 			Weapon {
 				trigger:t = "aam"
-				blk:t = "gamedata/weapons/rocketGuns/us_aim_120a.blk"
+				blk:t = "gamedata/weapons/rocketGuns/us_aim_120a_ejection.blk"
 				emitter:t = "aim_7e_002"
 				bullets:i = 1
 				external:b = true
 				separate:b = true
+				pylonEjectionVel:p3 = 0, -2, -2
 			}
 			BannedWeaponPreset {
 				slot:i = 6
@@ -7517,11 +7829,12 @@ WeaponSlots {
 			reqModification:t = "us_aim_120c"
 			Weapon {
 				trigger:t = "aam"
-				blk:t = "gamedata/weapons/rocketGuns/us_aim_120c_5.blk"
+				blk:t = "gamedata/weapons/rocketGuns/us_aim_120c_5_ejection.blk"
 				emitter:t = "aim_7e_002"
 				bullets:i = 1
 				external:b = true
 				separate:b = true
+				pylonEjectionVel:p3 = 0, -2, -2
 			}
 			BannedWeaponPreset {
 				slot:i = 6
@@ -7618,11 +7931,12 @@ WeaponSlots {
 			reqModification:t = "us_aim_120d"
 			Weapon {
 				trigger:t = "aam"
-				blk:t = "gamedata/weapons/rocketGuns/us_aim_120d.blk"
+				blk:t = "gamedata/weapons/rocketGuns/us_aim_120d_ejection.blk"
 				emitter:t = "aim_7e_002"
 				bullets:i = 1
 				external:b = true
 				separate:b = true
+				pylonEjectionVel:p3 = 0, -2, -2
 			}
 			BannedWeaponPreset {
 				slot:i = 6
@@ -7722,11 +8036,12 @@ WeaponSlots {
 			}
 			Weapon {
 				trigger:t = "aam"
-				blk:t = "gamedata/weapons/rocketGuns/us_aim_120a.blk"
+				blk:t = "gamedata/weapons/rocketGuns/us_aim_120a_ejection.blk"
 				emitter:t = "aim_7e_006"
 				bullets:i = 1
 				external:b = true
 				separate:b = true
+				pylonEjectionVel:p3 = 0, -3, 0
 			}
 			DependentWeaponPreset {
 				slot:i = 6
@@ -7746,11 +8061,12 @@ WeaponSlots {
 			}
 			Weapon {
 				trigger:t = "aam"
-				blk:t = "gamedata/weapons/rocketGuns/us_aim_120c_5.blk"
+				blk:t = "gamedata/weapons/rocketGuns/us_aim_120c_5_ejection.blk"
 				emitter:t = "aim_7e_006"
 				bullets:i = 1
 				external:b = true
 				separate:b = true
+				pylonEjectionVel:p3 = 0, -3, 0
 			}
 			DependentWeaponPreset {
 				slot:i = 6
@@ -7770,11 +8086,12 @@ WeaponSlots {
 			}
 			Weapon {
 				trigger:t = "aam"
-				blk:t = "gamedata/weapons/rocketGuns/us_aim_120d.blk"
+				blk:t = "gamedata/weapons/rocketGuns/us_aim_120d_ejection.blk"
 				emitter:t = "aim_7e_006"
 				bullets:i = 1
 				external:b = true
 				separate:b = true
+				pylonEjectionVel:p3 = 0, -3, 0
 			}
 			DependentWeaponPreset {
 				slot:i = 6
@@ -7797,11 +8114,12 @@ WeaponSlots {
 			reqModification:t = "us_aim_9m"
 			Weapon {
 				trigger:t = "aam"
-				blk:t = "gamedata/weapons/rocketGuns/us_aim7m_sparrow_f_15.blk"
+				blk:t = "gamedata/weapons/rocketGuns/us_aim7m_sparrow_f_15_ejection.blk"
 				emitter:t = "aim_7e_004"
 				bullets:i = 1
 				external:b = true
 				separate:b = true
+				pylonEjectionVel:p3 = 0, -2, -2
 			}
 			BannedWeaponPreset {
 				slot:i = 6
@@ -7901,11 +8219,12 @@ WeaponSlots {
 			}
 			Weapon {
 				trigger:t = "aam"
-				blk:t = "gamedata/weapons/rocketGuns/us_aim7m_sparrow_f_15.blk"
+				blk:t = "gamedata/weapons/rocketGuns/us_aim7m_sparrow_f_15_ejection.blk"
 				emitter:t = "aim_7e_008"
 				bullets:i = 1
 				external:b = true
 				separate:b = true
+				pylonEjectionVel:p3 = 0, -3, 0
 			}
 			DependentWeaponPreset {
 				slot:i = 6
@@ -7922,11 +8241,12 @@ WeaponSlots {
 			reqModification:t = "us_aim_120c"
 			Weapon {
 				trigger:t = "aam"
-				blk:t = "gamedata/weapons/rocketGuns/us_aim_120a.blk"
+				blk:t = "gamedata/weapons/rocketGuns/us_aim_120a_ejection.blk"
 				emitter:t = "aim_7e_004"
 				bullets:i = 1
 				external:b = true
 				separate:b = true
+				pylonEjectionVel:p3 = 0, -2, -2
 			}
 			BannedWeaponPreset {
 				slot:i = 6
@@ -8023,11 +8343,12 @@ WeaponSlots {
 			reqModification:t = "us_aim_120c"
 			Weapon {
 				trigger:t = "aam"
-				blk:t = "gamedata/weapons/rocketGuns/us_aim_120c_5.blk"
+				blk:t = "gamedata/weapons/rocketGuns/us_aim_120c_5_ejection.blk"
 				emitter:t = "aim_7e_004"
 				bullets:i = 1
 				external:b = true
 				separate:b = true
+				pylonEjectionVel:p3 = 0, -2, -2
 			}
 			BannedWeaponPreset {
 				slot:i = 6
@@ -8124,11 +8445,12 @@ WeaponSlots {
 			reqModification:t = "us_aim_120d"
 			Weapon {
 				trigger:t = "aam"
-				blk:t = "gamedata/weapons/rocketGuns/us_aim_120d.blk"
+				blk:t = "gamedata/weapons/rocketGuns/us_aim_120d_ejection.blk"
 				emitter:t = "aim_7e_004"
 				bullets:i = 1
 				external:b = true
 				separate:b = true
+				pylonEjectionVel:p3 = 0, -2, -2
 			}
 			BannedWeaponPreset {
 				slot:i = 6
@@ -8228,11 +8550,12 @@ WeaponSlots {
 			}
 			Weapon {
 				trigger:t = "aam"
-				blk:t = "gamedata/weapons/rocketGuns/us_aim_120a.blk"
+				blk:t = "gamedata/weapons/rocketGuns/us_aim_120a_ejection.blk"
 				emitter:t = "aim_7e_008"
 				bullets:i = 1
 				external:b = true
 				separate:b = true
+				pylonEjectionVel:p3 = 0, -3, 0
 			}
 			DependentWeaponPreset {
 				slot:i = 6
@@ -8252,11 +8575,12 @@ WeaponSlots {
 			}
 			Weapon {
 				trigger:t = "aam"
-				blk:t = "gamedata/weapons/rocketGuns/us_aim_120c_5.blk"
+				blk:t = "gamedata/weapons/rocketGuns/us_aim_120c_5_ejection.blk"
 				emitter:t = "aim_7e_008"
 				bullets:i = 1
 				external:b = true
 				separate:b = true
+				pylonEjectionVel:p3 = 0, -3, 0
 			}
 			DependentWeaponPreset {
 				slot:i = 6
@@ -8276,11 +8600,12 @@ WeaponSlots {
 			}
 			Weapon {
 				trigger:t = "aam"
-				blk:t = "gamedata/weapons/rocketGuns/us_aim_120d.blk"
+				blk:t = "gamedata/weapons/rocketGuns/us_aim_120d_ejection.blk"
 				emitter:t = "aim_7e_008"
 				bullets:i = 1
 				external:b = true
 				separate:b = true
+				pylonEjectionVel:p3 = 0, -3, 0
 			}
 			DependentWeaponPreset {
 				slot:i = 6
@@ -8323,6 +8648,23 @@ WeaponSlots {
 			Weapon {
 				trigger:t = "aam"
 				blk:t = "gamedata/weapons/rocketGuns/us_aim9m_sidewinder.blk"
+				emitter:t = "aim_9_003"
+				bullets:i = 1
+				external:b = true
+				separate:b = true
+			}
+		}
+		WeaponPreset {
+			iconType:t = "missile_type_c_air_to_air"
+			name:t = "aim_9x_slot11"
+			reqModification:t = "us_aim_9x_block_2"
+			ShowNodes {
+				node:t = "pylon_2"
+				node:t = "lau_7_003"
+			}
+			Weapon {
+				trigger:t = "aam"
+				blk:t = "gamedata/weapons/rocketGuns/us_aim9x_block_2_sidewinder.blk"
 				emitter:t = "aim_9_003"
 				bullets:i = 1
 				external:b = true
@@ -8447,6 +8789,34 @@ WeaponSlots {
 				external:b = true
 				separate:b = true
 				blk:t = "gamedata/weapons/rocketGuns/us_aim9m_sidewinder.blk"
+				emitter:t = "aim_9_003"
+				bullets:i = 1
+			}
+		}
+		WeaponPreset {
+			iconType:t = "missile_type_c_air_to_air_ltc_pod"
+			name:t = "aim_9x_slot11_bol"
+			ShowNodes {
+				node:t = "pylon_2"
+				node:t = "lau_128_bol_003"
+			}
+			Weapon {
+				reqModification:t = "uk_ltc_bol"
+				trigger:t = "countermeasures"
+				blk:t = "gamedata/weapons/rocketGuns/countermeasure_split_launcher_jet_bol.blk"
+				emitter:t = "emtr_flare5"
+				bullets:i = 160
+				external:b = true
+				separate:b = false
+				mass:r = 12
+				bulletsCartridge:i = 1
+			}
+			Weapon {
+				reqModification:t = "us_aim_9x_block_2"
+				trigger:t = "aam"
+				external:b = true
+				separate:b = true
+				blk:t = "gamedata/weapons/rocketGuns/us_aim9x_block_2_sidewinder.blk"
 				emitter:t = "aim_9_003"
 				bullets:i = 1
 			}
@@ -8777,8 +9147,16 @@ WeaponSlots {
 				preset:t = "aim_120a_slot13"
 			}
 			BannedWeaponPreset {
+				slot:i = 13
+				preset:t = "aim_120a_slot13_bol"
+			}
+			BannedWeaponPreset {
 				slot:i = 11
 				preset:t = "aim_120a_slot11_default"
+			}
+			BannedWeaponPreset {
+				slot:i = 11
+				preset:t = "aim_120a_slot11_default_bol"
 			}
 		}
 		WeaponPreset {
@@ -8926,6 +9304,10 @@ WeaponSlots {
 			}
 			BannedWeaponPreset {
 				slot:i = 11
+				preset:t = "aim_9x_slot11"
+			}
+			BannedWeaponPreset {
+				slot:i = 11
 				preset:t = "aim_120a_slot11_default"
 			}
 			BannedWeaponPreset {
@@ -8937,12 +9319,40 @@ WeaponSlots {
 				preset:t = "aim_120d_slot11_default"
 			}
 			BannedWeaponPreset {
+				slot:i = 11
+				preset:t = "aim_9l_slot11_bol"
+			}
+			BannedWeaponPreset {
+				slot:i = 11
+				preset:t = "aim_9m_slot11_bol"
+			}
+			BannedWeaponPreset {
+				slot:i = 11
+				preset:t = "aim_9x_slot11_bol"
+			}
+			BannedWeaponPreset {
+				slot:i = 11
+				preset:t = "aim_120a_slot11_default_bol"
+			}
+			BannedWeaponPreset {
+				slot:i = 11
+				preset:t = "aim_120c_slot11_default_bol"
+			}
+			BannedWeaponPreset {
+				slot:i = 11
+				preset:t = "aim_120d_slot11_default_bol"
+			}
+			BannedWeaponPreset {
 				slot:i = 13
 				preset:t = "aim_9l_default"
 			}
 			BannedWeaponPreset {
 				slot:i = 13
 				preset:t = "aim_9m_slot13"
+			}
+			BannedWeaponPreset {
+				slot:i = 13
+				preset:t = "aim_9x_slot13"
 			}
 			BannedWeaponPreset {
 				slot:i = 13
@@ -8955,6 +9365,30 @@ WeaponSlots {
 			BannedWeaponPreset {
 				slot:i = 13
 				preset:t = "aim_120d_slot13"
+			}
+			BannedWeaponPreset {
+				slot:i = 13
+				preset:t = "aim_9l_default_bol"
+			}
+			BannedWeaponPreset {
+				slot:i = 13
+				preset:t = "aim_9m_slot13_bol"
+			}
+			BannedWeaponPreset {
+				slot:i = 13
+				preset:t = "aim_9x_slot13_bol"
+			}
+			BannedWeaponPreset {
+				slot:i = 13
+				preset:t = "aim_120a_slot13_bol"
+			}
+			BannedWeaponPreset {
+				slot:i = 13
+				preset:t = "aim_120c_slot13_bol"
+			}
+			BannedWeaponPreset {
+				slot:i = 13
+				preset:t = "aim_120d_slot13_bol"
 			}
 		}
 		WeaponPreset {
@@ -8988,6 +9422,10 @@ WeaponSlots {
 			}
 			BannedWeaponPreset {
 				slot:i = 11
+				preset:t = "aim_9x_slot11"
+			}
+			BannedWeaponPreset {
+				slot:i = 11
 				preset:t = "aim_120a_slot11_default"
 			}
 			BannedWeaponPreset {
@@ -8999,12 +9437,40 @@ WeaponSlots {
 				preset:t = "aim_120d_slot11_default"
 			}
 			BannedWeaponPreset {
+				slot:i = 11
+				preset:t = "aim_9l_slot11_bol"
+			}
+			BannedWeaponPreset {
+				slot:i = 11
+				preset:t = "aim_9m_slot11_bol"
+			}
+			BannedWeaponPreset {
+				slot:i = 11
+				preset:t = "aim_9x_slot11_bol"
+			}
+			BannedWeaponPreset {
+				slot:i = 11
+				preset:t = "aim_120a_slot11_default_bol"
+			}
+			BannedWeaponPreset {
+				slot:i = 11
+				preset:t = "aim_120c_slot11_default_bol"
+			}
+			BannedWeaponPreset {
+				slot:i = 11
+				preset:t = "aim_120d_slot11_default_bol"
+			}
+			BannedWeaponPreset {
 				slot:i = 13
 				preset:t = "aim_9l_default"
 			}
 			BannedWeaponPreset {
 				slot:i = 13
 				preset:t = "aim_9m_slot13"
+			}
+			BannedWeaponPreset {
+				slot:i = 13
+				preset:t = "aim_9x_slot13"
 			}
 			BannedWeaponPreset {
 				slot:i = 13
@@ -9017,6 +9483,30 @@ WeaponSlots {
 			BannedWeaponPreset {
 				slot:i = 13
 				preset:t = "aim_120d_slot13"
+			}
+			BannedWeaponPreset {
+				slot:i = 13
+				preset:t = "aim_9l_default_bol"
+			}
+			BannedWeaponPreset {
+				slot:i = 13
+				preset:t = "aim_9m_slot13_bol"
+			}
+			BannedWeaponPreset {
+				slot:i = 13
+				preset:t = "aim_9x_slot13_bol"
+			}
+			BannedWeaponPreset {
+				slot:i = 13
+				preset:t = "aim_120a_slot13_bol"
+			}
+			BannedWeaponPreset {
+				slot:i = 13
+				preset:t = "aim_120c_slot13_bol"
+			}
+			BannedWeaponPreset {
+				slot:i = 13
+				preset:t = "aim_120d_slot13_bol"
 			}
 		}
 		WeaponPreset {
@@ -9049,6 +9539,10 @@ WeaponSlots {
 			}
 			BannedWeaponPreset {
 				slot:i = 11
+				preset:t = "aim_9x_slot11"
+			}
+			BannedWeaponPreset {
+				slot:i = 11
 				preset:t = "aim_120a_slot11_default"
 			}
 			BannedWeaponPreset {
@@ -9060,12 +9554,40 @@ WeaponSlots {
 				preset:t = "aim_120d_slot11_default"
 			}
 			BannedWeaponPreset {
+				slot:i = 11
+				preset:t = "aim_9l_slot11_bol"
+			}
+			BannedWeaponPreset {
+				slot:i = 11
+				preset:t = "aim_9m_slot11_bol"
+			}
+			BannedWeaponPreset {
+				slot:i = 11
+				preset:t = "aim_9x_slot11_bol"
+			}
+			BannedWeaponPreset {
+				slot:i = 11
+				preset:t = "aim_120a_slot11_default_bol"
+			}
+			BannedWeaponPreset {
+				slot:i = 11
+				preset:t = "aim_120c_slot11_default_bol"
+			}
+			BannedWeaponPreset {
+				slot:i = 11
+				preset:t = "aim_120d_slot11_default_bol"
+			}
+			BannedWeaponPreset {
 				slot:i = 13
 				preset:t = "aim_9l_default"
 			}
 			BannedWeaponPreset {
 				slot:i = 13
 				preset:t = "aim_9m_slot13"
+			}
+			BannedWeaponPreset {
+				slot:i = 13
+				preset:t = "aim_9x_slot13"
 			}
 			BannedWeaponPreset {
 				slot:i = 13
@@ -9078,6 +9600,30 @@ WeaponSlots {
 			BannedWeaponPreset {
 				slot:i = 13
 				preset:t = "aim_120d_slot13"
+			}
+			BannedWeaponPreset {
+				slot:i = 13
+				preset:t = "aim_9l_default_bol"
+			}
+			BannedWeaponPreset {
+				slot:i = 13
+				preset:t = "aim_9m_slot13_bol"
+			}
+			BannedWeaponPreset {
+				slot:i = 13
+				preset:t = "aim_9x_slot13_bol"
+			}
+			BannedWeaponPreset {
+				slot:i = 13
+				preset:t = "aim_120a_slot13_bol"
+			}
+			BannedWeaponPreset {
+				slot:i = 13
+				preset:t = "aim_120c_slot13_bol"
+			}
+			BannedWeaponPreset {
+				slot:i = 13
+				preset:t = "aim_120d_slot13_bol"
 			}
 		}
 		WeaponPreset {
@@ -9172,6 +9718,22 @@ WeaponSlots {
 			Weapon {
 				trigger:t = "aam"
 				blk:t = "gamedata/weapons/rocketGuns/us_aim9m_sidewinder_default.blk"
+				emitter:t = "aim_9_004"
+				bullets:i = 1
+				external:b = true
+				separate:b = true
+			}
+		}
+		WeaponPreset {
+			iconType:t = "missile_type_c_air_to_air"
+			name:t = "aim_9x_slot13"
+			ShowNodes {
+				node:t = "pylon_2"
+				node:t = "lau_7_004"
+			}
+			Weapon {
+				trigger:t = "aam"
+				blk:t = "gamedata/weapons/rocketGuns/us_aim9x_block_2_sidewinder_default.blk"
 				emitter:t = "aim_9_004"
 				bullets:i = 1
 				external:b = true
@@ -9298,6 +9860,33 @@ WeaponSlots {
 				external:b = true
 				separate:b = true
 				blk:t = "gamedata/weapons/rocketGuns/us_aim9m_sidewinder_default.blk"
+				emitter:t = "aim_9_004"
+				bullets:i = 1
+			}
+		}
+		WeaponPreset {
+			iconType:t = "missile_type_c_air_to_air_ltc_pod"
+			name:t = "aim_9x_slot13_bol"
+			ShowNodes {
+				node:t = "pylon_2"
+				node:t = "lau_128_bol_004"
+			}
+			Weapon {
+				reqModification:t = "uk_ltc_bol"
+				trigger:t = "countermeasures"
+				blk:t = "gamedata/weapons/rocketGuns/countermeasure_split_launcher_jet_bol.blk"
+				emitter:t = "emtr_flare6"
+				bullets:i = 160
+				external:b = true
+				separate:b = false
+				mass:r = 12
+				bulletsCartridge:i = 1
+			}
+			Weapon {
+				trigger:t = "aam"
+				external:b = true
+				separate:b = true
+				blk:t = "gamedata/weapons/rocketGuns/us_aim9x_block_2_sidewinder_default.blk"
 				emitter:t = "aim_9_004"
 				bullets:i = 1
 			}
@@ -10410,11 +10999,16 @@ modifications {
 	}
 	us_aim_120c {
 		reqModification:t = "us_aim_9m"
-		tier:i = 3
+		tier:i = 2
 		modClass:t = "weapon"
 	}
 	us_aim_120d {
 		reqModification:t = "us_aim_120c"
+		tier:i = 3
+		modClass:t = "weapon"
+	}
+	us_aim_9x_block_2 {
+		reqModification:t = "us_aim_120d"
 		tier:i = 4
 		modClass:t = "weapon"
 	}

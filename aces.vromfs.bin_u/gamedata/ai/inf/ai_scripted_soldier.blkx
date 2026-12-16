@@ -3,146 +3,959 @@ repeat {
 	setDebugSym {
 		beh:t = "S0"
 	}
+	setDebugSym {
+		act:t = "T0"
+	}
+	getAgentAIPos {
+		outPosParam:t = "wishPos"
+	}
+	setIntVar {
+		to:t = "onRoute"
+		value:i = 0
+	}
+	setIntVar {
+		to:t = "onRouteAct"
+		value:i = 0
+	}
+	setIntVar {
+		to:t = "onRouteTgt"
+		value:i = 0
+	}
+	setRealVar {
+		to:t = "onRouteTime"
+		value:r = 0
+	}
+	setIntVar {
+		to:t = "onRouteHold"
+		value:i = 0
+	}
+	setIntVar {
+		to:t = "onRouteAttack"
+		value:i = 0
+	}
 	copyEcsValue {
-		ecsName:t = "scripted_bot__combatMode"
 		blackboardName:t = "combatMode"
+		ecsName:t = "scripted_bot__combatMode"
+	}
+	orderedSelector {
+		isVarsIntEqual {
+			lhs:t = "combatMode"
+			rhs_value:i = 20
+		}
+		isVarsIntEqual {
+			lhs:t = "combatMode"
+			rhs_value:i = 21
+		}
+		sequencer {
+			followScriptedRoute {
+				outPosParam:t = "wishPos"
+				outActParam:t = "onRouteAct"
+				outTgtParam:t = "onRouteTgt"
+				outTimeParam:t = "onRouteTime"
+			}
+			setIntVar {
+				to:t = "onRoute"
+				value:i = 1
+			}
+		}
+		continue {
+
+		}
+	}
+	setDebugSym {
+		act:t = "T1"
 	}
 	orderedSelector {
 		sequencer {
-			name:t = "scripted.combat"
-			subTree {
-				treeName:t = "scripted.acquireTarget"
+			isVarsIntEqual {
+				lhs:t = "combatMode"
+				rhs_value:i = 1
+			}
+			setIntVar {
+				to:t = "onRouteAttack"
+				value:i = 1
+			}
+		}
+		sequencer {
+			isVarsIntEqual {
+				lhs:t = "combatMode"
+				rhs_value:i = 2
+			}
+			setIntVar {
+				to:t = "onRouteAttack"
+				value:i = 2
+			}
+		}
+		sequencer {
+			isVarsIntEqual {
+				lhs:t = "combatMode"
+				rhs_value:i = 3
+			}
+			setIntVar {
+				to:t = "onRouteAttack"
+				value:i = 3
+			}
+		}
+		sequencer {
+			isVarsIntEqual {
+				lhs:t = "combatMode"
+				rhs_value:i = 10
+			}
+			isVarsIntEqual {
+				lhs:t = "onRoute"
+				rhs_value:i = 0
+			}
+			setIntVar {
+				to:t = "onRouteHold"
+				value:i = 1
+			}
+		}
+		sequencer {
+			isVarsIntEqual {
+				lhs:t = "combatMode"
+				rhs_value:i = 11
+			}
+			isVarsIntEqual {
+				lhs:t = "onRoute"
+				rhs_value:i = 0
+			}
+			setIntVar {
+				to:t = "onRouteHold"
+				value:i = 1
+			}
+			setIntVar {
+				to:t = "onRouteAttack"
+				value:i = 1
+			}
+		}
+		sequencer {
+			isVarsIntEqual {
+				lhs:t = "combatMode"
+				rhs_value:i = 20
+			}
+			setIntVar {
+				to:t = "onRouteHold"
+				value:i = 1
+			}
+		}
+		sequencer {
+			isVarsIntEqual {
+				lhs:t = "combatMode"
+				rhs_value:i = 21
+			}
+			setIntVar {
+				to:t = "onRouteHold"
+				value:i = 1
+			}
+			setIntVar {
+				to:t = "onRouteAttack"
+				value:i = 1
+			}
+		}
+		continue {
+
+		}
+	}
+	setDebugSym {
+		act:t = "T2"
+	}
+	setIntVar {
+		to:t = "shootEnemy"
+		value:i = 0
+	}
+	orderedSelector {
+		sequencer {
+			isVarsIntEqual {
+				lhs:t = "onRouteAttack"
+				rhs_value:i = 1
+			}
+			findDanger {
+				paramName:t = "shootEnemy"
+				radiusParamName:t = "enemyRadius"
+				minDanger:r = 0.1
+				tag:t = "human"
+			}
+		}
+		sequencer {
+			isVarsIntEqual {
+				lhs:t = "onRouteAttack"
+				rhs_value:i = 2
+			}
+		}
+		sequencer {
+			isVarsIntEqual {
+				lhs:t = "onRouteAttack"
+				rhs_value:i = 3
+			}
+		}
+		continue {
+
+		}
+	}
+	setDebugSym {
+		act:t = "T3"
+	}
+	setIntVar {
+		to:t = "takeStance"
+		value:i = -1
+	}
+	setIntVar {
+		to:t = "minStance"
+		value:i = 0
+	}
+	setIntVar {
+		to:t = "maxStance"
+		value:i = 2
+	}
+	setIntVar {
+		to:t = "maxStanceInAttack"
+		value:i = 2
+	}
+	setIntVar {
+		to:t = "doMove"
+		value:i = 0
+	}
+	setIntVar {
+		to:t = "doShoot"
+		value:i = 0
+	}
+	setRealVar {
+		to:t = "maxMoveSpeed"
+		value:r = 1
+	}
+	setRealVar {
+		to:t = "moveStrafeNearDist"
+		value:r = 2.5
+	}
+	setRealVar {
+		to:t = "minDistToSprint"
+		value:r = 10000
+	}
+	zeroPoint3 {
+		var:t = "finalLookPos"
+	}
+	setRealVar {
+		to:t = "finalLookClipAngle"
+		value:r = -1
+	}
+	setDebugSym {
+		act:t = "T4"
+	}
+	orderedSelector {
+		sequencer {
+			isVarsIntEqual {
+				lhs:t = "onRouteHold"
+				rhs_value:i = 1
+			}
+			setDebugSym {
+				act:t = "H1"
+			}
+			getAgentAIPos {
+				outPosParam:t = "wishPos"
+			}
+			wait {
+				range:p2 = 0.5, 1
+				resetable:b = true
+			}
+		}
+		sequencer {
+			isVarsIntEqual {
+				lhs:t = "onRouteAct"
+				rhs_value:i = 0
+			}
+			setDebugSym {
+				act:t = "H0"
+			}
+			getAgentAIPos {
+				outPosParam:t = "wishPos"
+			}
+		}
+		sequencer {
+			isVarsIntEqual {
+				lhs:t = "onRouteAct"
+				rhs_value:i = 1
+			}
+			setDebugSym {
+				act:t = "W0"
+			}
+			getAgentAIPos {
+				outPosParam:t = "wishPos"
+			}
+			checkReloadWeapon {
+				waitReloadFinish:b = false
+				enoughAmmoRatio:r = 0.9
+			}
+			setIntVar {
+				to:t = "doShoot"
+				value:i = 1
+			}
+		}
+		sequencer {
+			isVarsIntEqual {
+				lhs:t = "onRouteAct"
+				rhs_value:i = 2
+			}
+			setDebugSym {
+				act:t = "R1"
+			}
+			setIntVar {
+				to:t = "takeStance"
+				value:i = 2
+			}
+			setIntVar {
+				to:t = "minStance"
+				value:i = 1
+			}
+			setIntVar {
+				to:t = "maxStance"
+				value:i = 2
+			}
+			setIntVar {
+				to:t = "maxStanceInAttack"
+				value:i = 2
+			}
+			setIntVar {
+				to:t = "doMove"
+				value:i = 1
+			}
+			setIntVar {
+				to:t = "doShoot"
+				value:i = 1
+			}
+		}
+		sequencer {
+			isVarsIntEqual {
+				lhs:t = "onRouteAct"
+				rhs_value:i = 3
+			}
+			setDebugSym {
+				act:t = "W1"
+			}
+			setIntVar {
+				to:t = "takeStance"
+				value:i = 2
+			}
+			setIntVar {
+				to:t = "minStance"
+				value:i = 0
+			}
+			setIntVar {
+				to:t = "maxStance"
+				value:i = 2
+			}
+			setIntVar {
+				to:t = "maxStanceInAttack"
+				value:i = 2
+			}
+			setIntVar {
+				to:t = "doMove"
+				value:i = 1
+			}
+			setIntVar {
+				to:t = "doShoot"
+				value:i = 1
+			}
+			setRealVar {
+				to:t = "maxMoveSpeed"
+				value:r = 0.5
+			}
+		}
+		sequencer {
+			isVarsIntEqual {
+				lhs:t = "onRouteAct"
+				rhs_value:i = 4
+			}
+			setDebugSym {
+				act:t = "S1"
+			}
+			setIntVar {
+				to:t = "takeStance"
+				value:i = 2
+			}
+			setIntVar {
+				to:t = "minStance"
+				value:i = 2
+			}
+			setIntVar {
+				to:t = "maxStance"
+				value:i = 2
+			}
+			setIntVar {
+				to:t = "maxStanceInAttack"
+				value:i = 2
+			}
+			setIntVar {
+				to:t = "doMove"
+				value:i = 1
+			}
+			setIntVar {
+				to:t = "doShoot"
+				value:i = 1
+			}
+			setRealVar {
+				to:t = "moveStrafeNearDist"
+				value:r = 1.5
+			}
+			setRealVar {
+				to:t = "minDistToSprint"
+				value:r = 1.5
+			}
+		}
+		sequencer {
+			isVarsIntEqual {
+				lhs:t = "onRouteAct"
+				rhs_value:i = 5
+			}
+			setDebugSym {
+				act:t = "N1"
+			}
+			setIntVar {
+				to:t = "takeStance"
+				value:i = 2
+			}
+			setIntVar {
+				to:t = "minStance"
+				value:i = 0
+			}
+			setIntVar {
+				to:t = "maxStance"
+				value:i = 2
+			}
+			setIntVar {
+				to:t = "maxStanceInAttack"
+				value:i = 1
+			}
+			setIntVar {
+				to:t = "doMove"
+				value:i = 1
+			}
+			setIntVar {
+				to:t = "doShoot"
+				value:i = 1
+			}
+			setRealVar {
+				to:t = "maxMoveSpeed"
+				value:r = 0.25
+			}
+			setRealVar {
+				to:t = "moveStrafeNearDist"
+				value:r = 5
+			}
+		}
+		sequencer {
+			isVarsIntEqual {
+				lhs:t = "onRouteAct"
+				rhs_value:i = 6
+			}
+			setDebugSym {
+				act:t = "C1"
+			}
+			setIntVar {
+				to:t = "takeStance"
+				value:i = 1
+			}
+			setIntVar {
+				to:t = "minStance"
+				value:i = 0
+			}
+			setIntVar {
+				to:t = "maxStance"
+				value:i = 1
+			}
+			setIntVar {
+				to:t = "maxStanceInAttack"
+				value:i = 2
+			}
+			setIntVar {
+				to:t = "doMove"
+				value:i = 1
+			}
+			setIntVar {
+				to:t = "doShoot"
+				value:i = 1
+			}
+		}
+		sequencer {
+			isVarsIntEqual {
+				lhs:t = "onRouteAct"
+				rhs_value:i = 7
+			}
+			setDebugSym {
+				act:t = "P1"
+			}
+			setIntVar {
+				to:t = "takeStance"
+				value:i = 0
+			}
+			setIntVar {
+				to:t = "minStance"
+				value:i = 0
+			}
+			setIntVar {
+				to:t = "maxStance"
+				value:i = 0
+			}
+			setIntVar {
+				to:t = "maxStanceInAttack"
+				value:i = 1
+			}
+			setIntVar {
+				to:t = "doMove"
+				value:i = 1
+			}
+			setIntVar {
+				to:t = "doShoot"
+				value:i = 1
+			}
+		}
+		sequencer {
+			isVarsIntEqual {
+				lhs:t = "onRouteAct"
+				rhs_value:i = 8
+			}
+			setDebugSym {
+				act:t = "D1"
+			}
+			setIntVar {
+				to:t = "takeStance"
+				value:i = 2
+			}
+			setIntVar {
+				to:t = "minStance"
+				value:i = 2
+			}
+			setIntVar {
+				to:t = "maxStance"
+				value:i = 2
+			}
+			setIntVar {
+				to:t = "maxStanceInAttack"
+				value:i = 2
+			}
+			setIntVar {
+				to:t = "doMove"
+				value:i = 0
+			}
+			setIntVar {
+				to:t = "doShoot"
+				value:i = 1
+			}
+		}
+		sequencer {
+			isVarsIntEqual {
+				lhs:t = "onRouteAct"
+				rhs_value:i = 9
+			}
+			setDebugSym {
+				act:t = "Q1"
+			}
+			setIntVar {
+				to:t = "minStance"
+				value:i = 0
+			}
+			setIntVar {
+				to:t = "maxStance"
+				value:i = 2
+			}
+			setIntVar {
+				to:t = "maxStanceInAttack"
+				value:i = 2
+			}
+			setIntVar {
+				to:t = "doMove"
+				value:i = 1
+			}
+			setIntVar {
+				to:t = "doShoot"
+				value:i = 1
+			}
+			setRealVar {
+				to:t = "maxMoveSpeed"
+				value:r = 0.5
+			}
+			setRealVar {
+				to:t = "moveStrafeNearDist"
+				value:r = 7.5
+			}
+		}
+		sequencer {
+			isVarsIntEqual {
+				lhs:t = "onRouteAct"
+				rhs_value:i = 10
+			}
+			setDebugSym {
+				act:t = "U1"
+			}
+			setIntVar {
+				to:t = "doMove"
+				value:i = 0
+			}
+			setIntVar {
+				to:t = "doShoot"
+				value:i = 0
+			}
+			orderedSelector {
+				isLookingToPos {
+					posParam:t = "wishPos"
+					offAngle:r = 5
+				}
+				rotateToPoint {
+					posParam:t = "wishPos"
+					aimSpeedCoef:r = 0.5
+					maxSimAngle:p2 = 70, 90
+					minSimAngle:r = 33
+					minSimSpeedCoef:r = 0.5
+				}
+			}
+			getAgentAIPos {
+				outPosParam:t = "wishPos"
+			}
+		}
+		sequencer {
+			isVarsIntEqual {
+				lhs:t = "onRouteAct"
+				rhs_value:i = 11
+			}
+			setDebugSym {
+				act:t = "Y1"
+			}
+			orderedSelector {
+				sequencer {
+					isVarsRealLess {
+						lhs:t = "onRouteTime"
+						rhs_value:r = 0
+					}
+					setRealVar {
+						to:t = "onRouteTime"
+						value:r = 10000
+					}
+				}
+				continue {
+
+				}
+			}
+			getTime {
+				to:t = "dynLookTime1"
+			}
+			getTime {
+				to:t = "dynLookTime2"
+				addParam:t = "onRouteTime"
+			}
+			copyPoint3Var {
+				to:t = "dynLookPos"
+				from:t = "wishPos"
+			}
+			getAgentAIPos {
+				outPosParam:t = "wishPos"
+			}
+		}
+	}
+	setDebugSym {
+		act:t = "T5"
+	}
+	orderedSelector {
+		sequencer {
+			checkAtTime {
+				timeParam:t = "dynLookTime1"
+				timeToParam:t = "dynLookTime2"
+			}
+			orderedSelector {
+				isZeroPoint3 {
+					var:t = "dynLookPos"
+				}
+				isLookingToPos {
+					posParam:t = "dynLookPos"
+					offAngle:r = 5
+				}
+				rotateToPoint {
+					posParam:t = "dynLookPos"
+					aimSpeedCoef:r = 0.5
+					maxSimAngle:p2 = 70, 90
+					minSimAngle:r = 33
+					minSimSpeedCoef:r = 0.5
+				}
+			}
+			setRealVar {
+				to:t = "moveStrafeNearDist"
+				value:r = 10000
+			}
+			copyPoint3Var {
+				to:t = "finalLookPos"
+				from:t = "dynLookPos"
 			}
 			orderedSelector {
 				sequencer {
 					isVarsIntEqual {
-						lhs:t = "combatMode"
-						rhs_value:i = 1
+						lhs:t = "onRouteAct"
+						rhs_value:i = 6
 					}
-					followScriptedRoute {
-						outPosParam:t = "wishPos"
-					}
-					setDebugSym {
-						act:t = "C1"
-					}
-					success {
-						parallel {
-							repeat {
-								followScriptedRoute {
-									outPosParam:t = "wishPos"
-								}
-							}
-							moveShoot {
-								posParam:t = "wishPos"
-								targetUnitParam:t = "shootEnemy"
-								angleThreshold:r = 180
-								onlyAliveTarget:b = true
-								keepCrouch:b = false
-								minStance:i = 2
-								chooseStance:b = true
-								forceStanceLimit:b = true
-								alwaysAiming:b = true
-								shootCyclesRange:ip2 = 2, 3
-								shootTime:p2 = 0.3, 1
-								minAimTime:p2 = 0.15, 0.2
-								cyclesSuccess:b = true
-								closeShootRange:p2 = 1, 25
-								closeShootAngles:p2 = 30, 30
-								lostTargetCooldownRange:p2 = 0, 1
-								checkFriendlyFireRadius:r = 0.05
-							}
-						}
+					setRealVar {
+						to:t = "maxMoveSpeed"
+						value:r = 0.5
 					}
 				}
 				sequencer {
-					setDebugSym {
-						act:t = "C0"
+					isVarsIntEqual {
+						lhs:t = "onRouteAct"
+						rhs_value:i = 7
 					}
-					shootAtUnit {
-						targetUnitParam:t = "shootEnemy"
-						alwaysAiming:b = true
-						minStance:i = 2
-						chooseStance:b = true
-						chooseWeapon:b = true
-						forceStanceLimit:b = true
-						shootCyclesRange:ip2 = 2, 3
-						shootTime:p2 = 0.3, 1
-						minAimTime:p2 = 0.15, 0.2
-						cyclesSuccess:b = true
-						closeShootRange:p2 = 1, 25
-						closeShootAngles:p2 = 30, 30
-						lostTargetCooldownRange:p2 = 0, 1
-						checkFriendlyFireRadius:r = 0.05
+					setRealVar {
+						to:t = "maxMoveSpeed"
+						value:r = 0.5
 					}
 				}
 			}
 		}
+		continue {
+
+		}
+	}
+	setDebugSym {
+		act:t = "T6"
+	}
+	orderedSelector {
 		sequencer {
-			name:t = "scripted.route"
-			setDebugSym {
-				act:t = "R0"
+			isVarsIntEqual {
+				lhs:t = "takeStance"
+				rhs_value:i = 0
 			}
-			parallel {
-				repeat {
-					followScriptedRoute {
-						outPosParam:t = "wishPos"
+			changeStance {
+				stanceName:t = "crawl"
+			}
+		}
+		sequencer {
+			isVarsIntEqual {
+				lhs:t = "takeStance"
+				rhs_value:i = 1
+			}
+			changeStance {
+				stanceName:t = "crouch"
+			}
+		}
+		sequencer {
+			isVarsIntEqual {
+				lhs:t = "takeStance"
+				rhs_value:i = 2
+			}
+			changeStance {
+				stanceName:t = "stand"
+			}
+		}
+	}
+	setDebugSym {
+		act:t = "T7"
+	}
+	parallel {
+		wait {
+			range:p2 = 2, 3
+			resetable:b = true
+		}
+		repeat {
+			copyEcsValue {
+				blackboardName:t = "checkCombatMode"
+				ecsName:t = "scripted_bot__combatMode"
+			}
+			sequencer {
+				not {
+					isVarsIntEqual {
+						lhs:t = "checkCombatMode"
+						rhs:t = "combatMode"
 					}
 				}
-				repeat {
-					checkReloadWeapon {
-						waitReloadFinish:b = false
-						enoughAmmoRatio:r = 0.5
+				recalculateTree {
+
+				}
+			}
+		}
+		orderedSelector {
+			sequencer {
+				reaction {
+					event:t = "regularCheck"
+					findObstaclesAlongsidePath {
+						dist:r = 3
 					}
 				}
-				repeat {
+				isVarsIntEqual {
+					lhs:t = "doMove"
+					rhs_value:i = 1
+				}
+				isVarsIntEqual {
+					lhs:t = "doShoot"
+					rhs_value:i = 1
+				}
+				setDebugSym {
+					act:t = "A1"
+				}
+				success {
 					sequencer {
 						subTree {
-							treeName:t = "scripted.acquireTarget"
+							treeName:t = "scripted.checkTargetAndRotate"
 						}
-						recalculateTree {
-
+						moveShoot {
+							posParam:t = "wishPos"
+							minStanceParam:t = "minStance"
+							maxStanceParam:t = "maxStanceInAttack"
+							timeToStuck:r = 0.9
+							avoidAiObstacles:b = false
+							distThreshold:r = 0.5
+							useTeamCustomNav:b = true
+							targetUnitParam:t = "shootEnemy"
+							angleThreshold:r = 180
+							onlyAliveTarget:b = true
+							keepCrouch:b = true
+							chooseStance:b = true
+							forceStanceLimit:b = true
+							alwaysAiming:b = true
+							shootCyclesRange:ip2 = 2, 3
+							shootTime:p2 = 0.3, 1
+							minAimTime:p2 = 0.15, 0.2
+							cyclesSuccess:b = true
+							closeShootRange:p2 = 1, 25
+							closeShootAngles:p2 = 30, 30
+							lostTargetCooldownRange:p2 = 0, 1
+							checkFriendlyFireRadius:r = 0.05
 						}
 					}
 				}
-				moveToPos {
-					posParam:t = "wishPos"
-					incLadders:b = true
-					jumpDownTraceCheck:p3 = 0.4, 1, 0.15
+				subTree {
+					treeName:t = "scripted.moveToWishPos"
+				}
+			}
+			sequencer {
+				reaction {
+					event:t = "regularCheck"
+					findObstaclesAlongsidePath {
+						dist:r = 3
+					}
+				}
+				isVarsIntEqual {
+					lhs:t = "doMove"
+					rhs_value:i = 1
+				}
+				isVarsIntEqual {
+					lhs:t = "doShoot"
+					rhs_value:i = 0
+				}
+				setDebugSym {
+					act:t = "A2"
+				}
+				callTree {
+					treeName:t = "scripted.moveToWishPos"
+				}
+			}
+			sequencer {
+				isVarsIntEqual {
+					lhs:t = "doMove"
+					rhs_value:i = 0
+				}
+				isVarsIntEqual {
+					lhs:t = "doShoot"
+					rhs_value:i = 1
+				}
+				setDebugSym {
+					act:t = "A3"
+				}
+				success {
+					sequencer {
+						callTree {
+							treeName:t = "scripted.checkTargetAndRotate"
+						}
+						shootAtUnit {
+							targetUnitParam:t = "shootEnemy"
+							alwaysAiming:b = true
+							minStance:i = 2
+							chooseStance:b = true
+							chooseWeapon:b = true
+							forceStanceLimit:b = true
+							shootCyclesRange:ip2 = 2, 3
+							shootTime:p2 = 0.3, 1
+							minAimTime:p2 = 0.15, 0.2
+							cyclesSuccess:b = true
+							closeShootRange:p2 = 1, 25
+							closeShootAngles:p2 = 30, 30
+							lostTargetCooldownRange:p2 = 0, 1
+							checkFriendlyFireRadius:r = 0.05
+						}
+					}
+				}
+			}
+			sequencer {
+				setDebugSym {
+					act:t = "A4"
+				}
+				wait {
+					range:p2 = 0.2, 0.3
+					resetable:b = true
 				}
 			}
 		}
 	}
 }
 sequencer {
-	name:t = "scripted.acquireTarget"
-	getUnitFireType {
-		outParam:t = "fireType"
+	name:t = "scripted.moveToWishPos"
+	moveToPos {
+		startRestTimerRange:p2 = 0.465, 0.47
+		noSprintTurnDeg:r = 60
+		forceNavDirTimeAfterClimb:r = 1.5
+		restTimerRange:p2 = 3, 5
+		posParam:t = "wishPos"
+		sprintTimerRange:p2 = 10, 20
+		minDistToSprintParam:t = "minDistToSprint"
+		lookVisc:r = 0.1
+		tryClimbing:b = true
+		maxClimbWalkSpeed:r = 0.25
+		jumpClimbTime:r = 1
+		minStanceParam:t = "minStance"
+		maxStanceParam:t = "maxStance"
+		incLadders:b = true
+		strafeNearDistParam:t = "moveStrafeNearDist"
+		maxSpeedParam:t = "maxMoveSpeed"
+		timeToStuck:r = 0.9
+		incObstacles:b = false
+		avoidAiObstacles:b = false
+		distThreshold:r = 0.5
+		pauseStuckTimerOnHtVel:r = 0.5
+		rotateDistThreshold:r = 0.7
+		rotateFactors:p4 = 0.7, 0.5, 0.5, 0.25
+		rotateStartTime:r = 0.5
+		finalLookSetup:p4 = 1, 1, 4, 0.17
+		finalLookPosParam:t = "finalLookPos"
+		finalLookClipAngleParam:t = "finalLookClipAngle"
+		slowdownDistCoef:r = 1.2
+		slowdownSpeedCoef:r = 1
+		waitMoveVisc:r = 0.1
+		fixMoveVisc:r = 0.05
+		jumpDownTraceCheck:p3 = 0.4, 1, 0.15
+		useTeamCustomNav:b = true
 	}
-	not {
-		isVarsIntEqual {
-			lhs:t = "fireType"
-			rhs_value:i = 0
+}
+sequencer {
+	name:t = "scripted.checkTargetAndRotate"
+	checkTarget {
+		targetUnitParam:t = "shootEnemy"
+	}
+	checkReloadWeapon {
+		checkOnly:b = false
+		enoughAmmoRatio:r = 0.5
+	}
+	getRandomPointAroundTarget {
+		targetUnitParam:t = "shootEnemy"
+		posParam:t = "posNearTarget"
+		radiusRange:p2 = 0, 1
+		awayMinRadius:r = 7
+		minDistanceFromAllies:r = 7
+	}
+	orderedSelector {
+		isLookingToPos {
+			posParam:t = "posNearTarget"
+			offAngle:r = 5
 		}
-	}
-	not {
-		isVarsIntEqual {
-			lhs:t = "fireType"
-			rhs_value:i = 1
+		rotateToPoint {
+			posParam:t = "posNearTarget"
+			aimSpeedCoef:r = 0.5
+			maxSimAngle:p2 = 70, 90
+			minSimAngle:r = 33
+			minSimSpeedCoef:r = 0.5
 		}
-	}
-	not {
-		checkReloadWeapon {
-			checkOnly:b = true
-			enoughAmmoRatio:r = 0.5
-		}
-	}
-	findDanger {
-		paramName:t = "shootEnemy"
-		radiusParamName:t = "enemyRadius"
-		minDanger:r = 0.1
-		tag:t = "human"
-	}
-	checkTargetTraceable {
-		targetParam:t = "shootEnemy"
 	}
 }

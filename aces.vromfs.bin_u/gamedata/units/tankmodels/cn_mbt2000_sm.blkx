@@ -91,7 +91,7 @@ DamageParts {
 		body_top_dm {
 			armorThickness:r = 45
 		}
-		ex_armor_11_dm {
+		turret_05_side_dm {
 			armorThickness:r = 20
 		}
 		turret_04_side_dm {
@@ -606,6 +606,11 @@ DamageParts {
 			hp:r = 50
 		}
 		gun_barrel_08_dm {
+			armorThrough:r = 10
+			armorThickness:r = 5
+			hp:r = 50
+		}
+		gun_barrel_09_dm {
 			armorThrough:r = 10
 			armorThickness:r = 5
 			hp:r = 50
@@ -1597,6 +1602,17 @@ DamageParts {
 			armorThrough:r = 20
 			armorThickness:r = 10
 			hp:r = 20
+		}
+	}
+	apu_power_bock {
+		armorClass:t = "armor_tank_engine"
+		hidableInViewer:b = true
+		hp:r = 100
+		armorThickness:r = 150
+		fireProtectionHp:r = 5
+		restrainDamage:r = 0.5
+		auxiliary_power_unit_dm {
+			armorThickness:r = 10
 		}
 	}
 }
@@ -2818,6 +2834,7 @@ class_tags {
 
 }
 commonWeapons {
+	updateAnimBonesAlways:b = true
 	Weapon {
 		trigger:t = "gunner0"
 		blk:t = "gamedata/weapons/groundModels_weapons/125mm_ZPT_98_user_cannon.blk"
@@ -2847,7 +2864,7 @@ commonWeapons {
 		ChainfireTime:r = 0
 		DelayAfterShoot:r = 5
 		AttackMaxRadius:r = 2000
-		accuracyAir:r = 0
+		accuracyAir:r = 1
 		accuracyGnd:r = 1.5
 		errMeasureVel:r = 0
 		errMeasureVelFast:r = 0
@@ -2855,6 +2872,8 @@ commonWeapons {
 		errMeasureVelDir:r = 0
 		errTargettingOn100kmph:r = 0
 		errTargetting:r = 3
+		targetPriorityDefault:i = -1
+		targetPriorityMin:i = -1
 		turret {
 			head:t = "bone_turret"
 			gun:t = "bone_gun"
@@ -2896,6 +2915,21 @@ commonWeapons {
 				row:p2 = 45, 0.015
 				row:p2 = 80, 0.02
 			}
+		}
+		targetPriority {
+			massRange:p2 = 0, 60000
+			velRange:p2 = 0, 30
+			altRange:p2 = -20000, 20000
+			heightAboveSurfaceRange:p2 = 3, 60
+			distRange:p2 = 0, 2000
+			priority:i = -1
+			reactionTime:r = 3
+		}
+		targetPriority {
+			massRange:p2 = 0, 300000
+			altRange:p2 = -20000, 20000
+			heightAboveSurfaceRange:p2 = 3, 100000
+			priority:i = -2
 		}
 	}
 	Weapon {
@@ -2949,7 +2983,7 @@ commonWeapons {
 		bullets:i = 750
 		isBulletBelt:b = true
 		fireConeAngle:r = 5
-		ChainfireTime:r = 0.5
+		ChainfireTime:r = 2
 		DelayAfterShoot:r = 2
 		accuracyAir:r = 1.5
 		accuracyGnd:r = 0
@@ -2960,6 +2994,8 @@ commonWeapons {
 		errTargettingOn100kmph:r = 0
 		errTargetting:r = 3
 		forestallTime:r = 0.1
+		targetPriorityDefault:i = -1
+		targetPriorityMin:i = -1
 		turret {
 			head:t = "bone_mg_aa_h_01"
 			gun:t = "bone_mg_aa_v_01"
@@ -2969,6 +3005,21 @@ commonWeapons {
 		limits {
 			yaw:p2 = -180, 180
 			pitch:p2 = -6, 85
+		}
+		targetPriority {
+			massRange:p2 = 0, 300000
+			velRange:p2 = 0, 50
+			altRange:p2 = -20000, 20000
+			heightAboveSurfaceRange:p2 = 3, 500
+			distRange:p2 = 0, 1500
+			priority:i = -1
+			reactionTime:r = 3
+		}
+		targetPriority {
+			massRange:p2 = 0, 300000
+			altRange:p2 = -20000, 20000
+			heightAboveSurfaceRange:p2 = 3, 100000
+			priority:i = -2
 		}
 	}
 	Weapon {
@@ -3007,6 +3058,9 @@ commonWeapons {
 				row:p2 = 80, 0.0002
 			}
 		}
+	}
+	animatedBones {
+		node:t = "bone_roll_01"
 	}
 }
 weapon_presets {
@@ -3113,6 +3167,18 @@ PhysSys {
 			to:t = "wheel"
 		}
 	}
+}
+auxiliaryPowerUnit {
+	dmPart:t = "auxiliary_power_unit_dm"
+	isAlwaysOn:b = false
+	startDelay:r = 2
+	stopDelay:r = 1.5
+	chargingTime:r = 30
+	node:t = "emtr_exhaust_apu"
+	runFx:t = "smoke_exhaust_p_small_add_fx"
+	sfxStart:t = "apu_diesel_start"
+	sfxRun:t = "apu_diesel"
+	sfxStop:t = "apu_diesel_stop"
 }
 ammo {
 	combustionTime:r = 10
@@ -3931,6 +3997,7 @@ modifications {
 		tier:i = 4
 		effects {
 			commonWeapons {
+				updateAnimBonesAlways:b = true
 				Weapon {
 					trigger:t = "gunner0"
 					blk:t = "gamedata/weapons/groundModels_weapons/125mm_ZPT_98_user_cannon.blk"
@@ -3960,7 +4027,7 @@ modifications {
 					ChainfireTime:r = 0
 					DelayAfterShoot:r = 5
 					AttackMaxRadius:r = 2000
-					accuracyAir:r = 0
+					accuracyAir:r = 1
 					accuracyGnd:r = 1.5
 					errMeasureVel:r = 0
 					errMeasureVelFast:r = 0
@@ -3968,6 +4035,8 @@ modifications {
 					errMeasureVelDir:r = 0
 					errTargettingOn100kmph:r = 0
 					errTargetting:r = 3
+					targetPriorityDefault:i = -1
+					targetPriorityMin:i = -1
 					turret {
 						head:t = "bone_turret"
 						gun:t = "bone_gun"
@@ -4009,6 +4078,21 @@ modifications {
 							row:p2 = 45, 0.015
 							row:p2 = 80, 0.02
 						}
+					}
+					targetPriority {
+						massRange:p2 = 0, 60000
+						velRange:p2 = 0, 30
+						altRange:p2 = -20000, 20000
+						heightAboveSurfaceRange:p2 = 3, 60
+						distRange:p2 = 0, 2000
+						priority:i = -1
+						reactionTime:r = 3
+					}
+					targetPriority {
+						massRange:p2 = 0, 300000
+						altRange:p2 = -20000, 20000
+						heightAboveSurfaceRange:p2 = 3, 100000
+						priority:i = -2
 					}
 				}
 				Weapon {
@@ -4062,7 +4146,7 @@ modifications {
 					bullets:i = 750
 					isBulletBelt:b = true
 					fireConeAngle:r = 5
-					ChainfireTime:r = 0.5
+					ChainfireTime:r = 2
 					DelayAfterShoot:r = 2
 					accuracyAir:r = 1.5
 					accuracyGnd:r = 0
@@ -4073,6 +4157,8 @@ modifications {
 					errTargettingOn100kmph:r = 0
 					errTargetting:r = 3
 					forestallTime:r = 0.1
+					targetPriorityDefault:i = -1
+					targetPriorityMin:i = -1
 					turret {
 						head:t = "bone_mg_aa_h_01"
 						gun:t = "bone_mg_aa_v_01"
@@ -4082,6 +4168,21 @@ modifications {
 					limits {
 						yaw:p2 = -180, 180
 						pitch:p2 = -6, 85
+					}
+					targetPriority {
+						massRange:p2 = 0, 300000
+						velRange:p2 = 0, 50
+						altRange:p2 = -20000, 20000
+						heightAboveSurfaceRange:p2 = 3, 500
+						distRange:p2 = 0, 1500
+						priority:i = -1
+						reactionTime:r = 3
+					}
+					targetPriority {
+						massRange:p2 = 0, 300000
+						altRange:p2 = -20000, 20000
+						heightAboveSurfaceRange:p2 = 3, 100000
+						priority:i = -2
 					}
 				}
 				Weapon {
@@ -4121,6 +4222,9 @@ modifications {
 						}
 					}
 				}
+				animatedBones {
+					node:t = "bone_roll_01"
+				}
 				Weapon {
 					trigger:t = "gunner4"
 					triggerGroup:t = "smoke"
@@ -4145,7 +4249,7 @@ modifications {
 					ChainfireTime:r = 0
 					DelayAfterShoot:r = 5
 					AttackMaxRadius:r = 2000
-					accuracyAir:r = 0
+					accuracyAir:r = 1
 					accuracyGnd:r = 1.5
 					errMeasureVel:r = 0
 					errMeasureVelFast:r = 0
@@ -4153,6 +4257,8 @@ modifications {
 					errMeasureVelDir:r = 0
 					errTargettingOn100kmph:r = 0
 					errTargetting:r = 3
+					targetPriorityDefault:i = -1
+					targetPriorityMin:i = -1
 					turret {
 						head:t = "bone_grenade"
 						gun:t = "bone_grenade"
@@ -4160,6 +4266,21 @@ modifications {
 					limits {
 						yaw:p2 = -0, 0
 						pitch:p2 = 0, 0
+					}
+					targetPriority {
+						massRange:p2 = 0, 60000
+						velRange:p2 = 0, 30
+						altRange:p2 = -20000, 20000
+						heightAboveSurfaceRange:p2 = 3, 60
+						distRange:p2 = 0, 2000
+						priority:i = -1
+						reactionTime:r = 3
+					}
+					targetPriority {
+						massRange:p2 = 0, 300000
+						altRange:p2 = -20000, 20000
+						heightAboveSurfaceRange:p2 = 3, 100000
+						priority:i = -2
 					}
 				}
 			}
@@ -4172,6 +4293,7 @@ modifications {
 		tier:i = 3
 		effects {
 			nightVision {
+				nightVisionDmPart:t = "fire_control_system_dm"
 				gunnerThermal {
 					resolution:ip2 = 500, 300
 					noiseFactor:r = 0.05
@@ -4193,6 +4315,7 @@ modifications {
 	}
 }
 nightVision {
+	nightVisionDmPart:t = "fire_control_system_dm"
 	commanderViewIr {
 		resolution:ip2 = 1600, 1200
 		lightMult:r = 9
@@ -4364,7 +4487,7 @@ ammoStowages {
 			}
 		}
 		shells {
-			reloadTimeMult:r = 4
+			reloadTimeMult:r = 3.43
 			fireEvent:t = "ammo_fire"
 			explosionEvent:t = "ammo_explosion"
 			wreckedPartId:i = 0
@@ -4451,7 +4574,7 @@ ammoStowages {
 			}
 		}
 		charges {
-			reloadTimeMult:r = 4
+			reloadTimeMult:r = 3.43
 			fireEvent:t = "ammo_fire"
 			explosionEvent:t = "ammo_explosion"
 			wreckedPartId:i = 0

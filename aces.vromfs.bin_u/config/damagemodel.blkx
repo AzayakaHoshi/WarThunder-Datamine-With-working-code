@@ -5,7 +5,6 @@ armorFragmentsThicknessThreshold:r = 3.3
 armorFragmentsPierceThreshold:r = 90
 cumulativeAirArmor:r = 100
 explosionOffset:r = 0.01
-minCaliberForSlopeEffect:r = 29
 maxArmorEffectiveScale:r = 20
 waterArmorThicknessEquivalent:r = 40
 waterToAirDistanceEquivalent:r = 800
@@ -25,6 +24,7 @@ fuelExplosionArmorPowerK:r = 0.015
 minRicochetProbThresholdForTest:r = 0.1
 maxRicochetProbThresholdForTest:r = 0.6
 armorResistance:r = 1900
+armorDensity:r = 7700
 secondaryShatterWithoutPenetration:p4 = 20, 5, 0, 0
 cumulativePierceDispersion:r = 0.05
 minSecondaryShatterAngleFromArmor:r = 15
@@ -41,6 +41,7 @@ shellIntegrityAfterExplosionByExplosiveMass:p4 = 75, 400, 0.35, 0.85
 boilerSplashDamageType:t = "explosion"
 defaultCaliberToArmorForGuiPenetrationTable:r = 1.25
 simpleCriticalDamageTester:b = true
+nnCriticalDamageTesterModelDir:t = "crit_nn/trees_argmax"
 massKineticRange:r = 7
 massKineticHitPowerK:r = 0.00001
 massKineticArmorPowerK:r = 0.0001
@@ -55,6 +56,7 @@ hitCameraShootUpdateCooldown:r = 5
 hitCameraShotFreqThreshold:r = 0.9
 hitCameraCaliberThreshold:r = 0.015
 hitCameraShatterThreshold:r = 0.005
+hitCameraApsInterception:b = false
 showDestroyedPartTime:r = 2
 showHitToDestroyedPartTime:r = 0
 penetrationTestDepth:r = 1
@@ -287,6 +289,26 @@ splash {
 		relLimits:p2 = 0.1, 6
 		minObstacleSize:r = 0.02
 		faceNormalMinCosine:r = 0.1
+	}
+	visualThicknessMap {
+		enabled:b = true
+		resolution:i = 64
+		minVoxelSize:r = 0.1
+		floodFillIters:i = 6
+		medianFilterIters:i = 4
+		avgFilterIters:i = 2
+		spanCavitiesUpToTestDepth:b = true
+		prefillPass {
+			prefillAxes:b = true
+			prefillDiagonals:b = true
+			pairAngle:r = 90
+			endMismatchTol:r = 0.4
+			lateralStepTol:r = 0.2
+			lateralRatio:r = 1.5
+		}
+		refinePass {
+			enable:b = false
+		}
 	}
 	squashArmorAnglesScale {
 		p0:p2 = 0, 1
@@ -1836,6 +1858,19 @@ decorCut {
 		decorRotate:r = 0.7
 		wheelCutProbability:r = 0.25
 		damageToImpulse:r = 75
+		decorDamageToSpeed:p4 = 10, 500, 4, 15
+		fxName:t = "fire_trails_dstr_smal"
+		fxCount:i = 2
+	}
+	structure {
+		decorCutDamage:r = 30
+		decorMass:r = 15
+		decorSpeed:p2 = 12, 35
+		decorCutProbability:r = 0.5
+		decorRotate:r = 0.7
+		wheelCutProbability:r = 0.25
+		damageToImpulse:r = 0
+		kineticDamageToImpulse:r = 0
 		decorDamageToSpeed:p4 = 10, 500, 4, 15
 		fxName:t = "fire_trails_dstr_smal"
 		fxCount:i = 2
@@ -5699,155 +5734,167 @@ repairShips {
 	air_tank_01_dm {
 		speed:r = 2.2
 		completely:b = true
-		onlySurfaceRepair:b = true
+		onlySurfaceRepair:b = false
 	}
 	air_tank_02_dm {
 		speed:r = 2.2
 		completely:b = true
-		onlySurfaceRepair:b = true
+		onlySurfaceRepair:b = false
 	}
 	air_tank_03_dm {
 		speed:r = 2.2
 		completely:b = true
-		onlySurfaceRepair:b = true
+		onlySurfaceRepair:b = false
 	}
 	air_tank_04_dm {
 		speed:r = 2.2
 		completely:b = true
-		onlySurfaceRepair:b = true
+		onlySurfaceRepair:b = false
 	}
 	ballast_tank_01_dm {
 		speed:r = 2.2
 		completely:b = true
-		onlySurfaceRepair:b = true
+		onlySurfaceRepair:b = false
 	}
 	ballast_tank_02_dm {
 		speed:r = 2.2
 		completely:b = true
-		onlySurfaceRepair:b = true
+		onlySurfaceRepair:b = false
 	}
 	ballast_tank_03_dm {
 		speed:r = 2.2
 		completely:b = true
-		onlySurfaceRepair:b = true
+		onlySurfaceRepair:b = false
 	}
 	ballast_tank_04_dm {
 		speed:r = 2.2
 		completely:b = true
-		onlySurfaceRepair:b = true
+		onlySurfaceRepair:b = false
 	}
 	ballast_tank_05_dm {
 		speed:r = 2.2
 		completely:b = true
-		onlySurfaceRepair:b = true
+		onlySurfaceRepair:b = false
 	}
 	ballast_tank_06_dm {
 		speed:r = 2.2
 		completely:b = true
-		onlySurfaceRepair:b = true
+		onlySurfaceRepair:b = false
 	}
 	ballast_tank_07_dm {
 		speed:r = 2.2
 		completely:b = true
-		onlySurfaceRepair:b = true
+		onlySurfaceRepair:b = false
 	}
 	ballast_tank_08_dm {
 		speed:r = 2.2
 		completely:b = true
-		onlySurfaceRepair:b = true
+		onlySurfaceRepair:b = false
 	}
 	ballast_tank_09_dm {
 		speed:r = 2.2
 		completely:b = true
-		onlySurfaceRepair:b = true
+		onlySurfaceRepair:b = false
 	}
 	ballast_tank_10_dm {
 		speed:r = 2.2
 		completely:b = true
-		onlySurfaceRepair:b = true
+		onlySurfaceRepair:b = false
 	}
 	ballast_tank_11_dm {
 		speed:r = 2.2
 		completely:b = true
-		onlySurfaceRepair:b = true
+		onlySurfaceRepair:b = false
 	}
 	ballast_tank_12_dm {
 		speed:r = 2.2
 		completely:b = true
-		onlySurfaceRepair:b = true
+		onlySurfaceRepair:b = false
 	}
 	ballast_tank_13_dm {
 		speed:r = 2.2
 		completely:b = true
-		onlySurfaceRepair:b = true
+		onlySurfaceRepair:b = false
 	}
 	ballast_tank_14_dm {
 		speed:r = 2.2
 		completely:b = true
-		onlySurfaceRepair:b = true
+		onlySurfaceRepair:b = false
 	}
 	ballast_tank_15_dm {
 		speed:r = 2.2
 		completely:b = true
-		onlySurfaceRepair:b = true
+		onlySurfaceRepair:b = false
 	}
 	battery_01_dm {
-		speed:r = 3
+		speed:r = 1.5
 		completely:b = true
 	}
 	battery_02_dm {
-		speed:r = 3
+		speed:r = 1.5
 		completely:b = true
 	}
 	battery_03_dm {
-		speed:r = 3
+		speed:r = 1.5
 		completely:b = true
 	}
 	battery_04_dm {
-		speed:r = 3
+		speed:r = 1.5
 		completely:b = true
 	}
 	periscope_dm {
 		speed:r = 1
 		completely:b = true
 	}
-	hydroplane_gear_01_dm {
+	periscope_01_dm {
 		speed:r = 1
+		completely:b = true
+	}
+	periscope_02_dm {
+		speed:r = 1
+		completely:b = true
+	}
+	hydroplane_gear_01_dm {
+		speed:r = 4
 		completely:b = true
 	}
 	hydroplane_gear_02_dm {
-		speed:r = 1
+		speed:r = 4
+		completely:b = true
+	}
+	hydroplane_gear_03_dm {
+		speed:r = 4
 		completely:b = true
 	}
 	electric_engine_01_dm {
-		speed:r = 2.2
+		speed:r = 3
 		completely:b = true
-		onlySurfaceRepair:b = true
+		onlySurfaceRepair:b = false
 	}
 	electric_engine_02_dm {
-		speed:r = 2.2
+		speed:r = 3
 		completely:b = true
-		onlySurfaceRepair:b = true
+		onlySurfaceRepair:b = false
 	}
 	electric_engine_03_dm {
-		speed:r = 2.2
+		speed:r = 3
 		completely:b = true
-		onlySurfaceRepair:b = true
+		onlySurfaceRepair:b = false
 	}
 	electric_engine_04_dm {
-		speed:r = 2.2
+		speed:r = 3
 		completely:b = true
-		onlySurfaceRepair:b = true
+		onlySurfaceRepair:b = false
 	}
 	electric_engine_05_dm {
-		speed:r = 2.2
+		speed:r = 3
 		completely:b = true
-		onlySurfaceRepair:b = true
+		onlySurfaceRepair:b = false
 	}
 	electric_engine_06_dm {
-		speed:r = 2.2
+		speed:r = 3
 		completely:b = true
-		onlySurfaceRepair:b = true
+		onlySurfaceRepair:b = false
 	}
 }
 secondaryShattersWithoutPenetration {
@@ -6984,6 +7031,7 @@ xrayFilter {
 		partClass:t = "power_system"
 		partClass:t = "radiator"
 		partClass:t = "funnel_NN"
+		partClass:t = "battery_NN"
 	}
 	crew {
 		isTank:b = true
@@ -7069,11 +7117,15 @@ xrayFilter {
 		partClass:t = "fire_director_mount_NN"
 		partClass:t = "rangefinder_NN"
 		partClass:t = "rangefinder_mount_NN"
+		partClass:t = "periscope"
+		partClass:t = "periscope_NN"
 	}
 	damage_control_ship {
 		isShip:b = true
 		partClass:t = "pump"
 		partClass:t = "at_bulge_NN"
+		partClass:t = "ballast_tank_NN"
+		partClass:t = "air_tank_NN"
 	}
 	crew_ship {
 		isShip:b = true

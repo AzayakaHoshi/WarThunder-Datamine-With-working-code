@@ -3089,6 +3089,7 @@ cockpit {
 				type:t = "AN/APG-67"
 				type:t = "AN/APG-76 / AN/ASX-1"
 				type:t = "AN/APG-79"
+				type:t = "AN/APG-81"
 				type:t = "AN/APG-83"
 				type:t = "Thales RDY"
 				type:t = "N019"
@@ -3103,6 +3104,7 @@ cockpit {
 				type:t = "Type 1473"
 				type:t = "KLJ-10A"
 				type:t = "KLJ-16"
+				type:t = "KLJ-35"
 				type:t = "ELTA EL/M-2001B"
 				type:t = "ELTA EL/M-2052"
 				type:t = "PS-37"
@@ -3203,6 +3205,16 @@ cockpit {
 				type:t = "AN/APG-65"
 				type:t = "AN/APG-67"
 				type:t = "AN/APG-79"
+			}
+			group {
+				name:t = "F-35"
+				detectLaunch:b = true
+				type:t = "AN/APG-81"
+			}
+			group {
+				name:t = "J-35"
+				detectLaunch:b = true
+				type:t = "KLJ-35"
 			}
 			group {
 				name:t = "Tornado F"
@@ -3471,6 +3483,14 @@ cockpit {
 				group:t = "F-18"
 			}
 			targetsDirectionGroup {
+				text:t = "F35"
+				group:t = "F-35"
+			}
+			targetsDirectionGroup {
+				text:t = "J35"
+				group:t = "J-35"
+			}
+			targetsDirectionGroup {
 				text:t = "TRF"
 				group:t = "Tornado F"
 			}
@@ -3601,10 +3621,12 @@ cockpit {
 				group:t = "F-15"
 				group:t = "F-16"
 				group:t = "F-18"
+				group:t = "F-35"
 				group:t = "Tornado F"
 				group:t = "Mirage 2000"
 				group:t = "J-39"
 				group:t = "JF-17"
+				group:t = "J-35"
 				group:t = "ARH"
 			}
 			targetsPresenceGroup {
@@ -3664,7 +3686,6 @@ cockpit {
 	multifunctionDisplays {
 		display {
 			textureArea:p4 = 0, 0, 0.5, 0.5
-			cameraFromShell:b = true
 			page {
 				type:t = "radar"
 				font:t = "usa_ils"
@@ -3689,10 +3710,12 @@ cockpit {
 			}
 			page {
 				type:t = "thermal"
+				cameraFromShell:b = true
 				turretIdx:i = 0
 			}
 			page {
 				type:t = "target_tracking"
+				cameraFromShell:b = true
 				turretIdx:i = 0
 			}
 			page {
@@ -3749,13 +3772,14 @@ cockpit {
 		}
 		display {
 			textureArea:p4 = 0.5, 0.5, 1, 1
-			cameraFromTargetingPod:b = true
 			page {
 				type:t = "thermal"
+				cameraFromTargetingPod:b = true
 				turretIdx:i = 0
 			}
 			page {
 				type:t = "target_tracking"
+				cameraFromTargetingPod:b = true
 				turretIdx:i = 0
 			}
 			page {
@@ -4004,6 +4028,16 @@ gunnerOpticFps {
 		nvIndex:i = 1
 		name:t = "GBU53"
 	}
+	TV5 {
+		pos:p3 = 3.8, -0.25, 0
+		head:t = "optic1_turret"
+		crosshairPreset:t = "test_crosshair"
+		angularLimits:p4 = -25, 25, -40, 20
+		opticType:t = "tv"
+		turretNo:i = 0
+		nvIndex:i = 1
+		name:t = "AGM_154_C1"
+	}
 	Target {
 		pos:p3 = 0.9, 0, 0
 		head:t = "optic3_turret"
@@ -4125,6 +4159,14 @@ weapon_presets {
 	preset {
 		name:t = "f_15e_agm_154a1"
 		blk:t = "gamedata/flightModels/weaponPresets/f_15e_agm_154a1.blk"
+	}
+	preset {
+		name:t = "f_15e_agm_154c1"
+		blk:t = "gamedata/flightModels/weaponPresets/f_15e_agm_154c1.blk"
+	}
+	preset {
+		name:t = "f_15e_agm_154a"
+		blk:t = "gamedata/flightModels/weaponPresets/f_15e_agm_154a.blk"
 	}
 	preset {
 		name:t = "f_15e_agm_65d"
@@ -4794,13 +4836,47 @@ WeaponSlots {
 		WeaponPreset {
 			iconType:t = "glide_bomb_default"
 			name:t = "agm_154a1_slot2"
-			reqModification:t = "us_agm154_jsow"
+			reqModification:t = "us_jdam"
 			ShowNodes {
 				node:t = "pylon_1"
 			}
 			Weapon {
 				trigger:t = "guided bombs"
 				blk:t = "gamedata/weapons/bombguns/us_agm_154a1_jsow.blk"
+				emitter:t = "us_2000lb_gbu_8_001"
+				bullets:i = 1
+				external:b = true
+				separate:b = true
+				machLimit:r = 1.01
+			}
+		}
+		WeaponPreset {
+			iconType:t = "glide_guided_bomb_long_range_small"
+			name:t = "agm_154c1_slot2"
+			reqModification:t = "us_agm154c1_jsow"
+			ShowNodes {
+				node:t = "pylon_1"
+			}
+			Weapon {
+				trigger:t = "guided bombs"
+				blk:t = "gamedata/weapons/bombguns/us_agm_154c1_jsow.blk"
+				emitter:t = "us_2000lb_gbu_8_001"
+				bullets:i = 1
+				external:b = true
+				separate:b = true
+				machLimit:r = 1.01
+			}
+		}
+		WeaponPreset {
+			iconType:t = "glide_bomb_cluster_heat"
+			name:t = "agm_154a_slot2"
+			reqModification:t = "us_jdam"
+			ShowNodes {
+				node:t = "pylon_1"
+			}
+			Weapon {
+				trigger:t = "guided bombs"
+				blk:t = "gamedata/weapons/bombguns/us_agm_154a_jsow.blk"
 				emitter:t = "us_2000lb_gbu_8_001"
 				bullets:i = 1
 				external:b = true
@@ -5010,19 +5086,21 @@ WeaponSlots {
 			reqModification:t = "us_aim_7m"
 			Weapon {
 				trigger:t = "aam"
-				blk:t = "gamedata/weapons/rocketGuns/us_aim7m_sparrow_f_15.blk"
+				blk:t = "gamedata/weapons/rocketGuns/us_aim7m_sparrow_f_15_ejection.blk"
 				emitter:t = "aim_7e_003"
 				bullets:i = 1
 				external:b = true
 				separate:b = true
+				pylonEjectionVel:p3 = 0, -2, 2
 			}
 			Weapon {
 				trigger:t = "aam"
-				blk:t = "gamedata/weapons/rocketGuns/us_aim7m_sparrow_f_15.blk"
+				blk:t = "gamedata/weapons/rocketGuns/us_aim7m_sparrow_f_15_ejection.blk"
 				emitter:t = "aim_7e_001"
 				bullets:i = 1
 				external:b = true
 				separate:b = true
+				pylonEjectionVel:p3 = 0, -2, 2
 			}
 		}
 		WeaponPreset {
@@ -5037,19 +5115,21 @@ WeaponSlots {
 			}
 			Weapon {
 				trigger:t = "aam"
-				blk:t = "gamedata/weapons/rocketGuns/us_aim7m_sparrow_f_15.blk"
+				blk:t = "gamedata/weapons/rocketGuns/us_aim7m_sparrow_f_15_ejection.blk"
 				emitter:t = "aim_7e_007"
 				bullets:i = 1
 				external:b = true
 				separate:b = true
+				pylonEjectionVel:p3 = 0, -3, 0
 			}
 			Weapon {
 				trigger:t = "aam"
-				blk:t = "gamedata/weapons/rocketGuns/us_aim7m_sparrow_f_15.blk"
+				blk:t = "gamedata/weapons/rocketGuns/us_aim7m_sparrow_f_15_ejection.blk"
 				emitter:t = "aim_7e_005"
 				bullets:i = 1
 				external:b = true
 				separate:b = true
+				pylonEjectionVel:p3 = 0, -3, 0
 			}
 			BannedWeaponPreset {
 				slot:i = 10
@@ -5070,19 +5150,21 @@ WeaponSlots {
 			reqModification:t = "us_aim_120b_c"
 			Weapon {
 				trigger:t = "aam"
-				blk:t = "gamedata/weapons/rocketGuns/us_aim_120b.blk"
+				blk:t = "gamedata/weapons/rocketGuns/us_aim_120b_ejection.blk"
 				emitter:t = "aim_7e_003"
 				bullets:i = 1
 				external:b = true
 				separate:b = true
+				pylonEjectionVel:p3 = 0, -2, 2
 			}
 			Weapon {
 				trigger:t = "aam"
-				blk:t = "gamedata/weapons/rocketGuns/us_aim_120b.blk"
+				blk:t = "gamedata/weapons/rocketGuns/us_aim_120b_ejection.blk"
 				emitter:t = "aim_7e_001"
 				bullets:i = 1
 				external:b = true
 				separate:b = true
+				pylonEjectionVel:p3 = 0, -2, 2
 			}
 		}
 		WeaponPreset {
@@ -5097,19 +5179,21 @@ WeaponSlots {
 			}
 			Weapon {
 				trigger:t = "aam"
-				blk:t = "gamedata/weapons/rocketGuns/us_aim_120b.blk"
+				blk:t = "gamedata/weapons/rocketGuns/us_aim_120b_ejection.blk"
 				emitter:t = "aim_7e_007"
 				bullets:i = 1
 				external:b = true
 				separate:b = true
+				pylonEjectionVel:p3 = 0, -3, 0
 			}
 			Weapon {
 				trigger:t = "aam"
-				blk:t = "gamedata/weapons/rocketGuns/us_aim_120b.blk"
+				blk:t = "gamedata/weapons/rocketGuns/us_aim_120b_ejection.blk"
 				emitter:t = "aim_7e_005"
 				bullets:i = 1
 				external:b = true
 				separate:b = true
+				pylonEjectionVel:p3 = 0, -3, 0
 			}
 			BannedWeaponPreset {
 				slot:i = 10
@@ -5130,19 +5214,21 @@ WeaponSlots {
 			reqModification:t = "us_aim_120b_c"
 			Weapon {
 				trigger:t = "aam"
-				blk:t = "gamedata/weapons/rocketGuns/us_aim_120c_5.blk"
+				blk:t = "gamedata/weapons/rocketGuns/us_aim_120c_5_ejection.blk"
 				emitter:t = "aim_7e_003"
 				bullets:i = 1
 				external:b = true
 				separate:b = true
+				pylonEjectionVel:p3 = 0, -2, 2
 			}
 			Weapon {
 				trigger:t = "aam"
-				blk:t = "gamedata/weapons/rocketGuns/us_aim_120c_5.blk"
+				blk:t = "gamedata/weapons/rocketGuns/us_aim_120c_5_ejection.blk"
 				emitter:t = "aim_7e_001"
 				bullets:i = 1
 				external:b = true
 				separate:b = true
+				pylonEjectionVel:p3 = 0, -2, 2
 			}
 		}
 		WeaponPreset {
@@ -5157,19 +5243,21 @@ WeaponSlots {
 			}
 			Weapon {
 				trigger:t = "aam"
-				blk:t = "gamedata/weapons/rocketGuns/us_aim_120c_5.blk"
+				blk:t = "gamedata/weapons/rocketGuns/us_aim_120c_5_ejection.blk"
 				emitter:t = "aim_7e_007"
 				bullets:i = 1
 				external:b = true
 				separate:b = true
+				pylonEjectionVel:p3 = 0, -3, 0
 			}
 			Weapon {
 				trigger:t = "aam"
-				blk:t = "gamedata/weapons/rocketGuns/us_aim_120c_5.blk"
+				blk:t = "gamedata/weapons/rocketGuns/us_aim_120c_5_ejection.blk"
 				emitter:t = "aim_7e_005"
 				bullets:i = 1
 				external:b = true
 				separate:b = true
+				pylonEjectionVel:p3 = 0, -3, 0
 			}
 			BannedWeaponPreset {
 				slot:i = 10
@@ -7185,7 +7273,7 @@ WeaponSlots {
 		WeaponPreset {
 			iconType:t = "glide_bomb_ptb_fuse_default"
 			name:t = "agm_154a1_slot5_fuel_tank"
-			reqModification:t = "us_agm154_jsow"
+			reqModification:t = "us_jdam"
 			ShowNodes {
 				node:t = "pylon_4"
 				node:t = "pylon_4_holder"
@@ -7213,6 +7301,154 @@ WeaponSlots {
 			Weapon {
 				trigger:t = "guided bombs"
 				blk:t = "gamedata/weapons/bombguns/us_agm_154a1_jsow.blk"
+				emitter:t = "250lb_mk_81_006"
+				bullets:i = 1
+				external:b = true
+				separate:b = true
+				machLimit:r = 1.01
+			}
+			BannedWeaponPreset {
+				slot:i = 4
+				preset:t = "aim_7m_slot4"
+			}
+			BannedWeaponPreset {
+				slot:i = 4
+				preset:t = "aim_7m_tank_slot4"
+			}
+			BannedWeaponPreset {
+				slot:i = 4
+				preset:t = "aim_120b_slot4"
+			}
+			BannedWeaponPreset {
+				slot:i = 4
+				preset:t = "aim_120c_slot4"
+			}
+			BannedWeaponPreset {
+				slot:i = 4
+				preset:t = "aim_120b_tank_slot4"
+			}
+			BannedWeaponPreset {
+				slot:i = 4
+				preset:t = "aim_120c_tank_slot4"
+			}
+			BannedWeaponPreset {
+				slot:i = 10
+				preset:t = "aim_7m_slot10"
+			}
+			BannedWeaponPreset {
+				slot:i = 10
+				preset:t = "aim_120b_slot10"
+			}
+			BannedWeaponPreset {
+				slot:i = 10
+				preset:t = "aim_120c_slot10"
+			}
+		}
+		WeaponPreset {
+			iconType:t = "glide_bomb_ptb_fuse_default"
+			name:t = "agm_154c1_slot5_fuel_tank"
+			reqModification:t = "us_agm154c1_jsow"
+			ShowNodes {
+				node:t = "pylon_4"
+				node:t = "pylon_4_holder"
+				node:t = "pylon_5"
+				node:t = "pylon_5_holder"
+				node:t = "pylon_6"
+				node:t = "pylon_6_holder"
+				node:t = "pylon_10"
+				node:t = "pylon_10_holder"
+				node:t = "pylon_10_bomb_locks"
+				node:t = "fuel_tank1"
+			}
+			ShowDmParts {
+				node:t = "tank10_dm"
+			}
+			Weapon {
+				trigger:t = "fuel tanks"
+				blk:t = "gamedata/weapons/drop_tank/us_750_gal_fastpack_f_15c_left.blk"
+				emitter:t = "fuel_tank1"
+				bullets:i = 1
+				external:b = true
+				jettisonable:b = false
+				dragCx:r = 0.028
+			}
+			Weapon {
+				trigger:t = "guided bombs"
+				blk:t = "gamedata/weapons/bombguns/us_agm_154c1_jsow.blk"
+				emitter:t = "250lb_mk_81_006"
+				bullets:i = 1
+				external:b = true
+				separate:b = true
+				machLimit:r = 1.01
+			}
+			BannedWeaponPreset {
+				slot:i = 4
+				preset:t = "aim_7m_slot4"
+			}
+			BannedWeaponPreset {
+				slot:i = 4
+				preset:t = "aim_7m_tank_slot4"
+			}
+			BannedWeaponPreset {
+				slot:i = 4
+				preset:t = "aim_120b_slot4"
+			}
+			BannedWeaponPreset {
+				slot:i = 4
+				preset:t = "aim_120c_slot4"
+			}
+			BannedWeaponPreset {
+				slot:i = 4
+				preset:t = "aim_120b_tank_slot4"
+			}
+			BannedWeaponPreset {
+				slot:i = 4
+				preset:t = "aim_120c_tank_slot4"
+			}
+			BannedWeaponPreset {
+				slot:i = 10
+				preset:t = "aim_7m_slot10"
+			}
+			BannedWeaponPreset {
+				slot:i = 10
+				preset:t = "aim_120b_slot10"
+			}
+			BannedWeaponPreset {
+				slot:i = 10
+				preset:t = "aim_120c_slot10"
+			}
+		}
+		WeaponPreset {
+			iconType:t = "glide_bomb_ptb_fuse_cluster_heat"
+			name:t = "agm_154a_slot5_fuel_tank"
+			reqModification:t = "us_jdam"
+			ShowNodes {
+				node:t = "pylon_4"
+				node:t = "pylon_4_holder"
+				node:t = "pylon_5"
+				node:t = "pylon_5_holder"
+				node:t = "pylon_6"
+				node:t = "pylon_6_holder"
+				node:t = "pylon_10"
+				node:t = "pylon_10_holder"
+				node:t = "pylon_10_bomb_locks"
+				node:t = "fuel_tank1"
+			}
+			ShowDmParts {
+				node:t = "tank10_dm"
+			}
+			Weapon {
+				trigger:t = "fuel tanks"
+				blk:t = "gamedata/weapons/drop_tank/us_750_gal_fastpack_f_15c_left.blk"
+				emitter:t = "fuel_tank1"
+				bullets:i = 1
+				external:b = true
+				jettisonable:b = false
+				dragCx:r = 0.028
+			}
+			Weapon {
+				trigger:t = "guided bombs"
+				blk:t = "gamedata/weapons/bombguns/us_agm_154a_jsow.blk"
 				emitter:t = "250lb_mk_81_006"
 				bullets:i = 1
 				external:b = true
@@ -7942,7 +8178,7 @@ WeaponSlots {
 		WeaponPreset {
 			iconType:t = "glide_bomb_default"
 			name:t = "agm_154a1_slot5"
-			reqModification:t = "us_agm154_jsow"
+			reqModification:t = "us_jdam"
 			ShowNodes {
 				node:t = "pylon_4"
 				node:t = "pylon_4_holder"
@@ -7958,6 +8194,130 @@ WeaponSlots {
 			Weapon {
 				trigger:t = "guided bombs"
 				blk:t = "gamedata/weapons/bombguns/us_agm_154a1_jsow.blk"
+				emitter:t = "250lb_mk_81_006"
+				bullets:i = 1
+				external:b = true
+				separate:b = true
+				machLimit:r = 1.01
+			}
+			BannedWeaponPreset {
+				slot:i = 4
+				preset:t = "aim_7m_slot4"
+			}
+			BannedWeaponPreset {
+				slot:i = 4
+				preset:t = "aim_7m_tank_slot4"
+			}
+			BannedWeaponPreset {
+				slot:i = 4
+				preset:t = "aim_120b_slot4"
+			}
+			BannedWeaponPreset {
+				slot:i = 4
+				preset:t = "aim_120c_slot4"
+			}
+			BannedWeaponPreset {
+				slot:i = 4
+				preset:t = "aim_120b_tank_slot4"
+			}
+			BannedWeaponPreset {
+				slot:i = 4
+				preset:t = "aim_120c_tank_slot4"
+			}
+			BannedWeaponPreset {
+				slot:i = 10
+				preset:t = "aim_7m_slot10"
+			}
+			BannedWeaponPreset {
+				slot:i = 10
+				preset:t = "aim_120b_slot10"
+			}
+			BannedWeaponPreset {
+				slot:i = 10
+				preset:t = "aim_120c_slot10"
+			}
+		}
+		WeaponPreset {
+			iconType:t = "glide_guided_bomb_long_range_small"
+			name:t = "agm_154c1_slot5"
+			reqModification:t = "us_agm154c1_jsow"
+			ShowNodes {
+				node:t = "pylon_4"
+				node:t = "pylon_4_holder"
+				node:t = "pylon_5"
+				node:t = "pylon_5_holder"
+				node:t = "pylon_6"
+				node:t = "pylon_6_holder"
+				node:t = "pylon_10"
+				node:t = "pylon_10_holder"
+				node:t = "pylon_10_bomb_locks"
+				node:t = "fuel_tank1"
+			}
+			Weapon {
+				trigger:t = "guided bombs"
+				blk:t = "gamedata/weapons/bombguns/us_agm_154c1_jsow.blk"
+				emitter:t = "250lb_mk_81_006"
+				bullets:i = 1
+				external:b = true
+				separate:b = true
+				machLimit:r = 1.01
+			}
+			BannedWeaponPreset {
+				slot:i = 4
+				preset:t = "aim_7m_slot4"
+			}
+			BannedWeaponPreset {
+				slot:i = 4
+				preset:t = "aim_7m_tank_slot4"
+			}
+			BannedWeaponPreset {
+				slot:i = 4
+				preset:t = "aim_120b_slot4"
+			}
+			BannedWeaponPreset {
+				slot:i = 4
+				preset:t = "aim_120c_slot4"
+			}
+			BannedWeaponPreset {
+				slot:i = 4
+				preset:t = "aim_120b_tank_slot4"
+			}
+			BannedWeaponPreset {
+				slot:i = 4
+				preset:t = "aim_120c_tank_slot4"
+			}
+			BannedWeaponPreset {
+				slot:i = 10
+				preset:t = "aim_7m_slot10"
+			}
+			BannedWeaponPreset {
+				slot:i = 10
+				preset:t = "aim_120b_slot10"
+			}
+			BannedWeaponPreset {
+				slot:i = 10
+				preset:t = "aim_120c_slot10"
+			}
+		}
+		WeaponPreset {
+			iconType:t = "glide_bomb_cluster_heat"
+			name:t = "agm_154a_slot5"
+			reqModification:t = "us_jdam"
+			ShowNodes {
+				node:t = "pylon_4"
+				node:t = "pylon_4_holder"
+				node:t = "pylon_5"
+				node:t = "pylon_5_holder"
+				node:t = "pylon_6"
+				node:t = "pylon_6_holder"
+				node:t = "pylon_10"
+				node:t = "pylon_10_holder"
+				node:t = "pylon_10_bomb_locks"
+				node:t = "fuel_tank1"
+			}
+			Weapon {
+				trigger:t = "guided bombs"
+				blk:t = "gamedata/weapons/bombguns/us_agm_154a_jsow.blk"
 				emitter:t = "250lb_mk_81_006"
 				bullets:i = 1
 				external:b = true
@@ -8426,7 +8786,7 @@ WeaponSlots {
 		WeaponPreset {
 			iconType:t = "glide_bomb_default"
 			name:t = "agm_154a1_slot7"
-			reqModification:t = "us_agm154_jsow"
+			reqModification:t = "us_jdam"
 			ShowNodes {
 				node:t = "pylon_3"
 				node:t = "pylon_3_holder"
@@ -8434,6 +8794,42 @@ WeaponSlots {
 			Weapon {
 				trigger:t = "guided bombs"
 				blk:t = "gamedata/weapons/bombguns/us_agm_154a1_jsow.blk"
+				emitter:t = "us_2000lb_gbu_8_002"
+				bullets:i = 1
+				external:b = true
+				separate:b = true
+				machLimit:r = 1.01
+			}
+		}
+		WeaponPreset {
+			iconType:t = "glide_guided_bomb_long_range_small"
+			name:t = "agm_154c1_slot7"
+			reqModification:t = "us_agm154c1_jsow"
+			ShowNodes {
+				node:t = "pylon_3"
+				node:t = "pylon_3_holder"
+			}
+			Weapon {
+				trigger:t = "guided bombs"
+				blk:t = "gamedata/weapons/bombguns/us_agm_154c1_jsow.blk"
+				emitter:t = "us_2000lb_gbu_8_002"
+				bullets:i = 1
+				external:b = true
+				separate:b = true
+				machLimit:r = 1.01
+			}
+		}
+		WeaponPreset {
+			iconType:t = "glide_bomb_cluster_heat"
+			name:t = "agm_154a_slot7"
+			reqModification:t = "us_jdam"
+			ShowNodes {
+				node:t = "pylon_3"
+				node:t = "pylon_3_holder"
+			}
+			Weapon {
+				trigger:t = "guided bombs"
+				blk:t = "gamedata/weapons/bombguns/us_agm_154a_jsow.blk"
 				emitter:t = "us_2000lb_gbu_8_002"
 				bullets:i = 1
 				external:b = true
@@ -10352,7 +10748,7 @@ WeaponSlots {
 		WeaponPreset {
 			iconType:t = "glide_bomb_ptb_fuse_default"
 			name:t = "agm_154a1_slot9_fuel_tank"
-			reqModification:t = "us_agm154_jsow"
+			reqModification:t = "us_jdam"
 			ShowNodes {
 				node:t = "pylon_7"
 				node:t = "pylon_7_holder"
@@ -10380,6 +10776,154 @@ WeaponSlots {
 			Weapon {
 				trigger:t = "guided bombs"
 				blk:t = "gamedata/weapons/bombguns/us_agm_154a1_jsow.blk"
+				emitter:t = "250lb_mk_81_010"
+				bullets:i = 1
+				external:b = true
+				separate:b = true
+				machLimit:r = 1.01
+			}
+			BannedWeaponPreset {
+				slot:i = 4
+				preset:t = "aim_7m_slot4"
+			}
+			BannedWeaponPreset {
+				slot:i = 4
+				preset:t = "aim_120b_slot4"
+			}
+			BannedWeaponPreset {
+				slot:i = 4
+				preset:t = "aim_120c_slot4"
+			}
+			BannedWeaponPreset {
+				slot:i = 10
+				preset:t = "aim_7m_slot10"
+			}
+			BannedWeaponPreset {
+				slot:i = 10
+				preset:t = "aim_120b_slot10"
+			}
+			BannedWeaponPreset {
+				slot:i = 10
+				preset:t = "aim_120c_slot10"
+			}
+			BannedWeaponPreset {
+				slot:i = 10
+				preset:t = "aim_7m_tank_slot10"
+			}
+			BannedWeaponPreset {
+				slot:i = 10
+				preset:t = "aim_120b_tank_slot10"
+			}
+			BannedWeaponPreset {
+				slot:i = 10
+				preset:t = "aim_120c_tank_slot10"
+			}
+		}
+		WeaponPreset {
+			iconType:t = "glide_bomb_ptb_fuse_default"
+			name:t = "agm_154c1_slot9_fuel_tank"
+			reqModification:t = "us_agm154c1_jsow"
+			ShowNodes {
+				node:t = "pylon_7"
+				node:t = "pylon_7_holder"
+				node:t = "pylon_8"
+				node:t = "pylon_8_holder"
+				node:t = "pylon_9"
+				node:t = "pylon_9_holder"
+				node:t = "pylon_11"
+				node:t = "pylon_11_holder"
+				node:t = "pylon_11_bomb_locks"
+				node:t = "fuel_tank2"
+			}
+			ShowDmParts {
+				node:t = "tank11_dm"
+			}
+			Weapon {
+				trigger:t = "fuel tanks"
+				blk:t = "gamedata/weapons/drop_tank/us_750_gal_fastpack_f_15c_left.blk"
+				emitter:t = "fuel_tank2"
+				bullets:i = 1
+				external:b = true
+				jettisonable:b = false
+				dragCx:r = 0.028
+			}
+			Weapon {
+				trigger:t = "guided bombs"
+				blk:t = "gamedata/weapons/bombguns/us_agm_154c1_jsow.blk"
+				emitter:t = "250lb_mk_81_010"
+				bullets:i = 1
+				external:b = true
+				separate:b = true
+				machLimit:r = 1.01
+			}
+			BannedWeaponPreset {
+				slot:i = 4
+				preset:t = "aim_7m_slot4"
+			}
+			BannedWeaponPreset {
+				slot:i = 4
+				preset:t = "aim_120b_slot4"
+			}
+			BannedWeaponPreset {
+				slot:i = 4
+				preset:t = "aim_120c_slot4"
+			}
+			BannedWeaponPreset {
+				slot:i = 10
+				preset:t = "aim_7m_slot10"
+			}
+			BannedWeaponPreset {
+				slot:i = 10
+				preset:t = "aim_120b_slot10"
+			}
+			BannedWeaponPreset {
+				slot:i = 10
+				preset:t = "aim_120c_slot10"
+			}
+			BannedWeaponPreset {
+				slot:i = 10
+				preset:t = "aim_7m_tank_slot10"
+			}
+			BannedWeaponPreset {
+				slot:i = 10
+				preset:t = "aim_120b_tank_slot10"
+			}
+			BannedWeaponPreset {
+				slot:i = 10
+				preset:t = "aim_120c_tank_slot10"
+			}
+		}
+		WeaponPreset {
+			iconType:t = "glide_bomb_ptb_fuse_cluster_heat"
+			name:t = "agm_154a_slot9_fuel_tank"
+			reqModification:t = "us_jdam"
+			ShowNodes {
+				node:t = "pylon_7"
+				node:t = "pylon_7_holder"
+				node:t = "pylon_8"
+				node:t = "pylon_8_holder"
+				node:t = "pylon_9"
+				node:t = "pylon_9_holder"
+				node:t = "pylon_11"
+				node:t = "pylon_11_holder"
+				node:t = "pylon_11_bomb_locks"
+				node:t = "fuel_tank2"
+			}
+			ShowDmParts {
+				node:t = "tank11_dm"
+			}
+			Weapon {
+				trigger:t = "fuel tanks"
+				blk:t = "gamedata/weapons/drop_tank/us_750_gal_fastpack_f_15c_left.blk"
+				emitter:t = "fuel_tank2"
+				bullets:i = 1
+				external:b = true
+				jettisonable:b = false
+				dragCx:r = 0.028
+			}
+			Weapon {
+				trigger:t = "guided bombs"
+				blk:t = "gamedata/weapons/bombguns/us_agm_154a_jsow.blk"
 				emitter:t = "250lb_mk_81_010"
 				bullets:i = 1
 				external:b = true
@@ -11273,7 +11817,7 @@ WeaponSlots {
 		WeaponPreset {
 			iconType:t = "glide_bomb_default"
 			name:t = "agm_154a1_slot9"
-			reqModification:t = "us_agm154_jsow"
+			reqModification:t = "us_jdam"
 			ShowNodes {
 				node:t = "pylon_7"
 				node:t = "pylon_7_holder"
@@ -11289,6 +11833,130 @@ WeaponSlots {
 			Weapon {
 				trigger:t = "guided bombs"
 				blk:t = "gamedata/weapons/bombguns/us_agm_154a1_jsow.blk"
+				emitter:t = "250lb_mk_81_010"
+				bullets:i = 1
+				external:b = true
+				separate:b = true
+				machLimit:r = 1.01
+			}
+			BannedWeaponPreset {
+				slot:i = 4
+				preset:t = "aim_7m_slot4"
+			}
+			BannedWeaponPreset {
+				slot:i = 4
+				preset:t = "aim_120b_slot4"
+			}
+			BannedWeaponPreset {
+				slot:i = 4
+				preset:t = "aim_120c_slot4"
+			}
+			BannedWeaponPreset {
+				slot:i = 10
+				preset:t = "aim_7m_slot10"
+			}
+			BannedWeaponPreset {
+				slot:i = 10
+				preset:t = "aim_120b_slot10"
+			}
+			BannedWeaponPreset {
+				slot:i = 10
+				preset:t = "aim_120c_slot10"
+			}
+			BannedWeaponPreset {
+				slot:i = 10
+				preset:t = "aim_7m_tank_slot10"
+			}
+			BannedWeaponPreset {
+				slot:i = 10
+				preset:t = "aim_120b_tank_slot10"
+			}
+			BannedWeaponPreset {
+				slot:i = 10
+				preset:t = "aim_120c_tank_slot10"
+			}
+		}
+		WeaponPreset {
+			iconType:t = "glide_guided_bomb_long_range_small"
+			name:t = "agm_154c1_slot9"
+			reqModification:t = "us_agm154c1_jsow"
+			ShowNodes {
+				node:t = "pylon_7"
+				node:t = "pylon_7_holder"
+				node:t = "pylon_8"
+				node:t = "pylon_8_holder"
+				node:t = "pylon_9"
+				node:t = "pylon_9_holder"
+				node:t = "pylon_11"
+				node:t = "pylon_11_holder"
+				node:t = "pylon_11_bomb_locks"
+				node:t = "fuel_tank2"
+			}
+			Weapon {
+				trigger:t = "guided bombs"
+				blk:t = "gamedata/weapons/bombguns/us_agm_154c1_jsow.blk"
+				emitter:t = "250lb_mk_81_010"
+				bullets:i = 1
+				external:b = true
+				separate:b = true
+				machLimit:r = 1.01
+			}
+			BannedWeaponPreset {
+				slot:i = 4
+				preset:t = "aim_7m_slot4"
+			}
+			BannedWeaponPreset {
+				slot:i = 4
+				preset:t = "aim_120b_slot4"
+			}
+			BannedWeaponPreset {
+				slot:i = 4
+				preset:t = "aim_120c_slot4"
+			}
+			BannedWeaponPreset {
+				slot:i = 10
+				preset:t = "aim_7m_slot10"
+			}
+			BannedWeaponPreset {
+				slot:i = 10
+				preset:t = "aim_120b_slot10"
+			}
+			BannedWeaponPreset {
+				slot:i = 10
+				preset:t = "aim_120c_slot10"
+			}
+			BannedWeaponPreset {
+				slot:i = 10
+				preset:t = "aim_7m_tank_slot10"
+			}
+			BannedWeaponPreset {
+				slot:i = 10
+				preset:t = "aim_120b_tank_slot10"
+			}
+			BannedWeaponPreset {
+				slot:i = 10
+				preset:t = "aim_120c_tank_slot10"
+			}
+		}
+		WeaponPreset {
+			iconType:t = "glide_bomb_cluster_heat"
+			name:t = "agm_154a_slot9"
+			reqModification:t = "us_jdam"
+			ShowNodes {
+				node:t = "pylon_7"
+				node:t = "pylon_7_holder"
+				node:t = "pylon_8"
+				node:t = "pylon_8_holder"
+				node:t = "pylon_9"
+				node:t = "pylon_9_holder"
+				node:t = "pylon_11"
+				node:t = "pylon_11_holder"
+				node:t = "pylon_11_bomb_locks"
+				node:t = "fuel_tank2"
+			}
+			Weapon {
+				trigger:t = "guided bombs"
+				blk:t = "gamedata/weapons/bombguns/us_agm_154a_jsow.blk"
 				emitter:t = "250lb_mk_81_010"
 				bullets:i = 1
 				external:b = true
@@ -11484,19 +12152,21 @@ WeaponSlots {
 			reqModification:t = "us_aim_7m"
 			Weapon {
 				trigger:t = "aam"
-				blk:t = "gamedata/weapons/rocketGuns/us_aim7m_sparrow_f_15.blk"
+				blk:t = "gamedata/weapons/rocketGuns/us_aim7m_sparrow_f_15_ejection.blk"
 				emitter:t = "aim_7e_004"
 				bullets:i = 1
 				external:b = true
 				separate:b = true
+				pylonEjectionVel:p3 = 0, -2, -2
 			}
 			Weapon {
 				trigger:t = "aam"
-				blk:t = "gamedata/weapons/rocketGuns/us_aim7m_sparrow_f_15.blk"
+				blk:t = "gamedata/weapons/rocketGuns/us_aim7m_sparrow_f_15_ejection.blk"
 				emitter:t = "aim_7e_002"
 				bullets:i = 1
 				external:b = true
 				separate:b = true
+				pylonEjectionVel:p3 = 0, -2, -2
 			}
 		}
 		WeaponPreset {
@@ -11511,19 +12181,21 @@ WeaponSlots {
 			}
 			Weapon {
 				trigger:t = "aam"
-				blk:t = "gamedata/weapons/rocketGuns/us_aim7m_sparrow_f_15.blk"
+				blk:t = "gamedata/weapons/rocketGuns/us_aim7m_sparrow_f_15_ejection.blk"
 				emitter:t = "aim_7e_008"
 				bullets:i = 1
 				external:b = true
 				separate:b = true
+				pylonEjectionVel:p3 = 0, -3, 0
 			}
 			Weapon {
 				trigger:t = "aam"
-				blk:t = "gamedata/weapons/rocketGuns/us_aim7m_sparrow_f_15.blk"
+				blk:t = "gamedata/weapons/rocketGuns/us_aim7m_sparrow_f_15_ejection.blk"
 				emitter:t = "aim_7e_006"
 				bullets:i = 1
 				external:b = true
 				separate:b = true
+				pylonEjectionVel:p3 = 0, -3, 0
 			}
 			BannedWeaponPreset {
 				slot:i = 4
@@ -11544,19 +12216,21 @@ WeaponSlots {
 			reqModification:t = "us_aim_120b_c"
 			Weapon {
 				trigger:t = "aam"
-				blk:t = "gamedata/weapons/rocketGuns/us_aim_120b.blk"
+				blk:t = "gamedata/weapons/rocketGuns/us_aim_120b_ejection.blk"
 				emitter:t = "aim_7e_004"
 				bullets:i = 1
 				external:b = true
 				separate:b = true
+				pylonEjectionVel:p3 = 0, -2, -2
 			}
 			Weapon {
 				trigger:t = "aam"
-				blk:t = "gamedata/weapons/rocketGuns/us_aim_120b.blk"
+				blk:t = "gamedata/weapons/rocketGuns/us_aim_120b_ejection.blk"
 				emitter:t = "aim_7e_002"
 				bullets:i = 1
 				external:b = true
 				separate:b = true
+				pylonEjectionVel:p3 = 0, -2, -2
 			}
 		}
 		WeaponPreset {
@@ -11571,19 +12245,21 @@ WeaponSlots {
 			}
 			Weapon {
 				trigger:t = "aam"
-				blk:t = "gamedata/weapons/rocketGuns/us_aim_120b.blk"
+				blk:t = "gamedata/weapons/rocketGuns/us_aim_120b_ejection.blk"
 				emitter:t = "aim_7e_008"
 				bullets:i = 1
 				external:b = true
 				separate:b = true
+				pylonEjectionVel:p3 = 0, -3, 0
 			}
 			Weapon {
 				trigger:t = "aam"
-				blk:t = "gamedata/weapons/rocketGuns/us_aim_120b.blk"
+				blk:t = "gamedata/weapons/rocketGuns/us_aim_120b_ejection.blk"
 				emitter:t = "aim_7e_006"
 				bullets:i = 1
 				external:b = true
 				separate:b = true
+				pylonEjectionVel:p3 = 0, -3, 0
 			}
 			BannedWeaponPreset {
 				slot:i = 4
@@ -11604,19 +12280,21 @@ WeaponSlots {
 			reqModification:t = "us_aim_120b_c"
 			Weapon {
 				trigger:t = "aam"
-				blk:t = "gamedata/weapons/rocketGuns/us_aim_120c_5.blk"
+				blk:t = "gamedata/weapons/rocketGuns/us_aim_120c_5_ejection.blk"
 				emitter:t = "aim_7e_004"
 				bullets:i = 1
 				external:b = true
 				separate:b = true
+				pylonEjectionVel:p3 = 0, -2, -2
 			}
 			Weapon {
 				trigger:t = "aam"
-				blk:t = "gamedata/weapons/rocketGuns/us_aim_120c_5.blk"
+				blk:t = "gamedata/weapons/rocketGuns/us_aim_120c_5_ejection.blk"
 				emitter:t = "aim_7e_002"
 				bullets:i = 1
 				external:b = true
 				separate:b = true
+				pylonEjectionVel:p3 = 0, -2, -2
 			}
 		}
 		WeaponPreset {
@@ -11631,19 +12309,21 @@ WeaponSlots {
 			}
 			Weapon {
 				trigger:t = "aam"
-				blk:t = "gamedata/weapons/rocketGuns/us_aim_120c_5.blk"
+				blk:t = "gamedata/weapons/rocketGuns/us_aim_120c_5_ejection.blk"
 				emitter:t = "aim_7e_008"
 				bullets:i = 1
 				external:b = true
 				separate:b = true
+				pylonEjectionVel:p3 = 0, -3, 0
 			}
 			Weapon {
 				trigger:t = "aam"
-				blk:t = "gamedata/weapons/rocketGuns/us_aim_120c_5.blk"
+				blk:t = "gamedata/weapons/rocketGuns/us_aim_120c_5_ejection.blk"
 				emitter:t = "aim_7e_006"
 				bullets:i = 1
 				external:b = true
 				separate:b = true
+				pylonEjectionVel:p3 = 0, -3, 0
 			}
 			BannedWeaponPreset {
 				slot:i = 4
@@ -12124,13 +12804,47 @@ WeaponSlots {
 		WeaponPreset {
 			iconType:t = "glide_bomb_default"
 			name:t = "agm_154a1_slot12"
-			reqModification:t = "us_agm154_jsow"
+			reqModification:t = "us_jdam"
 			ShowNodes {
 				node:t = "pylon_2"
 			}
 			Weapon {
 				trigger:t = "guided bombs"
 				blk:t = "gamedata/weapons/bombguns/us_agm_154a1_jsow.blk"
+				emitter:t = "us_2000lb_gbu_8_003"
+				bullets:i = 1
+				external:b = true
+				separate:b = true
+				machLimit:r = 1.01
+			}
+		}
+		WeaponPreset {
+			iconType:t = "glide_guided_bomb_long_range_small"
+			name:t = "agm_154c1_slot12"
+			reqModification:t = "us_agm154c1_jsow"
+			ShowNodes {
+				node:t = "pylon_2"
+			}
+			Weapon {
+				trigger:t = "guided bombs"
+				blk:t = "gamedata/weapons/bombguns/us_agm_154c1_jsow.blk"
+				emitter:t = "us_2000lb_gbu_8_003"
+				bullets:i = 1
+				external:b = true
+				separate:b = true
+				machLimit:r = 1.01
+			}
+		}
+		WeaponPreset {
+			iconType:t = "glide_bomb_cluster_heat"
+			name:t = "agm_154a_slot12"
+			reqModification:t = "us_jdam"
+			ShowNodes {
+				node:t = "pylon_2"
+			}
+			Weapon {
+				trigger:t = "guided bombs"
+				blk:t = "gamedata/weapons/bombguns/us_agm_154a_jsow.blk"
 				emitter:t = "us_2000lb_gbu_8_003"
 				bullets:i = 1
 				external:b = true
@@ -13530,7 +14244,7 @@ modifications {
 		modClass:t = "weapon"
 		tier:i = 3
 	}
-	us_agm154_jsow {
+	us_agm154c1_jsow {
 		prevModification:t = "us_apkws"
 		modClass:t = "weapon"
 		tier:i = 4

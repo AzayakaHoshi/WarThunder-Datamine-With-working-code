@@ -1186,6 +1186,11 @@ DamageParts {
 			armorThickness:r = 5
 			hp:r = 50
 		}
+		gun_barrel_09_dm {
+			armorThrough:r = 10
+			armorThickness:r = 5
+			hp:r = 50
+		}
 	}
 	tracks {
 		armorClass:t = "tank_traks"
@@ -1352,6 +1357,7 @@ DamageParts {
 		turret_hydraulics_01_dm {
 			hp:r = 250
 			armorThrough:r = 15
+			fireParamsPreset:t = "hydraulic_internal"
 		}
 		turret_hydraulics_02_dm {
 			hp:r = 250
@@ -2518,6 +2524,62 @@ DamageEffects {
 		onKill {
 			fire:r = 1
 			fHitCritical:b = true
+			action {
+				kill:b = true
+				type:t = "secondaryDamage"
+				part:t = "turret_hydraulics_01_dm"
+			}
+		}
+	}
+	part {
+		name:t = "turret_hydraulics_01_dm"
+		onHit {
+			damageType:t = "cumulative"
+			fire:r = 0.2
+			damage:r = 75
+			fHitCritical:b = true
+		}
+		onHit {
+			damageType:t = "explosion"
+			fire:r = 0.3
+			damage:r = 30
+			fHitCritical:b = true
+		}
+		onHit {
+			damageType:t = "generic"
+			damageType:t = "genericLongRod"
+			fire:r = 0.05
+			damage:r = 20
+			fHitCritical:b = true
+		}
+		onHit {
+			damageType:t = "generic"
+			damageType:t = "genericLongRod"
+			fire:r = 0.1
+			damage:r = 70
+			fHitCritical:b = true
+		}
+		onHit {
+			damageType:t = "generic"
+			damageType:t = "genericLongRod"
+			fire:r = 0.3
+			damage:r = 200
+			fHitCritical:b = true
+		}
+		onHit {
+			damageType:t = "generic"
+			damageType:t = "genericLongRod"
+			fire:r = 0.4
+			damage:r = 300
+			fHitCritical:b = true
+		}
+		onHit {
+			damageType:t = "fire"
+			fire:r = 0.01
+		}
+		onKill {
+			fire:r = 1
+			fHitCritical:b = true
 		}
 	}
 	part {
@@ -3337,7 +3399,7 @@ commonWeapons {
 		ChainfireTime:r = 0
 		DelayAfterShoot:r = 5
 		AttackMaxRadius:r = 2000
-		accuracyAir:r = 0
+		accuracyAir:r = 1
 		accuracyGnd:r = 1.5
 		errMeasureVel:r = 0
 		errMeasureVelFast:r = 0
@@ -3345,6 +3407,8 @@ commonWeapons {
 		errMeasureVelDir:r = 0
 		errTargettingOn100kmph:r = 0
 		errTargetting:r = 3
+		targetPriorityDefault:i = -1
+		targetPriorityMin:i = -1
 		turret {
 			head:t = "bone_turret"
 			gun:t = "bone_gun"
@@ -3354,7 +3418,9 @@ commonWeapons {
 			verDriveDm:t = "drive_turret_v_dm"
 			horDriveDm:t = "drive_turret_h_dm"
 			verDriveDm:t = "turret_hydraulics_dm"
+			verDriveDm:t = "turret_hydraulics_01_dm"
 			horDriveDm:t = "turret_hydraulics_dm"
+			horDriveDm:t = "turret_hydraulics_01_dm"
 		}
 		limits {
 			yaw:p2 = -180, 180
@@ -3379,6 +3445,21 @@ commonWeapons {
 				row:p2 = 80, 0.02
 			}
 		}
+		targetPriority {
+			massRange:p2 = 0, 60000
+			velRange:p2 = 0, 30
+			altRange:p2 = -20000, 20000
+			heightAboveSurfaceRange:p2 = 3, 60
+			distRange:p2 = 0, 2000
+			priority:i = -1
+			reactionTime:r = 3
+		}
+		targetPriority {
+			massRange:p2 = 0, 300000
+			altRange:p2 = -20000, 20000
+			heightAboveSurfaceRange:p2 = 3, 100000
+			priority:i = -2
+		}
 	}
 	Weapon {
 		trigger:t = "gunner1"
@@ -3395,18 +3476,20 @@ commonWeapons {
 		speedPitch:r = 90
 		fireConeAngle:r = 1
 		bullets:i = 900
-		salvoAmount:r = 100
-		ChainfireTime:r = 0
-		DelayAfterShoot:r = 5
-		AttackMaxRadius:r = 2000
-		accuracyAir:r = 0
-		accuracyGnd:r = 1.5
+		fireConeAngle:r = 5
+		ChainfireTime:r = 2
+		DelayAfterShoot:r = 2
+		accuracyAir:r = 1.5
+		accuracyGnd:r = 0
 		errMeasureVel:r = 0
 		errMeasureVelFast:r = 0
-		errMeasureVelFwdShift:r = 0
+		errMeasureVelFwdShift:r = 1.5
 		errMeasureVelDir:r = 0
 		errTargettingOn100kmph:r = 0
 		errTargetting:r = 3
+		forestallTime:r = 0.1
+		targetPriorityDefault:i = -1
+		targetPriorityMin:i = -1
 		turret {
 			head:t = "bone_mg_aa_h_01"
 			gun:t = "bone_mg_aa_v_01"
@@ -3421,6 +3504,21 @@ commonWeapons {
 			lim1:p4 = -180, -167, -9, 65
 			lim2:p4 = -167, -164, 8, 65
 			lim3:p4 = -164, 180, -9, 65
+		}
+		targetPriority {
+			massRange:p2 = 0, 300000
+			velRange:p2 = 0, 50
+			altRange:p2 = -20000, 20000
+			heightAboveSurfaceRange:p2 = 3, 500
+			distRange:p2 = 0, 1500
+			priority:i = -1
+			reactionTime:r = 3
+		}
+		targetPriority {
+			massRange:p2 = 0, 300000
+			altRange:p2 = -20000, 20000
+			heightAboveSurfaceRange:p2 = 3, 100000
+			priority:i = -2
 		}
 	}
 	Weapon {
@@ -3437,18 +3535,20 @@ commonWeapons {
 		speedPitch:r = 90
 		fireConeAngle:r = 1
 		bullets:i = 1400
-		salvoAmount:r = 100
-		ChainfireTime:r = 0
-		DelayAfterShoot:r = 5
-		AttackMaxRadius:r = 2000
-		accuracyAir:r = 0
-		accuracyGnd:r = 1.5
+		fireConeAngle:r = 5
+		ChainfireTime:r = 2
+		DelayAfterShoot:r = 2
+		accuracyAir:r = 1.5
+		accuracyGnd:r = 0
 		errMeasureVel:r = 0
 		errMeasureVelFast:r = 0
-		errMeasureVelFwdShift:r = 0
+		errMeasureVelFwdShift:r = 1.5
 		errMeasureVelDir:r = 0
 		errTargettingOn100kmph:r = 0
 		errTargetting:r = 3
+		forestallTime:r = 0.1
+		targetPriorityDefault:i = -1
+		targetPriorityMin:i = -1
 		showBulletsInHud:b = false
 		turret {
 			head:t = "bone_mg_aa_h"
@@ -3459,6 +3559,21 @@ commonWeapons {
 		limits {
 			yaw:p2 = -100, 10
 			pitch:p2 = -9, 65
+		}
+		targetPriority {
+			massRange:p2 = 0, 300000
+			velRange:p2 = 0, 50
+			altRange:p2 = -20000, 20000
+			heightAboveSurfaceRange:p2 = 3, 500
+			distRange:p2 = 0, 1500
+			priority:i = -1
+			reactionTime:r = 3
+		}
+		targetPriority {
+			massRange:p2 = 0, 300000
+			altRange:p2 = -20000, 20000
+			heightAboveSurfaceRange:p2 = 3, 100000
+			priority:i = -2
 		}
 	}
 	Weapon {
@@ -3475,12 +3590,11 @@ commonWeapons {
 		fireConeAngle:r = 1
 		bullets:i = 10000
 		isBulletBelt:b = true
-		salvoAmount:r = 100
-		ChainfireTime:r = 0
-		DelayAfterShoot:r = 5
-		AttackMaxRadius:r = 2000
+		fireConeAngle:r = 15
+		ChainfireTime:r = 3
+		DelayAfterShoot:r = 3
 		accuracyAir:r = 0
-		accuracyGnd:r = 1.5
+		accuracyGnd:r = 0
 		errMeasureVel:r = 0
 		errMeasureVelFast:r = 0
 		errMeasureVelFwdShift:r = 0
@@ -3495,7 +3609,9 @@ commonWeapons {
 			verDriveDm:t = "drive_turret_v_dm"
 			horDriveDm:t = "drive_turret_h_dm"
 			verDriveDm:t = "turret_hydraulics_dm"
+			verDriveDm:t = "turret_hydraulics_01_dm"
 			horDriveDm:t = "turret_hydraulics_dm"
+			horDriveDm:t = "turret_hydraulics_01_dm"
 		}
 		limits {
 			yaw:p2 = -0, 0
@@ -3526,7 +3642,7 @@ commonWeapons {
 		ChainfireTime:r = 0
 		DelayAfterShoot:r = 5
 		AttackMaxRadius:r = 2000
-		accuracyAir:r = 0
+		accuracyAir:r = 1
 		accuracyGnd:r = 1.5
 		errMeasureVel:r = 0
 		errMeasureVelFast:r = 0
@@ -3534,6 +3650,8 @@ commonWeapons {
 		errMeasureVelDir:r = 0
 		errTargettingOn100kmph:r = 0
 		errTargetting:r = 3
+		targetPriorityDefault:i = -1
+		targetPriorityMin:i = -1
 		turret {
 			head:t = "bone_grenade"
 			gun:t = "bone_grenade"
@@ -3541,6 +3659,21 @@ commonWeapons {
 		limits {
 			yaw:p2 = -0, 0
 			pitch:p2 = 0, 0
+		}
+		targetPriority {
+			massRange:p2 = 0, 60000
+			velRange:p2 = 0, 30
+			altRange:p2 = -20000, 20000
+			heightAboveSurfaceRange:p2 = 3, 60
+			distRange:p2 = 0, 2000
+			priority:i = -1
+			reactionTime:r = 3
+		}
+		targetPriority {
+			massRange:p2 = 0, 300000
+			altRange:p2 = -20000, 20000
+			heightAboveSurfaceRange:p2 = 3, 100000
+			priority:i = -2
 		}
 	}
 	Weapon {
@@ -4533,7 +4666,7 @@ modifications {
 					ChainfireTime:r = 0
 					DelayAfterShoot:r = 5
 					AttackMaxRadius:r = 2000
-					accuracyAir:r = 0
+					accuracyAir:r = 1
 					accuracyGnd:r = 1.5
 					errMeasureVel:r = 0
 					errMeasureVelFast:r = 0
@@ -4541,6 +4674,8 @@ modifications {
 					errMeasureVelDir:r = 0
 					errTargettingOn100kmph:r = 0
 					errTargetting:r = 3
+					targetPriorityDefault:i = -1
+					targetPriorityMin:i = -1
 					turret {
 						head:t = "bone_turret"
 						gun:t = "bone_gun"
@@ -4550,7 +4685,9 @@ modifications {
 						verDriveDm:t = "drive_turret_v_dm"
 						horDriveDm:t = "drive_turret_h_dm"
 						verDriveDm:t = "turret_hydraulics_dm"
+						verDriveDm:t = "turret_hydraulics_01_dm"
 						horDriveDm:t = "turret_hydraulics_dm"
+						horDriveDm:t = "turret_hydraulics_01_dm"
 					}
 					limits {
 						yaw:p2 = -180, 180
@@ -4575,6 +4712,21 @@ modifications {
 							row:p2 = 80, 0.02
 						}
 					}
+					targetPriority {
+						massRange:p2 = 0, 60000
+						velRange:p2 = 0, 30
+						altRange:p2 = -20000, 20000
+						heightAboveSurfaceRange:p2 = 3, 60
+						distRange:p2 = 0, 2000
+						priority:i = -1
+						reactionTime:r = 3
+					}
+					targetPriority {
+						massRange:p2 = 0, 300000
+						altRange:p2 = -20000, 20000
+						heightAboveSurfaceRange:p2 = 3, 100000
+						priority:i = -2
+					}
 				}
 				Weapon {
 					trigger:t = "gunner1"
@@ -4591,18 +4743,20 @@ modifications {
 					speedPitch:r = 90
 					fireConeAngle:r = 1
 					bullets:i = 1000
-					salvoAmount:r = 100
-					ChainfireTime:r = 0
-					DelayAfterShoot:r = 5
-					AttackMaxRadius:r = 2000
-					accuracyAir:r = 0
-					accuracyGnd:r = 1.5
+					fireConeAngle:r = 5
+					ChainfireTime:r = 2
+					DelayAfterShoot:r = 2
+					accuracyAir:r = 1.5
+					accuracyGnd:r = 0
 					errMeasureVel:r = 0
 					errMeasureVelFast:r = 0
-					errMeasureVelFwdShift:r = 0
+					errMeasureVelFwdShift:r = 1.5
 					errMeasureVelDir:r = 0
 					errTargettingOn100kmph:r = 0
 					errTargetting:r = 3
+					forestallTime:r = 0.1
+					targetPriorityDefault:i = -1
+					targetPriorityMin:i = -1
 					turret {
 						head:t = "bone_mg_aa_h_01"
 						gun:t = "bone_mg_aa_v_01"
@@ -4612,6 +4766,21 @@ modifications {
 					limits {
 						yaw:p2 = -10, 170
 						pitch:p2 = -9, 20
+					}
+					targetPriority {
+						massRange:p2 = 0, 300000
+						velRange:p2 = 0, 50
+						altRange:p2 = -20000, 20000
+						heightAboveSurfaceRange:p2 = 3, 500
+						distRange:p2 = 0, 1500
+						priority:i = -1
+						reactionTime:r = 3
+					}
+					targetPriority {
+						massRange:p2 = 0, 300000
+						altRange:p2 = -20000, 20000
+						heightAboveSurfaceRange:p2 = 3, 100000
+						priority:i = -2
 					}
 				}
 				Weapon {
@@ -4628,18 +4797,20 @@ modifications {
 					speedPitch:r = 90
 					fireConeAngle:r = 1
 					bullets:i = 1400
-					salvoAmount:r = 100
-					ChainfireTime:r = 0
-					DelayAfterShoot:r = 5
-					AttackMaxRadius:r = 2000
-					accuracyAir:r = 0
-					accuracyGnd:r = 1.5
+					fireConeAngle:r = 5
+					ChainfireTime:r = 2
+					DelayAfterShoot:r = 2
+					accuracyAir:r = 1.5
+					accuracyGnd:r = 0
 					errMeasureVel:r = 0
 					errMeasureVelFast:r = 0
-					errMeasureVelFwdShift:r = 0
+					errMeasureVelFwdShift:r = 1.5
 					errMeasureVelDir:r = 0
 					errTargettingOn100kmph:r = 0
 					errTargetting:r = 3
+					forestallTime:r = 0.1
+					targetPriorityDefault:i = -1
+					targetPriorityMin:i = -1
 					showBulletsInHud:b = false
 					turret {
 						head:t = "bone_mg_aa_h"
@@ -4650,6 +4821,21 @@ modifications {
 					limits {
 						yaw:p2 = -100, -10
 						pitch:p2 = -9, 65
+					}
+					targetPriority {
+						massRange:p2 = 0, 300000
+						velRange:p2 = 0, 50
+						altRange:p2 = -20000, 20000
+						heightAboveSurfaceRange:p2 = 3, 500
+						distRange:p2 = 0, 1500
+						priority:i = -1
+						reactionTime:r = 3
+					}
+					targetPriority {
+						massRange:p2 = 0, 300000
+						altRange:p2 = -20000, 20000
+						heightAboveSurfaceRange:p2 = 3, 100000
+						priority:i = -2
 					}
 				}
 				Weapon {
@@ -4666,12 +4852,11 @@ modifications {
 					fireConeAngle:r = 1
 					bullets:i = 10000
 					isBulletBelt:b = true
-					salvoAmount:r = 100
-					ChainfireTime:r = 0
-					DelayAfterShoot:r = 5
-					AttackMaxRadius:r = 2000
+					fireConeAngle:r = 15
+					ChainfireTime:r = 3
+					DelayAfterShoot:r = 3
 					accuracyAir:r = 0
-					accuracyGnd:r = 1.5
+					accuracyGnd:r = 0
 					errMeasureVel:r = 0
 					errMeasureVelFast:r = 0
 					errMeasureVelFwdShift:r = 0
@@ -4686,7 +4871,9 @@ modifications {
 						verDriveDm:t = "drive_turret_v_dm"
 						horDriveDm:t = "drive_turret_h_dm"
 						verDriveDm:t = "turret_hydraulics_dm"
+						verDriveDm:t = "turret_hydraulics_01_dm"
 						horDriveDm:t = "turret_hydraulics_dm"
+						horDriveDm:t = "turret_hydraulics_01_dm"
 					}
 					limits {
 						yaw:p2 = -0, 0
@@ -4757,7 +4944,7 @@ modifications {
 					ChainfireTime:r = 0
 					DelayAfterShoot:r = 5
 					AttackMaxRadius:r = 2000
-					accuracyAir:r = 0
+					accuracyAir:r = 1
 					accuracyGnd:r = 1.5
 					errMeasureVel:r = 0
 					errMeasureVelFast:r = 0
@@ -4765,6 +4952,8 @@ modifications {
 					errMeasureVelDir:r = 0
 					errTargettingOn100kmph:r = 0
 					errTargetting:r = 3
+					targetPriorityDefault:i = -1
+					targetPriorityMin:i = -1
 					turret {
 						head:t = "bone_grenade"
 						gun:t = "bone_grenade"
@@ -4772,6 +4961,21 @@ modifications {
 					limits {
 						yaw:p2 = -0, 0
 						pitch:p2 = 0, 0
+					}
+					targetPriority {
+						massRange:p2 = 0, 60000
+						velRange:p2 = 0, 30
+						altRange:p2 = -20000, 20000
+						heightAboveSurfaceRange:p2 = 3, 60
+						distRange:p2 = 0, 2000
+						priority:i = -1
+						reactionTime:r = 3
+					}
+					targetPriority {
+						massRange:p2 = 0, 300000
+						altRange:p2 = -20000, 20000
+						heightAboveSurfaceRange:p2 = 3, 100000
+						priority:i = -2
 					}
 				}
 				Weapon {
@@ -5041,6 +5245,7 @@ modifications {
 		animation:t = "video/unitModifications/night_vision_system_thermal.ivf"
 		effects {
 			nightVision {
+				nightVisionDmPart:t = "fire_control_system_dm"
 				gunnerThermal {
 					resolution:ip2 = 800, 600
 					noiseFactor:r = 0.04

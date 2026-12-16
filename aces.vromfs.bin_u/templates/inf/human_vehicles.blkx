@@ -6,9 +6,19 @@ vehicle_seats_owner_components {
 
 	}
 }
+infantry_vehicle_repair {
+	infantry_vehicle_repair:tag {
+
+	}
+}
 human_vehicle_components {
 	human_controlled_vehicle:tag {
 
+	}
+	_group {
+		_tags:t = "gameClient"
+		human_vehicle_camera__viewIdx:i = 0
+		human_vehicle_camera__viewSwitchFailed:b = false
 	}
 }
 vehicle_acceleration {
@@ -29,23 +39,46 @@ vehicle_autodetect_team {
 transport_self_destruct {
 	_group {
 		_tags:t = "server"
-		transport__selfDestructDelay:r = 45
+		transport__selfDestructDelay:r = 300
 		transport__homeDistThreshold:r = 20
 		transport__abandonTimer:r = -1
 		transport__homeTm:m = [[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [0.0, 0.0, 0.0]]
 	}
 }
 requested_vehicle {
+	requested_vehicle__accessMode:i = 0
+	requested_vehicle__purchaseTeam:i = -1
+	_replicated:t = "requested_vehicle__purchasedByPlayer"
+	_replicated:t = "requested_vehicle__accessMode"
+	_replicated:t = "requested_vehicle__purchaseTeam"
+	requested_vehicle__purchasedByPlayer:eid {
+
+	}
 	_group {
 		_tags:t = "server"
 		requested_vehicle__wreckLifetime:r = 20
 		requested_vehicle__destroyAtTime:r = -1
 	}
 }
+passengers_delivery_reward {
+	_group {
+		_tags:t = "server"
+		passengers_delivery__stepDistance:r = 100
+		passengers_delivery__driverPlayerEid:eid {
+
+		}
+		passengers_delivery__passengerEids:list<eid> {
+
+		}
+		passengers_delivery__entryPositions:list<p3> {
+
+		}
+	}
+}
 supply_transport {
 	supply_transport__pointsCapacity:i = 100
-	supply_transport__loadRatePerSecond:i = 5
-	supply_transport__unloadRatePerSecond:i = 5
+	supply_transport__loadRatePerSecond:i = 20
+	supply_transport__unloadRatePerSecond:i = 20
 	supply_transport__points:i = 0
 	supply_transport__state:i = 0
 	_tracked:t = "supply_transport__points"
@@ -64,6 +97,14 @@ supply_transport {
 		supply_transport__canUnload:b = false
 	}
 	_group {
+		_tags:t = "render"
+		supply_area_wall__height:r = 0.5
+		supply_area_wall__step:r = 2
+		supply_area_wall__maxDistance:r = 150
+		supply_area_wall__fadeDistance:r = 50
+		supply_area_wall__alpha:r = 0.5
+	}
+	_group {
 		_tags:t = "server"
 		supply_transport__updatePeriod:r = 1
 		supply_transport__nextUpdateAt:r = -1
@@ -73,13 +114,13 @@ supply_transport {
 		supply_transport__rewardCarry:r = 0
 		supply_transport__sessionScore:i = 0
 		supply_transport__deliveryStartAt:r = -1
-		supply_reward__unloadPerPoint:r = 1
+		supply_reward__unloadPerPoint:r = 0.4
 		supply_reward__routeMultPerKm:r = 0.5
 		supply_reward__baseLoadMult:r = 4
 		supply_reward__stolenMult:r = 2
-		supply_reward__returnEmpty:i = 30
+		supply_reward__returnEmpty:i = 10
 		supply_reward__destroyLoaded:i = 50
-		supply_reward__destroyPerPoint:r = 0.5
+		supply_reward__destroyPerPoint:r = 0.25
 		supply_reward__escortMult:r = 0.5
 		supply_transport__cargoSourceEids:list<eid> {
 
@@ -112,6 +153,10 @@ hummer_h1 {
 	isAlive:b = true
 	_replicated:t = "isAlive"
 	_tracked:t = "isAlive"
+	human_vehicle_camera__views:shared:list<t> {
+		view:t = "fps"
+		view:t = "tps"
+	}
 	vehicle_seats__seatTemplates:shared:object {
 		default:t = "vehicle_seat_fire_ready"
 		driver:t = "vehicle_seat_driver"
@@ -283,6 +328,10 @@ ural_4320 {
 	isAlive:b = true
 	_replicated:t = "isAlive"
 	_tracked:t = "isAlive"
+	human_vehicle_camera__views:shared:list<t> {
+		view:t = "fps"
+		view:t = "tps"
+	}
 	vehicle_seats__seatTemplates:shared:object {
 		default:t = "vehicle_seat_fire_ready"
 		driver:t = "vehicle_seat_driver"
@@ -306,12 +355,12 @@ ural_4320 {
 			locName:t = "vehicle_seats/driver"
 			seatOwnsEntityControl:b = true
 			attachNode:t = "char_driver_pivot"
-			attachTm:m = [[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [0.0, 0.0, 0.0]]
+			attachTm:m = [[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [0.0, -0.15, 0.0]]
 			seatComponent:t = "isDriver"
 			seatEnum:t = "left_seat"
 			shouldHideOwner:b = false
-			seatAnimUpper:t = "drive_passenger"
-			seatAnimLower:t = "drive_passenger"
+			seatAnimUpper:t = "drive_ural_driver"
+			seatAnimLower:t = "drive_ural_driver"
 			cameraType:t = "commander"
 			cameraOffset:p3 = -0.6, 0.1, 0
 			isHoldGunModeAllowed:b = false
@@ -324,7 +373,7 @@ ural_4320 {
 			seatComponent:t = "isPassenger"
 			canPlaceManually:b = true
 			seatEnum:t = "right_seat"
-			isHoldGunModeAllowed:b = true
+			isHoldGunModeAllowed:b = false
 			shouldHideOwner:b = false
 		}
 		seats:object {
@@ -335,9 +384,187 @@ ural_4320 {
 			seatComponent:t = "isPassenger"
 			canPlaceManually:b = true
 			seatEnum:t = "right_backseat"
-			isHoldGunModeAllowed:b = true
+			isHoldGunModeAllowed:b = false
 			shouldHideOwner:b = false
 		}
+	}
+}
+vehicle_spawn_point {
+	_use:t = "vehicle_autodetect_team"
+	vehicle_seats__autoDetectRestrictToTeam:b = false
+	vehicle_spawn__limit:i = 25
+	vehicle_spawn__name:t = "supply/transport/apc"
+	vehicle_spawn__count:i = 0
+	_tracked:t = "vehicle_spawn__count"
+	_replicated:t = "vehicle_spawn__count"
+	vehicle_spawn__zoneId:i = -1
+	_replicated:t = "vehicle_spawn__zoneId"
+	vehicle_spawn_point:tag {
+
+	}
+	_group {
+		_tags:t = "server"
+		vehicle_spawn__proxyEid:eid {
+
+		}
+	}
+}
+vehicle_spawn_proxy {
+	_use:t = "infantry_spawn_zone_proxy"
+	_replicated:t = "vehicle_spawn_proxy__vehicleEid"
+	dynamic_respawn__minimapScale:r = 1.35
+	dynamic_respawn__minimapSelectedScale:r = 1.35
+	dynamic_respawn__highlight:b = false
+	vehicle_spawn_proxy:tag {
+
+	}
+	vehicle_spawn_proxy__vehicleEid:eid {
+
+	}
+}
+vehicle_spawn_zone_counter {
+	vehicle_spawn_zone_counter__nextZoneId:i = 1000000
+}
+closed_vehicle_seats {
+	_use:t = "base_vehicle_seats"
+	_use:t = "vehicle_seats_owner_components"
+	_use:t = "vehicle_acceleration"
+	_use:t = "vehicle_autodetect_team"
+	isAlive:b = true
+	_replicated:t = "isAlive"
+	_tracked:t = "isAlive"
+	vehicle_seats__effectors:array {
+
+	}
+	vehicle_seats__seats:shared:array {
+		seats:object {
+			name:t = "driver"
+			locName:t = "vehicle_seats/driver"
+			seatOwnsEntityControl:b = true
+			attachNode:t = "root"
+			ignoreAttachNodeRotation:b = true
+			attachTm:m = [[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [2.0, 1.0, 0.0]]
+			seatComponent:t = "isDriver"
+			seatEnum:t = "left_seat"
+			shouldHideOwner:b = true
+			isHoldGunModeAllowed:b = false
+			seatAnimUpper:t = "drive_passenger"
+			seatAnimLower:t = "drive_passenger"
+		}
+		seats:object {
+			name:t = "passenger1"
+			locName:t = "vehicle_seats/shooter"
+			attachNode:t = "root"
+			ignoreAttachNodeRotation:b = true
+			attachTm:m = [[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [-2.0, 1.0, 0.0]]
+			seatComponent:t = "isPassenger"
+			canPlaceManually:b = true
+			shouldHideOwner:b = true
+			isHoldGunModeAllowed:b = false
+		}
+		seats:object {
+			name:t = "passenger2"
+			locName:t = "vehicle_seats/shooter"
+			attachNode:t = "root"
+			ignoreAttachNodeRotation:b = true
+			attachTm:m = [[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [-2.0, 1.0, 0.0]]
+			seatComponent:t = "isPassenger"
+			canPlaceManually:b = true
+			shouldHideOwner:b = true
+			isHoldGunModeAllowed:b = false
+		}
+		seats:object {
+			name:t = "passenger3"
+			locName:t = "vehicle_seats/shooter"
+			attachNode:t = "root"
+			ignoreAttachNodeRotation:b = true
+			attachTm:m = [[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [-2.0, 1.0, 0.0]]
+			seatComponent:t = "isPassenger"
+			canPlaceManually:b = true
+			shouldHideOwner:b = true
+			isHoldGunModeAllowed:b = false
+		}
+		seats:object {
+			name:t = "passenger4"
+			locName:t = "vehicle_seats/shooter"
+			attachNode:t = "root"
+			ignoreAttachNodeRotation:b = true
+			attachTm:m = [[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [-2.0, 1.0, 0.0]]
+			seatComponent:t = "isPassenger"
+			canPlaceManually:b = true
+			shouldHideOwner:b = true
+			isHoldGunModeAllowed:b = false
+		}
+		seats:object {
+			name:t = "passenger5"
+			locName:t = "vehicle_seats/shooter"
+			attachNode:t = "root"
+			ignoreAttachNodeRotation:b = true
+			attachTm:m = [[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [-2.0, 1.0, 0.0]]
+			seatComponent:t = "isPassenger"
+			canPlaceManually:b = true
+			shouldHideOwner:b = true
+			isHoldGunModeAllowed:b = false
+		}
+		seats:object {
+			name:t = "passenger6"
+			locName:t = "vehicle_seats/shooter"
+			attachNode:t = "root"
+			ignoreAttachNodeRotation:b = true
+			attachTm:m = [[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [-2.0, 1.0, 0.0]]
+			seatComponent:t = "isPassenger"
+			canPlaceManually:b = true
+			shouldHideOwner:b = true
+			isHoldGunModeAllowed:b = false
+		}
+		seats:object {
+			name:t = "passenger7"
+			locName:t = "vehicle_seats/shooter"
+			attachNode:t = "root"
+			ignoreAttachNodeRotation:b = true
+			attachTm:m = [[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [-2.0, 1.0, 0.0]]
+			seatComponent:t = "isPassenger"
+			canPlaceManually:b = true
+			shouldHideOwner:b = true
+			isHoldGunModeAllowed:b = false
+		}
+		seats:object {
+			name:t = "passenger8"
+			locName:t = "vehicle_seats/shooter"
+			attachNode:t = "root"
+			ignoreAttachNodeRotation:b = true
+			attachTm:m = [[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [-2.0, 1.0, 0.0]]
+			seatComponent:t = "isPassenger"
+			canPlaceManually:b = true
+			shouldHideOwner:b = true
+			isHoldGunModeAllowed:b = false
+		}
+		seats:object {
+			name:t = "passenger9"
+			locName:t = "vehicle_seats/shooter"
+			attachNode:t = "root"
+			ignoreAttachNodeRotation:b = true
+			attachTm:m = [[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [-2.0, 1.0, 0.0]]
+			seatComponent:t = "isPassenger"
+			canPlaceManually:b = true
+			shouldHideOwner:b = true
+			isHoldGunModeAllowed:b = false
+		}
+		seats:object {
+			name:t = "passenger10"
+			locName:t = "vehicle_seats/shooter"
+			attachNode:t = "root"
+			ignoreAttachNodeRotation:b = true
+			attachTm:m = [[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [-2.0, 1.0, 0.0]]
+			seatComponent:t = "isPassenger"
+			canPlaceManually:b = true
+			shouldHideOwner:b = true
+			isHoldGunModeAllowed:b = false
+		}
+	}
+	_group {
+		_tags:t = "gameClient"
+		human_vehicle_camera__driverStartViewSet:b = false
 	}
 }
 base_vehicle_seats {

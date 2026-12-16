@@ -1612,6 +1612,17 @@ DamageParts {
 			hp:r = 20
 		}
 	}
+	apu_power_bock {
+		armorClass:t = "armor_tank_engine"
+		hidableInViewer:b = true
+		hp:r = 100
+		armorThickness:r = 150
+		fireProtectionHp:r = 5
+		restrainDamage:r = 0.5
+		auxiliary_power_unit_dm {
+			armorThickness:r = 10
+		}
+	}
 }
 DamageEffects {
 	part {
@@ -2814,6 +2825,7 @@ commonWeapons {
 		AttackMaxRadius:r = 10000
 		accuracyAir:r = 1.5
 		accuracyGnd:r = 0
+		accuracyLight:r = 0
 		errMeasureVel:r = 0
 		errMeasureVelFast:r = 0
 		errMeasureVelFwdShift:r = 0
@@ -2835,20 +2847,48 @@ commonWeapons {
 			verDriveDm:t = "drive_turret_v_dm"
 			horDriveDm:t = "drive_turret_h_dm"
 			verDriveDm:t = "turret_hydraulics_dm"
+			verDriveDm:t = "turret_hydraulics_01_dm"
 			horDriveDm:t = "turret_hydraulics_dm"
+			horDriveDm:t = "turret_hydraulics_01_dm"
 			verDriveDm:t = "fire_control_system_dm"
 			horDriveDm:t = "fire_control_system_dm"
 			shootingDmPart:t = "fire_control_system_dm"
 			verDriveDm:t = "fire_control_system_01_dm"
 			horDriveDm:t = "fire_control_system_01_dm"
 			shootingDmPart:t = "fire_control_system_01_dm"
-			verDriveDm:t = "drive_turret_v_01_dm"
-			verDriveDm:t = "drive_turret_v_02_dm"
-			horDriveDm:t = "drive_turret_h_01_dm"
+			verDriveDm:t = "auxiliary_power_unit_dm"
+			horDriveDm:t = "auxiliary_power_unit_dm"
 		}
 		limits {
 			yaw:p2 = -180, 180
 			pitch:p2 = -9, 90
+		}
+		targetPriority {
+			isUnit:b = true
+			velRange:p2 = 0, 90
+			altRange:p2 = -20000, 20000
+			heightAboveSurfaceRange:p2 = -10, 45
+			distRange:p2 = 6000, 50000
+			priority:i = 10
+			reactionTime:r = 15
+		}
+		targetPriority {
+			isUnit:b = true
+			velRange:p2 = 0, 90
+			altRange:p2 = -20000, 20000
+			heightAboveSurfaceRange:p2 = -10, 45
+			distRange:p2 = 4000, 6000
+			priority:i = 10
+			reactionTime:r = 10
+		}
+		targetPriority {
+			isUnit:b = true
+			velRange:p2 = 0, 90
+			altRange:p2 = -20000, 20000
+			heightAboveSurfaceRange:p2 = -10, 45
+			distRange:p2 = 0, 4000
+			priority:i = 10
+			reactionTime:r = 5
 		}
 		targetPriority {
 			isUnit:b = true
@@ -2890,6 +2930,7 @@ sensors {
 		turretIndex:i = 0
 		dmPart:t = "optic_gun_dm"
 		dmPart:t = "electronic_equipment_dm"
+		dmPart:t = "auxiliary_power_unit_dm"
 	}
 }
 VehiclePhys {
@@ -3333,6 +3374,18 @@ chainIK {
 			nameTemplate:t = "bone_roll_45_02"
 		}
 	}
+}
+auxiliaryPowerUnit {
+	dmPart:t = "auxiliary_power_unit_dm"
+	isAlwaysOn:b = true
+	startDelay:r = 2
+	stopDelay:r = 1.5
+	chargingTime:r = 30
+	node:t = "emtr_exhaust_apu"
+	runFx:t = "smoke_exhaust_p_small_add_fx"
+	sfxStart:t = "apu_diesel_start"
+	sfxRun:t = "apu_diesel"
+	sfxStop:t = "apu_diesel_stop"
 }
 ammo {
 	combustionTime:r = 10

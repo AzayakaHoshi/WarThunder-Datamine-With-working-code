@@ -12,6 +12,7 @@ aiList:t = "%gameBase/gamedata/ai/inf/ai_commons_coverattack.blk"
 aiList:t = "%gameBase/gamedata/ai/inf/ai_commons_team_heal.blk"
 aiList:t = "%gameBase/gamedata/ai/inf/ai_soldier_capture.blk"
 aiList:t = "%gameBase/gamedata/ai/inf/ai_soldier_droner.blk"
+aiList:t = "%gameBase/gamedata/ai/inf/ai_garrison.blk"
 aiList:t = "%gameBase/gamedata/ai/inf/ai_scripted_soldier.blk"
 attachmentSlotsInitBlk:t = "%gameBase/gamedata/animSlots/attachment_slots.blk"
 hudBlk:t = "config/hud.blk"
@@ -155,7 +156,7 @@ __allowedConfigOverrides {
 		motionBlurCancelCamera:b = false
 		fxDistortionStrength:r = 1
 		hitCameraFilteringQuality:i = 1
-		crashDeformEnabled:b = false
+		crashDeformOn:b = false
 		cockpitRainDroplets:b = false
 		volfogQuality:t = ""
 	}
@@ -302,7 +303,6 @@ __allowedConfigOverrides {
 		replayExportUnitPos:b = false
 		drawFov:b = false
 		netLogerr:b = true
-		daguiOnDargVm:b = true
 		hardReloadOnGuiUpdate:b = false
 	}
 	network {
@@ -665,18 +665,6 @@ shadows {
 			}
 		}
 	}
-	vsm {
-		texSize:i = 1024
-		distance:r = 10000
-		snapDistance:r = 40
-		updateThresholdPart:r = 0.1
-		aircraft {
-			distance:r = 20000
-		}
-		universal {
-			distance:r = 20000
-		}
-	}
 	dynamicLightsShadows {
 		shadowQuality:i = 0
 		dynamicObjects:b = false
@@ -689,6 +677,14 @@ shadows {
 		retainShadowSizeMul:r = 1.25
 		dynamicShadowsMaxUpdatePerFrame:i = 4
 		dynamicShadowsMaxViewsPerFrame:i = 8
+		hangar {
+			showroom {
+				zBias:r = -0.00005
+				slopeZBias:r = -1
+				shaderZBias:r = 0.001
+				shaderSlopeZBias:r = 0.0016
+			}
+		}
 	}
 	volfogShadows {
 		enabled:b = false
@@ -702,7 +698,7 @@ shadows {
 		zoomDistMulMax:r = 3
 	}
 	heightmapShadows {
-		enabled:b = false
+		enabled:b = true
 		distance:r = 7000
 		scale:r = 4
 		cascadeCount:i = 3
@@ -723,6 +719,16 @@ shadows {
 		}
 	}
 	ultralow {
+		heightmapShadows {
+			cascadeCount:i = 2
+			distance:r = 5000
+			aircraft {
+				distance:r = 10000
+			}
+			universal {
+				distance:r = 10000
+			}
+		}
 		grassClipmapShadows {
 			enabled:b = false
 		}
@@ -808,6 +814,16 @@ shadows {
 		}
 	}
 	low {
+		heightmapShadows {
+			cascadeCount:i = 2
+			distance:r = 5000
+			aircraft {
+				distance:r = 10000
+			}
+			universal {
+				distance:r = 10000
+			}
+		}
 		grassClipmapShadows {
 			enabled:b = false
 		}
@@ -907,6 +923,9 @@ shadows {
 		}
 	}
 	medium {
+		heightmapShadows {
+			scale:r = 2.83
+		}
 		staticShadows {
 			maxDist:r = 375
 			texWidth:i = 1024
@@ -998,6 +1017,16 @@ shadows {
 		}
 	}
 	ps4shadows {
+		heightmapShadows {
+			cascadeCount:i = 2
+			distance:r = 5000
+			aircraft {
+				distance:r = 10000
+			}
+			universal {
+				distance:r = 10000
+			}
+		}
 		staticShadows {
 			maxDist:r = 375
 			texWidth:i = 1024
@@ -1080,6 +1109,9 @@ shadows {
 		}
 	}
 	high {
+		heightmapShadows {
+			scale:r = 3.46
+		}
 		fom {
 			texSize:i = 256
 			aircraft {
@@ -1273,9 +1305,6 @@ shadows {
 		volfogShadows {
 			enabled:b = true
 		}
-		vsm {
-			texSize:i = 2048
-		}
 		voxelShadows {
 			sparseDivs:ip4 = 2, 2, 4 4
 			allowDynamic:ip4 = 1, 1, 1 1
@@ -1342,7 +1371,7 @@ gi {
 			skyVisibility_clipW:i = 0
 			skyVisibility_clips:i = 0
 			albedoScene_clips:i = 3
-			voxelScene_sdfResScale:r = 0.5
+			surfaceCache_entriesK:i = 384
 			radianceGrid_w:i = 28
 			radianceGrid_clips:i = 4
 			radianceGrid_irradianceProbeDetail:r = 2
@@ -1364,7 +1393,7 @@ gi {
 				skyVisibility_clipW:i = 0
 				skyVisibility_clips:i = 0
 				albedoScene_clips:i = 3
-				voxelScene_sdfResScale:r = 0.5
+				surfaceCache_entriesK:i = 384
 				radianceGrid_w:i = 28
 				radianceGrid_clips:i = 4
 				radianceGrid_irradianceProbeDetail:r = 2
@@ -1381,7 +1410,7 @@ gi {
 	}
 	high {
 		albedoScene_clips:i = 3
-		voxelScene_sdfResScale:r = 0.5
+		surfaceCache_entriesK:i = 384
 		radianceGrid_w:i = 28
 		radianceGrid_clips:i = 4
 		radianceGrid_irradianceProbeDetail:r = 2
@@ -1700,6 +1729,7 @@ game_das_serialization_scan_paths {
 	it:t = "%dasImgui"
 	it:t = "%gameLibs/das"
 	it:t = "%gameLibs"
+	it:t = "%dedScripts"
 	it:t = "%gameDev"
 	it:t = "%scripts"
 }
@@ -2029,8 +2059,8 @@ graphics {
 	supportsIndoorProbes:b = true
 	cloudHoleThresholdDist:r = 500
 	loadFarRiGenForOpticalZoom:b = true
-	crashDeformEnabled:b = false
-	cockpitRainDroplets:b = false
+	cockpitRainDroplets:b = true
+	dynLightsFeatures:i = 63
 	cellsVBcfg {
 		max_size_at_dist_mul:r = 1.8
 		raised_max_size:i = 402653184
@@ -2041,6 +2071,9 @@ graphics {
 		blurRadiusPos:r = 0.5
 		intensity:r = 1
 		globalTexSize:i = 256
+	}
+	forwardRiDepthPrepassDrivers {
+		"DirectX 11":b = true
 	}
 }
 cfdWind {
@@ -2557,7 +2590,6 @@ dx12 {
 	gpuPreferences {
 		amd {
 			vendorId:i = 4098
-			preferredFamily:i = 9
 			blacklistedDrivers {
 				32.0.31041.1004 {
 					deviceIds:i = 30032
@@ -2575,12 +2607,6 @@ dx12 {
 			vendorId:i = 4318
 			minDriver:t = "27.21.14.6140"
 			blacklistedDrivers:t = "27.21.14.6172"
-			preferredFamily:i = 288
-			preferredFamily:i = 304
-			preferredFamily:i = 352
-			preferredFamily:i = 368
-			preferredFamily:i = 400
-			preferredFamily:i = 432
 		}
 	}
 }
@@ -2731,7 +2757,6 @@ shadersWarmup {
 		dagi_albedo_allocate_after_toroidal_movement_pass2_cs:b = true
 		dagi_media_scene_reset_cs:b = true
 		dagi_media_toroidal_movement_cs:b = true
-		dagi_voxel_scene_reset_cs:b = true
 		world_sdf_clear_cs:b = true
 		world_sdf_ping_pong_cs:b = true
 		world_sdf_ping_pong_final_cs:b = true
@@ -2748,7 +2773,10 @@ shadersWarmup {
 		biome_query_cs:b = true
 		dagi_irradiance_grid_select_temporal_cs:b = true
 		dagi_irradiance_grid_calc_temporal_cs:b = true
-		dagi_voxel_lit_scene_from_gbuf_cs:b = true
+		dagi_surface_cache_from_gbuf_cs:b = true
+		dagi_surface_cache_relight_cs:b = true
+		dagi_surface_cache_voxels_cs:b = true
+		dagi_surface_cache_voxels_update_cs:b = true
 		froxel_fog_light_calc_propagate_cs:b = true
 	}
 }

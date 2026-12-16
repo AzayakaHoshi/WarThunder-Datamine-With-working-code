@@ -74,6 +74,7 @@ showEnemyAtKillZone:b = true
 effectsZNearOffsetInCockpit:r = 2
 invisibleSupportUnits:b = true
 allowAttachableEditorInHangar:b = true
+hideAttachablesInProtectionAnalysis:b = false
 unitDefaultVisibilityDistance:r = 2000
 applyViewDistKToVisibilityResolution:b = true
 tankAlwaysDetectedDistance:r = 215
@@ -96,7 +97,8 @@ multipointVisibilityTreeTransparencyThresholdFar:r = 0.333
 multipointVisibilityTreeTransparencyNearDist:r = 200
 multipointVisibilityTreeTransparencyFarDist:r = 1000
 multipointVisibilityMarkersTreeTransparencyThreshold:r = 0.01
-multipointVisibilityForMarkersDistK:r = 2
+multipointVisibilityForMarkersDistK:r = 1
+multipointVisibilityAroundTraceDistK:r = 2
 multipointVisibilityOnePointBackDistK:r = 2
 hitSpawnIndicatorRandomRange:p2 = 10, 200
 hitSpawnIndicatorRandomRangeHumans:p2 = 0, 200
@@ -290,6 +292,7 @@ aircraftRelSpeedToWingWaveAmplitude:r = 0
 maxTankInactiveTime:r = 10
 syncGunRocketLaunch:b = true
 clientShellPositionCatchTime:r = 0.5
+clientOwnCountermeasureStartsAtLauncher:b = true
 preloadWeaponMeshes:b = true
 thresholdTimeForActivateDelayTimerInBombByDrop:r = 4.5
 supportUnitClassForTutorial:t = "structures/ussr_122mm_m30"
@@ -355,7 +358,6 @@ allowSalvoForSecondaryWeaponSeries:b = true
 deadTankTemperatureMul:r = 0.9
 tankHullTemperature:r = 60
 guiBlurFallbackColor:c = 38, 30, 23, 204
-writePressureDamageEventToVisualization:b = true
 climbAngleDegreesCriteria:r = 8
 usePositionHistoryForSlaves:b = true
 maxDelayedDownloadTogether:i = 5
@@ -424,6 +426,7 @@ amountOfHitBeforeHcamFiltering:i = 50
 filteringModuloIncreasePerStack:i = 25
 amountOfHitBeforeHcamFilteringLowQuality:i = 15
 filteringModuloIncreasePerStackLowQuality:i = 5
+backgroundModelExpoLodDistMul:r = 3
 tracers {
 	headFadeTime:r = 4
 	headSpeedScale:p4 = 400, 900, 0.1, 1
@@ -8765,6 +8768,16 @@ commonClientScenes {
 	scene:t = "gamedata/scenes/common/common_client_scene.blk"
 	scene:t = "gamedata/scenes/common/common_client_scene_inf.blk"
 }
+mfd {
+	mfdMapSizeLimit:p2 = 1500, 320000
+	mfdMapMinTerrainCells:r = 117.1875
+	mfdMapEdgeMargin:r = 3000
+	pages {
+		digital_devices {
+			hasBrightnessControl:b = false
+		}
+	}
+}
 shipBigCaliberPenetrationDistances {
 	dist:r = 1000
 	dist:r = 2500
@@ -9499,8 +9512,11 @@ destructables {
 	distForScaleDt:r = -1
 	errorOnBodiesOverflow:b = false
 	simpleInitialImpulse:b = false
-	projectileInteraction:b = true
+	projectileCollisionMinSize:r = 0.4
 	keepAliveMaxHeightAboveGround:r = 0.5
+	riCollision {
+		minPieceSize:r = 0.1
+	}
 	outOfViewDisappear {
 		softHardBodyLimit:ip2 = 100, 200
 		minSizeTime:p2 = 5, 0
@@ -9662,7 +9678,7 @@ joystickSettings {
 	defaultAspectRatioMin:r = 1
 	isDiscreteThrottleShip:b = true
 	activationLongPressTime:r = 0.2
-	activationDoubleClickTime:r = 0.3
+	activationDoubleClickTime:r = 0.2
 }
 mp_respawn_time {
 	arcade:i = 15
@@ -9703,6 +9719,7 @@ detectDefaults {
 	cameraPointOffset:r = 15
 	shotDirDetectDist:r = 300
 	shotDirDetectAngle:r = 4
+	shotNoticeDistMult:r = 1
 	depthChargeDetectDistance:r = 100
 	navalMineDetectDistance:r = 160
 	sightLineDistMax:r = 22000
@@ -9714,6 +9731,9 @@ detectDefaults {
 	submergedSubmarineCanDetect:b = false
 	submergedSubmarineCanBeDetected:b = false
 	maxPeriscopeVisualDetectDistance:r = 3000
+	closeSubmarineDetectRadiusMult:r = 8
+	closeSubmarineDetectDepthMult:r = 2
+	radioContactPrecision:r = 100
 }
 antialiasing {
 	fxaaQuality:i = 29
@@ -14351,11 +14371,23 @@ shipPartGeneralizedNames {
 		my:t = "periscope"
 		enemy:t = "periscope"
 	}
+	periscope_01_dm {
+		my:t = "periscope"
+		enemy:t = "periscope"
+	}
+	periscope_02_dm {
+		my:t = "periscope"
+		enemy:t = "periscope"
+	}
 	hydroplane_gear_01_dm {
 		my:t = "hydroplane_gear"
 		enemy:t = "hydroplane_gear"
 	}
 	hydroplane_gear_02_dm {
+		my:t = "hydroplane_gear"
+		enemy:t = "hydroplane_gear"
+	}
+	hydroplane_gear_03_dm {
 		my:t = "hydroplane_gear"
 		enemy:t = "hydroplane_gear"
 	}
@@ -14451,6 +14483,11 @@ outline {
 	sonarOutlineColor:c = 128, 255, 0, 255
 	attachObstructPartOutlineColor:p4 = 0.8, 0, 0, 1
 	attachObstructPartSurfaceColor:p4 = 1, 0, 0, 0.25
+	damageDecalAllowedPartColor:p4 = 0, 0, 0, 0.01
+	damageDecalBlockedPartColor:p4 = 1, 0.1, 0, 0.1
+	damageDecalBlockedPartOutlineColor:p4 = 0.8, 0, 0, 1
+	damageDecalBlockedPartSurfaceColor:p4 = 1, 0, 0, 0.25
+	damageDecalHighlightUnderCursor:b = true
 	dmCollisionOutlineColor:p4 = 0, 0.4, 0.7, 0.7
 	dmCollisionSurfaceColor:p4 = 1, 1, 1, 1
 	minCropIconSize:r = 16
@@ -15134,11 +15171,11 @@ armorPartNamesGround {
 		}
 		p {
 			name:t = "wheel_r_01_"
-			modelNames:t = "citroen_kegresse_p4t,cckw_353_bofors,flak_37_sdkfz_9,flak_36_sdkfz_6_2,panzerwerfer_42,sdkfz_234_2,sdkfz_234_3,sdkfz_234_4,halftrack_m3_t48,halftrack_m13,halftrack_m15,halftrack_m16,m8_greyhound,type_94,armored_car_mk_2_aa,armored_car_aec_mk_2,t17e2,daimler_mk_2,bm_13n,bm_31_12,btr_152a,zsu_29k,zis_43,su_57,94_km_zis_12_1945,gaz_mm_72k,gaz_aa_dshk,gaz_aa_4m,sdkfz_221_s_pz_b_41,semovente_breda_501,ab_41,ab_43,as_42_metropolitana,b1_centauro,b1_centauro_romor,fiat_6614_106sr,fiat_6614_firos,aubl_74_cockerill,oto_r3_t20_fa,oto_r3_106sr,t18e2,amx_10rc,type_16,type_16_mcv,aubl_74_60_70m,ba_11,amd_35,panhard_aml_90,rooikat_76_mk_1d,rooikat_105_td,landsverk_ush_405,tgdgb_m40_lv,radpanzer_90,ztl_11,centauro_mgs_120,sdkfz_234_1,type_93,type_87_rcv,flarakrad,m1128_mgs,gmc_cckw_353_m45_quad,sdkfz_251_9,sdkfz_251_10,sdkfz_251_21,sdkfz_251_22,panhard_ebr_1951,panhard_ebr_1954,panhard_ebr_1963,th_800_bismark,t55e1,ratel_20,ratel_90,eland_90_mk_7,ratel_zt3,ptl_02,rooikat_za_35,rooikat_mttd,marmon_herrington_mk_6_2pdr,marmon_herrington_mk_6_6pdr,concept3_ngac,crotale_ng,wma_301,pbil_m40,ystervark_spaa,ss_11_halftrack,lav_ad,dac,vcac_mephisto,alecto_mk_1,vbc_pt2,lancia3ro_100,g6_spg,vrcc_centauro,as_42_47mm,tcm_20,vab_santal,bosvark_spaag,m1128_wolfpack,fiat_cm52,hj_9,sdkfz_222,sdkfz_222_early,pantsyr_s1,vilkas,m53_59,m53_59_kit_4rank,type_16_mod,amd_35_sa35,sarc_mk4_a,type_87_rcv_prot,btr_80a,freccia,vbci2_mct30,patria_amv_ctcv_105hp,btr_80a_hungary,zis_152d,vickers_mk_11,type_81_tansam,breda_52_autocannone,tpk_641_vpc,cm_34,fv721_fox,centauro_rgo_120,bosvark_spaag_md,btr_80a_md,flarakrad_md,m53_59_md,tgdgb_m40_lv_md,vickers_mk_11_md,ystervark_md,landsverk_ush_204_gk,zsl_92,vextra_105,antelope_tc_1l_ads,icv_prototype,boxer_cockerill_3105,sppz2_luchs_a2,icv_ifv_prototype,9a33bm3,vbci,badger,pgz_625_fb10,iris_slm_fcs,iris_slm,type_81_tansam_fcs,sl_amraam_fcs,sl_amraam_launcher,spyder_aio,sky_sabre_fcs,sky_sabre_launcher,samp_t_fcs,samp_t_launcher,samp_t_france_fcs,samp_t_france_launcher,btr_82at,jaguar_ebrc,th_400,type_03_chusam_fcs,type_03_chusam_launcher,hq_11,freccia_hitfist_ows,nasams_fcs,nasams_launcher,boxer_crv_block2,centauro_2,btr_3e1,sdkfz_234_2_mod,boxer_swatrinf,m1296_dragoon,eitan,hummer_h1,fiat_6616_ub,fiat_6616,fk_2000,patria_bmp_3,btr_90_2004,pv_m39,lancia_flak38"
+			modelNames:t = "citroen_kegresse_p4t,cckw_353_bofors,flak_37_sdkfz_9,flak_36_sdkfz_6_2,panzerwerfer_42,sdkfz_234_2,sdkfz_234_3,sdkfz_234_4,halftrack_m3_t48,halftrack_m13,halftrack_m15,halftrack_m16,m8_greyhound,type_94,armored_car_mk_2_aa,armored_car_aec_mk_2,t17e2,daimler_mk_2,bm_13n,bm_31_12,btr_152a,zsu_29k,zis_43,su_57,94_km_zis_12_1945,gaz_mm_72k,gaz_aa_dshk,gaz_aa_4m,sdkfz_221_s_pz_b_41,semovente_breda_501,ab_41,ab_43,as_42_metropolitana,b1_centauro,b1_centauro_romor,fiat_6614_106sr,fiat_6614_firos,aubl_74_cockerill,oto_r3_t20_fa,oto_r3_106sr,t18e2,amx_10rc,type_16,type_16_mcv,aubl_74_60_70m,ba_11,amd_35,panhard_aml_90,rooikat_76_mk_1d,rooikat_105_td,landsverk_ush_405,tgdgb_m40_lv,radpanzer_90,ztl_11,centauro_mgs_120,sdkfz_234_1,type_93,type_87_rcv,flarakrad,m1128_mgs,gmc_cckw_353_m45_quad,sdkfz_251_9,sdkfz_251_10,sdkfz_251_21,sdkfz_251_22,panhard_ebr_1951,panhard_ebr_1954,panhard_ebr_1963,th_800_bismark,t55e1,ratel_20,ratel_90,eland_90_mk_7,ratel_zt3,ptl_02,rooikat_za_35,rooikat_mttd,marmon_herrington_mk_6_2pdr,marmon_herrington_mk_6_6pdr,concept3_ngac,crotale_ng,wma_301,pbil_m40,ystervark_spaa,ss_11_halftrack,lav_ad,dac,vcac_mephisto,alecto_mk_1,vbc_pt2,lancia3ro_100,g6_spg,vrcc_centauro,as_42_47mm,tcm_20,vab_santal,bosvark_spaag,m1128_wolfpack,fiat_cm52,hj_9,sdkfz_222,sdkfz_222_early,pantsyr_s1,vilkas,m53_59,m53_59_kit_4rank,type_16_mod,amd_35_sa35,sarc_mk4_a,type_87_rcv_prot,btr_80a,freccia,vbci2_mct30,patria_amv_ctcv_105hp,btr_80a_hungary,zis_152d,vickers_mk_11,type_81_tansam,breda_52_autocannone,tpk_641_vpc,cm_34,fv721_fox,centauro_rgo_120,bosvark_spaag_md,btr_80a_md,flarakrad_md,m53_59_md,tgdgb_m40_lv_md,vickers_mk_11_md,ystervark_md,landsverk_ush_204_gk,zsl_92,vextra_105,antelope_tc_1l_ads,icv_prototype,boxer_cockerill_3105,sppz2_luchs_a2,icv_ifv_prototype,9a33bm3,vbci,badger,pgz_625_fb10,iris_slm_fcs,iris_slm,type_81_tansam_fcs,sl_amraam_fcs,sl_amraam_launcher,spyder_aio,sky_sabre_fcs,sky_sabre_launcher,samp_t_fcs,samp_t_launcher,samp_t_france_fcs,samp_t_france_launcher,btr_82at,jaguar_ebrc,th_400,type_03_chusam_fcs,type_03_chusam_launcher,hq_11,freccia_hitfist_ows,nasams_fcs,nasams_launcher,boxer_crv_block2,centauro_2,btr_3e1,sdkfz_234_2_mod,boxer_swatrinf,m1296_dragoon,eitan,hummer_h1,fiat_6616_ub,fiat_6616,fk_2000,patria_bmp_3,btr_90_2004,pv_m39,lancia_flak38,ural_4320,vbci_philoctetes,m1134,mmpm"
 		}
 		p {
 			name:t = "wheel_l_01_"
-			modelNames:t = "citroen_kegresse_p4t,cckw_353_bofors,flak_37_sdkfz_9,flak_36_sdkfz_6_2,panzerwerfer_42,sdkfz_234_2,sdkfz_234_3,sdkfz_234_4,halftrack_m3_t48,halftrack_m13,halftrack_m15,halftrack_m16,m8_greyhound,type_94,armored_car_mk_2_aa,armored_car_aec_mk_2,t17e2,daimler_mk_2,bm_13n,bm_31_12,btr_152a,zsu_29k,zis_43,su_57,94_km_zis_12_1945,gaz_mm_72k,gaz_aa_dshk,gaz_aa_4m,sdkfz_221_s_pz_b_41,semovente_breda_501,ab_41,ab_43,as_42_metropolitana,b1_centauro,b1_centauro_romor,fiat_6614_106sr,fiat_6614_firos,aubl_74_cockerill,oto_r3_t20_fa,oto_r3_106sr,t18e2,amx_10rc,type_16,type_16_mcv,aubl_74_60_70m,ba_11,amd_35,panhard_aml_90,rooikat_76_mk_1d,rooikat_105_td,landsverk_ush_405,tgdgb_m40_lv,radpanzer_90,ztl_11,centauro_mgs_120,sdkfz_234_1,type_93,type_87_rcv,flarakrad,m1128_mgs,gmc_cckw_353_m45_quad,sdkfz_251_9,sdkfz_251_10,sdkfz_251_21,sdkfz_251_22,panhard_ebr_1951,panhard_ebr_1954,panhard_ebr_1963,th_800_bismark,t55e1,ratel_20,ratel_90,eland_90_mk_7,ratel_zt3,ptl_02,rooikat_za_35,rooikat_mttd,marmon_herrington_mk_6_2pdr,marmon_herrington_mk_6_6pdr,concept3_ngac,crotale_ng,wma_301,pbil_m40,ystervark_spaa,ss_11_halftrack,lav_ad,dac,vcac_mephisto,alecto_mk_1,vbc_pt2,lancia3ro_100,g6_spg,vrcc_centauro,as_42_47mm,tcm_20,vab_santal,bosvark_spaag,m1128_wolfpack,fiat_cm52,hj_9,sdkfz_222,sdkfz_222_early,pantsyr_s1,vilkas,m53_59,m53_59_kit_4rank,type_16_mod,amd_35_sa35,sarc_mk4_a,type_87_rcv_prot,btr_80a,freccia,vbci2_mct30,patria_amv_ctcv_105hp,btr_80a_hungary,zis_152d,vickers_mk_11,type_81_tansam,breda_52_autocannone,tpk_641_vpc,cm_34,fv721_fox,centauro_rgo_120,bosvark_spaag_md,btr_80a_md,flarakrad_md,m53_59_md,tgdgb_m40_lv_md,vickers_mk_11_md,ystervark_md,landsverk_ush_204_gk,zsl_92,vextra_105,antelope_tc_1l_ads,icv_prototype,boxer_cockerill_3105,sppz2_luchs_a2,icv_ifv_prototype,9a33bm3,vbci,badger,pgz_625_fb10,iris_slm_fcs,iris_slm,type_81_tansam_fcs,sl_amraam_fcs,sl_amraam_launcher,spyder_aio,sky_sabre_fcs,sky_sabre_launcher,samp_t_fcs,samp_t_launcher,samp_t_france_fcs,samp_t_france_launcher,btr_82at,jaguar_ebrc,th_400,type_03_chusam_fcs,type_03_chusam_launcher,hq_11,freccia_hitfist_ows,nasams_fcs,nasams_launcher,boxer_crv_block2,centauro_2,btr_3e1,sdkfz_234_2_mod,boxer_swatrinf,m1296_dragoon,eitan,hummer_h1,fiat_6616_ub,fiat_6616,fk_2000,patria_bmp_3,btr_90_2004,pv_m39,lancia_flak38"
+			modelNames:t = "citroen_kegresse_p4t,cckw_353_bofors,flak_37_sdkfz_9,flak_36_sdkfz_6_2,panzerwerfer_42,sdkfz_234_2,sdkfz_234_3,sdkfz_234_4,halftrack_m3_t48,halftrack_m13,halftrack_m15,halftrack_m16,m8_greyhound,type_94,armored_car_mk_2_aa,armored_car_aec_mk_2,t17e2,daimler_mk_2,bm_13n,bm_31_12,btr_152a,zsu_29k,zis_43,su_57,94_km_zis_12_1945,gaz_mm_72k,gaz_aa_dshk,gaz_aa_4m,sdkfz_221_s_pz_b_41,semovente_breda_501,ab_41,ab_43,as_42_metropolitana,b1_centauro,b1_centauro_romor,fiat_6614_106sr,fiat_6614_firos,aubl_74_cockerill,oto_r3_t20_fa,oto_r3_106sr,t18e2,amx_10rc,type_16,type_16_mcv,aubl_74_60_70m,ba_11,amd_35,panhard_aml_90,rooikat_76_mk_1d,rooikat_105_td,landsverk_ush_405,tgdgb_m40_lv,radpanzer_90,ztl_11,centauro_mgs_120,sdkfz_234_1,type_93,type_87_rcv,flarakrad,m1128_mgs,gmc_cckw_353_m45_quad,sdkfz_251_9,sdkfz_251_10,sdkfz_251_21,sdkfz_251_22,panhard_ebr_1951,panhard_ebr_1954,panhard_ebr_1963,th_800_bismark,t55e1,ratel_20,ratel_90,eland_90_mk_7,ratel_zt3,ptl_02,rooikat_za_35,rooikat_mttd,marmon_herrington_mk_6_2pdr,marmon_herrington_mk_6_6pdr,concept3_ngac,crotale_ng,wma_301,pbil_m40,ystervark_spaa,ss_11_halftrack,lav_ad,dac,vcac_mephisto,alecto_mk_1,vbc_pt2,lancia3ro_100,g6_spg,vrcc_centauro,as_42_47mm,tcm_20,vab_santal,bosvark_spaag,m1128_wolfpack,fiat_cm52,hj_9,sdkfz_222,sdkfz_222_early,pantsyr_s1,vilkas,m53_59,m53_59_kit_4rank,type_16_mod,amd_35_sa35,sarc_mk4_a,type_87_rcv_prot,btr_80a,freccia,vbci2_mct30,patria_amv_ctcv_105hp,btr_80a_hungary,zis_152d,vickers_mk_11,type_81_tansam,breda_52_autocannone,tpk_641_vpc,cm_34,fv721_fox,centauro_rgo_120,bosvark_spaag_md,btr_80a_md,flarakrad_md,m53_59_md,tgdgb_m40_lv_md,vickers_mk_11_md,ystervark_md,landsverk_ush_204_gk,zsl_92,vextra_105,antelope_tc_1l_ads,icv_prototype,boxer_cockerill_3105,sppz2_luchs_a2,icv_ifv_prototype,9a33bm3,vbci,badger,pgz_625_fb10,iris_slm_fcs,iris_slm,type_81_tansam_fcs,sl_amraam_fcs,sl_amraam_launcher,spyder_aio,sky_sabre_fcs,sky_sabre_launcher,samp_t_fcs,samp_t_launcher,samp_t_france_fcs,samp_t_france_launcher,btr_82at,jaguar_ebrc,th_400,type_03_chusam_fcs,type_03_chusam_launcher,hq_11,freccia_hitfist_ows,nasams_fcs,nasams_launcher,boxer_crv_block2,centauro_2,btr_3e1,sdkfz_234_2_mod,boxer_swatrinf,m1296_dragoon,eitan,hummer_h1,fiat_6616_ub,fiat_6616,fk_2000,patria_bmp_3,btr_90_2004,pv_m39,lancia_flak38,ural_4320,vbci_philoctetes,m1134,mmpm"
 		}
 		p {
 			name:t = "wheel_r_06_"
@@ -15150,27 +15187,27 @@ armorPartNamesGround {
 		}
 		p {
 			name:t = "wheel_r_02_"
-			modelNames:t = "cckw_353_bofors,sdkfz_234_2,sdkfz_234_3,sdkfz_234_4,m8_greyhound,type_94,daimler_mk_2,bm_13n,bm_31_12,btr_152a,zsu_29k,gaz_aa_dshk,gaz_aa_4m,sdkfz_221_s_pz_b_41,semovente_breda_501,ab_41,ab_43,as_42_metropolitana,b1_centauro,b1_centauro_romor,fiat_6614_106sr,fiat_6614_firos,aubl_74_cockerill,oto_r3_t20_fa,oto_r3_106sr,t18e2,amx_10rc,type_16,type_16_mcv,aubl_74_60_70m,ba_11,amd_35,panhard_aml_90,rooikat_76_mk_1d,rooikat_105_td,landsverk_ush_405,tgdgb_m40_lv,radpanzer_90,ztl_11,centauro_mgs_120,sdkfz_234_1,type_93,type_87_rcv,flarakrad,m1128_mgs,gmc_cckw_353_m45_quad,sdkfz_251_9,sdkfz_251_10,sdkfz_251_21,sdkfz_251_22,panhard_ebr_1951,panhard_ebr_1954,panhard_ebr_1963,th_800_bismark,t55e1,ratel_20,ratel_90,eland_90_mk_7,ratel_zt3,ptl_02,rooikat_za_35,rooikat_mttd,marmon_herrington_mk_6_2pdr,marmon_herrington_mk_6_6pdr,concept3_ngac,crotale_ng,wma_301,pbil_m40,lav_ad,dac,vcac_mephisto,vbc_pt2,lancia3ro_100,g6_spg,vrcc_centauro,as_42_47mm,vab_santal,bosvark_spaag,m1128_wolfpack,fiat_cm52,hj_9,sdkfz_222,sdkfz_222_early,pantsyr_s1,vilkas,m53_59,m53_59_kit_4rank,type_16_mod,amd_35_sa35,sarc_mk4_a,type_87_rcv_prot,btr_80a,freccia,vbci2_mct30,patria_amv_ctcv_105hp,btr_80a_hungary,zis_152d,vickers_mk_11,type_81_tansam,breda_52_autocannone,tpk_641_vpc,cm_34,fv721_fox,centauro_rgo_120,bosvark_spaag_md,btr_80a_md,flarakrad_md,m53_59_md,tgdgb_m40_lv_md,vickers_mk_11_md,landsverk_ush_204_gk,zsl_92,vextra_105,antelope_tc_1l_ads,icv_prototype,boxer_cockerill_3105,sppz2_luchs_a2,icv_ifv_prototype,9a33bm3,vbci,badger,pgz_625_fb10,iris_slm_fcs,iris_slm,type_81_tansam_fcs,sl_amraam_fcs,sl_amraam_launcher,spyder_aio,sky_sabre_fcs,sky_sabre_launcher,samp_t_fcs,samp_t_launcher,samp_t_france_fcs,samp_t_france_launcher,btr_82at,jaguar_ebrc,th_400,type_03_chusam_fcs,type_03_chusam_launcher,hq_11,freccia_hitfist_ows,nasams_fcs,nasams_launcher,boxer_crv_block2,centauro_2,btr_3e1,sdkfz_234_2_mod,boxer_swatrinf,m1296_dragoon,eitan,hummer_h1,fiat_6616_ub,fiat_6616,fk_2000,patria_bmp_3,btr_90_2004,pv_m39,lancia_flak38"
+			modelNames:t = "cckw_353_bofors,sdkfz_234_2,sdkfz_234_3,sdkfz_234_4,m8_greyhound,type_94,daimler_mk_2,bm_13n,bm_31_12,btr_152a,zsu_29k,gaz_aa_dshk,gaz_aa_4m,sdkfz_221_s_pz_b_41,semovente_breda_501,ab_41,ab_43,as_42_metropolitana,b1_centauro,b1_centauro_romor,fiat_6614_106sr,fiat_6614_firos,aubl_74_cockerill,oto_r3_t20_fa,oto_r3_106sr,t18e2,amx_10rc,type_16,type_16_mcv,aubl_74_60_70m,ba_11,amd_35,panhard_aml_90,rooikat_76_mk_1d,rooikat_105_td,landsverk_ush_405,tgdgb_m40_lv,radpanzer_90,ztl_11,centauro_mgs_120,sdkfz_234_1,type_93,type_87_rcv,flarakrad,m1128_mgs,gmc_cckw_353_m45_quad,sdkfz_251_9,sdkfz_251_10,sdkfz_251_21,sdkfz_251_22,panhard_ebr_1951,panhard_ebr_1954,panhard_ebr_1963,th_800_bismark,t55e1,ratel_20,ratel_90,eland_90_mk_7,ratel_zt3,ptl_02,rooikat_za_35,rooikat_mttd,marmon_herrington_mk_6_2pdr,marmon_herrington_mk_6_6pdr,concept3_ngac,crotale_ng,wma_301,pbil_m40,lav_ad,dac,vcac_mephisto,vbc_pt2,lancia3ro_100,g6_spg,vrcc_centauro,as_42_47mm,vab_santal,bosvark_spaag,m1128_wolfpack,fiat_cm52,hj_9,sdkfz_222,sdkfz_222_early,pantsyr_s1,vilkas,m53_59,m53_59_kit_4rank,type_16_mod,amd_35_sa35,sarc_mk4_a,type_87_rcv_prot,btr_80a,freccia,vbci2_mct30,patria_amv_ctcv_105hp,btr_80a_hungary,zis_152d,vickers_mk_11,type_81_tansam,breda_52_autocannone,tpk_641_vpc,cm_34,fv721_fox,centauro_rgo_120,bosvark_spaag_md,btr_80a_md,flarakrad_md,m53_59_md,tgdgb_m40_lv_md,vickers_mk_11_md,landsverk_ush_204_gk,zsl_92,vextra_105,antelope_tc_1l_ads,icv_prototype,boxer_cockerill_3105,sppz2_luchs_a2,icv_ifv_prototype,9a33bm3,vbci,badger,pgz_625_fb10,iris_slm_fcs,iris_slm,type_81_tansam_fcs,sl_amraam_fcs,sl_amraam_launcher,spyder_aio,sky_sabre_fcs,sky_sabre_launcher,samp_t_fcs,samp_t_launcher,samp_t_france_fcs,samp_t_france_launcher,btr_82at,jaguar_ebrc,th_400,type_03_chusam_fcs,type_03_chusam_launcher,hq_11,freccia_hitfist_ows,nasams_fcs,nasams_launcher,boxer_crv_block2,centauro_2,btr_3e1,sdkfz_234_2_mod,boxer_swatrinf,m1296_dragoon,eitan,hummer_h1,fiat_6616_ub,fiat_6616,fk_2000,patria_bmp_3,btr_90_2004,pv_m39,lancia_flak38,ural_4320,vbci_philoctetes,m1134,mmpm"
 		}
 		p {
 			name:t = "wheel_l_02_"
-			modelNames:t = "cckw_353_bofors,sdkfz_234_2,sdkfz_234_3,sdkfz_234_4,m8_greyhound,type_94,daimler_mk_2,bm_13n,bm_31_12,btr_152a,zsu_29k,gaz_aa_dshk,gaz_aa_4m,sdkfz_221_s_pz_b_41,semovente_breda_501,ab_41,ab_43,as_42_metropolitana,b1_centauro,b1_centauro_romor,fiat_6614_106sr,fiat_6614_firos,aubl_74_cockerill,oto_r3_t20_fa,oto_r3_106sr,t18e2,amx_10rc,type_16,type_16_mcv,aubl_74_60_70m,ba_11,amd_35,panhard_aml_90,rooikat_76_mk_1d,rooikat_105_td,landsverk_ush_405,tgdgb_m40_lv,radpanzer_90,ztl_11,centauro_mgs_120,sdkfz_234_1,type_93,type_87_rcv,flarakrad,m1128_mgs,gmc_cckw_353_m45_quad,sdkfz_251_9,sdkfz_251_10,sdkfz_251_21,sdkfz_251_22,panhard_ebr_1951,panhard_ebr_1954,panhard_ebr_1963,th_800_bismark,t55e1,ratel_20,ratel_90,eland_90_mk_7,ratel_zt3,ptl_02,rooikat_za_35,rooikat_mttd,marmon_herrington_mk_6_2pdr,marmon_herrington_mk_6_6pdr,concept3_ngac,crotale_ng,wma_301,pbil_m40,lav_ad,dac,vcac_mephisto,vbc_pt2,lancia3ro_100,g6_spg,vrcc_centauro,as_42_47mm,vab_santal,bosvark_spaag,m1128_wolfpack,fiat_cm52,hj_9,sdkfz_222,sdkfz_222_early,pantsyr_s1,vilkas,m53_59,m53_59_kit_4rank,type_16_mod,amd_35_sa35,sarc_mk4_a,type_87_rcv_prot,btr_80a,freccia,vbci2_mct30,patria_amv_ctcv_105hp,btr_80a_hungary,zis_152d,vickers_mk_11,type_81_tansam,breda_52_autocannone,tpk_641_vpc,cm_34,fv721_fox,centauro_rgo_120,bosvark_spaag_md,btr_80a_md,flarakrad_md,m53_59_md,tgdgb_m40_lv_md,vickers_mk_11_md,landsverk_ush_204_gk,zsl_92,vextra_105,antelope_tc_1l_ads,icv_prototype,boxer_cockerill_3105,sppz2_luchs_a2,icv_ifv_prototype,9a33bm3,vbci,badger,pgz_625_fb10,iris_slm_fcs,iris_slm,type_81_tansam_fcs,sl_amraam_fcs,sl_amraam_launcher,spyder_aio,sky_sabre_fcs,sky_sabre_launcher,samp_t_fcs,samp_t_launcher,samp_t_france_fcs,samp_t_france_launcher,btr_82at,jaguar_ebrc,th_400,type_03_chusam_fcs,type_03_chusam_launcher,hq_11,freccia_hitfist_ows,nasams_fcs,nasams_launcher,boxer_crv_block2,centauro_2,btr_3e1,sdkfz_234_2_mod,boxer_swatrinf,m1296_dragoon,eitan,hummer_h1,fiat_6616_ub,fiat_6616,fk_2000,patria_bmp_3,btr_90_2004,pv_m39,lancia_flak38"
+			modelNames:t = "cckw_353_bofors,sdkfz_234_2,sdkfz_234_3,sdkfz_234_4,m8_greyhound,type_94,daimler_mk_2,bm_13n,bm_31_12,btr_152a,zsu_29k,gaz_aa_dshk,gaz_aa_4m,sdkfz_221_s_pz_b_41,semovente_breda_501,ab_41,ab_43,as_42_metropolitana,b1_centauro,b1_centauro_romor,fiat_6614_106sr,fiat_6614_firos,aubl_74_cockerill,oto_r3_t20_fa,oto_r3_106sr,t18e2,amx_10rc,type_16,type_16_mcv,aubl_74_60_70m,ba_11,amd_35,panhard_aml_90,rooikat_76_mk_1d,rooikat_105_td,landsverk_ush_405,tgdgb_m40_lv,radpanzer_90,ztl_11,centauro_mgs_120,sdkfz_234_1,type_93,type_87_rcv,flarakrad,m1128_mgs,gmc_cckw_353_m45_quad,sdkfz_251_9,sdkfz_251_10,sdkfz_251_21,sdkfz_251_22,panhard_ebr_1951,panhard_ebr_1954,panhard_ebr_1963,th_800_bismark,t55e1,ratel_20,ratel_90,eland_90_mk_7,ratel_zt3,ptl_02,rooikat_za_35,rooikat_mttd,marmon_herrington_mk_6_2pdr,marmon_herrington_mk_6_6pdr,concept3_ngac,crotale_ng,wma_301,pbil_m40,lav_ad,dac,vcac_mephisto,vbc_pt2,lancia3ro_100,g6_spg,vrcc_centauro,as_42_47mm,vab_santal,bosvark_spaag,m1128_wolfpack,fiat_cm52,hj_9,sdkfz_222,sdkfz_222_early,pantsyr_s1,vilkas,m53_59,m53_59_kit_4rank,type_16_mod,amd_35_sa35,sarc_mk4_a,type_87_rcv_prot,btr_80a,freccia,vbci2_mct30,patria_amv_ctcv_105hp,btr_80a_hungary,zis_152d,vickers_mk_11,type_81_tansam,breda_52_autocannone,tpk_641_vpc,cm_34,fv721_fox,centauro_rgo_120,bosvark_spaag_md,btr_80a_md,flarakrad_md,m53_59_md,tgdgb_m40_lv_md,vickers_mk_11_md,landsverk_ush_204_gk,zsl_92,vextra_105,antelope_tc_1l_ads,icv_prototype,boxer_cockerill_3105,sppz2_luchs_a2,icv_ifv_prototype,9a33bm3,vbci,badger,pgz_625_fb10,iris_slm_fcs,iris_slm,type_81_tansam_fcs,sl_amraam_fcs,sl_amraam_launcher,spyder_aio,sky_sabre_fcs,sky_sabre_launcher,samp_t_fcs,samp_t_launcher,samp_t_france_fcs,samp_t_france_launcher,btr_82at,jaguar_ebrc,th_400,type_03_chusam_fcs,type_03_chusam_launcher,hq_11,freccia_hitfist_ows,nasams_fcs,nasams_launcher,boxer_crv_block2,centauro_2,btr_3e1,sdkfz_234_2_mod,boxer_swatrinf,m1296_dragoon,eitan,hummer_h1,fiat_6616_ub,fiat_6616,fk_2000,patria_bmp_3,btr_90_2004,pv_m39,lancia_flak38,ural_4320,vbci_philoctetes,m1134,mmpm"
 		}
 		p {
 			name:t = "wheel_r_03_"
-			modelNames:t = "cckw_353_bofors,sdkfz_234_2,sdkfz_234_3,sdkfz_234_4,m8_greyhound,type_94,btr_152a,semovente_breda_501,b1_centauro,b1_centauro_romor,t18e2,amx_10rc,type_16,type_16_mcv,rooikat_76_mk_1d,rooikat_105_td,radpanzer_90,ztl_11,centauro_mgs_120,sdkfz_234_1,type_87_rcv,flarakrad,m1128_mgs,gmc_cckw_353_m45_quad,sdkfz_251_9,sdkfz_251_10,sdkfz_251_21,sdkfz_251_22,panhard_ebr_1951,panhard_ebr_1954,panhard_ebr_1963,th_800_bismark,t55e1,ratel_20,ratel_90,ratel_zt3,ptl_02,rooikat_za_35,rooikat_mttd,marmon_herrington_mk_6_2pdr,marmon_herrington_mk_6_6pdr,concept3_ngac,crotale_ng,wma_301,lav_ad,vbc_pt2,g6_spg,vrcc_centauro,bosvark_spaag,m1128_wolfpack,pantsyr_s1,vilkas,type_16_mod,type_87_rcv_prot,btr_80a,freccia,vbci2_mct30,patria_amv_ctcv_105hp,btr_80a_hungary,zis_152d,vickers_mk_11,type_81_tansam,breda_52_autocannone,tpk_641_vpc,cm_34,centauro_rgo_120,bosvark_spaag_md,btr_80a_md,flarakrad_md,vickers_mk_11_md,zsl_92,vextra_105,icv_prototype,boxer_cockerill_3105,sppz2_luchs_a2,icv_ifv_prototype,9a33bm3,vbci,badger,pgz_625_fb10,iris_slm_fcs,iris_slm,type_81_tansam_fcs,sl_amraam_fcs,spyder_aio,sky_sabre_fcs,sky_sabre_launcher,samp_t_fcs,samp_t_launcher,samp_t_france_fcs,samp_t_france_launcher,btr_82at,jaguar_ebrc,th_400,type_03_chusam_fcs,type_03_chusam_launcher,hq_11,freccia_hitfist_ows,nasams_launcher,boxer_crv_block2,centauro_2,btr_3e1,sdkfz_234_2_mod,boxer_swatrinf,m1296_dragoon,eitan,fk_2000,patria_bmp_3,btr_90_2004"
+			modelNames:t = "cckw_353_bofors,sdkfz_234_2,sdkfz_234_3,sdkfz_234_4,m8_greyhound,type_94,btr_152a,semovente_breda_501,b1_centauro,b1_centauro_romor,t18e2,amx_10rc,type_16,type_16_mcv,rooikat_76_mk_1d,rooikat_105_td,radpanzer_90,ztl_11,centauro_mgs_120,sdkfz_234_1,type_87_rcv,flarakrad,m1128_mgs,gmc_cckw_353_m45_quad,sdkfz_251_9,sdkfz_251_10,sdkfz_251_21,sdkfz_251_22,panhard_ebr_1951,panhard_ebr_1954,panhard_ebr_1963,th_800_bismark,t55e1,ratel_20,ratel_90,ratel_zt3,ptl_02,rooikat_za_35,rooikat_mttd,marmon_herrington_mk_6_2pdr,marmon_herrington_mk_6_6pdr,concept3_ngac,crotale_ng,wma_301,lav_ad,vbc_pt2,g6_spg,vrcc_centauro,bosvark_spaag,m1128_wolfpack,pantsyr_s1,vilkas,type_16_mod,type_87_rcv_prot,btr_80a,freccia,vbci2_mct30,patria_amv_ctcv_105hp,btr_80a_hungary,zis_152d,vickers_mk_11,type_81_tansam,breda_52_autocannone,tpk_641_vpc,cm_34,centauro_rgo_120,bosvark_spaag_md,btr_80a_md,flarakrad_md,vickers_mk_11_md,zsl_92,vextra_105,icv_prototype,boxer_cockerill_3105,sppz2_luchs_a2,icv_ifv_prototype,9a33bm3,vbci,badger,pgz_625_fb10,iris_slm_fcs,iris_slm,type_81_tansam_fcs,sl_amraam_fcs,spyder_aio,sky_sabre_fcs,sky_sabre_launcher,samp_t_fcs,samp_t_launcher,samp_t_france_fcs,samp_t_france_launcher,btr_82at,jaguar_ebrc,th_400,type_03_chusam_fcs,type_03_chusam_launcher,hq_11,freccia_hitfist_ows,nasams_launcher,boxer_crv_block2,centauro_2,btr_3e1,sdkfz_234_2_mod,boxer_swatrinf,m1296_dragoon,eitan,fk_2000,patria_bmp_3,btr_90_2004,ural_4320,vbci_philoctetes,m1134"
 		}
 		p {
 			name:t = "wheel_l_03_"
-			modelNames:t = "cckw_353_bofors,sdkfz_234_2,sdkfz_234_3,sdkfz_234_4,m8_greyhound,type_94,btr_152a,semovente_breda_501,b1_centauro,b1_centauro_romor,t18e2,amx_10rc,type_16,type_16_mcv,rooikat_76_mk_1d,rooikat_105_td,radpanzer_90,ztl_11,centauro_mgs_120,sdkfz_234_1,type_87_rcv,flarakrad,m1128_mgs,gmc_cckw_353_m45_quad,sdkfz_251_9,sdkfz_251_10,sdkfz_251_21,sdkfz_251_22,panhard_ebr_1951,panhard_ebr_1954,panhard_ebr_1963,th_800_bismark,t55e1,ratel_20,ratel_90,ratel_zt3,ptl_02,rooikat_za_35,rooikat_mttd,marmon_herrington_mk_6_2pdr,marmon_herrington_mk_6_6pdr,concept3_ngac,crotale_ng,wma_301,lav_ad,vbc_pt2,g6_spg,vrcc_centauro,bosvark_spaag,m1128_wolfpack,pantsyr_s1,vilkas,type_16_mod,type_87_rcv_prot,btr_80a,freccia,vbci2_mct30,patria_amv_ctcv_105hp,btr_80a_hungary,zis_152d,vickers_mk_11,type_81_tansam,breda_52_autocannone,tpk_641_vpc,cm_34,centauro_rgo_120,bosvark_spaag_md,btr_80a_md,flarakrad_md,vickers_mk_11_md,zsl_92,vextra_105,icv_prototype,boxer_cockerill_3105,sppz2_luchs_a2,icv_ifv_prototype,9a33bm3,vbci,badger,pgz_625_fb10,iris_slm_fcs,iris_slm,type_81_tansam_fcs,sl_amraam_fcs,spyder_aio,sky_sabre_fcs,sky_sabre_launcher,samp_t_fcs,samp_t_launcher,samp_t_france_fcs,samp_t_france_launcher,btr_82at,jaguar_ebrc,th_400,type_03_chusam_fcs,type_03_chusam_launcher,hq_11,freccia_hitfist_ows,nasams_launcher,boxer_crv_block2,centauro_2,btr_3e1,sdkfz_234_2_mod,boxer_swatrinf,m1296_dragoon,eitan,fk_2000,patria_bmp_3,btr_90_2004"
+			modelNames:t = "cckw_353_bofors,sdkfz_234_2,sdkfz_234_3,sdkfz_234_4,m8_greyhound,type_94,btr_152a,semovente_breda_501,b1_centauro,b1_centauro_romor,t18e2,amx_10rc,type_16,type_16_mcv,rooikat_76_mk_1d,rooikat_105_td,radpanzer_90,ztl_11,centauro_mgs_120,sdkfz_234_1,type_87_rcv,flarakrad,m1128_mgs,gmc_cckw_353_m45_quad,sdkfz_251_9,sdkfz_251_10,sdkfz_251_21,sdkfz_251_22,panhard_ebr_1951,panhard_ebr_1954,panhard_ebr_1963,th_800_bismark,t55e1,ratel_20,ratel_90,ratel_zt3,ptl_02,rooikat_za_35,rooikat_mttd,marmon_herrington_mk_6_2pdr,marmon_herrington_mk_6_6pdr,concept3_ngac,crotale_ng,wma_301,lav_ad,vbc_pt2,g6_spg,vrcc_centauro,bosvark_spaag,m1128_wolfpack,pantsyr_s1,vilkas,type_16_mod,type_87_rcv_prot,btr_80a,freccia,vbci2_mct30,patria_amv_ctcv_105hp,btr_80a_hungary,zis_152d,vickers_mk_11,type_81_tansam,breda_52_autocannone,tpk_641_vpc,cm_34,centauro_rgo_120,bosvark_spaag_md,btr_80a_md,flarakrad_md,vickers_mk_11_md,zsl_92,vextra_105,icv_prototype,boxer_cockerill_3105,sppz2_luchs_a2,icv_ifv_prototype,9a33bm3,vbci,badger,pgz_625_fb10,iris_slm_fcs,iris_slm,type_81_tansam_fcs,sl_amraam_fcs,spyder_aio,sky_sabre_fcs,sky_sabre_launcher,samp_t_fcs,samp_t_launcher,samp_t_france_fcs,samp_t_france_launcher,btr_82at,jaguar_ebrc,th_400,type_03_chusam_fcs,type_03_chusam_launcher,hq_11,freccia_hitfist_ows,nasams_launcher,boxer_crv_block2,centauro_2,btr_3e1,sdkfz_234_2_mod,boxer_swatrinf,m1296_dragoon,eitan,fk_2000,patria_bmp_3,btr_90_2004,ural_4320,vbci_philoctetes,m1134"
 		}
 		p {
 			name:t = "wheel_r_04_"
-			modelNames:t = "lav_ad,sdkfz_234_2,sdkfz_234_3,sdkfz_234_4,b1_centauro,b1_centauro_romor,t18e2,type_16,type_16_mcv,rooikat_76_mk_1d,rooikat_105_td,radpanzer_90,ztl_11,centauro_mgs_120,sdkfz_234_1,flarakrad,m1128_mgs,sdkfz_251_9,sdkfz_251_10,sdkfz_251_21,sdkfz_251_22,panhard_ebr_1951,panhard_ebr_1954,panhard_ebr_1963,th_800_bismark,t55e1,rooikat_za_35,rooikat_mttd,marmon_herrington_mk_6_2pdr,marmon_herrington_mk_6_6pdr,concept3_ngac,alecto_mk_1,vbc_pt2,vrcc_centauro,m1128_wolfpack,pantsyr_s1,vilkas,type_16_mod,btr_80a,freccia,vbci2_mct30,patria_amv_ctcv_105hp,btr_80a_hungary,centauro_rgo_120,btr_80a_md,flarakrad_md,vextra_105,icv_prototype,boxer_cockerill_3105,sppz2_luchs_a2,icv_ifv_prototype,vbci,badger,pgz_625_fb10,iris_slm_fcs,iris_slm,spyder_aio,sky_sabre_fcs,sky_sabre_launcher,samp_t_fcs,samp_t_launcher,samp_t_france_fcs,samp_t_france_launcher,btr_82at,cm_34,type_03_chusam_fcs,type_03_chusam_launcher,hq_11,freccia_hitfist_ows,boxer_crv_block2,centauro_2,btr_3e1,sdkfz_234_2_mod,boxer_swatrinf,m1296_dragoon,eitan,fk_2000,patria_bmp_3,btr_90_2004"
+			modelNames:t = "lav_ad,sdkfz_234_2,sdkfz_234_3,sdkfz_234_4,b1_centauro,b1_centauro_romor,t18e2,type_16,type_16_mcv,rooikat_76_mk_1d,rooikat_105_td,radpanzer_90,ztl_11,centauro_mgs_120,sdkfz_234_1,flarakrad,m1128_mgs,sdkfz_251_9,sdkfz_251_10,sdkfz_251_21,sdkfz_251_22,panhard_ebr_1951,panhard_ebr_1954,panhard_ebr_1963,th_800_bismark,t55e1,rooikat_za_35,rooikat_mttd,marmon_herrington_mk_6_2pdr,marmon_herrington_mk_6_6pdr,concept3_ngac,alecto_mk_1,vbc_pt2,vrcc_centauro,m1128_wolfpack,pantsyr_s1,vilkas,type_16_mod,btr_80a,freccia,vbci2_mct30,patria_amv_ctcv_105hp,btr_80a_hungary,centauro_rgo_120,btr_80a_md,flarakrad_md,vextra_105,icv_prototype,boxer_cockerill_3105,sppz2_luchs_a2,icv_ifv_prototype,vbci,badger,pgz_625_fb10,iris_slm_fcs,iris_slm,spyder_aio,sky_sabre_fcs,sky_sabre_launcher,samp_t_fcs,samp_t_launcher,samp_t_france_fcs,samp_t_france_launcher,btr_82at,cm_34,type_03_chusam_fcs,type_03_chusam_launcher,hq_11,freccia_hitfist_ows,boxer_crv_block2,centauro_2,btr_3e1,sdkfz_234_2_mod,boxer_swatrinf,m1296_dragoon,eitan,fk_2000,patria_bmp_3,btr_90_2004,vbci_philoctetes,m1134"
 		}
 		p {
 			name:t = "wheel_l_04_"
-			modelNames:t = "lav_ad,sdkfz_234_2,sdkfz_234_3,sdkfz_234_4,b1_centauro,b1_centauro_romor,t18e2,type_16,type_16_mcv,rooikat_76_mk_1d,rooikat_105_td,radpanzer_90,ztl_11,centauro_mgs_120,sdkfz_234_1,flarakrad,m1128_mgs,sdkfz_251_9,sdkfz_251_10,sdkfz_251_21,sdkfz_251_22,panhard_ebr_1951,panhard_ebr_1954,panhard_ebr_1963,th_800_bismark,t55e1,rooikat_za_35,rooikat_mttd,marmon_herrington_mk_6_2pdr,marmon_herrington_mk_6_6pdr,concept3_ngac,alecto_mk_1,vbc_pt2,vrcc_centauro,m1128_wolfpack,pantsyr_s1,vilkas,type_16_mod,btr_80a,freccia,vbci2_mct30,patria_amv_ctcv_105hp,btr_80a_hungary,centauro_rgo_120,btr_80a_md,flarakrad_md,vextra_105,icv_prototype,boxer_cockerill_3105,sppz2_luchs_a2,icv_ifv_prototype,vbci,badger,pgz_625_fb10,iris_slm_fcs,iris_slm,spyder_aio,sky_sabre_fcs,sky_sabre_launcher,samp_t_fcs,samp_t_launcher,samp_t_france_fcs,samp_t_france_launcher,btr_82at,cm_34,type_03_chusam_fcs,type_03_chusam_launcher,hq_11,freccia_hitfist_ows,boxer_crv_block2,centauro_2,btr_3e1,sdkfz_234_2_mod,boxer_swatrinf,m1296_dragoon,eitan,fk_2000,patria_bmp_3,btr_90_2004"
+			modelNames:t = "lav_ad,sdkfz_234_2,sdkfz_234_3,sdkfz_234_4,b1_centauro,b1_centauro_romor,t18e2,type_16,type_16_mcv,rooikat_76_mk_1d,rooikat_105_td,radpanzer_90,ztl_11,centauro_mgs_120,sdkfz_234_1,flarakrad,m1128_mgs,sdkfz_251_9,sdkfz_251_10,sdkfz_251_21,sdkfz_251_22,panhard_ebr_1951,panhard_ebr_1954,panhard_ebr_1963,th_800_bismark,t55e1,rooikat_za_35,rooikat_mttd,marmon_herrington_mk_6_2pdr,marmon_herrington_mk_6_6pdr,concept3_ngac,alecto_mk_1,vbc_pt2,vrcc_centauro,m1128_wolfpack,pantsyr_s1,vilkas,type_16_mod,btr_80a,freccia,vbci2_mct30,patria_amv_ctcv_105hp,btr_80a_hungary,centauro_rgo_120,btr_80a_md,flarakrad_md,vextra_105,icv_prototype,boxer_cockerill_3105,sppz2_luchs_a2,icv_ifv_prototype,vbci,badger,pgz_625_fb10,iris_slm_fcs,iris_slm,spyder_aio,sky_sabre_fcs,sky_sabre_launcher,samp_t_fcs,samp_t_launcher,samp_t_france_fcs,samp_t_france_launcher,btr_82at,cm_34,type_03_chusam_fcs,type_03_chusam_launcher,hq_11,freccia_hitfist_ows,boxer_crv_block2,centauro_2,btr_3e1,sdkfz_234_2_mod,boxer_swatrinf,m1296_dragoon,eitan,fk_2000,patria_bmp_3,btr_90_2004,vbci_philoctetes,m1134"
 		}
 		p {
 			name:t = "wheel_r_05_"
@@ -16723,7 +16760,7 @@ rendinstOpt {
 		incRE:t = "european_fortress_a_wall_middle_e_window_chunk"
 		incRE:t = "fortress_bastion_fort_a_debris_patch_"
 		incRE:t = "fortress_bastion_tower_a_debris_patch_"
-		incRE:t = "fortress_bastion_wall_angle_a_r_debris_patch"
+		incRE:t = "fortress_bastion_wall_angle_a_debris_patch"
 		incRE:t = "fortress_bastion_wall_b_a_broken_a_debris_patch_"
 		incRE:t = "fortress_bastion_wall_b_a_broken_b_debris_patch_"
 		incRE:t = "fortress_bastion_wall_b_a_broken_c_debris_patch_"
@@ -17221,6 +17258,133 @@ rendinstOpt {
 		excRE:t = "sicily_cafe_sunshade_a"
 		excRE:t = "modern_business_building_bottom_a_b"
 		excRE:t = "modern_business_building_bottom_a_e"
+		excRE:t = "asian_border_2000x1500_a"
+		excRE:t = "asian_border_2000x1500_b"
+		excRE:t = "asian_border_2000x1500_c"
+		excRE:t = "asian_border_2000x2500_a"
+		excRE:t = "asian_border_2000x2500_b"
+		excRE:t = "asian_border_2000x2500_c"
+		excRE:t = "asian_border_3500x1500_a"
+		excRE:t = "asian_border_3500x1500_b"
+		excRE:t = "asian_border_3500x1500_c"
+		excRE:t = "asian_border_3500x2500_a"
+		excRE:t = "asian_border_3500x2500_b"
+		excRE:t = "asian_border_3500x2500_c"
+		excRE:t = "asian_border_a"
+		excRE:t = "asian_border_column_a"
+		excRE:t = "asian_border_column_b"
+		excRE:t = "asian_border_column_c"
+		excRE:t = "asian_border_corner_2200x1500_a"
+		excRE:t = "asian_border_corner_2200x1500_b"
+		excRE:t = "asian_border_corner_2200x1500_c"
+		excRE:t = "asian_border_corner_2200x2500_a"
+		excRE:t = "asian_border_corner_2200x2500_b"
+		excRE:t = "asian_border_corner_2200x2500_c"
+		excRE:t = "asian_border_corner_900x1500_a"
+		excRE:t = "asian_border_corner_900x1500_b"
+		excRE:t = "asian_border_corner_900x1500_c"
+		excRE:t = "asian_border_corner_900x2500_a"
+		excRE:t = "asian_stairs_2500_a"
+		excRE:t = "asian_stairs_4000_a"
+		excRE:t = "asian_stairs_4000_b"
+		excRE:t = "asian_stairs_6500_a"
+		excRE:t = "asian_stairs_6500_b"
+		excRE:t = "asian_villa_a_pavilion_a_column_a_a"
+		excRE:t = "asian_villa_a_pavilion_a_column_a_b"
+		excRE:t = "asian_villa_a_pavilion_a_column_a_c"
+		excRE:t = "asian_villa_a_pavilion_a_column_b_a"
+		excRE:t = "asian_villa_a_pavilion_a_column_b_b"
+		excRE:t = "asian_villa_a_pavilion_a_column_c_a"
+		excRE:t = "asian_villa_a_pavilion_c_column_a"
+		excRE:t = "asian_villa_a_pavilion_c_column_b"
+		excRE:t = "asian_villa_a_pavilion_c_column_c"
+		excRE:t = "asian_villa_a_building_column_a"
+		excRE:t = "asian_villa_a_building_column_b"
+		excRE:t = "asian_villa_a_building_main_walls_1f"
+		excRE:t = "asian_villa_a_building_main_walls_2f"
+		excRE:t = "asian_villa_a_building_railing_stairs_a_2500_a_a"
+		excRE:t = "asian_villa_a_building_railing_stairs_a_2500_a_b"
+		excRE:t = "asian_villa_a_building_railing_a_column_a_a"
+		excRE:t = "asian_villa_a_building_railing_a_column_a_b"
+		excRE:t = "asian_villa_a_building_wing_l_walls_1f"
+		excRE:t = "asian_villa_a_building_wing_l_walls_2f"
+		excRE:t = "asian_villa_a_building_wing_r_walls_1f"
+		excRE:t = "asian_villa_a_building_wing_r_walls_2f"
+		excRE:t = "asian_villa_a_window_900x1200_frame_b"
+		excRE:t = "asian_villa_a_window_900x1200_shutter_b_l"
+		excRE:t = "asian_villa_a_window_900x1200_shutter_b_r"
+		excRE:t = "asian_villa_a_window_900x1400_frame_a_a"
+		excRE:t = "asian_villa_a_window_900x1400_frame_a_b"
+		excRE:t = "asian_villa_a_window_900x1400_shutter_a_l"
+		excRE:t = "asian_villa_a_window_900x1400_shutter_a_r"
+		excRE:t = "asian_villa_a_door_1100x2200_frame_a_a"
+		excRE:t = "asian_villa_a_door_1100x2200_frame_a_b"
+		excRE:t = "asian_villa_a_door_1100x2200_shutter_a"
+		excRE:t = "asian_villa_a_door_1500x2200_frame_b_a"
+		excRE:t = "asian_villa_a_door_1500x2200_frame_b_b"
+		excRE:t = "asian_villa_a_door_1500x2200_shutter_b_l"
+		excRE:t = "asian_villa_a_door_1500x2200_shutter_b_r"
+		excRE:t = "asian_villa_a_building_wing_l_walls_1f_decor"
+		excRE:t = "asian_villa_a_building_railing_a_1500_a_a"
+		excRE:t = "asian_villa_a_building_railing_a_1500_a_b"
+		excRE:t = "asian_villa_a_building_railing_a_2000_a_a"
+		excRE:t = "asian_villa_a_building_railing_a_2000_a_b"
+		excRE:t = "asian_villa_a_building_railing_a_2000_b_a"
+		excRE:t = "asian_villa_a_building_railing_a_2000_b_b"
+		excRE:t = "asian_villa_a_building_wing_r_1f_decor"
+		excRE:t = "asian_villa_a_building_main_railing_uniq"
+		excRE:t = "asian_villa_a_pavilion_b_column_a_a"
+		excRE:t = "asian_villa_a_pavilion_b_column_a_b"
+		excRE:t = "pier_concrete_plate_a"
+		excRE:t = "pier_concrete_plate_b"
+		excRE:t = "pier_concrete_plate_c"
+		excRE:t = "pier_concrete_plate_d"
+		excRE:t = "pier_concrete_plate_e"
+		excRE:t = "pier_concrete_plate_f"
+		excRE:t = "military_container_b_shutter_l"
+		excRE:t = "military_container_b_shutter_r"
+		excRE:t = "asian_tugboat_anchor_system_b"
+		excRE:t = "barge_type_565_a_beams_a"
+		excRE:t = "barge_type_565_a_hatch_a"
+		excRE:t = "barge_type_565_a_helper_a"
+		excRE:t = "barge_type_565_a_helper_b"
+		excRE:t = "barge_type_565_a_ladder_a"
+		excRE:t = "barge_type_565_a_ladder_b"
+		excRE:t = "barge_type_565_a_stand_a"
+		excRE:t = "barge_type_565_a_stand_b"
+		excRE:t = "barge_type_565_a_beams_a"
+		excRE:t = "radar_snr_75_a_wheel_a"
+		excRE:t = "asian_villa_a_pavilion_d_coloumn_a_a"
+		excRE:t = "asian_villa_a_pavilion_d_coloumn_a_b"
+		excRE:t = "asian_villa_a_pavilion_d_coloumn_b"
+		excRE:t = "asian_villa_a_pavilion_d_coloumn_c"
+		excRE:t = "asian_villa_a_pavilion_d_coloumn_d"
+		excRE:t = "asian_villa_a_pavilion_d_coloumn_e"
+		excRE:t = "asian_villa_a_pavilion_d_window_a"
+		excRE:t = "asian_villa_a_pavilion_d_window_b"
+		excRE:t = "european_stone_bench_a"
+		excRE:t = "european_stone_bench_b"
+		excRE:t = "military_container_10ft_b"
+		excRE:t = "m_east_security_booth_a_burnt_base"
+		excRE:t = "barrier_concrete_t_shape_a"
+		excRE:t = "bunker_concrete_b"
+		excRE:t = "road_block_concrete_a"
+		excRE:t = "road_block_concrete_c"
+		excRE:t = "tractor_john_deere_3020_back_part"
+		excRE:t = "tractor_john_deere_3020_front_part"
+		excRE:t = "tractor_john_deere_3020_wheel_front"
+		excRE:t = "tractor_john_deere_3020_wheel_rear"
+		excRE:t = "tractor_john_deere_wagon"
+		excRE:t = "cattle_cart_wooden_a_body"
+		excRE:t = "cattle_cart_wooden_a_roof"
+		excRE:t = "shelter_b_a_part_a"
+		excRE:t = "shelter_b_a_part_b"
+		excRE:t = "shelter_c_a"
+		excRE:t = "japan_rice_bag_a"
+		excRE:t = "vw_golf_2000_layered"
+		excRE:t = "mini_hatch_2_taxi"
+		excRE:t = "dodge_caravan"
+		excRE:t = "skoda_octavia_2000_layered"
 	}
 	hideForMode0re {
 		incRE:t = "railroad_bridge_support_debris_a"
@@ -17648,7 +17812,7 @@ rendinstOpt {
 		incRE:t = "european_fortress_a_wall_middle_e_window_chunk"
 		incRE:t = "fortress_bastion_fort_a_debris_patch_"
 		incRE:t = "fortress_bastion_tower_a_debris_patch_"
-		incRE:t = "fortress_bastion_wall_angle_a_r_debris_patch"
+		incRE:t = "fortress_bastion_wall_angle_a_debris_patch"
 		incRE:t = "fortress_bastion_wall_b_a_broken_a_debris_patch_"
 		incRE:t = "fortress_bastion_wall_b_a_broken_b_debris_patch_"
 		incRE:t = "fortress_bastion_wall_b_a_broken_c_debris_patch_"
@@ -18146,6 +18310,133 @@ rendinstOpt {
 		excRE:t = "sicily_cafe_sunshade_a"
 		excRE:t = "modern_business_building_bottom_a_b"
 		excRE:t = "modern_business_building_bottom_a_e"
+		excRE:t = "asian_border_2000x1500_a"
+		excRE:t = "asian_border_2000x1500_b"
+		excRE:t = "asian_border_2000x1500_c"
+		excRE:t = "asian_border_2000x2500_a"
+		excRE:t = "asian_border_2000x2500_b"
+		excRE:t = "asian_border_2000x2500_c"
+		excRE:t = "asian_border_3500x1500_a"
+		excRE:t = "asian_border_3500x1500_b"
+		excRE:t = "asian_border_3500x1500_c"
+		excRE:t = "asian_border_3500x2500_a"
+		excRE:t = "asian_border_3500x2500_b"
+		excRE:t = "asian_border_3500x2500_c"
+		excRE:t = "asian_border_a"
+		excRE:t = "asian_border_column_a"
+		excRE:t = "asian_border_column_b"
+		excRE:t = "asian_border_column_c"
+		excRE:t = "asian_border_corner_2200x1500_a"
+		excRE:t = "asian_border_corner_2200x1500_b"
+		excRE:t = "asian_border_corner_2200x1500_c"
+		excRE:t = "asian_border_corner_2200x2500_a"
+		excRE:t = "asian_border_corner_2200x2500_b"
+		excRE:t = "asian_border_corner_2200x2500_c"
+		excRE:t = "asian_border_corner_900x1500_a"
+		excRE:t = "asian_border_corner_900x1500_b"
+		excRE:t = "asian_border_corner_900x1500_c"
+		excRE:t = "asian_border_corner_900x2500_a"
+		excRE:t = "asian_stairs_2500_a"
+		excRE:t = "asian_stairs_4000_a"
+		excRE:t = "asian_stairs_4000_b"
+		excRE:t = "asian_stairs_6500_a"
+		excRE:t = "asian_stairs_6500_b"
+		excRE:t = "asian_villa_a_pavilion_a_column_a_a"
+		excRE:t = "asian_villa_a_pavilion_a_column_a_b"
+		excRE:t = "asian_villa_a_pavilion_a_column_a_c"
+		excRE:t = "asian_villa_a_pavilion_a_column_b_a"
+		excRE:t = "asian_villa_a_pavilion_a_column_b_b"
+		excRE:t = "asian_villa_a_pavilion_a_column_c_a"
+		excRE:t = "asian_villa_a_pavilion_c_column_a"
+		excRE:t = "asian_villa_a_pavilion_c_column_b"
+		excRE:t = "asian_villa_a_pavilion_c_column_c"
+		excRE:t = "asian_villa_a_building_column_a"
+		excRE:t = "asian_villa_a_building_column_b"
+		excRE:t = "asian_villa_a_building_main_walls_1f"
+		excRE:t = "asian_villa_a_building_main_walls_2f"
+		excRE:t = "asian_villa_a_building_railing_stairs_a_2500_a_a"
+		excRE:t = "asian_villa_a_building_railing_stairs_a_2500_a_b"
+		excRE:t = "asian_villa_a_building_railing_a_column_a_a"
+		excRE:t = "asian_villa_a_building_railing_a_column_a_b"
+		excRE:t = "asian_villa_a_building_wing_l_walls_1f"
+		excRE:t = "asian_villa_a_building_wing_l_walls_2f"
+		excRE:t = "asian_villa_a_building_wing_r_walls_1f"
+		excRE:t = "asian_villa_a_building_wing_r_walls_2f"
+		excRE:t = "asian_villa_a_window_900x1200_frame_b"
+		excRE:t = "asian_villa_a_window_900x1200_shutter_b_l"
+		excRE:t = "asian_villa_a_window_900x1200_shutter_b_r"
+		excRE:t = "asian_villa_a_window_900x1400_frame_a_a"
+		excRE:t = "asian_villa_a_window_900x1400_frame_a_b"
+		excRE:t = "asian_villa_a_window_900x1400_shutter_a_l"
+		excRE:t = "asian_villa_a_window_900x1400_shutter_a_r"
+		excRE:t = "asian_villa_a_door_1100x2200_frame_a_a"
+		excRE:t = "asian_villa_a_door_1100x2200_frame_a_b"
+		excRE:t = "asian_villa_a_door_1100x2200_shutter_a"
+		excRE:t = "asian_villa_a_door_1500x2200_frame_b_a"
+		excRE:t = "asian_villa_a_door_1500x2200_frame_b_b"
+		excRE:t = "asian_villa_a_door_1500x2200_shutter_b_l"
+		excRE:t = "asian_villa_a_door_1500x2200_shutter_b_r"
+		excRE:t = "asian_villa_a_building_wing_l_walls_1f_decor"
+		excRE:t = "asian_villa_a_building_railing_a_1500_a_a"
+		excRE:t = "asian_villa_a_building_railing_a_1500_a_b"
+		excRE:t = "asian_villa_a_building_railing_a_2000_a_a"
+		excRE:t = "asian_villa_a_building_railing_a_2000_a_b"
+		excRE:t = "asian_villa_a_building_railing_a_2000_b_a"
+		excRE:t = "asian_villa_a_building_railing_a_2000_b_b"
+		excRE:t = "asian_villa_a_building_wing_r_1f_decor"
+		excRE:t = "asian_villa_a_building_main_railing_uniq"
+		excRE:t = "asian_villa_a_pavilion_b_column_a_a"
+		excRE:t = "asian_villa_a_pavilion_b_column_a_b"
+		excRE:t = "pier_concrete_plate_a"
+		excRE:t = "pier_concrete_plate_b"
+		excRE:t = "pier_concrete_plate_c"
+		excRE:t = "pier_concrete_plate_d"
+		excRE:t = "pier_concrete_plate_e"
+		excRE:t = "pier_concrete_plate_f"
+		excRE:t = "military_container_b_shutter_l"
+		excRE:t = "military_container_b_shutter_r"
+		excRE:t = "asian_tugboat_anchor_system_b"
+		excRE:t = "barge_type_565_a_beams_a"
+		excRE:t = "barge_type_565_a_hatch_a"
+		excRE:t = "barge_type_565_a_helper_a"
+		excRE:t = "barge_type_565_a_helper_b"
+		excRE:t = "barge_type_565_a_ladder_a"
+		excRE:t = "barge_type_565_a_ladder_b"
+		excRE:t = "barge_type_565_a_stand_a"
+		excRE:t = "barge_type_565_a_stand_b"
+		excRE:t = "barge_type_565_a_beams_a"
+		excRE:t = "radar_snr_75_a_wheel_a"
+		excRE:t = "asian_villa_a_pavilion_d_coloumn_a_a"
+		excRE:t = "asian_villa_a_pavilion_d_coloumn_a_b"
+		excRE:t = "asian_villa_a_pavilion_d_coloumn_b"
+		excRE:t = "asian_villa_a_pavilion_d_coloumn_c"
+		excRE:t = "asian_villa_a_pavilion_d_coloumn_d"
+		excRE:t = "asian_villa_a_pavilion_d_coloumn_e"
+		excRE:t = "asian_villa_a_pavilion_d_window_a"
+		excRE:t = "asian_villa_a_pavilion_d_window_b"
+		excRE:t = "european_stone_bench_a"
+		excRE:t = "european_stone_bench_b"
+		excRE:t = "military_container_10ft_b"
+		excRE:t = "m_east_security_booth_a_burnt_base"
+		excRE:t = "barrier_concrete_t_shape_a"
+		excRE:t = "bunker_concrete_b"
+		excRE:t = "road_block_concrete_a"
+		excRE:t = "road_block_concrete_c"
+		excRE:t = "tractor_john_deere_3020_back_part"
+		excRE:t = "tractor_john_deere_3020_front_part"
+		excRE:t = "tractor_john_deere_3020_wheel_front"
+		excRE:t = "tractor_john_deere_3020_wheel_rear"
+		excRE:t = "tractor_john_deere_wagon"
+		excRE:t = "cattle_cart_wooden_a_body"
+		excRE:t = "cattle_cart_wooden_a_roof"
+		excRE:t = "shelter_b_a_part_a"
+		excRE:t = "shelter_b_a_part_b"
+		excRE:t = "shelter_c_a"
+		excRE:t = "japan_rice_bag_a"
+		excRE:t = "vw_golf_2000_layered"
+		excRE:t = "mini_hatch_2_taxi"
+		excRE:t = "dodge_caravan"
+		excRE:t = "skoda_octavia_2000_layered"
 		incRE:t = "berlin_reichstag_back_center"
 		incRE:t = "berlin_reichstag_back_left"
 		incRE:t = "berlin_reichstag_back_right"
@@ -18258,6 +18549,41 @@ rendinstOpt {
 		incRE:t = "metal_lattice_"
 		excRE:t = "modern_fence_a_"
 		excRE:t = "modern_fence_b_"
+		incRE:t = "^at_building_central_b_blocks_(a|a_dmg|b)$"
+		incRE:t = "^at_building_middle_section_(a|b)_blocks$"
+		incRE:t = "^at_corner_tower_(a|b)_bottom_bricks$"
+		incRE:t = "^at_fence_wall_(decor_[abc]|debris_[abe])$"
+		excRE:t = "^at_building_gallery_wall_(a|b|big|ruin)_(a|b|c|d|e|f|g)(_damaged|_dmg)?$"
+		excRE:t = "^at_roof_block_(bot_)?[a-z]$"
+		excRE:t = "^at_roof_part_"
+		excRE:t = "^at_roof_decor_(a_a|b_a|b_b|f_a)_"
+		excRE:t = "^at_column_concrete_"
+		excRE:t = "^at_corner_tower_a_column_"
+		excRE:t = "^at_damaged_pillar_(a|b|c)(_base)?(_dmg)?$"
+		excRE:t = "^at_door_"
+		excRE:t = "^at_building_gallery_door_ruin_[a-z]$"
+		excRE:t = "^at_window_[0-9]"
+		excRE:t = "^at_porch_"
+		excRE:t = "^at_walkway_"
+		excRE:t = "^at_fence_pillar_(a|b|c)(_damaged_(a|b|c))?(_dmg)?$"
+		excRE:t = "^at_fence_damaged_[a-z]$"
+		excRE:t = "^at_damaged_arch_[a-z]$"
+		excRE:t = "^at_bridge_arch_"
+		excRE:t = "^at_damaged_portal_a_wall_"
+		excRE:t = "^at_damaged_portal_a_gates_a_decor_a_base$"
+		excRE:t = "^at_corner_tower_a_top_decor_"
+		incRE:t = "^sa_shophouse_2fl_c_underground_room_(floor|walls)$"
+		incRE:t = "^sa_2fl_a_(stairs_a|balustrade_a)$"
+		incRE:t = "^sa_2fl_c_stairway$"
+		excRE:t = "^sa_stairs_(a|b)$"
+		excRE:t = "^sa_canopy_metal_a$"
+		excRE:t = "^sa_gate_3800_2500_a_(a|b|c)$"
+		excRE:t = "^sa_gate_3800_2500_a_(a|b|c)_dmg$"
+		excRE:t = "^sa_gate_3800_2500_a_frame$"
+		excRE:t = "^sa_shophouse_column_(3300|4300|5000)_a$"
+		excRE:t = "^sa_shophouse_column_7850_(a|b)$"
+		excRE:t = "^sa_(door_flat_1600_2200|window_1500_2000)_(a|b|c|d)_(frame|l|r)$"
+		excRE:t = "^sa_decor_window_(a|b)$"
 	}
 	hideForMode1 {
 		ri:t = "hatch_a"
@@ -18773,6 +19099,9 @@ rendinstOpt {
 		ri:t = "air_hangar_field_tower_c_snow"
 		ri:t = "air_hangar_field_building_control_tower_snow"
 		ri:t = "air_hangar_field_building_a_snow"
+		ri:t = "showroom_zone_main"
+		ri:t = "showroom_zone_dome"
+		ri:t = "showroom_zone_column_a"
 		ri:t = "airfield_caponir_gate_a_snow"
 		ri:t = "airfield_caponir_gate_a"
 		ri:t = "airfield_caponir_gate_a_universal"
@@ -19303,6 +19632,77 @@ rendinstOpt {
 		ri:t = "fuel_warehouse_a"
 		ri:t = "bauhaus_building_a"
 		ri:t = "bauhaus_building_b"
+		ri:t = "asian_stairs_2500_a"
+		ri:t = "asian_stairs_4000_a"
+		ri:t = "asian_stairs_4000_b"
+		ri:t = "asian_stairs_6500_a"
+		ri:t = "asian_stairs_6500_b"
+		ri:t = "asian_villa_a_building_main_walls_1f"
+		ri:t = "asian_villa_a_building_main_walls_2f"
+		ri:t = "asian_villa_a_building_wing_l_walls_1f"
+		ri:t = "asian_villa_a_building_wing_l_walls_2f"
+		ri:t = "asian_villa_a_building_wing_r_walls_1f"
+		ri:t = "asian_villa_a_building_wing_r_walls_2f"
+		ri:t = "asian_villa_a_building_main_stairs_left"
+		ri:t = "asian_villa_a_building_main_stairs_center"
+		ri:t = "asian_villa_a_building_main_stairs_right"
+		ri:t = "asian_villa_a_building_main_stairs_roof"
+		ri:t = "asian_villa_a_building_main_walls_1f_arches_a"
+		ri:t = "asian_villa_a_building_main_walls_1f_arches_b"
+		ri:t = "asian_villa_a_building_main_walls_1f_columns_a"
+		ri:t = "asian_villa_a_building_main_walls_1f_columns_b"
+		ri:t = "asian_villa_a_building_main_roof_a"
+		ri:t = "asian_villa_a_building_main_roof_b"
+		ri:t = "asian_villa_a_building_main_roof_c_a"
+		ri:t = "asian_villa_a_building_main_roof_c_b"
+		ri:t = "asian_villa_a_building_wing_l_roof"
+		ri:t = "asian_villa_a_building_wing_r_roof"
+		ri:t = "asian_villa_a_building_wing_r_1f_decor"
+		ri:t = "asian_villa_a_building_wing_l_walls_1f_decor"
+		ri:t = "barge_type_565_a"
+		ri:t = "mobile_crane_lifting_a"
+		ri:t = "radar_snr_75_a_a"
+		ri:t = "radar_snr_75_a_b"
+		ri:t = "radar_snr_75_a_c"
+		ri:t = "radar_snr_75_a_antena_a"
+		ri:t = "radar_snr_75_a_antena_b"
+		ri:t = "radar_snr_75_a_antena_c"
+		ri:t = "radar_snr_75_a_antena_d"
+		ri:t = "asian_villa_a_pavilion_d_wall"
+		ri:t = "asian_villa_a_pavilion_d_roof_a"
+		ri:t = "asian_cargo_ship_a_hull"
+		ri:t = "asian_cargo_ship_crane_a"
+		ri:t = "asian_cargo_ship_a_deckhouse"
+		ri:t = "asian_cargo_ship_a_deck"
+		ri:t = "asian_tugboat_a_deckhouse"
+		ri:t = "asian_tugboat_a_hull"
+		ri:t = "asian_tugboat_a_bridge"
+		ri:t = "asian_tugboat_a_deckhouse"
+		ri:t = "at_bridge_foundation_a"
+		ri:t = "at_building_central_b_walls"
+		ri:t = "at_building_central_b_walls_dmg"
+		ri:t = "at_building_gallery_b_a_wall_a"
+		ri:t = "at_building_gallery_celling_c_damaged"
+		ri:t = "at_building_gallery_celling_d_damaged"
+		ri:t = "at_building_gallery_wall_a_a"
+		ri:t = "at_corner_tower_a_bottom"
+		ri:t = "at_corner_tower_a_top"
+		ri:t = "at_corner_tower_b_bottom"
+		ri:t = "at_corner_tower_c_top"
+		ri:t = "at_tower_bottom"
+		ri:t = "at_tower_middle"
+		ri:t = "at_tower_middle_broken"
+		ri:t = "at_tower_top_a"
+		ri:t = "at_tower_top_b"
+		ri:t = "at_tower_top_c"
+		ri:t = "sa_shophouse_1fl_a_walls"
+		ri:t = "sa_shophouse_1fl_b_walls"
+		ri:t = "sa_shophouse_1fl_c_walls"
+		ri:t = "sa_shophouse_2fl_a_walls"
+		ri:t = "sa_shophouse_2fl_b_walls"
+		ri:t = "sa_shophouse_2fl_c_walls"
+		ri:t = "sa_shophouse_2fl_c_basement_walls"
+		ri:t = "sa_shophouse_2fl_c_inner_walls"
 	}
 	badLod1ForStaticShadow {
 		ri:t = "tunis_big_stone_a"
@@ -20907,57 +21307,6 @@ holidays {
 		}
 	}
 }
-prefetchEffects {
-	name:t = "explosion_ship_big"
-	name:t = "tank_exhaust_med"
-	name:t = "ship_exhaust_med"
-	name:t = "ad_metal"
-	name:t = "ad_metal_small"
-	name:t = "ad_wood_small"
-	name:t = "ad_dust_stucco"
-	name:t = "ad_dust_bollard"
-	name:t = "ad_dust_red_bricks"
-	name:t = "ad_fence_wood_small"
-	name:t = "ad_shlagbaum"
-	name:t = "tank_smoke_small"
-	name:t = "tank_explosion"
-	name:t = "ground_model_expl"
-	name:t = "smoke_exhaust_air"
-	name:t = "tracers_destroyed_small_red"
-	name:t = "ad_paper_splash_medium"
-	name:t = "smoke_after_hit_big"
-	name:t = "fire_after_hit_big"
-	name:t = "land_crash_fire_time_limit"
-	name:t = "minor_fuel_fire"
-	name:t = "hit_smoke"
-	name:t = "hit_flame"
-	name:t = "ad_sand"
-	name:t = "major_fuel_fire_ground"
-	name:t = "tracers_destroyed_small_green"
-	name:t = "tracers_destroyed_med_white"
-	name:t = "tracers_ricocheted_small_green"
-	name:t = "tracers_ricocheted_small_red"
-	name:t = "fire_trails_dstr_smal"
-	name:t = "fire_trails_explosion_smal"
-	name:t = "fire_trails_dstr_med"
-	name:t = "smoke_after_hit_tiny"
-	name:t = "smoke_after_hit_med"
-	name:t = "fire_after_hit_tiny"
-	name:t = "fire_after_hit_small"
-	name:t = "tracers_destroyed_big_red"
-	name:t = "location_smoke_city"
-	name:t = "location_lighthouse_50_fx"
-	name:t = "location_ground_leaves"
-	name:t = "location_ground_papers"
-	name:t = "dust_pieces"
-}
-prefetchEffectsForcedSync {
-	name:t = "water_splash_small_bow"
-	name:t = "water_splash_medium_bow"
-	name:t = "water_splash_massive"
-	name:t = "water_splash_medium"
-	name:t = "water_splash_small"
-}
 designationLimits {
 	tank:r = 10000
 	uav:r = 30000
@@ -21068,7 +21417,12 @@ vapor {
 	lerxVaporHumidityPlateaus:p4 = 5, 8, 13, 17
 	lerxVaporHumidityMult:p3 = 0.6, 1, 3
 	machVaporHumidityPlateaus:p4 = 5, 8, 13, 17
-	machVaporHumidityMult:p3 = 0.5, 1, 3
+	machVaporHumidityMult:p3 = 0.5, 3, 5
+	machVaporEdgeNoiseScale:r = 9
+	machVaporEdgeNoiseAmplitude:p2 = 1, 0.3
+	machVaporBackFadeWidth:r = 0.5
+	machVaporSunExtinction:r = 0.35
+	machVaporLightWrap:r = 0.5
 }
 physUpdateByControls {
 	human:b = true
@@ -21122,9 +21476,63 @@ shipWakeFx {
 }
 hangarGlobal {
 	doNotRotateCamInEditMode:b = true
+	decorFlyingHeightMinMax:p2 = 0.05, 0.5
+}
+ammoRecommend {
+	minCount:i = 5
+	rackShareMax:r = 0.65
+	rackLimitMin:i = 20
+	heCount:i = 3
+	smokeCount:i = 2
+	noLimitReloadMax:r = 1
+	overloadMul:r = 1.5
+	fireFloorShare:r = 0.5
+	reserveShareMax:r = 0.5
+	fireTimeCurve {
+		node:p2 = 3, 150
+		node:p2 = 5, 200
+		node:p2 = 7, 280
+		node:p2 = 10, 300
+		node:p2 = 15, 300
+		node:p2 = 25, 500
+		node:p2 = 30, 450
+	}
 }
 submarineNoise {
 	actionFadeInTime:r = 0.5
 	actionFadeOutStart:r = 2
 	actionFadeOutEnd:r = 5
+}
+shipCameraTracking {
+	maxTargetAngleSpeed:r = 9
+	angleSpeedViscosity:r = 0.1
+}
+submarineContactSharing {
+	detectSize:r = 320
+	undetectSize:r = 400
+	fadeTime:r = 2
+	rayAngleMult:r = 0.25
+	rayDisplayWidth:r = 0.2
+	lockTime:r = 3
+	lockGraceTime:r = 1.5
+	lockMaxDist:r = 4000
+	realisticLockDist:r = 2000
+	keepTime:r = 20
+}
+tvBillboard {
+	texWidth:i = 1024
+	texHeight:i = 512
+	specularStrength:r = 1
+	reflectionStrength:r = 0.63
+	roughness:r = 0.3
+	ps4 {
+		texWidth:i = 256
+		texHeight:i = 256
+		staticImage:b = true
+	}
+	xboxOne {
+		texWidth:i = 256
+		texHeight:i = 256
+		staticImage:b = true
+	}
 }

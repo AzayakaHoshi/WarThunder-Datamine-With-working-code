@@ -572,6 +572,10 @@ fsms {
 					fsm:t = "radarBvrLock"
 					active:b = false
 				}
+				setFsmActive {
+					fsm:t = "velocityLock"
+					active:b = false
+				}
 			}
 			setRadarAcmLockMode {
 				setScanPatternSet {
@@ -1053,6 +1057,53 @@ fsms {
 				}
 				setScanPattern {
 					scanPattern:t = "radarBvrLockTws"
+				}
+			}
+			setHprfVelocityStandbyMode {
+				setRadarSearchStandbyModeCommon {
+
+				}
+				setTransiver {
+					transiver:t = "hprfVelocity"
+				}
+				setSignal {
+					signal:t = "hprfVelocitySearch"
+				}
+				setModeName {
+					name:t = "PD HDN VS standby"
+				}
+			}
+			setHprfVelocitySearchMode {
+				setRadarSearchModeCommon {
+
+				}
+				setTransiver {
+					transiver:t = "hprfVelocity"
+				}
+				setSignal {
+					signal:t = "hprfVelocitySearch"
+				}
+				setModeName {
+					name:t = "PD HDN VS search"
+				}
+			}
+			setVelocityBvrLockMode {
+				setBvrLockModeCommon {
+
+				}
+				setFsmActive {
+					fsm:t = "velocityLock"
+					active:b = true
+				}
+				setRelSpeedGatePos {
+					source:t = "targetDesignation"
+					width:r = 30
+				}
+				setScanPattern {
+					scanPattern:t = "radarBvrLockSearch"
+				}
+				setCenterAzimuth {
+					source:t = "targetDesignation"
 				}
 			}
 			setGtmStandbyMode {
@@ -2058,6 +2109,9 @@ fsms {
 					distanceRange:p2 = 0, 80000
 					distanceWidth:r = 2000
 					distanceRelWidthMin:r = 0.05
+					dopplerSpeedRange:p2 = -2500, 2500
+					dopplerSpeedWidth:r = 60
+					dopplerSpeedRelWidthMin:r = 0.05
 				}
 			}
 			setHprfTargetDesignationRange {
@@ -2068,6 +2122,9 @@ fsms {
 					distanceRange:p2 = 0, 120000
 					distanceWidth:r = 3000
 					distanceRelWidthMin:r = 0.05
+					dopplerSpeedRange:p2 = -2500, 2500
+					dopplerSpeedWidth:r = 60
+					dopplerSpeedRelWidthMin:r = 0.05
 				}
 			}
 			initMprf {
@@ -2318,6 +2375,62 @@ fsms {
 					actionTemplateName:t = "setHprfBvrLockMode"
 				}
 			}
+			setHprfVelocity {
+				setHprfTargetDesignationRange {
+
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "setStandbyMode"
+					actionTemplateName:t = "setHprfVelocityStandbyMode"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "setSearchMode"
+					actionTemplateName:t = "setHprfVelocitySearchMode"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "designateTarget"
+					actionTemplateName:t = "designatedTargetSearch"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "setBvrLockMode"
+					actionTemplateName:t = "setVelocityBvrLockMode"
+				}
+				clearTargets {
+
+				}
+				setFsmActive {
+					fsm:t = "main"
+					active:b = false
+				}
+				setFsmActive {
+					fsm:t = "main"
+					active:b = true
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "resetSearchMode"
+					actionTemplateName:t = "resetRadarSearchMode"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "setBvrTrackMode"
+					actionTemplateName:t = "setRadarBvrTrackMode"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "resetBvrTrackMode"
+					actionTemplateName:t = "resetRadarBvrTrackMode"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "resetBvrLockMode"
+					actionTemplateName:t = "resetRadarBvrLockMode"
+				}
+			}
 			setGtm {
 				setMprfTargetDesignationRange {
 
@@ -2494,8 +2607,23 @@ fsms {
 					}
 				}
 			}
-			hprfTwsToGtm {
+			hprfTwsToHprfVelocity {
 				stateFrom:t = "hprfTws"
+				command:t = "modeSwitch"
+				stateTo:t = "hprfVelocity"
+				actions {
+					setHprfVelocity {
+
+					}
+					setCustomActionTemplate {
+						fsm:t = "radarSearchModes"
+						name:t = "restore"
+						actionTemplateName:t = "setHprfVelocity"
+					}
+				}
+			}
+			hprfVelocityToGtm {
+				stateFrom:t = "hprfVelocity"
 				command:t = "modeSwitch"
 				stateTo:t = "gtm"
 				actions {
@@ -2709,6 +2837,9 @@ fsms {
 				command:t = "cueAxisY"
 				actions {
 					setCueDist {
+
+					}
+					setCueDopplerSpeed {
 
 					}
 				}
@@ -3775,6 +3906,39 @@ fsms {
 			}
 		}
 	}
+	velocityLock {
+		stateInit:t = "velocityLock"
+		transitions {
+			init {
+				event:t = "fsmActivate"
+				actions {
+					setTransiver {
+						transiver:t = "hprfVelocity"
+					}
+					setSignal {
+						signal:t = "hprfVelocitySearch"
+					}
+				}
+			}
+			scan {
+				event:t = "update"
+				actions {
+					scan {
+
+					}
+				}
+			}
+			detect {
+				event:t = "targetInSight"
+				actions {
+					detectTarget {
+						ignoreOwnWeapon:b = true
+						rangeMult:r = 1
+					}
+				}
+			}
+		}
+	}
 	gtmTrack {
 		stateInit:t = "track"
 		transitions {
@@ -3851,7 +4015,7 @@ transivers {
 		power:r = 1500
 		band:i = 8
 		rcs:r = 5
-		range:r = 43000
+		range:r = 50000
 		rangeMax:r = 55000
 		multipathEffect:p4 = 0, 1, 60, 0
 		antenna {
@@ -3864,8 +4028,8 @@ transivers {
 		power:r = 1500
 		band:i = 8
 		rcs:r = 5
-		range:r = 100000
-		rangeMax:r = 120000
+		range:r = 120000
+		rangeMax:r = 150000
 		multipathEffect:p4 = 0, 1, 60, 0
 		antenna {
 			angleHalfSens:r = 3.3
@@ -3879,7 +4043,7 @@ transivers {
 		range:r = 25000
 		range1:r = 5000
 		rangeMax:r = 50000
-		visibilityType:t = "infraRed"
+		targetSignatureType:t = "infraRed"
 		antenna {
 			azimuth {
 				angleHalfSens:r = 4
@@ -3889,6 +4053,19 @@ transivers {
 				angleHalfSens:r = 0.3
 				sideLobesSensitivity:r = -120
 			}
+		}
+	}
+	hprfVelocity {
+		sideLobesAttenuation:r = -20
+		power:r = 1200
+		band:i = 8
+		rcs:r = 5
+		range:r = 130000
+		rangeMax:r = 200000
+		multipathEffect:p4 = 0, 1, 60, 0
+		antenna {
+			angleHalfSens:r = 3.3
+			sideLobesSensitivity:r = -32
 		}
 	}
 	GTM {
@@ -4346,6 +4523,21 @@ signals {
 		groundClutter:b = false
 		angularAccuracy:r = 0.05
 		distanceAccuracy:r = 10
+	}
+	hprfVelocitySearch {
+		rangeFinder:b = false
+		dopplerSpeedFinder:b = true
+		groundClutter:b = false
+		aircraftAsTarget:b = true
+		friendFoeId:b = true
+		mainBeamDopplerSpeed:b = true
+		dopplerSpeed {
+			presents:b = true
+			minValue:r = -138.9
+			maxValue:r = 1388.9
+			signalWidthMin:r = 2
+			width:r = 30
+		}
 	}
 	GTMSearch {
 		groundClutter:b = false

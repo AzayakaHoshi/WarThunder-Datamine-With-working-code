@@ -30,6 +30,15 @@ type:t = "typeHeavyTank"
 partDamageFx:t = "part_damage"
 explosionFx:t = "tank_explosion"
 fireFx:t = "ground_model_fire"
+smokeScreenActivateTime:r = 5
+smokeScreenEffectTime:r = 7
+smokeScreenRad:r = 12
+smokeScreenOffset:p3 = -3, 0, 0
+smokeScreenDmPart:t = "engine_dm"
+smokeScreenFxType:t = "tank_smokescreen"
+smokeScreenFx:t = "smokescreen_no_therm_small"
+smokeVisibilityType1:t = "visual"
+smokeVisibilityType2:t = "optic"
 backFireFx {
 	fireFx:t = "tank_exhaust_fires_burst_med"
 	damagedFireFx:t = ""
@@ -380,7 +389,13 @@ DamageParts {
 
 		}
 		ex_decor_l_05_dm {
-
+			explosionDamageMult:r = 0
+			genericDamageMult:r = 0
+			cumulativeDamageMult:r = 0
+			shatterDamageMult:r = 0
+			secondaryShatterDamageMult:r = 0
+			pressureDamageMult:r = 0
+			fireDamageMult:r = 0
 		}
 		ex_decor_r_01_dm {
 
@@ -2801,7 +2816,7 @@ commonWeapons {
 		ChainfireTime:r = 0
 		DelayAfterShoot:r = 5
 		AttackMaxRadius:r = 2000
-		accuracyAir:r = 0
+		accuracyAir:r = 1
 		accuracyGnd:r = 1.5
 		errMeasureVel:r = 0
 		errMeasureVelFast:r = 0
@@ -2809,6 +2824,8 @@ commonWeapons {
 		errMeasureVelDir:r = 0
 		errTargettingOn100kmph:r = 0
 		errTargetting:r = 3
+		targetPriorityDefault:i = -1
+		targetPriorityMin:i = -1
 		turret {
 			head:t = "bone_turret_01"
 			gun:t = "bone_gun_01"
@@ -2820,6 +2837,21 @@ commonWeapons {
 		limits {
 			yaw:p2 = -180, 180
 			pitch:p2 = -5, 25
+		}
+		targetPriority {
+			massRange:p2 = 0, 60000
+			velRange:p2 = 0, 30
+			altRange:p2 = -20000, 20000
+			heightAboveSurfaceRange:p2 = 3, 60
+			distRange:p2 = 0, 2000
+			priority:i = -1
+			reactionTime:r = 3
+		}
+		targetPriority {
+			massRange:p2 = 0, 300000
+			altRange:p2 = -20000, 20000
+			heightAboveSurfaceRange:p2 = 3, 100000
+			priority:i = -2
 		}
 	}
 	Weapon {
@@ -2879,7 +2911,7 @@ commonWeapons {
 		ChainfireTime:r = 0
 		DelayAfterShoot:r = 5
 		AttackMaxRadius:r = 2000
-		accuracyAir:r = 0
+		accuracyAir:r = 1
 		accuracyGnd:r = 1.5
 		errMeasureVel:r = 0
 		errMeasureVelFast:r = 0
@@ -2887,6 +2919,8 @@ commonWeapons {
 		errMeasureVelDir:r = 0
 		errTargettingOn100kmph:r = 0
 		errTargetting:r = 3
+		targetPriorityDefault:i = -1
+		targetPriorityMin:i = -1
 		turret {
 			head:t = "bone_turret_02"
 			gun:t = "bone_gun_02"
@@ -2898,6 +2932,21 @@ commonWeapons {
 		limits {
 			yaw:p2 = -50, 123
 			pitch:p2 = -8, 32
+		}
+		targetPriority {
+			massRange:p2 = 0, 60000
+			velRange:p2 = 0, 30
+			altRange:p2 = -20000, 20000
+			heightAboveSurfaceRange:p2 = 3, 60
+			distRange:p2 = 0, 2000
+			priority:i = -1
+			reactionTime:r = 3
+		}
+		targetPriority {
+			massRange:p2 = 0, 300000
+			altRange:p2 = -20000, 20000
+			heightAboveSurfaceRange:p2 = 3, 100000
+			priority:i = -2
 		}
 	}
 	Weapon {
@@ -2958,7 +3007,7 @@ commonWeapons {
 		ChainfireTime:r = 0
 		DelayAfterShoot:r = 5
 		AttackMaxRadius:r = 2000
-		accuracyAir:r = 0
+		accuracyAir:r = 1
 		accuracyGnd:r = 1.5
 		errMeasureVel:r = 0
 		errMeasureVelFast:r = 0
@@ -2966,6 +3015,8 @@ commonWeapons {
 		errMeasureVelDir:r = 0
 		errTargettingOn100kmph:r = 0
 		errTargetting:r = 3
+		targetPriorityDefault:i = -1
+		targetPriorityMin:i = -1
 		turret {
 			head:t = "bone_turret_05"
 			gun:t = "bone_gun_05"
@@ -2981,6 +3032,21 @@ commonWeapons {
 		limitsTable {
 			lim1:p4 = -48, 52, -1, 32
 			lim2:p4 = 52, 117, -8, 32
+		}
+		targetPriority {
+			massRange:p2 = 0, 60000
+			velRange:p2 = 0, 30
+			altRange:p2 = -20000, 20000
+			heightAboveSurfaceRange:p2 = 3, 60
+			distRange:p2 = 0, 2000
+			priority:i = -1
+			reactionTime:r = 3
+		}
+		targetPriority {
+			massRange:p2 = 0, 300000
+			altRange:p2 = -20000, 20000
+			heightAboveSurfaceRange:p2 = 3, 100000
+			priority:i = -2
 		}
 	}
 	Weapon {
@@ -4364,6 +4430,9 @@ modifications {
 	tank_medical_kit_expendable {
 		image:t = "!#ui/gameuiskin#tank_reinforcement_ussr.avif"
 	}
+	tank_engine_smoke_screen_system {
+
+	}
 	76mm_ussr_KT28_AP_ammo_pack {
 
 	}
@@ -4448,4 +4517,8 @@ skin {
 		from:t = "ussr_camo_green*"
 		to:t = "ussr_camo_forest_black*"
 	}
+}
+smokeScreenExhaustEmitters {
+	emitter:t = "emtr_mortar_flame_01"
+	emitter:t = "emtr_mortar_flame_02"
 }

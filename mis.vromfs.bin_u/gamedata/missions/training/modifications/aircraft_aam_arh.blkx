@@ -519,6 +519,9 @@ triggers {
 				setStatus:t = "enable"
 				control:t = "AXIS_ELEVATOR"
 				control:t = "AXIS_MOUSE_AIM_Y"
+				control:t = "ID_SHOW_MULTIFUNC_WHEEL_MENU"
+				control:t = "AXIS_WHEELMENU_X"
+				control:t = "AXIS_WHEELMENU_Y"
 			}
 			playHint {
 				hintType:t = "standard"
@@ -704,6 +707,7 @@ triggers {
 			isRadarMode {
 				object:t = "player"
 				mode:t = "search"
+				family:t = ""
 			}
 		}
 		actions {
@@ -712,6 +716,34 @@ triggers {
 			}
 		}
 		else_actions {
+			missionSetTimeSpeed {
+				speed:r = 0
+				realtimeTriggers:b = true
+			}
+			triggerEnable {
+				target:t = "check_radar_msg_bound"
+			}
+		}
+	}
+	check_radar_msg_bound {
+		is_enabled:b = false
+		comments:t = ""
+		props {
+			actionsType:t = "PERFORM_ONE_BY_ONE"
+			conditionsType:t = "ALL"
+			enableAfterComplete:b = false
+		}
+		events {
+			periodicEvent {
+				time:r = 0.01
+			}
+		}
+		conditions {
+			playerShortcutBounded {
+				control:t = "ID_SENSOR_SWITCH"
+			}
+		}
+		actions {
 			playHint {
 				hintType:t = "standard"
 				name:t = "hints/aircraft_aam_sarh/check_radar"
@@ -734,6 +766,70 @@ triggers {
 				target:t = "check_radar_activate"
 			}
 		}
+		else_actions {
+			playHint {
+				hintType:t = "standard"
+				name:t = "hints/aircraft_aam_sarh/check_radar_menu"
+				action:t = "show"
+				shouldFadeOut:b = false
+				isOverFade:b = false
+				time:r = -1
+				priority:i = 0
+				target_marking:i = 0
+				object_var_name:t = ""
+				object_var_comp_op:t = "equal"
+				object_var_value:i = 0
+				item:t = "ID_SHOW_MULTIFUNC_WHEEL_MENU"
+			}
+			triggerEnable {
+				target:t = "check_radar_menu"
+			}
+		}
+	}
+	check_radar_menu {
+		is_enabled:b = false
+		comments:t = ""
+		props {
+			actionsType:t = "PERFORM_ONE_BY_ONE"
+			conditionsType:t = "ALL"
+			enableAfterComplete:b = false
+		}
+		events {
+			periodicEvent {
+				time:r = 0.01
+			}
+		}
+		conditions {
+			playerShortcutPressed {
+				control:t = "ID_SHOW_MULTIFUNC_WHEEL_MENU"
+			}
+		}
+		actions {
+			playerControls {
+				setStatus:t = "enable"
+				control:t = "ID_VOICE_MESSAGE_1"
+			}
+			playHint {
+				hintType:t = "standard"
+				name:t = "hints/aircraft_aam_sarh/check_radar_menu_choose"
+				action:t = "show"
+				shouldFadeOut:b = false
+				isOverFade:b = false
+				time:r = -1
+				priority:i = 0
+				target_marking:i = 0
+				object_var_name:t = ""
+				object_var_comp_op:t = "equal"
+				object_var_value:i = 0
+			}
+			triggerEnable {
+				target:t = "check_radar_activate"
+				target:t = "check_radar_menu_remove_menu"
+			}
+		}
+		else_actions {
+
+		}
 	}
 	check_radar_activate {
 		is_enabled:b = false
@@ -752,19 +848,41 @@ triggers {
 			isRadarMode {
 				object:t = "player"
 				mode:t = "search"
+				family:t = ""
 			}
 		}
 		actions {
-			missionSetTimeSpeed {
-				speed:r = 0
-				realtimeTriggers:b = true
-			}
-			playerControls {
-				setStatus:t = "enable"
-				control:t = "ID_SENSOR_SWITCH"
-			}
 			triggerEnable {
 				target:t = "check_start"
+			}
+		}
+		else_actions {
+
+		}
+	}
+	check_radar_menu_remove_menu {
+		is_enabled:b = false
+		comments:t = ""
+		props {
+			actionsType:t = "PERFORM_ONE_BY_ONE"
+			conditionsType:t = "ALL"
+			enableAfterComplete:b = false
+		}
+		events {
+			periodicEvent {
+				time:r = 0.1
+			}
+		}
+		conditions {
+			isRadarMode {
+				object:t = "player"
+				mode:t = "search"
+				family:t = ""
+			}
+		}
+		actions {
+			playerEmulateShortcut {
+				control:t = "ID_SHOW_MULTIFUNC_WHEEL_MENU"
 			}
 		}
 		else_actions {
@@ -1081,11 +1199,10 @@ triggers {
 			}
 		}
 		conditions {
-			playerShortcutPressed {
-				control:t = "ID_SENSOR_MODE_SWITCH"
-			}
-			playerShortcutPressed {
-				control:t = "ID_VOICE_MESSAGE_5"
+			isRadarMode {
+				object:t = "player"
+				mode:t = "tws"
+				family:t = ""
 			}
 		}
 		actions {
@@ -1093,13 +1210,13 @@ triggers {
 				speed:r = 1
 				realtimeTriggers:b = true
 			}
-			wait {
-				time:r = 0.5
-			}
 			playerControls {
 				setStatus:t = "disable"
 				control:t = "ID_SENSOR_MODE_SWITCH"
 				control:t = "ID_SHOW_MULTIFUNC_WHEEL_MENU"
+			}
+			wait {
+				time:r = 0.5
 			}
 			hudElementSelectionShade {
 				element:t = ""

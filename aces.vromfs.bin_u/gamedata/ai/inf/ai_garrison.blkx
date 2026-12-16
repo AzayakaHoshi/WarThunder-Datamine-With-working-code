@@ -1,0 +1,95 @@
+orderedSelector {
+	name:t = "garrison"
+	sequencer {
+		setIntVar {
+			to:t = "shootVehicle"
+			value:i = 0
+		}
+		findWeaponSlotWithSpecAIType {
+			specAIWeapTypeName:t = "ROCKET_LAUNCHERS"
+			toParam:t = "atWeaponSlot"
+			minAmmo:i = 1
+		}
+		periodicTimer {
+			timeParam:t = "atCheckTime"
+			timePeriod:p2 = 2, 4
+		}
+		findPiercableEnemyVehicle {
+			outTargetEidParam:t = "shootVehicle"
+			outLocalPosParam:t = "shootAtLocalPos"
+			weaponSlotParam:t = "atWeaponSlot"
+			shootStance:i = 2
+			wideTraceRadius:r = 0.1
+			wideTraceOffsetUp:r = 0.1
+			wideTraceDistance:r = 5
+			ignoreMovingSpeed:r = 40
+			allowFromFront:b = true
+		}
+		setPosFromEntity {
+			to:t = "shootVehiclePos"
+			from:t = "shootVehicle"
+			projectToNavmesh:b = false
+		}
+		rotateToPoint {
+			posParam:t = "shootVehiclePos"
+			aimSpeedCoef:r = 0.5
+		}
+		changeWeapon {
+			param:t = "atWeaponSlot"
+		}
+		wait {
+			range:p2 = 2, 2.5
+			resetable:b = true
+		}
+		setIntVar {
+			to:t = "atStance"
+			value:i = 2
+		}
+		checkReloadWeapon {
+			waitReloadFinish:b = true
+		}
+		success {
+			shootAtUnit {
+				distOfAimingFade:r = 10
+				accuracyForceShot:p2 = 0.9, 0.75
+				forceStanceLimit:b = true
+				targetUnitParam:t = "shootVehicle"
+				targetLocalPosParam:t = "shootAtLocalPos"
+				shootCycles:i = 0
+				minStanceParam:t = "atStance"
+				maxStanceParam:t = "atStance"
+				chooseStance:b = false
+				accuracyRescale:p2 = 0.8, 0.9
+				time:p2 = 4, 5
+				cooldownTime:p2 = 0.3, 0.5
+				minAimTime:p2 = 1.5, 2.1
+				checkFriendlyFireRadius:r = 1
+			}
+		}
+		wait {
+			range:p2 = 1, 2
+			resetable:b = true
+		}
+	}
+	sequencer {
+		copyEcsValue {
+			ecsName:t = "garrison_bot__targetEid"
+			blackboardName:t = "shootEnemy"
+		}
+		checkTarget {
+			targetUnitParam:t = "shootEnemy"
+		}
+		setIntVar {
+			to:t = "primarySlot"
+			value:i = 0
+		}
+		changeWeapon {
+			param:t = "primarySlot"
+		}
+		shootAtUnit {
+			targetUnitParam:t = "shootEnemy"
+			minStance:i = 1
+			alwaysAiming:b = true
+		}
+	}
+}

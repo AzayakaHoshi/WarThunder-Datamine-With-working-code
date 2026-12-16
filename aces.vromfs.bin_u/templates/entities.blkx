@@ -761,6 +761,12 @@ static_cam {
 
 	}
 }
+wait_for_scene_entities {
+	_singleton:b = true
+	wait_for_scene_entities:tag {
+
+	}
+}
 game_objects {
 	_singleton:b = true
 	nonCreatableObj:b = true
@@ -986,6 +992,7 @@ burav_controller {
 ussr_atomic_hedgie {
 	_use:t = "human"
 	_use:t = "unit_repair"
+	hitpoints__fuseArmorEquivalent:r = 100000
 	mods:list<t> {
 		mod:t = "toolkit_ecs"
 	}
@@ -1173,6 +1180,22 @@ camera_snow_light_effect {
 		effect__name:t = "location_snow_pieces_fall_cmps_fx"
 	}
 }
+camera_snow_heavy_near_effect {
+	_use:t = "camera_snow_light_effect"
+	_group {
+		_tags:t = "render"
+		camera_effect__offset:p3 = 0, -2, 0
+		camera_effect__distance:r = 0
+	}
+}
+camera_snow_heavy_far_effect {
+	_use:t = "camera_snow_light_effect"
+	_group {
+		_tags:t = "render"
+		camera_effect__offset:p3 = 0, -4, 0
+		camera_effect__distance:r = 8
+	}
+}
 target_for_ai {
 	ai_target__noiseLevel:r = 0
 	ai_target {
@@ -1234,6 +1257,14 @@ ship_ext {
 		mod:t = "ship_extinguisher_ecs"
 		mod:t = "medicalkit_ecs"
 		mod:t = "ship_smokescreen_ecs"
+	}
+}
+unit_close_up_zoom {
+	_group {
+		_tags:t = "gameClient"
+		unit__enableCloseUpZoom:b = false
+		unit__closeUpZoomRadiusSq:r = 122500
+		unit__closeUpZoomViewSize:r = 500
 	}
 }
 tank_sector_capturer {
@@ -1419,6 +1450,7 @@ demonstrated_shell {
 	simpleObject__charName:t = ""
 	demonstrated_shell__caliber:r = 0
 	demonstrated_shell__length:r = 0
+	demonstrated_shell__bullets:i = 1
 	demonstrated_shell__blk:t = ""
 	demonstrated_shell__presetName:t = ""
 	demonstrated_shell__cart:t = ""
@@ -1774,6 +1806,7 @@ bullet_target {
 	_use:t = "simple_dynmodel_with_box_collision"
 	transform:m = [[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [0.0, 0.0, 0.0]]
 	bullet_target__offset:p3 = 0, 0, 0
+	bullet_target__minEdgeX:r = -1000000
 	demonstrated_shell:tag {
 
 	}
@@ -2114,7 +2147,7 @@ bullet_targets_cfg {
 				}
 				he_5mm:object {
 					targetTemplate:t = "bullet_target_he_5mm"
-					penetration:p2 = 7, 12
+					penetration:p2 = 5, 12
 					targetOffset:p3 = -0.5, 0, 0
 				}
 				he_10mm:object {
@@ -2134,7 +2167,7 @@ bullet_targets_cfg {
 				}
 				he_40mm_big_caliber:object {
 					targetTemplate:t = "bullet_target_he_40mm_big_caliber"
-					penetration:p2 = 80, 250
+					penetration:p2 = 79, 250
 					targetOffset:p3 = -0.75, 0, 0
 				}
 			}
@@ -2151,27 +2184,27 @@ bullet_targets_cfg {
 				}
 				hesh_target_100mm:object {
 					targetTemplate:t = "hesh_target_100mm"
-					penetration:p2 = 101, 130
+					penetration:p2 = 100, 130
 					targetOffset:p3 = -0.5, 0, 0
 				}
 				hesh_target_130mm:object {
 					targetTemplate:t = "hesh_target_130mm"
-					penetration:p2 = 131, 150
+					penetration:p2 = 130, 150
 					targetOffset:p3 = -0.5, 0, 0
 				}
 				hesh_target_150mm:object {
 					targetTemplate:t = "hesh_target_150mm"
-					penetration:p2 = 151, 200
+					penetration:p2 = 150, 200
 					targetOffset:p3 = -0.5, 0, 0
 				}
 				hesh_target_200mm:object {
 					targetTemplate:t = "hesh_target_200mm"
-					penetration:p2 = 201, 230
+					penetration:p2 = 200, 230
 					targetOffset:p3 = -0.75, 0, 0
 				}
 				hesh_target_230mm:object {
 					targetTemplate:t = "hesh_target_230mm"
-					penetration:p2 = 231, 500
+					penetration:p2 = 230, 500
 					targetOffset:p3 = -0.75, 0, 0
 				}
 			}
@@ -2195,32 +2228,32 @@ bullet_targets_cfg {
 				}
 				apdsfs_75mm:object {
 					targetTemplate:t = "bullet_target_apdsfs_75mm"
-					penetration:p2 = 151, 240
+					penetration:p2 = 150, 240
 					targetOffset:p3 = -0.5, 0, 0
 				}
 				apdsfs_100mm:object {
 					targetTemplate:t = "bullet_target_apdsfs_100mm"
-					penetration:p2 = 241, 350
+					penetration:p2 = 240, 350
 					targetOffset:p3 = -0.5, 0, 0
 				}
 				apdsfs_150mm:object {
 					targetTemplate:t = "bullet_target_apdsfs_150mm"
-					penetration:p2 = 351, 450
+					penetration:p2 = 350, 450
 					targetOffset:p3 = -0.5, 0, 0
 				}
 				apdsfs_200mm:object {
 					targetTemplate:t = "bullet_target_apdsfs_200mm"
-					penetration:p2 = 451, 550
+					penetration:p2 = 450, 550
 					targetOffset:p3 = -0.5, 0, 0
 				}
 				apdsfs_300mm:object {
 					targetTemplate:t = "bullet_target_apdsfs_300mm"
-					penetration:p2 = 551, 700
+					penetration:p2 = 550, 700
 					targetOffset:p3 = -0.5, 0, 0
 				}
 				apdsfs_400mm:object {
 					targetTemplate:t = "bullet_target_apdsfs_400mm"
-					penetration:p2 = 701, 1300
+					penetration:p2 = 700, 1300
 					targetOffset:p3 = -0.5, 0, 0
 				}
 			}
@@ -2339,7 +2372,7 @@ bullet_targets_cfg {
 				}
 				ap_30mm_caliber_60mm:object {
 					targetTemplate:t = "bullet_target_ap_60mm_caliber_30mm"
-					penetration:p2 = 60, 70
+					penetration:p2 = 50, 70
 					calibers:p2 = 0.26, 0.3
 					targetOffset:p3 = -0.5, 0, 0
 				}
@@ -2392,14 +2425,14 @@ bullet_targets_cfg {
 				}
 				ap_50mm_caliber_76mm:object {
 					targetTemplate:t = "bullet_target_ap_50mm_caliber_76mm"
-					penetration:p2 = 50, 80
+					penetration:p2 = 45, 80
 					calibers:p2 = 0.07, 0.085
 					targetOffset:p3 = -0.5, 0, 0
 				}
 				ap_50mm:object {
 					targetTemplate:t = "bullet_target_ap_50mm"
-					penetration:p2 = 40, 60
-					calibers:p2 = 0.037, 0.055
+					penetration:p2 = 38, 60
+					calibers:p2 = 0.037, 0.058
 					targetOffset:p3 = -0.5, 0, 0
 				}
 				ap_70mm_caliber_120mm:object {
@@ -2410,7 +2443,7 @@ bullet_targets_cfg {
 				}
 				ap_75mm:object {
 					targetTemplate:t = "bullet_target_ap_75mm"
-					penetration:p2 = 61, 75
+					penetration:p2 = 39, 75
 					targetOffset:p3 = -0.5, 0, 0
 				}
 				ap_90mm_caliber_76mm:object {
@@ -2421,22 +2454,22 @@ bullet_targets_cfg {
 				}
 				ap_90mm:object {
 					targetTemplate:t = "bullet_target_ap_90mm"
-					penetration:p2 = 76, 99
+					penetration:p2 = 75, 99
 					targetOffset:p3 = -0.5, 0, 0
 				}
 				ap_100mm:object {
 					targetTemplate:t = "bullet_target_ap_100mm"
-					penetration:p2 = 100, 110
+					penetration:p2 = 99, 110
 					targetOffset:p3 = -0.5, 0, 0
 				}
 				ap_125mm:object {
 					targetTemplate:t = "bullet_target_ap_125mm"
-					penetration:p2 = 111, 130
+					penetration:p2 = 110, 130
 					targetOffset:p3 = -0.5, 0, 0
 				}
 				ap_150mm:object {
 					targetTemplate:t = "bullet_target_ap_150mm"
-					penetration:p2 = 131, 166
+					penetration:p2 = 130, 166
 					targetOffset:p3 = -0.5, 0, 0
 				}
 				ap_175mm:object {
@@ -2446,22 +2479,22 @@ bullet_targets_cfg {
 				}
 				ap_200mm:object {
 					targetTemplate:t = "bullet_target_ap_200mm"
-					penetration:p2 = 191, 215
+					penetration:p2 = 190, 215
 					targetOffset:p3 = -0.5, 0, 0
 				}
 				ap_220mm:object {
 					targetTemplate:t = "bullet_target_ap_220mm"
-					penetration:p2 = 216, 235
+					penetration:p2 = 215, 235
 					targetOffset:p3 = -0.5, 0, 0
 				}
 				ap_250mm:object {
 					targetTemplate:t = "bullet_target_ap_250mm"
-					penetration:p2 = 236, 280
+					penetration:p2 = 235, 280
 					targetOffset:p3 = -0.5, 0, 0
 				}
 				ap_300mm:object {
 					targetTemplate:t = "bullet_target_ap_300mm"
-					penetration:p2 = 281, 400
+					penetration:p2 = 280, 400
 					targetOffset:p3 = -0.5, 0, 0
 				}
 			}
@@ -2481,22 +2514,22 @@ bullet_targets_cfg {
 				}
 				apds_75mm:object {
 					targetTemplate:t = "bullet_target_apds_75mm"
-					penetration:p2 = 51, 130
+					penetration:p2 = 50, 130
 					targetOffset:p3 = -0.5, 0, 0
 				}
 				apds_150mm:object {
 					targetTemplate:t = "bullet_target_apds_150mm"
-					penetration:p2 = 131, 180
+					penetration:p2 = 130, 180
 					targetOffset:p3 = -0.5, 0, 0
 				}
 				apds_200mm:object {
 					targetTemplate:t = "bullet_target_apds_200mm"
-					penetration:p2 = 181, 270
+					penetration:p2 = 180, 270
 					targetOffset:p3 = -0.5, 0, 0
 				}
 				apds_350mm:object {
 					targetTemplate:t = "bullet_target_apds_350mm"
-					penetration:p2 = 271, 550
+					penetration:p2 = 270, 550
 					targetOffset:p3 = -0.5, 0, 0
 				}
 			}
@@ -2514,22 +2547,22 @@ bullet_targets_cfg {
 				}
 				bullet_target_apcr_75mm:object {
 					targetTemplate:t = "bullet_target_apcr_75mm"
-					penetration:p2 = 51, 180
+					penetration:p2 = 50, 180
 					targetOffset:p3 = -0.5, 0, 0
 				}
 				bullet_target_apcr_150mm:object {
 					targetTemplate:t = "bullet_target_apcr_150mm"
-					penetration:p2 = 181, 230
+					penetration:p2 = 180, 230
 					targetOffset:p3 = -0.5, 0, 0
 				}
 				bullet_target_apcr_200mm:object {
 					targetTemplate:t = "bullet_target_apcr_200mm"
-					penetration:p2 = 231, 300
+					penetration:p2 = 230, 300
 					targetOffset:p3 = -0.5, 0, 0
 				}
 				bullet_target_apcr_350mm:object {
 					targetTemplate:t = "bullet_target_apcr_350mm"
-					penetration:p2 = 301, 550
+					penetration:p2 = 300, 550
 					targetOffset:p3 = -0.5, 0, 0
 				}
 			}
@@ -3159,4 +3192,279 @@ cloth_wind_ship {
 hangar_weaponry_menu {
 	_singleton:b = true
 	hangar__isInWeaponryMenu:b = false
+}
+hud_screen_state {
+	_singleton:b = true
+	in_tactical_map:b = false
+	in_mp_stat_screen:b = false
+	hud:tag {
+
+	}
+}
+expo_anchor_pedestal {
+	transform:m = [[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [0.0, 0.0, 0.0]]
+	expo_anchor_pedestal__radius:r = 20
+	expo_anchor_pedestal__sector:r = 70
+	expo_anchor_pedestal:tag {
+
+	}
+	expo_anchor_pedestal__modelEids:list<eid> {
+
+	}
+	expo_anchor_pedestal__pendingEids:list<eid> {
+
+	}
+	expo_anchor_pedestal__debugUnitList:list<t> {
+
+	}
+}
+expo_showcase {
+	expo_showcase__state:i = 0
+	expo_showcase__pendingEids:list<eid> {
+
+	}
+}
+expo_anchor_pier {
+	transform:m = [[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [0.0, 0.0, 0.0]]
+	expo_anchor_pier__align:t = ""
+	expo_anchor_pier__debugUnit:t = ""
+}
+expo_anchor_pier_ship {
+	_use:t = "expo_anchor_pier"
+	expo_anchor_pier_ship:tag {
+
+	}
+}
+expo_anchor_pier_boat {
+	_use:t = "expo_anchor_pier"
+	expo_anchor_pier_boat:tag {
+
+	}
+}
+expo_anchor_pier_hydroplane {
+	_use:t = "expo_anchor_pier"
+	expo_anchor_pier_hydroplane:tag {
+
+	}
+}
+expo_unit_preview_place {
+	transform:m = [[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [0.0, 0.0, 0.0]]
+	expo_unit_preview_place__type:t = ""
+	expo_unit_preview_place__zfar:r = 100
+	expo_unit_preview_place:tag {
+
+	}
+}
+tv_billboard_camera {
+	tv_billboard_camera__aspect:r = 2
+	tv_billboard_camera__arcDuration:r = 5
+	tv_billboard_camera__distBias:r = 1
+	tv_billboard_camera__distScale:r = 2
+	tv_billboard_camera__fov:p2 = 30, 60
+	tv_billboard_camera__staticYaw:r = 35
+	tv_billboard_camera__staticPitch:r = 12
+	tv_billboard_camera__staticFov:r = 40
+	tv_billboard_camera__staticMargin:r = 1.1
+	tv_billboard_camera__staticDuration:r = 10
+	tv_billboard_camera__inited:b = false
+	tv_billboard_camera__zfar:r = 100
+	tv_billboard_camera__onWater:b = false
+	tv_billboard_camera__arcsBeforeChangeModel:i = 3
+	tv_billboard_camera__arcsEnd:i = 0
+	tv_billboard_camera__pointIdx:i = 0
+	tv_billboard_camera__fadeOut:r = 1
+	_tracked:t = "tv_billboard_camera__fadeOut"
+	tv_billboard_camera__modelEid:eid {
+
+	}
+	tv_billboard_camera__pointTypeSeq:list<t> {
+		point:t = "air_or_tank"
+		point:t = "big_ship"
+		point:t = "air_or_tank"
+		point:t = "boat"
+		point:t = "air_or_tank"
+		point:t = "hydroplane"
+	}
+}
+stop_engines {
+	stop_engines:tag {
+
+	}
+}
+unit_placing_shift {
+	unit_placing_shift__type:t = ""
+}
+pink_cyclorama {
+	_use:t = "rendinst_replicated"
+	ri_extra__name:t = "pink_cyclorama"
+}
+grey_cyclorama {
+	_use:t = "rendinst_replicated"
+	ri_extra__name:t = "grey_cyclorama"
+}
+hangar_outlineable_clickable_dynmodel {
+	_use:t = "simple_dynmodel"
+	simpleObject__bboxMax:p3 = 0, 0, 0
+	simpleObject__bboxMin:p3 = 0, 0, 0
+	hangar_outlineable_clickable_dynmodel__guiEvent:t = ""
+}
+hangar_tv_billboard_with_light {
+	_use:t = "hangar_outlineable_clickable_dynmodel"
+	hangar_tv_billboard_with_light__lightTempl:t = "tv_billboard_light"
+	hangar_tv_billboard_with_light__lightTm:m = [[0.0, 0.0, -1.0] [0.0, 1.0, 0.0] [1.0, 0.0, 0.0] [0.0, 0.0, 0.0]]
+	hangar_tv_billboard_with_light__baseBrightness:r = -1
+	hangar_tv_billboard_with_light__light:eid {
+
+	}
+}
+tv_billboard_light {
+	_use:t = "spot_light"
+	light__nightly:b = false
+	light__brightness:r = 5
+	spot_light__inner_attenuation:r = 0.7
+	light__max_radius:r = 15
+	light__color:c = 116, 172, 194, 250
+	spot_light__shadows:b = true
+	spot_light__cone_angle:r = 175
+	light__affect_volumes:b = false
+	light__radius_scale:r = 5
+	spot_light__shadow_cone_angle:r = 100
+	spot_light__shadow_near_far_planes:p2 = 0, 0
+	spot_light__contact_shadows:b = false
+}
+expo_model_lighting {
+	expo_model_lighting__lights:list<eid> {
+
+	}
+	expo_model_lighting__templates:list<t> {
+
+	}
+	expo_model_lighting__tms:list<m> {
+
+	}
+}
+expo_model_lighting_plane {
+	_use:t = "expo_model_lighting"
+	expo_model_lighting__templates:list<t> {
+		l1:t = "top_plane_expo_light"
+		l2:t = "side_plane_expo_light"
+		l3:t = "side_plane_expo_light"
+	}
+	expo_model_lighting__tms:list<m> {
+		l1:m = [[0.0, 0.0, -1.0] [1.0, 0.0, 0.0] [0.0, -1.0, 0.0] [0.0, 12.0, 0.0]]
+		l2:m = [[0.0, 0.7071068, -0.7071068] [1.0, 0.0, 0.0] [0.0, -0.7071068, -0.7071068] [0.0, 7.0, 7.0]]
+		l3:m = [[0.0, -0.7071068, -0.7071068] [1.0, 0.0, 0.0] [0.0, -0.7071068, 0.7071068] [0.0, 7.0, -7.0]]
+	}
+}
+expo_model_lighting_tank {
+	_use:t = "expo_model_lighting"
+	expo_model_lighting__templates:list<t> {
+		l1:t = "top_tank_expo_light"
+		l2:t = "side_tank_expo_light"
+		l3:t = "side_tank_expo_light"
+	}
+	expo_model_lighting__tms:list<m> {
+		l1:m = [[0.0, 0.0, -1.0] [1.0, 0.0, 0.0] [0.0, -1.0, 0.0] [0.0, 10.5, 0.0]]
+		l2:m = [[0.0, 0.7071068, -0.7071068] [1.0, 0.0, 0.0] [0.0, -0.7071068, -0.7071068] [0.0, 5.0, 5.0]]
+		l3:m = [[0.0, -0.7071068, -0.7071068] [1.0, 0.0, 0.0] [0.0, -0.7071068, 0.7071068] [0.0, 5.0, -5.0]]
+	}
+}
+top_plane_expo_light {
+	_use:t = "base_spot_light"
+	light__affect_volumes:b = false
+	light__max_radius:r = 30
+	spot_light__shadows:b = true
+	light__nightly:b = false
+	light__brightness:r = 400
+	light__radius_scale:r = 1
+	spot_light__inner_attenuation:r = 0.1
+	spot_light__shadow_cone_angle:r = 120
+	spot_light__contact_shadows:b = false
+	spot_light__dynamic_light:b = false
+	spot_light__cone_angle:r = 120
+	spot_light__dynamic_obj_shadows:b = true
+}
+side_plane_expo_light {
+	_use:t = "base_spot_light"
+	light__affect_volumes:b = false
+	light__max_radius:r = 12
+	spot_light__shadows:b = false
+	light__nightly:b = false
+	light__brightness:r = 150
+	light__radius_scale:r = 1
+	spot_light__inner_attenuation:r = 0.1
+	spot_light__shadow_cone_angle:r = 80
+	spot_light__contact_shadows:b = false
+	spot_light__dynamic_light:b = false
+	spot_light__cone_angle:r = 120
+	spot_light__dynamic_obj_shadows:b = false
+	shreddableInDarkZone:b = false
+}
+top_tank_expo_light {
+	_use:t = "base_spot_light"
+	light__affect_volumes:b = false
+	light__max_radius:r = 30
+	spot_light__shadows:b = true
+	light__nightly:b = false
+	light__brightness:r = 400
+	light__radius_scale:r = 1
+	spot_light__inner_attenuation:r = 0.1
+	spot_light__shadow_cone_angle:r = 80
+	spot_light__contact_shadows:b = false
+	spot_light__dynamic_light:b = false
+	spot_light__cone_angle:r = 80
+	spot_light__dynamic_obj_shadows:b = true
+}
+side_tank_expo_light {
+	_use:t = "base_spot_light"
+	light__affect_volumes:b = false
+	light__max_radius:r = 8
+	spot_light__shadows:b = false
+	light__nightly:b = false
+	light__brightness:r = 100
+	light__radius_scale:r = 1
+	spot_light__inner_attenuation:r = 0.1
+	spot_light__shadow_cone_angle:r = 60
+	spot_light__contact_shadows:b = false
+	spot_light__dynamic_light:b = false
+	spot_light__cone_angle:r = 100
+	spot_light__dynamic_obj_shadows:b = false
+	shreddableInDarkZone:b = false
+}
+showroom_optional_spot_light {
+	_use:t = "base_spot_light"
+}
+background_model_expo {
+	_use:t = "background_model_collidable"
+	_tracked:t = "transform"
+	_tracked:t = "background_model__tm"
+	collres__res:t = ""
+	background_model__expo_anchor:eid {
+
+	}
+	collres {
+
+	}
+}
+expo_model_tracer {
+	_singleton:b = true
+	expo_model_tracer__mapHover:b = false
+	expo_model_tracer__mapPointerInside:b = false
+	_tracked:t = "expo_model_tracer__outlineModel"
+	_tracked:t = "expo_model_tracer__cardBbox"
+	_tracked:t = "expo_model_tracer__hoveredTeleport"
+	_tracked:t = "expo_model_tracer__mapHover"
+	expo_model_tracer__outlineModel:eid {
+
+	}
+	expo_model_tracer__cardBbox:p2 {
+
+	}
+	expo_model_tracer__hoveredTeleport:eid {
+
+	}
+}
+expo_teleport_point {
+	expo_teleport_point__radius:r = 4
+	transform:m = [[1.0, 0.0, 0.0] [0.0, 1.0, 0.0] [0.0, 0.0, 1.0] [0.0, 0.0, 0.0]]
 }

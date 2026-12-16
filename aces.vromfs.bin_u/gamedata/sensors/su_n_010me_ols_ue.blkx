@@ -1,0 +1,4659 @@
+type:t = "radar"
+name:t = "N010"
+weaponTargetsMax:i = 4
+showMissileLaunchZone:b = true
+showMissileDgftLaunchZone:b = true
+launchedMissilesPredictedPositionsMax:i = 6
+showMissileAimLead:b = true
+canMoveCamera:b = true
+scopeRangeSets {
+	hmd {
+		range1:r = 20000
+	}
+	common {
+		range1:r = 50000
+		range2:r = 100000
+		range3:r = 200000
+		range4:r = 10000
+		range5:r = 25000
+	}
+	gtm {
+		range1:r = 50000
+		range2:r = 100000
+		range3:r = 10000
+		range4:r = 25000
+	}
+	acm {
+		range1:r = 15000
+	}
+}
+fsms {
+	main {
+		stateInit:t = "init"
+		actionsTemplates {
+			init {
+				setEnabled {
+					value:b = false
+				}
+				setTargetDesignationRange {
+
+				}
+				setFsmActive {
+					fsm:t = "sensorTypes"
+					active:b = true
+				}
+			}
+			setStandbySearchModeCommon {
+				setCenterAzimuth {
+					source:t = "constant"
+					value:r = 0
+				}
+				setCenterElevation {
+					source:t = "constant"
+					value:r = 0
+				}
+				setScopeRangeSet {
+					scopeRangeSet:t = "common"
+				}
+				setDesignatedTarget {
+					aiOnly:b = true
+					set:b = false
+				}
+			}
+			setStandbyModeCommon {
+				setStandbySearchModeCommon {
+
+				}
+				setEnabled {
+					value:b = false
+				}
+			}
+			resetStandbyMode {
+
+			}
+			resetSearchMode {
+				clearTargets {
+
+				}
+				setFsmActive {
+					fsm:t = "search"
+					active:b = false
+				}
+				setCueEnabled {
+					value:b = false
+				}
+			}
+			setBvrLockModeCommon {
+				setEnabled {
+					value:b = true
+				}
+				setScanPatternSet {
+
+				}
+				resetScanPhase {
+
+				}
+			}
+			setBvrLockMode {
+				setBvrLockModeCommon {
+
+				}
+			}
+			designatedTargetSearch {
+				designateTargetUnderCue {
+					type:t = "cue"
+					self:b = true
+				}
+				designateActiveDetectedTarget {
+					type:t = "target"
+					self:b = true
+				}
+				setDesignatedTarget {
+					aiOnly:b = true
+					set:b = true
+				}
+			}
+			setTrackMode {
+				setEnabled {
+					value:b = true
+				}
+				setScanPatternSet {
+
+				}
+				addTargetOfInterest {
+
+				}
+				setLastTargetOfInterestActive {
+
+				}
+				updateActiveTargetOfInterest {
+
+				}
+				setDesignatedTarget {
+					aiOnly:b = true
+					set:b = false
+				}
+				setCenterAzimuth {
+					source:t = "activeTargetOfInterest"
+				}
+				setCenterElevation {
+					source:t = "activeTargetOfInterest"
+				}
+				setDistGatePos {
+					source:t = "activeTargetOfInterest"
+					width:r = 0
+				}
+			}
+			resetTrackMode {
+				clearTargetsOfInterest {
+
+				}
+				setFsmActive {
+					fsm:t = "illumination"
+					active:b = false
+				}
+			}
+			setAcmLockMode {
+				setEnabled {
+					value:b = true
+				}
+				resetScanPhase {
+
+				}
+				setCenterAzimuth {
+					source:t = "constant"
+					value:r = 0
+				}
+				setCenterElevation {
+					source:t = "constant"
+					value:r = 0
+				}
+				setFsmActive {
+					fsm:t = "lock"
+					active:b = true
+				}
+				setScopeRangeSet {
+					scopeRangeSet:t = "acm"
+				}
+			}
+			resetAcmLockMode {
+				setFsmActive {
+					fsm:t = "lock"
+					active:b = false
+				}
+			}
+			resetRadarStandbyMode {
+				resetStandbyMode {
+
+				}
+				setFsmActive {
+					fsm:t = "radarSearchModes"
+					active:b = false
+				}
+			}
+			resetIrstStandbyMode {
+				resetStandbyMode {
+
+				}
+				setFsmActive {
+					fsm:t = "irstSearchModes"
+					active:b = false
+				}
+			}
+			resetRadarSearchMode {
+				resetSearchMode {
+
+				}
+				setFsmActive {
+					fsm:t = "radarSearchModes"
+					active:b = false
+				}
+			}
+			resetIrstSearchMode {
+				resetSearchMode {
+
+				}
+				setFsmActive {
+					fsm:t = "irstSearchModes"
+					active:b = false
+				}
+			}
+			setSearchStandbyModeCommon {
+				setStandbyModeCommon {
+
+				}
+			}
+			setTwsStandbyModeCommon {
+				setStandbyModeCommon {
+
+				}
+			}
+			setSearchModeCommon {
+				setStandbySearchModeCommon {
+
+				}
+				setEnabled {
+					value:b = true
+				}
+				setCueEnabled {
+					value:b = true
+					updateActiveTargetUnderCue:b = false
+				}
+				setFsmActive {
+					fsm:t = "search"
+					active:b = true
+				}
+			}
+			setTwsSearchModeCommon {
+				setStandbySearchModeCommon {
+
+				}
+				setEnabled {
+					value:b = true
+				}
+				setCueEnabled {
+					value:b = true
+					updateActiveTargetUnderCue:b = true
+				}
+				setScanPatternSet {
+					scanPatternSet:t = "radarTws"
+				}
+				setFsmActive {
+					fsm:t = "tws"
+					active:b = true
+				}
+				setFsmActive {
+					fsm:t = "radarSearchModes"
+					active:b = true
+				}
+			}
+			resetTwsMode {
+				clearTargets {
+
+				}
+				clearTargetsOfInterest {
+
+				}
+				setFsmActive {
+					fsm:t = "tws"
+					active:b = false
+				}
+				setCueEnabled {
+					value:b = false
+				}
+				setFsmActive {
+					fsm:t = "radarSearchModes"
+					active:b = false
+				}
+			}
+			designatedTargetTws {
+				designateActiveDetectedTarget {
+					type:t = "target"
+					self:b = true
+					sensorIndex:i = 0
+				}
+			}
+			setRadarSearchStandbyModeCommon {
+				setSearchStandbyModeCommon {
+
+				}
+				setScanPatternSet {
+					scanPatternSet:t = "radarSearchManual"
+				}
+				setFsmActive {
+					fsm:t = "radarSearchModes"
+					active:b = true
+				}
+			}
+			setIrstSearchStandbyModeCommon {
+				setSearchStandbyModeCommon {
+
+				}
+				setScanPatternSet {
+					scanPatternSet:t = "irstSearch"
+				}
+				setFsmActive {
+					fsm:t = "irstSearchModes"
+					active:b = true
+				}
+			}
+			setRadarTwsStandbyModeCommon {
+				setTwsStandbyModeCommon {
+
+				}
+				setScanPatternSet {
+					scanPatternSet:t = "radarTws"
+				}
+				setFsmActive {
+					fsm:t = "radarSearchModes"
+					active:b = true
+				}
+			}
+			setMprfStandbyMode {
+				setRadarSearchStandbyModeCommon {
+
+				}
+				setTransiver {
+					transiver:t = "mprf"
+				}
+				setSignal {
+					signal:t = "mprfSearch"
+				}
+				setModeName {
+					name:t = "PD standby"
+				}
+			}
+			setHprfStandbyMode {
+				setRadarSearchStandbyModeCommon {
+
+				}
+				setTransiver {
+					transiver:t = "hprf"
+				}
+				setSignal {
+					signal:t = "hprfSearch"
+				}
+				setModeName {
+					name:t = "PD HDN standby"
+				}
+			}
+			setMprfTwsStandbyMode {
+				setRadarTwsStandbyModeCommon {
+
+				}
+				setTransiver {
+					transiver:t = "mprf"
+				}
+				setSignal {
+					signal:t = "mprfSearch"
+				}
+				setModeName {
+					name:t = "TWS standby"
+				}
+			}
+			setHprfTwsStandbyMode {
+				setRadarTwsStandbyModeCommon {
+
+				}
+				setTransiver {
+					transiver:t = "hprf"
+				}
+				setSignal {
+					signal:t = "hprfSearch"
+				}
+				setModeName {
+					name:t = "TWS HDN standby"
+				}
+			}
+			setIrstStandbyMode {
+				setIrstSearchStandbyModeCommon {
+
+				}
+				setTransiver {
+					transiver:t = "irst"
+				}
+				setSignal {
+					signal:t = "irstSearch"
+				}
+				setModeName {
+					name:t = "IRST standby"
+				}
+			}
+			setRadarSearchModeCommon {
+				setSearchModeCommon {
+
+				}
+				setScanPatternSet {
+					scanPatternSet:t = "radarSearchManual"
+				}
+				setFsmActive {
+					fsm:t = "radarSearchModes"
+					active:b = true
+				}
+			}
+			setIrstSearchModeCommon {
+				setSearchModeCommon {
+
+				}
+				setScanPatternSet {
+					scanPatternSet:t = "irstSearch"
+				}
+				setFsmActive {
+					fsm:t = "irstSearchModes"
+					active:b = true
+				}
+			}
+			setMprfSearchMode {
+				setRadarSearchModeCommon {
+
+				}
+				setTransiver {
+					transiver:t = "mprf"
+				}
+				setSignal {
+					signal:t = "mprfSearch"
+				}
+				setModeName {
+					name:t = "PD search"
+				}
+			}
+			setHprfSearchMode {
+				setRadarSearchModeCommon {
+
+				}
+				setTransiver {
+					transiver:t = "hprf"
+				}
+				setSignal {
+					signal:t = "hprfSearch"
+				}
+				setModeName {
+					name:t = "PD HDN search"
+				}
+			}
+			setMprfTwsSearchMode {
+				setTwsSearchModeCommon {
+
+				}
+				setTransiver {
+					transiver:t = "mprf"
+				}
+				setSignal {
+					signal:t = "mprfSearch"
+				}
+				setModeName {
+					name:t = "TWS search"
+				}
+			}
+			setHprfTwsSearchMode {
+				setTwsSearchModeCommon {
+
+				}
+				setTransiver {
+					transiver:t = "hprf"
+				}
+				setSignal {
+					signal:t = "hprfSearch"
+				}
+				setModeName {
+					name:t = "TWS HDN search"
+				}
+			}
+			setIrstSearchMode {
+				setIrstSearchModeCommon {
+
+				}
+				setTransiver {
+					transiver:t = "irst"
+				}
+				setSignal {
+					signal:t = "irstSearch"
+				}
+				setModeName {
+					name:t = "IRST search"
+				}
+			}
+			setRadarBvrLockMode {
+				setBvrLockMode {
+
+				}
+				setFsmActive {
+					fsm:t = "radarBvrLock"
+					active:b = true
+				}
+				setDistGatePos {
+					source:t = "targetDesignation"
+					width:r = 2000
+				}
+				setRelSpeedGatePos {
+					source:t = "constRange"
+					pos:r = 0
+					width:r = 1800
+				}
+				setScanPattern {
+					scanPattern:t = "radarBvrLockSearch"
+				}
+				setCenterAzimuth {
+					source:t = "targetDesignation"
+				}
+			}
+			setMprfBvrLockMode {
+				setRadarBvrLockMode {
+
+				}
+				setModeName {
+					name:t = "PD acquisition"
+				}
+			}
+			setHprfBvrLockMode {
+				setRadarBvrLockMode {
+
+				}
+				setModeName {
+					name:t = "PD HDN acquisition"
+				}
+			}
+			setIrstBvrLockMode {
+				setBvrLockMode {
+
+				}
+				setFsmActive {
+					fsm:t = "lock"
+					active:b = true
+				}
+				setTransiver {
+					transiver:t = "irst"
+				}
+				setSignal {
+					signal:t = "irstTrack"
+				}
+				setDistGatePos {
+					source:t = "targetDesignation"
+					pos:r = 25000
+					width:r = 50000
+				}
+				setRelSpeedGatePos {
+					source:t = "constRange"
+					pos:r = 0
+					width:r = 1800
+				}
+				setScanPattern {
+					scanPattern:t = "irstBvrLock"
+				}
+				setCenterAzimuth {
+					source:t = "targetDesignation"
+				}
+				setModeName {
+					name:t = "IRST acquisition"
+				}
+			}
+			resetRadarBvrLockMode {
+				setFsmActive {
+					fsm:t = "radarBvrLock"
+					active:b = false
+				}
+				setFsmActive {
+					fsm:t = "velocityLock"
+					active:b = false
+				}
+			}
+			setRadarAcmLockMode {
+				setScanPatternSet {
+					scanPatternSet:t = "radarAcmLock"
+				}
+				setAcmLockMode {
+
+				}
+				setTransiver {
+					transiver:t = "mprf"
+				}
+				setSignal {
+					signal:t = "acmLock"
+				}
+				setDistGatePos {
+					source:t = "constRange"
+					pos:r = 10000
+					width:r = 20000
+				}
+				setRelSpeedGatePos {
+					source:t = "constRange"
+					pos:r = 0
+					width:r = 1800
+				}
+				setModeName {
+					name:t = "PD ACM"
+				}
+			}
+			setIrstAcmLockMode {
+				setScanPatternSet {
+					scanPatternSet:t = "irstAcmLock"
+				}
+				setAcmLockMode {
+
+				}
+				setTransiver {
+					transiver:t = "irst"
+				}
+				setSignal {
+					signal:t = "irstTrack"
+				}
+				setDistGatePos {
+					source:t = "constRange"
+					pos:r = 15000
+					width:r = 30000
+				}
+				setRelSpeedGatePos {
+					source:t = "constRange"
+					pos:r = 0
+					width:r = 1800
+				}
+				setModeName {
+					name:t = "IRST ACM"
+				}
+			}
+			resetLockMode {
+				setFsmActive {
+					fsm:t = "lock"
+					active:b = false
+				}
+			}
+			setRadarBvrTrackMode {
+				setTrackMode {
+
+				}
+				setScanPattern {
+					scanPattern:t = "radarTrack"
+				}
+				setFsmActive {
+					fsm:t = "radarBvrTrack"
+					active:b = true
+				}
+				setFsmActive {
+					fsm:t = "illumination"
+					active:b = true
+				}
+			}
+			resetRadarBvrTrackMode {
+				resetTrackMode {
+
+				}
+				setFsmActive {
+					fsm:t = "radarBvrTrack"
+					active:b = false
+				}
+				setFsmActive {
+					fsm:t = "illumination"
+					active:b = false
+				}
+			}
+			updateRadarBvrTrackMode {
+				setScanPattern {
+					scanPattern:t = "radarTrack"
+				}
+				setFsmActive {
+					fsm:t = "irstTrack"
+					active:b = false
+				}
+				setFsmActive {
+					fsm:t = "radarBvrTrack"
+					active:b = true
+				}
+				setFsmActive {
+					fsm:t = "illumination"
+					active:b = true
+				}
+			}
+			setRadarAcmTrackModeCommon {
+				setTransiver {
+					transiver:t = "mprf"
+				}
+				setSignal {
+					signal:t = "acmTrack"
+				}
+				setScanPattern {
+					scanPattern:t = "radarTrack"
+				}
+				setModeName {
+					name:t = "PD track"
+				}
+			}
+			updateRadarAcmTrackMode {
+				setRadarAcmTrackModeCommon {
+
+				}
+				setFsmActive {
+					fsm:t = "irstTrack"
+					active:b = false
+				}
+				setFsmActive {
+					fsm:t = "radarAcmHmdTrack"
+					active:b = true
+				}
+				setFsmActive {
+					fsm:t = "illumination"
+					active:b = true
+				}
+			}
+			setRadarAcmTrackMode {
+				setTrackMode {
+
+				}
+				setRadarAcmTrackModeCommon {
+
+				}
+				setFsmActive {
+					fsm:t = "radarAcmHmdTrack"
+					active:b = true
+				}
+				setFsmActive {
+					fsm:t = "illumination"
+					active:b = true
+				}
+			}
+			resetRadarAcmHmdTrackMode {
+				resetTrackMode {
+
+				}
+				setFsmActive {
+					fsm:t = "radarAcmHmdTrack"
+					active:b = false
+				}
+			}
+			setIrstTrackModeCommon {
+				setTransiver {
+					transiver:t = "irst"
+				}
+				setSignal {
+					signal:t = "irstTrack"
+				}
+				setScanPattern {
+					scanPattern:t = "irstTrack"
+				}
+				setModeName {
+					name:t = "IRST track"
+				}
+			}
+			updateIrstBvrTrackMode {
+				setIrstTrackModeCommon {
+
+				}
+				setFsmActive {
+					fsm:t = "radarBvrTrack"
+					active:b = false
+				}
+				setFsmActive {
+					fsm:t = "irstTrack"
+					active:b = true
+				}
+				setFsmActive {
+					fsm:t = "illumination"
+					active:b = false
+				}
+			}
+			updateIrstAcmTrackMode {
+				setIrstTrackModeCommon {
+
+				}
+				setFsmActive {
+					fsm:t = "radarAcmHmdTrack"
+					active:b = false
+				}
+				setFsmActive {
+					fsm:t = "irstTrack"
+					active:b = true
+				}
+				setFsmActive {
+					fsm:t = "illumination"
+					active:b = false
+				}
+			}
+			setIrstTrackMode {
+				setTrackMode {
+
+				}
+				setIrstTrackModeCommon {
+
+				}
+				setFsmActive {
+					fsm:t = "irstTrack"
+					active:b = true
+				}
+			}
+			resetIrstTrackMode {
+				resetTrackMode {
+
+				}
+				setFsmActive {
+					fsm:t = "irstTrack"
+					active:b = false
+				}
+			}
+			setHmdStandbyMode {
+				setEnabled {
+					value:b = false
+				}
+				clearTargetsOfInterest {
+
+				}
+				setScanPatternSet {
+
+				}
+				resetScanPhase {
+
+				}
+				setFsmActive {
+					fsm:t = "helmetDesignation"
+					active:b = true
+				}
+				setScopeRangeSet {
+					scopeRangeSet:t = "hmd"
+				}
+			}
+			resetHmdStandbyMode {
+				resetStandbyMode {
+
+				}
+				setFsmActive {
+					fsm:t = "helmetDesignation"
+					active:b = false
+				}
+			}
+			setHmdLockMode {
+				setEnabled {
+					value:b = true
+				}
+				clearTargetsOfInterest {
+
+				}
+				setScanPatternSet {
+
+				}
+				resetScanPhase {
+
+				}
+				setFsmActive {
+					fsm:t = "lock"
+					active:b = true
+				}
+				setFsmActive {
+					fsm:t = "helmetDesignation"
+					active:b = true
+				}
+				setScopeRangeSet {
+					scopeRangeSet:t = "hmd"
+				}
+			}
+			resetHmdLockMode {
+				resetAcmLockMode {
+
+				}
+				setFsmActive {
+					fsm:t = "helmetDesignation"
+					active:b = false
+				}
+			}
+			setHmdTrackMode {
+				setTrackMode {
+
+				}
+			}
+			resetHmdTrackMode {
+				resetTrackMode {
+
+				}
+			}
+			setRadarHmdCommon {
+				setTransiver {
+					transiver:t = "mprf"
+				}
+				setSignal {
+					signal:t = "hmdLock"
+				}
+			}
+			setRadarHmdLockCommon {
+				setRadarHmdCommon {
+
+				}
+				setScanPattern {
+					scanPattern:t = "radarHmdLock"
+				}
+			}
+			setIrstHmdCommon {
+				setTransiver {
+					transiver:t = "irst"
+				}
+				setSignal {
+					signal:t = "irstTrack"
+				}
+			}
+			setIrstHmdLockCommon {
+				setIrstHmdCommon {
+
+				}
+				setScanPattern {
+					scanPattern:t = "irstHmdLock"
+				}
+			}
+			setRadarHmdStandbyMode {
+				setHmdStandbyMode {
+
+				}
+				setRadarHmdLockCommon {
+
+				}
+				setDistGatePos {
+					source:t = "constRange"
+					pos:r = 10000
+					width:r = 20000
+				}
+				setRelSpeedGatePos {
+					source:t = "constRange"
+					pos:r = 0
+					width:r = 1800
+				}
+				setModeName {
+					name:t = "PD HMD"
+				}
+			}
+			setIrstHmdStandbyMode {
+				setHmdStandbyMode {
+
+				}
+				setIrstHmdLockCommon {
+
+				}
+				setDistGatePos {
+					source:t = "constRange"
+					pos:r = 15000
+					width:r = 30000
+				}
+				setRelSpeedGatePos {
+					source:t = "constRange"
+					pos:r = 0
+					width:r = 1800
+				}
+				setModeName {
+					name:t = "IRST HMD"
+				}
+			}
+			setRadarHmdLockMode {
+				setHmdLockMode {
+
+				}
+				setRadarHmdLockCommon {
+
+				}
+				setDistGatePos {
+					source:t = "constRange"
+					pos:r = 10000
+					width:r = 20000
+				}
+				setRelSpeedGatePos {
+					source:t = "constRange"
+					pos:r = 0
+					width:r = 1800
+				}
+				setModeName {
+					name:t = "PD HMD"
+				}
+			}
+			setIrstHmdLockMode {
+				setHmdLockMode {
+
+				}
+				setIrstHmdLockCommon {
+
+				}
+				setDistGatePos {
+					source:t = "constRange"
+					pos:r = 15000
+					width:r = 30000
+				}
+				setRelSpeedGatePos {
+					source:t = "constRange"
+					pos:r = 0
+					width:r = 1800
+				}
+				setModeName {
+					name:t = "IRST HMD"
+				}
+			}
+			setRadarHmdTrackMode {
+				setHmdTrackMode {
+
+				}
+				setRadarHmdCommon {
+
+				}
+				setScanPattern {
+					scanPattern:t = "radarHmdTrack"
+				}
+				setFsmActive {
+					fsm:t = "radarAcmHmdTrack"
+					active:b = true
+				}
+				setModeName {
+					name:t = "PD track"
+				}
+				setFsmActive {
+					fsm:t = "illumination"
+					active:b = true
+				}
+			}
+			setIrstHmdTrackMode {
+				setHmdTrackMode {
+
+				}
+				setIrstHmdCommon {
+
+				}
+				setScanPattern {
+					scanPattern:t = "irstHmdTrack"
+				}
+				setFsmActive {
+					fsm:t = "irstTrack"
+					active:b = true
+				}
+				setModeName {
+					name:t = "IRST track"
+				}
+			}
+			setTwsBvrLockMode {
+				setBvrLockMode {
+
+				}
+				setFsmActive {
+					fsm:t = "radarBvrLock"
+					active:b = true
+				}
+				setDistGatePos {
+					source:t = "targetDesignation"
+					width:r = 2000
+				}
+				setRelSpeedGatePos {
+					source:t = "constRange"
+					pos:r = 0
+					width:r = 1800
+				}
+				setScanPattern {
+					scanPattern:t = "radarBvrLockTws"
+				}
+			}
+			setHprfVelocityStandbyMode {
+				setRadarSearchStandbyModeCommon {
+
+				}
+				setTransiver {
+					transiver:t = "hprfVelocity"
+				}
+				setSignal {
+					signal:t = "hprfVelocitySearch"
+				}
+				setModeName {
+					name:t = "PD HDN VS standby"
+				}
+			}
+			setHprfVelocitySearchMode {
+				setRadarSearchModeCommon {
+
+				}
+				setTransiver {
+					transiver:t = "hprfVelocity"
+				}
+				setSignal {
+					signal:t = "hprfVelocitySearch"
+				}
+				setModeName {
+					name:t = "PD HDN VS search"
+				}
+			}
+			setVelocityBvrLockMode {
+				setBvrLockModeCommon {
+
+				}
+				setFsmActive {
+					fsm:t = "velocityLock"
+					active:b = true
+				}
+				setRelSpeedGatePos {
+					source:t = "targetDesignation"
+					width:r = 30
+				}
+				setScanPattern {
+					scanPattern:t = "radarBvrLockSearch"
+				}
+				setCenterAzimuth {
+					source:t = "targetDesignation"
+				}
+			}
+			setGtmStandbyMode {
+				setRadarSearchStandbyModeCommon {
+
+				}
+				setTransiver {
+					transiver:t = "GTM"
+				}
+				setSignal {
+					signal:t = "GTMSearch"
+				}
+				setModeName {
+					name:t = "GTM standby"
+				}
+				setDesignationSourceType {
+					sourceType:t = "radarSs"
+				}
+			}
+			setGtmSearchMode {
+				setRadarSearchModeCommon {
+
+				}
+				setTransiver {
+					transiver:t = "GTM"
+				}
+				setSignal {
+					signal:t = "GTMSearch"
+				}
+				setModeName {
+					name:t = "GTM search"
+				}
+				setDesignationSourceType {
+					sourceType:t = "radarSs"
+				}
+			}
+			setSeaStandbyMode {
+				setRadarSearchStandbyModeCommon {
+
+				}
+				setTransiver {
+					transiver:t = "GTM"
+				}
+				setSignal {
+					signal:t = "seaSearch"
+				}
+				setModeName {
+					name:t = "SEA standby"
+				}
+				setDesignationSourceType {
+					sourceType:t = "radarSs"
+				}
+			}
+			setSeaSearchMode {
+				setRadarSearchModeCommon {
+
+				}
+				setTransiver {
+					transiver:t = "GTM"
+				}
+				setSignal {
+					signal:t = "seaSearch"
+				}
+				setModeName {
+					name:t = "SEA search"
+				}
+				setDesignationSourceType {
+					sourceType:t = "radarSs"
+				}
+			}
+			setGtmTwsBvrLockModeCommon {
+				setBvrLockModeCommon {
+
+				}
+				setFsmActive {
+					fsm:t = "radarBvrLock"
+					active:b = true
+				}
+				setScanPattern {
+					scanPattern:t = "radarBvrLockSearch"
+				}
+				setCenterAzimuth {
+					source:t = "targetDesignation"
+				}
+				setDistGatePos {
+					source:t = "targetDesignation"
+					width:r = 2000
+				}
+				setRelSpeedGatePos {
+					source:t = "constRange"
+					pos:r = 0
+					width:r = 3000
+				}
+				setTransiver {
+					transiver:t = "GTM"
+				}
+				setSignal {
+					signal:t = "GTMTrack"
+				}
+			}
+			resetGtmBvrLockMode {
+				setFsmActive {
+					fsm:t = "radarBvrLock"
+					active:b = false
+				}
+			}
+			setGtmBvrTrackMode {
+				setEnabled {
+					value:b = true
+				}
+				setScanPatternSet {
+
+				}
+				setScanPattern {
+					scanPattern:t = "radarTrack"
+				}
+				addTargetOfInterest {
+
+				}
+				setLastTargetOfInterestActive {
+
+				}
+				updateActiveTargetOfInterest {
+
+				}
+				setCenterAzimuth {
+					source:t = "activeTargetOfInterest"
+				}
+				setCenterElevation {
+					source:t = "activeTargetOfInterest"
+				}
+				setDistGatePos {
+					source:t = "activeTargetOfInterest"
+					width:r = 0
+				}
+				setModeName {
+					name:t = "GTM track"
+				}
+				setFsmActive {
+					fsm:t = "gtmTrack"
+					active:b = true
+				}
+				setTransiver {
+					transiver:t = "GTM"
+				}
+				setSignal {
+					signal:t = "GTMTrack"
+				}
+			}
+			resetGtmBvrTrackMode {
+				clearTargetsOfInterest {
+
+				}
+				setFsmActive {
+					fsm:t = "gtmTrack"
+					active:b = false
+				}
+				setFsmActive {
+					fsm:t = "radarBvrTrack"
+					active:b = false
+				}
+				setFsmActive {
+					fsm:t = "illumination"
+					active:b = false
+				}
+			}
+			setGtmBvrLockMode {
+				setGtmTwsBvrLockModeCommon {
+
+				}
+				setModeName {
+					name:t = "GTM acquisition"
+				}
+			}
+			setSeaBvrLockMode {
+				setBvrLockModeCommon {
+
+				}
+				setFsmActive {
+					fsm:t = "radarBvrLock"
+					active:b = true
+				}
+				setTransiver {
+					transiver:t = "GTM"
+				}
+				setSignal {
+					signal:t = "seaTrack"
+				}
+				setScanPattern {
+					scanPattern:t = "radarBvrLockSearch"
+				}
+				setCenterAzimuth {
+					source:t = "targetDesignation"
+				}
+				setDistGatePos {
+					source:t = "targetDesignation"
+					width:r = 2000
+				}
+				setRelSpeedGatePos {
+					source:t = "constRange"
+					pos:r = 0
+					width:r = 3000
+				}
+				setModeName {
+					name:t = "SEA acquisition"
+				}
+			}
+			setSeaBvrTrackMode {
+				setEnabled {
+					value:b = true
+				}
+				setScanPatternSet {
+
+				}
+				setScanPattern {
+					scanPattern:t = "radarTrack"
+				}
+				addTargetOfInterest {
+
+				}
+				setLastTargetOfInterestActive {
+
+				}
+				updateActiveTargetOfInterest {
+
+				}
+				setCenterAzimuth {
+					source:t = "activeTargetOfInterest"
+				}
+				setCenterElevation {
+					source:t = "activeTargetOfInterest"
+				}
+				setDistGatePos {
+					source:t = "activeTargetOfInterest"
+					width:r = 0
+				}
+				setModeName {
+					name:t = "SEA track"
+				}
+				setFsmActive {
+					fsm:t = "gtmTrack"
+					active:b = true
+				}
+				setTransiver {
+					transiver:t = "GTM"
+				}
+				setSignal {
+					signal:t = "seaTrack"
+				}
+			}
+		}
+		transitions {
+			init {
+				stateFrom:t = "init"
+				event:t = "init"
+				stateTo:t = "standby"
+				actions {
+					init {
+
+					}
+				}
+			}
+			standbyToSearch {
+				stateFrom:t = "standby"
+				command:t = "switch"
+				event:t = "enable"
+				stateTo:t = "search"
+				actions {
+					doCustomActionTemplate {
+						fsm:t = "main"
+						name:t = "resetStandbyMode"
+					}
+					doCustomActionTemplate {
+						fsm:t = "main"
+						name:t = "setSearchMode"
+					}
+				}
+			}
+			searchToStandby {
+				stateFrom:t = "search"
+				command:t = "switch"
+				event:t = "disable"
+				stateTo:t = "standby"
+				actions {
+					doCustomActionTemplate {
+						fsm:t = "main"
+						name:t = "resetSearchMode"
+					}
+					doCustomActionTemplate {
+						fsm:t = "main"
+						name:t = "setStandbyMode"
+					}
+				}
+			}
+			bvrLock {
+				stateFrom:t = "search"
+				command:t = "selectTarget"
+				actions {
+					doCustomActionTemplate {
+						fsm:t = "main"
+						name:t = "designateTarget"
+					}
+				}
+			}
+			checkDesignationType0 {
+				stateFrom:t = "search"
+				command:t = "designateTarget"
+				stateTo:t = "checkDesignationType0"
+				actions {
+					checkDesignationTypeEquals {
+						type:t = "target"
+						type:t = "cue"
+					}
+				}
+			}
+			bvrLockResponce {
+				stateFrom:t = "checkDesignationType0"
+				event:t = "designationTypeEquals"
+				stateTo:t = "bvrLock"
+				actions {
+					doCustomActionTemplate {
+						fsm:t = "main"
+						name:t = "resetSearchMode"
+					}
+					doCustomActionTemplate {
+						fsm:t = "main"
+						name:t = "setBvrLockMode"
+					}
+				}
+			}
+			returnToSearchMode {
+				stateFrom:t = "checkDesignationType0"
+				event:t = "designationTypeNotEquals"
+				stateTo:t = "search"
+			}
+			bvrLockToBvrTrack {
+				stateFrom:t = "bvrLock"
+				event:t = "targetDetected"
+				stateTo:t = "bvrTrack"
+				actions {
+					doCustomActionTemplate {
+						fsm:t = "main"
+						name:t = "resetBvrLockMode"
+					}
+					doCustomActionTemplate {
+						fsm:t = "main"
+						name:t = "setBvrTrackMode"
+					}
+				}
+			}
+			failedBvrLock {
+				stateFrom:t = "bvrLock"
+				event:t = "scanFinished"
+				stateTo:t = "search"
+				actions {
+					doCustomActionTemplate {
+						fsm:t = "main"
+						name:t = "resetBvrLockMode"
+					}
+					doCustomActionTemplate {
+						fsm:t = "main"
+						name:t = "setSearchMode"
+					}
+				}
+			}
+			finishedBvrTrack {
+				stateFrom:t = "bvrTrack"
+				event:t = "targetsOfInterestCleanup"
+				command:t = "selectTarget"
+				command:t = "switch"
+				stateTo:t = "search"
+				actions {
+					doCustomActionTemplate {
+						fsm:t = "main"
+						name:t = "resetBvrTrackMode"
+					}
+					doCustomActionTemplate {
+						fsm:t = "main"
+						name:t = "setSearchMode"
+					}
+				}
+			}
+			finishBvrTrackAndSwitchOff {
+				stateFrom:t = "bvrTrack"
+				event:t = "disable"
+				stateTo:t = "standby"
+				actions {
+					doCustomActionTemplate {
+						fsm:t = "main"
+						name:t = "resetBvrTrackMode"
+					}
+					doCustomActionTemplate {
+						fsm:t = "main"
+						name:t = "setStandbyMode"
+					}
+				}
+			}
+			updateStandbyMode {
+				stateFrom:t = "standby"
+				event:t = "fsmActivate"
+				actions {
+					doCustomActionTemplate {
+						fsm:t = "main"
+						name:t = "resetStandbyMode"
+					}
+					doCustomActionTemplate {
+						fsm:t = "main"
+						name:t = "setStandbyMode"
+					}
+				}
+			}
+			updateSearchMode {
+				stateFrom:t = "search"
+				event:t = "fsmActivate"
+				actions {
+					doCustomActionTemplate {
+						fsm:t = "main"
+						name:t = "resetSearchMode"
+					}
+					doCustomActionTemplate {
+						fsm:t = "main"
+						name:t = "setSearchMode"
+					}
+				}
+			}
+			switchScanPattern {
+				stateFrom:t = "standby"
+				stateFrom:t = "search"
+				command:t = "scanPatternSwitch"
+				stateFrom:t = "acmLock"
+				actions {
+					setNextScanPattern {
+
+					}
+				}
+			}
+			switchScopeRange {
+				command:t = "rangeSwitch"
+				actions {
+					setNextScopeRange {
+
+					}
+				}
+			}
+			searchToAcmLock {
+				stateFrom:t = "search"
+				command:t = "acmSwitch"
+				stateTo:t = "acmLock"
+				actions {
+					doCustomActionTemplate {
+						fsm:t = "main"
+						name:t = "resetSearchMode"
+					}
+					doCustomActionTemplate {
+						fsm:t = "main"
+						name:t = "setAcmLockMode"
+					}
+				}
+			}
+			acmLockToAcmTrack {
+				stateFrom:t = "acmLock"
+				event:t = "targetDetected"
+				stateTo:t = "acmTrack"
+				actions {
+					doCustomActionTemplate {
+						fsm:t = "main"
+						name:t = "resetAcmLockMode"
+					}
+					doCustomActionTemplate {
+						fsm:t = "main"
+						name:t = "setAcmTrackMode"
+					}
+				}
+			}
+			acmLockToStandby {
+				stateFrom:t = "acmLock"
+				command:t = "selectTarget"
+				event:t = "disable"
+				stateTo:t = "standby"
+				actions {
+					doCustomActionTemplate {
+						fsm:t = "main"
+						name:t = "resetAcmLockMode"
+					}
+					doCustomActionTemplate {
+						fsm:t = "main"
+						name:t = "setStandbyMode"
+					}
+				}
+			}
+			acmTrackToAcmLock {
+				stateFrom:t = "acmTrack"
+				event:t = "targetsOfInterestCleanup"
+				stateTo:t = "acmLock"
+				actions {
+					doCustomActionTemplate {
+						fsm:t = "main"
+						name:t = "resetAcmTrackMode"
+					}
+					doCustomActionTemplate {
+						fsm:t = "main"
+						name:t = "setAcmLockMode"
+					}
+				}
+			}
+			acmTrackToStandby {
+				stateFrom:t = "acmTrack"
+				command:t = "selectTarget"
+				event:t = "disable"
+				stateTo:t = "standby"
+				actions {
+					doCustomActionTemplate {
+						fsm:t = "main"
+						name:t = "resetAcmTrackMode"
+					}
+					doCustomActionTemplate {
+						fsm:t = "main"
+						name:t = "setStandbyMode"
+					}
+				}
+			}
+			acmTrackToSearch {
+				stateFrom:t = "acmTrack"
+				command:t = "acmSwitch"
+				command:t = "switch"
+				stateTo:t = "search"
+				actions {
+					doCustomActionTemplate {
+						fsm:t = "main"
+						name:t = "resetAcmTrackMode"
+					}
+					doCustomActionTemplate {
+						fsm:t = "main"
+						name:t = "setSearchMode"
+					}
+				}
+			}
+			standbyToAcmLock {
+				stateFrom:t = "standby"
+				command:t = "acmSwitch"
+				stateTo:t = "acmLock"
+				actions {
+					doCustomActionTemplate {
+						fsm:t = "main"
+						name:t = "resetStandbyMode"
+					}
+					doCustomActionTemplate {
+						fsm:t = "main"
+						name:t = "setAcmLockMode"
+					}
+				}
+			}
+			standbyToHmdStandby {
+				stateFrom:t = "standby"
+				command:t = "selectTarget"
+				stateTo:t = "hmdLock"
+				actions {
+					doCustomActionTemplate {
+						fsm:t = "main"
+						name:t = "resetStandbyMode"
+					}
+					doCustomActionTemplate {
+						fsm:t = "main"
+						name:t = "setHmdLockMode"
+					}
+				}
+			}
+			acmLockToHmdStandby {
+				stateFrom:t = "acmLock"
+				command:t = "acmSwitch"
+				stateTo:t = "hmdStandby"
+				actions {
+					doCustomActionTemplate {
+						fsm:t = "main"
+						name:t = "resetAcmLockMode"
+					}
+					doCustomActionTemplate {
+						fsm:t = "main"
+						name:t = "setHmdStandbyMode"
+					}
+				}
+			}
+			hmdStandbyToSearch {
+				stateFrom:t = "hmdStandby"
+				command:t = "acmSwitch"
+				command:t = "switch"
+				stateTo:t = "search"
+				actions {
+					doCustomActionTemplate {
+						fsm:t = "main"
+						name:t = "resetHmdStandbyMode"
+					}
+					doCustomActionTemplate {
+						fsm:t = "main"
+						name:t = "setSearchMode"
+					}
+				}
+			}
+			hmdStandbyToStandby {
+				stateFrom:t = "hmdStandby"
+				event:t = "disable"
+				stateTo:t = "standby"
+				actions {
+					doCustomActionTemplate {
+						fsm:t = "main"
+						name:t = "resetHmdStandbyMode"
+					}
+					doCustomActionTemplate {
+						fsm:t = "main"
+						name:t = "setStandbyMode"
+					}
+				}
+			}
+			hmdStandbyToHmdLock {
+				stateFrom:t = "hmdStandby"
+				command:t = "selectTarget"
+				stateTo:t = "hmdLock"
+				actions {
+					doCustomActionTemplate {
+						fsm:t = "main"
+						name:t = "resetHmdStandbyMode"
+					}
+					doCustomActionTemplate {
+						fsm:t = "main"
+						name:t = "setHmdLockMode"
+					}
+				}
+			}
+			hmdLockToHmdTrack {
+				stateFrom:t = "hmdLock"
+				event:t = "targetDetected"
+				stateTo:t = "hmdTrack"
+				actions {
+					doCustomActionTemplate {
+						fsm:t = "main"
+						name:t = "resetHmdLockMode"
+					}
+					doCustomActionTemplate {
+						fsm:t = "main"
+						name:t = "setHmdTrackMode"
+					}
+				}
+			}
+			hmdLockToHmdStandby {
+				stateFrom:t = "hmdLock"
+				event:t = "scanFinished"
+				stateTo:t = "hmdStandby"
+				actions {
+					doCustomActionTemplate {
+						fsm:t = "main"
+						name:t = "resetHmdLockMode"
+					}
+					doCustomActionTemplate {
+						fsm:t = "main"
+						name:t = "setHmdStandbyMode"
+					}
+				}
+			}
+			hmdTrackToHmdStandby {
+				stateFrom:t = "hmdTrack"
+				event:t = "targetsOfInterestCleanup"
+				command:t = "selectTarget"
+				stateTo:t = "hmdStandby"
+				actions {
+					doCustomActionTemplate {
+						fsm:t = "main"
+						name:t = "resetHmdTrackMode"
+					}
+					doCustomActionTemplate {
+						fsm:t = "main"
+						name:t = "setHmdStandbyMode"
+					}
+				}
+			}
+			hmdTrackToStandby {
+				stateFrom:t = "hmdTrack"
+				event:t = "disable"
+				stateTo:t = "standby"
+				actions {
+					doCustomActionTemplate {
+						fsm:t = "main"
+						name:t = "resetHmdTrackMode"
+					}
+					doCustomActionTemplate {
+						fsm:t = "main"
+						name:t = "setStandbyMode"
+					}
+				}
+			}
+			updateBvrTrackMode {
+				stateFrom:t = "bvrTrack"
+				event:t = "fsmActivate"
+				actions {
+					doCustomActionTemplate {
+						fsm:t = "main"
+						name:t = "updateBvrTrackMode"
+					}
+				}
+			}
+			updateAcmLockMode {
+				stateFrom:t = "acmLock"
+				event:t = "fsmActivate"
+				actions {
+					doCustomActionTemplate {
+						fsm:t = "main"
+						name:t = "setAcmLockMode"
+					}
+				}
+			}
+			updateAcmTrackMode {
+				stateFrom:t = "acmTrack"
+				event:t = "fsmActivate"
+				actions {
+					doCustomActionTemplate {
+						fsm:t = "main"
+						name:t = "updateAcmTrackMode"
+					}
+				}
+			}
+			updateHmdStandbyMode {
+				stateFrom:t = "hmdStandby"
+				event:t = "fsmActivate"
+				actions {
+					doCustomActionTemplate {
+						fsm:t = "main"
+						name:t = "setHmdStandbyMode"
+					}
+				}
+			}
+			updateHmdTrackMode {
+				stateFrom:t = "hmdTrack"
+				event:t = "fsmActivate"
+				actions {
+					doCustomActionTemplate {
+						fsm:t = "main"
+						name:t = "updateHmdTrackMode"
+					}
+				}
+			}
+		}
+	}
+	sensorTypes {
+		stateInit:t = "init"
+		actionsTemplates {
+			initRadarLockTrack {
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "resetBvrLockMode"
+					actionTemplateName:t = "resetRadarBvrLockMode"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "setBvrTrackMode"
+					actionTemplateName:t = "setRadarBvrTrackMode"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "resetBvrTrackMode"
+					actionTemplateName:t = "resetRadarBvrTrackMode"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "updateBvrTrackMode"
+					actionTemplateName:t = "updateRadarBvrTrackMode"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "setAcmLockMode"
+					actionTemplateName:t = "setRadarAcmLockMode"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "setAcmTrackMode"
+					actionTemplateName:t = "setRadarAcmTrackMode"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "resetAcmTrackMode"
+					actionTemplateName:t = "resetRadarAcmHmdTrackMode"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "updateAcmTrackMode"
+					actionTemplateName:t = "updateRadarAcmTrackMode"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "setHmdStandbyMode"
+					actionTemplateName:t = "setRadarHmdStandbyMode"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "setHmdLockMode"
+					actionTemplateName:t = "setRadarHmdLockMode"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "setHmdTrackMode"
+					actionTemplateName:t = "setRadarHmdTrackMode"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "resetHmdTrackMode"
+					actionTemplateName:t = "resetRadarAcmHmdTrackMode"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "updateHmdTrackMode"
+					actionTemplateName:t = "updateRadarAcmTrackMode"
+				}
+			}
+			initRadarStandby {
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "resetStandbyMode"
+					actionTemplateName:t = "resetRadarStandbyMode"
+				}
+			}
+			initRadar {
+				initRadarStandby {
+
+				}
+				initRadarLockTrack {
+
+				}
+				setDesignationSourceType {
+					sourceType:t = "radar"
+				}
+			}
+			setRadar {
+				initRadarLockTrack {
+
+				}
+				doCustomActionTemplate {
+					fsm:t = "radarSearchModes"
+					name:t = "restore"
+				}
+				initRadarStandby {
+
+				}
+				setDesignationSourceType {
+					sourceType:t = "radar"
+				}
+			}
+			setIrst {
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "setBvrLockMode"
+					actionTemplateName:t = "setIrstBvrLockMode"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "resetBvrLockMode"
+					actionTemplateName:t = "resetLockMode"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "setBvrTrackMode"
+					actionTemplateName:t = "setIrstTrackMode"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "resetBvrTrackMode"
+					actionTemplateName:t = "resetIrstTrackMode"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "updateBvrTrackMode"
+					actionTemplateName:t = "updateIrstBvrTrackMode"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "setAcmLockMode"
+					actionTemplateName:t = "setIrstAcmLockMode"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "setAcmTrackMode"
+					actionTemplateName:t = "setIrstTrackMode"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "resetAcmTrackMode"
+					actionTemplateName:t = "resetIrstTrackMode"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "updateAcmTrackMode"
+					actionTemplateName:t = "updateIrstAcmTrackMode"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "setHmdStandbyMode"
+					actionTemplateName:t = "setIrstHmdStandbyMode"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "setHmdLockMode"
+					actionTemplateName:t = "setIrstHmdLockMode"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "setHmdTrackMode"
+					actionTemplateName:t = "setIrstHmdTrackMode"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "resetHmdTrackMode"
+					actionTemplateName:t = "resetIrstTrackMode"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "updateHmdTrackMode"
+					actionTemplateName:t = "updateIrstAcmTrackMode"
+				}
+				doCustomActionTemplate {
+					fsm:t = "irstSearchModes"
+					name:t = "restore"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "resetStandbyMode"
+					actionTemplateName:t = "resetIrstStandbyMode"
+				}
+				setDesignationSourceType {
+					sourceType:t = "sensor"
+				}
+			}
+		}
+		transitions {
+			initToRadar {
+				stateFrom:t = "init"
+				event:t = "fsmActivate"
+				stateTo:t = "radar"
+				actions {
+					setCustomActionTemplate {
+						fsm:t = "main"
+						name:t = "resetAcmLockMode"
+						actionTemplateName:t = "resetAcmLockMode"
+					}
+					setCustomActionTemplate {
+						fsm:t = "main"
+						name:t = "resetHmdStandbyMode"
+						actionTemplateName:t = "resetHmdStandbyMode"
+					}
+					setCustomActionTemplate {
+						fsm:t = "main"
+						name:t = "resetHmdLockMode"
+						actionTemplateName:t = "resetHmdLockMode"
+					}
+					setCustomActionTemplate {
+						fsm:t = "main"
+						name:t = "resetHmdTrackMode"
+						actionTemplateName:t = "resetHmdTrackMode"
+					}
+					setFsmActive {
+						fsm:t = "irstSearchModes"
+						active:b = true
+					}
+					setFsmActive {
+						fsm:t = "irstSearchModes"
+						active:b = false
+					}
+					setFsmActive {
+						fsm:t = "radarSearchModes"
+						active:b = true
+					}
+					initRadar {
+
+					}
+				}
+			}
+			radarToIrst {
+				stateFrom:t = "radar"
+				command:t = "typeSwitch"
+				stateTo:t = "irst"
+				actions {
+					setIrst {
+
+					}
+				}
+			}
+			irstToRadar {
+				stateFrom:t = "irst"
+				command:t = "typeSwitch"
+				stateTo:t = "radar"
+				actions {
+					setRadar {
+
+					}
+				}
+			}
+		}
+	}
+	radarSearchModes {
+		stateInit:t = "init"
+		actionsTemplates {
+			setMprfTargetDesignationRange {
+				setTargetDesignationRange {
+					azimuthRange:p2 = -85, 85
+					azimuthWidth:r = 5
+					elevationRange:p2 = -40, 60
+					distanceRange:p2 = 0, 80000
+					distanceWidth:r = 2000
+					distanceRelWidthMin:r = 0.05
+					dopplerSpeedRange:p2 = -2500, 2500
+					dopplerSpeedWidth:r = 60
+					dopplerSpeedRelWidthMin:r = 0.05
+				}
+			}
+			setHprfTargetDesignationRange {
+				setTargetDesignationRange {
+					azimuthRange:p2 = -85, 85
+					azimuthWidth:r = 5
+					elevationRange:p2 = -40, 60
+					distanceRange:p2 = 0, 120000
+					distanceWidth:r = 3000
+					distanceRelWidthMin:r = 0.05
+					dopplerSpeedRange:p2 = -2500, 2500
+					dopplerSpeedWidth:r = 60
+					dopplerSpeedRelWidthMin:r = 0.05
+				}
+			}
+			initMprf {
+				setMprfTargetDesignationRange {
+
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "setStandbyMode"
+					actionTemplateName:t = "setMprfStandbyMode"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "setSearchMode"
+					actionTemplateName:t = "setMprfSearchMode"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "designateTarget"
+					actionTemplateName:t = "designatedTargetSearch"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "resetSearchMode"
+					actionTemplateName:t = "resetRadarSearchMode"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "setBvrLockMode"
+					actionTemplateName:t = "setMprfBvrLockMode"
+				}
+			}
+			setMprf {
+				setMprfTargetDesignationRange {
+
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "setStandbyMode"
+					actionTemplateName:t = "setMprfStandbyMode"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "setSearchMode"
+					actionTemplateName:t = "setMprfSearchMode"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "designateTarget"
+					actionTemplateName:t = "designatedTargetSearch"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "setBvrLockMode"
+					actionTemplateName:t = "setMprfBvrLockMode"
+				}
+				doCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "resetSearchMode"
+				}
+				clearTargets {
+
+				}
+				setFsmActive {
+					fsm:t = "main"
+					active:b = false
+				}
+				setFsmActive {
+					fsm:t = "main"
+					active:b = true
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "resetSearchMode"
+					actionTemplateName:t = "resetRadarSearchMode"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "setBvrLockMode"
+					actionTemplateName:t = "setMprfBvrLockMode"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "setBvrTrackMode"
+					actionTemplateName:t = "setRadarBvrTrackMode"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "resetBvrTrackMode"
+					actionTemplateName:t = "resetRadarBvrTrackMode"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "resetBvrLockMode"
+					actionTemplateName:t = "resetRadarBvrLockMode"
+				}
+				setDesignationSourceType {
+					sourceType:t = "radar"
+				}
+			}
+			setMprfTws {
+				setMprfTargetDesignationRange {
+
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "setStandbyMode"
+					actionTemplateName:t = "setMprfTwsStandbyMode"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "setSearchMode"
+					actionTemplateName:t = "setMprfTwsSearchMode"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "designateTarget"
+					actionTemplateName:t = "designatedTargetTws"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "setBvrLockMode"
+					actionTemplateName:t = "setMprfBvrLockMode"
+				}
+				doCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "resetSearchMode"
+				}
+				clearTargets {
+
+				}
+				setFsmActive {
+					fsm:t = "main"
+					active:b = false
+				}
+				setFsmActive {
+					fsm:t = "main"
+					active:b = true
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "resetSearchMode"
+					actionTemplateName:t = "resetTwsMode"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "setBvrLockMode"
+					actionTemplateName:t = "setMprfBvrLockMode"
+				}
+			}
+			setHprf {
+				setHprfTargetDesignationRange {
+
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "setStandbyMode"
+					actionTemplateName:t = "setHprfStandbyMode"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "setSearchMode"
+					actionTemplateName:t = "setHprfSearchMode"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "designateTarget"
+					actionTemplateName:t = "designatedTargetSearch"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "setBvrLockMode"
+					actionTemplateName:t = "setHprfBvrLockMode"
+				}
+				doCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "resetSearchMode"
+				}
+				clearTargets {
+
+				}
+				setFsmActive {
+					fsm:t = "main"
+					active:b = false
+				}
+				setFsmActive {
+					fsm:t = "main"
+					active:b = true
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "resetSearchMode"
+					actionTemplateName:t = "resetRadarSearchMode"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "setBvrLockMode"
+					actionTemplateName:t = "setHprfBvrLockMode"
+				}
+			}
+			setHprfTws {
+				setHprfTargetDesignationRange {
+
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "setStandbyMode"
+					actionTemplateName:t = "setHprfTwsStandbyMode"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "setSearchMode"
+					actionTemplateName:t = "setHprfTwsSearchMode"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "designateTarget"
+					actionTemplateName:t = "designatedTargetTws"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "setBvrLockMode"
+					actionTemplateName:t = "setHprfBvrLockMode"
+				}
+				doCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "resetSearchMode"
+				}
+				clearTargets {
+
+				}
+				setFsmActive {
+					fsm:t = "main"
+					active:b = false
+				}
+				setFsmActive {
+					fsm:t = "main"
+					active:b = true
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "resetSearchMode"
+					actionTemplateName:t = "resetTwsMode"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "setBvrLockMode"
+					actionTemplateName:t = "setHprfBvrLockMode"
+				}
+			}
+			setHprfVelocity {
+				setHprfTargetDesignationRange {
+
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "setStandbyMode"
+					actionTemplateName:t = "setHprfVelocityStandbyMode"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "setSearchMode"
+					actionTemplateName:t = "setHprfVelocitySearchMode"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "designateTarget"
+					actionTemplateName:t = "designatedTargetSearch"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "setBvrLockMode"
+					actionTemplateName:t = "setVelocityBvrLockMode"
+				}
+				clearTargets {
+
+				}
+				setFsmActive {
+					fsm:t = "main"
+					active:b = false
+				}
+				setFsmActive {
+					fsm:t = "main"
+					active:b = true
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "resetSearchMode"
+					actionTemplateName:t = "resetRadarSearchMode"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "setBvrTrackMode"
+					actionTemplateName:t = "setRadarBvrTrackMode"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "resetBvrTrackMode"
+					actionTemplateName:t = "resetRadarBvrTrackMode"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "resetBvrLockMode"
+					actionTemplateName:t = "resetRadarBvrLockMode"
+				}
+			}
+			setGtm {
+				setMprfTargetDesignationRange {
+
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "setStandbyMode"
+					actionTemplateName:t = "setGtmStandbyMode"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "setSearchMode"
+					actionTemplateName:t = "setGtmSearchMode"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "setBvrLockMode"
+					actionTemplateName:t = "setGtmBvrLockMode"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "resetBvrLockMode"
+					actionTemplateName:t = "resetGtmBvrLockMode"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "designateTarget"
+					actionTemplateName:t = "designatedTargetSearch"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "setBvrTrackMode"
+					actionTemplateName:t = "setGtmBvrTrackMode"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "resetBvrTrackMode"
+					actionTemplateName:t = "resetGtmBvrTrackMode"
+				}
+				doCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "resetSearchMode"
+				}
+				setFsmActive {
+					fsm:t = "main"
+					active:b = false
+				}
+				setFsmActive {
+					fsm:t = "main"
+					active:b = true
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "resetSearchMode"
+					actionTemplateName:t = "resetSearchMode"
+				}
+			}
+			setSea {
+				setMprfTargetDesignationRange {
+
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "setStandbyMode"
+					actionTemplateName:t = "setSeaStandbyMode"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "setSearchMode"
+					actionTemplateName:t = "setSeaSearchMode"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "setBvrLockMode"
+					actionTemplateName:t = "setSeaBvrLockMode"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "resetBvrLockMode"
+					actionTemplateName:t = "resetGtmBvrLockMode"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "designateTarget"
+					actionTemplateName:t = "designatedTargetSearch"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "setBvrTrackMode"
+					actionTemplateName:t = "setSeaBvrTrackMode"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "resetBvrTrackMode"
+					actionTemplateName:t = "resetGtmBvrTrackMode"
+				}
+				doCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "resetSearchMode"
+				}
+				setFsmActive {
+					fsm:t = "main"
+					active:b = false
+				}
+				setFsmActive {
+					fsm:t = "main"
+					active:b = true
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "resetSearchMode"
+					actionTemplateName:t = "resetSearchMode"
+				}
+			}
+		}
+		transitions {
+			initToMprf {
+				stateFrom:t = "init"
+				event:t = "fsmActivate"
+				stateTo:t = "mprf"
+				actions {
+					initMprf {
+
+					}
+					setCustomActionTemplate {
+						fsm:t = "radarSearchModes"
+						name:t = "restore"
+						actionTemplateName:t = "setMprf"
+					}
+				}
+			}
+			mprfToMprfTws {
+				stateFrom:t = "mprf"
+				command:t = "modeSwitch"
+				stateTo:t = "mprfTws"
+				actions {
+					setMprfTws {
+
+					}
+					setCustomActionTemplate {
+						fsm:t = "radarSearchModes"
+						name:t = "restore"
+						actionTemplateName:t = "setMprfTws"
+					}
+				}
+			}
+			mprfTwsToHprf {
+				stateFrom:t = "mprfTws"
+				command:t = "modeSwitch"
+				stateTo:t = "hprf"
+				actions {
+					setHprf {
+
+					}
+					setCustomActionTemplate {
+						fsm:t = "radarSearchModes"
+						name:t = "restore"
+						actionTemplateName:t = "setHprf"
+					}
+				}
+			}
+			hprfToHprfTws {
+				stateFrom:t = "hprf"
+				command:t = "modeSwitch"
+				stateTo:t = "hprfTws"
+				actions {
+					setHprfTws {
+
+					}
+					setCustomActionTemplate {
+						fsm:t = "radarSearchModes"
+						name:t = "restore"
+						actionTemplateName:t = "setHprfTws"
+					}
+				}
+			}
+			hprfTwsToHprfVelocity {
+				stateFrom:t = "hprfTws"
+				command:t = "modeSwitch"
+				stateTo:t = "hprfVelocity"
+				actions {
+					setHprfVelocity {
+
+					}
+					setCustomActionTemplate {
+						fsm:t = "radarSearchModes"
+						name:t = "restore"
+						actionTemplateName:t = "setHprfVelocity"
+					}
+				}
+			}
+			hprfVelocityToGtm {
+				stateFrom:t = "hprfVelocity"
+				command:t = "modeSwitch"
+				stateTo:t = "gtm"
+				actions {
+					setGtm {
+
+					}
+					setCustomActionTemplate {
+						fsm:t = "radarSearchModes"
+						name:t = "restore"
+						actionTemplateName:t = "setGtm"
+					}
+				}
+			}
+			gtmToSea {
+				stateFrom:t = "gtm"
+				command:t = "modeSwitch"
+				stateTo:t = "sea"
+				actions {
+					setSea {
+
+					}
+					setCustomActionTemplate {
+						fsm:t = "radarSearchModes"
+						name:t = "restore"
+						actionTemplateName:t = "setSea"
+					}
+				}
+			}
+			seaToMprf {
+				stateFrom:t = "sea"
+				command:t = "modeSwitch"
+				stateTo:t = "mprf"
+				actions {
+					setMprf {
+
+					}
+					setCustomActionTemplate {
+						fsm:t = "radarSearchModes"
+						name:t = "restore"
+						actionTemplateName:t = "setMprf"
+					}
+				}
+			}
+		}
+	}
+	irstSearchModes {
+		stateInit:t = "init"
+		actionsTemplates {
+			setIrstLockTrack {
+				setTargetDesignationRange {
+					azimuthRange:p2 = -60, 60
+					azimuthWidth:r = 2
+					elevationRange:p2 = -15, 60
+					elevationWidth:r = 3
+					distanceRange:p2 = 0, 30000
+					distanceWidth:r = 100
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "setStandbyMode"
+					actionTemplateName:t = "setIrstStandbyMode"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "setSearchMode"
+					actionTemplateName:t = "setIrstSearchMode"
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "designateTarget"
+					actionTemplateName:t = "designatedTargetSearch"
+				}
+			}
+			initIrst {
+				setIrstLockTrack {
+
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "resetStandbyMode"
+					actionTemplateName:t = "resetIrstStandbyMode"
+				}
+			}
+			setIrst {
+				setCenterAzimuth {
+					source:t = "constant"
+					value:r = 0
+				}
+				setCenterElevation {
+					source:t = "constant"
+					value:r = 0
+				}
+				setIrstLockTrack {
+
+				}
+				clearTargets {
+
+				}
+				setFsmActive {
+					fsm:t = "main"
+					active:b = false
+				}
+				setFsmActive {
+					fsm:t = "main"
+					active:b = true
+				}
+				setCustomActionTemplate {
+					fsm:t = "main"
+					name:t = "resetSearchMode"
+					actionTemplateName:t = "resetIrstSearchMode"
+				}
+			}
+		}
+		transitions {
+			init {
+				stateFrom:t = "init"
+				event:t = "fsmActivate"
+				stateTo:t = "ready"
+				actions {
+					initIrst {
+
+					}
+					setCustomActionTemplate {
+						fsm:t = "irstSearchModes"
+						name:t = "restore"
+						actionTemplateName:t = "setIrst"
+					}
+				}
+			}
+			activate {
+				stateFrom:t = "ready"
+				event:t = "fsmActivate"
+				actions {
+
+				}
+			}
+		}
+	}
+	search {
+		stateInit:t = "search"
+		transitions {
+			scan {
+				stateFrom:t = "search"
+				event:t = "update"
+				actions {
+					scan {
+
+					}
+					setCenterAzimuth {
+						source:t = "constant"
+						value:r = 0
+					}
+					setCenterAzimuth {
+						source:t = "designationCue"
+					}
+					setCenterElevation {
+						source:t = "constant"
+						value:r = 0
+					}
+					setCenterElevation {
+						source:t = "designationCue"
+					}
+				}
+			}
+			detect {
+				event:t = "targetInSight"
+				actions {
+					setDistGatePos {
+						source:t = "continuousScale"
+						width:r = 0
+						widthRange:r = 200000
+					}
+					setRelSpeedGatePos {
+						source:t = "continuousScale"
+						width:r = 0
+						widthRange:r = 1000
+					}
+					detectTarget {
+
+					}
+				}
+			}
+			addTarget {
+				event:t = "targetDetected"
+				actions {
+					addTarget {
+
+					}
+					updateActiveDetectedTarget {
+
+					}
+				}
+			}
+			switchSelectedTarget {
+				command:t = "switchTarget"
+				actions {
+					setNextDetectedTargetActive {
+
+					}
+				}
+			}
+			setCueAzimuth {
+				command:t = "cueAxisX"
+				actions {
+					setCueAzimuth {
+
+					}
+				}
+			}
+			setCueDist {
+				command:t = "cueAxisY"
+				actions {
+					setCueDist {
+
+					}
+					setCueDopplerSpeed {
+
+					}
+				}
+			}
+			setCueElevation {
+				command:t = "cueAxisZ"
+				actions {
+					setCueElevation {
+
+					}
+				}
+			}
+			setSelectedTarget {
+				command:t = "switchToTarget"
+				actions {
+					setDetectedTargetActive {
+
+					}
+				}
+			}
+			centerZone {
+				command:t = "directionAxesReset"
+				actions {
+					setCueToBoresight {
+
+					}
+					setCenterAzimuth {
+						source:t = "designationCue"
+					}
+					setCenterElevation {
+						source:t = "designationCue"
+					}
+					updateActiveDetectedTarget {
+
+					}
+				}
+			}
+			centerZone {
+				command:t = "directionAxesReset"
+				actions {
+					setCueToBoresight {
+
+					}
+					setCenterAzimuth {
+						source:t = "designationCue"
+					}
+					setCenterElevation {
+						source:t = "designationCue"
+					}
+					updateActiveDetectedTarget {
+
+					}
+				}
+			}
+		}
+	}
+	radarBvrLock {
+		stateInit:t = "lock"
+		transitions {
+			scan {
+				event:t = "update"
+				actions {
+					scan {
+
+					}
+				}
+			}
+			detect {
+				event:t = "targetInSight"
+				actions {
+					detectTarget {
+						ignoreOwnWeapon:b = true
+						rangeMult:r = 1
+					}
+				}
+			}
+		}
+	}
+	lock {
+		stateInit:t = "lock"
+		transitions {
+			scan {
+				event:t = "update"
+				actions {
+					scan {
+
+					}
+				}
+			}
+			detect {
+				event:t = "targetInSight"
+				actions {
+					detectTarget {
+						ignoreOwnWeapon:b = true
+						rangeMult:r = 1
+					}
+				}
+			}
+		}
+	}
+	radarBvrTrack {
+		stateInit:t = "init"
+		actionsTemplates {
+			setMprfTrack {
+				setTransiver {
+					transiver:t = "mprf"
+				}
+				setSignal {
+					signal:t = "mprfTrack"
+				}
+				setScanPattern {
+					scanPattern:t = "radarTrack"
+				}
+			}
+			setHprfTrack {
+				setTransiver {
+					transiver:t = "hprf"
+				}
+				setSignal {
+					signal:t = "hprfTrack"
+				}
+				setScanPattern {
+					scanPattern:t = "radarTrack"
+				}
+			}
+			setIrstTrack {
+				setTransiver {
+					transiver:t = "irst"
+				}
+				setSignal {
+					signal:t = "irstTrack"
+				}
+				setScanPattern {
+					scanPattern:t = "irstTrack"
+				}
+			}
+			trackRadar {
+				updateActiveTargetOfInterest {
+					dirFilter {
+						alpha:r = 0.8
+						betta:r = 0.1
+						rateLim:p2 = 0.78, 0.78
+						rateLimTimeOut:r = 0.1
+						inertialTimeMax:r = 1
+					}
+					distFilter {
+						alpha:r = 0.8
+						betta:r = 0.2
+						accelLim:p2 = 150, 150
+						accelLimTimeOut:r = 1
+						rateLim:p2 = 1500, 1500
+						rateLimTimeOut:r = 0.1
+						inertialTimeMax:r = 1
+					}
+					dopplerSpeedFilter {
+						alpha:r = 0.2
+						betta:r = 0.02
+						rateLim:p2 = 200, 200
+						rateLimTimeOut:r = 1
+						inertialTimeMax:r = 1
+					}
+				}
+				setCenterAzimuth {
+					source:t = "activeTargetOfInterest"
+				}
+				setCenterElevation {
+					source:t = "activeTargetOfInterest"
+				}
+				setDistGatePos {
+					source:t = "activeTargetOfInterest"
+					width:r = 0
+				}
+				setRelSpeedGatePos {
+					source:t = "activeTargetOfInterest"
+					width:r = 0
+				}
+			}
+			trackIrst {
+				updateActiveTargetOfInterest {
+					dirFilter {
+						alpha:r = 0.8
+						betta:r = 0.1
+						rateLim:p2 = 0.78, 0.78
+						rateLimTimeOut:r = 0.1
+						inertialTimeMax:r = 1
+					}
+					distFilter {
+						alpha:r = 0.8
+						betta:r = 0.2
+						accelLim:p2 = 150, 150
+						accelLimTimeOut:r = 1
+						rateLim:p2 = 1500, 1500
+						rateLimTimeOut:r = 0.1
+						inertialTimeMax:r = 1
+					}
+				}
+				setCenterAzimuth {
+					source:t = "activeTargetOfInterest"
+				}
+				setCenterElevation {
+					source:t = "activeTargetOfInterest"
+				}
+				setDistGatePos {
+					source:t = "activeTargetOfInterest"
+					width:r = 0
+				}
+			}
+			extrapolate {
+				extrapolateTargetsOfInterest {
+
+				}
+				clearTargetsOfInterest {
+					timeOut:r = 3
+					dirRateLim:r = 1
+				}
+				setCenterAzimuth {
+					source:t = "activeTargetOfInterest"
+				}
+				setCenterElevation {
+					source:t = "activeTargetOfInterest"
+				}
+				setDistGatePos {
+					source:t = "activeTargetOfInterest"
+					width:r = 0
+				}
+				setRelSpeedGatePos {
+					source:t = "activeTargetOfInterest"
+					width:r = 0
+				}
+			}
+		}
+		transitions {
+			start {
+				event:t = "fsmActivate"
+				stateTo:t = "mprf"
+				actions {
+					setMprfTrack {
+
+					}
+					setModeName {
+						name:t = "PD track"
+					}
+				}
+			}
+			tryDetectMprf {
+				stateFrom:t = "mprfTry"
+				event:t = "update"
+				actions {
+					setMprfTrack {
+
+					}
+					detectTarget {
+						ignoreOwnWeapon:b = true
+						rangeMult:r = 1
+					}
+				}
+			}
+			hprfOkTryDetectMprf {
+				stateFrom:t = "hprfOkMprfTry"
+				event:t = "update"
+				actions {
+					setMprfTrack {
+
+					}
+					detectTarget {
+						ignoreOwnWeapon:b = true
+						rangeMult:r = 1
+					}
+					setHprfTrack {
+
+					}
+				}
+			}
+			tryDetectHprf {
+				stateFrom:t = "hprfTry"
+				event:t = "update"
+				actions {
+					setHprfTrack {
+
+					}
+					detectTarget {
+						ignoreOwnWeapon:b = true
+						rangeMult:r = 1
+					}
+					setMprfTrack {
+
+					}
+				}
+			}
+			irstOkTryDetectHprf {
+				stateFrom:t = "irstOkHprfTry"
+				event:t = "update"
+				actions {
+					setHprfTrack {
+
+					}
+					detectTarget {
+						ignoreOwnWeapon:b = true
+						rangeMult:r = 1
+					}
+					setIrstTrack {
+
+					}
+				}
+			}
+			irstOkTryDetectMprf {
+				stateFrom:t = "irstOkMprfTry"
+				event:t = "update"
+				actions {
+					setMprfTrack {
+
+					}
+					detectTarget {
+						ignoreOwnWeapon:b = true
+						rangeMult:r = 1
+					}
+					setIrstTrack {
+
+					}
+				}
+			}
+			tryDetectIrst {
+				stateFrom:t = "irstTry"
+				event:t = "update"
+				actions {
+					setIrstTrack {
+
+					}
+					detectTarget {
+						ignoreOwnWeapon:b = true
+						rangeMult:r = 1
+					}
+					setMprfTrack {
+
+					}
+				}
+			}
+			detect {
+				event:t = "update"
+				actions {
+					detectTarget {
+						ignoreOwnWeapon:b = true
+						rangeMult:r = 1
+					}
+				}
+			}
+			trackMprf {
+				stateFrom:t = "mprf"
+				event:t = "targetDetected"
+				actions {
+					trackRadar {
+
+					}
+				}
+			}
+			startTrackMprf {
+				stateFrom:t = "mprfTry"
+				stateFrom:t = "hprfOkMprfTry"
+				stateFrom:t = "irstOkMprfTry"
+				event:t = "targetDetected"
+				stateTo:t = "mprf"
+				actions {
+					setMprfTrack {
+
+					}
+					trackRadar {
+
+					}
+					setModeName {
+						name:t = "PD track"
+					}
+				}
+			}
+			trackHprf {
+				stateFrom:t = "hprf"
+				event:t = "targetDetected"
+				stateTo:t = "hprfOkMprfTry"
+				actions {
+					trackRadar {
+
+					}
+				}
+			}
+			startTrackHprf {
+				stateFrom:t = "hprfTry"
+				stateFrom:t = "irstOkHprfTry"
+				event:t = "targetDetected"
+				stateTo:t = "hprf"
+				actions {
+					setHprfTrack {
+
+					}
+					trackRadar {
+
+					}
+					setModeName {
+						name:t = "PD HDN track"
+					}
+				}
+			}
+			trackIrst {
+				stateFrom:t = "irst"
+				event:t = "targetDetected"
+				stateTo:t = "irstOkHprfTry"
+				actions {
+					trackIrst {
+
+					}
+				}
+			}
+			startTrackIrst {
+				stateFrom:t = "irstTry"
+				event:t = "targetDetected"
+				stateTo:t = "irst"
+				actions {
+					setIrstTrack {
+
+					}
+					trackIrst {
+
+					}
+					setModeName {
+						name:t = "track"
+					}
+				}
+			}
+			mprfToHprf {
+				stateFrom:t = "mprf"
+				stateFrom:t = "mprfTry"
+				event:t = "targetNotDetected"
+				stateTo:t = "hprfTry"
+				actions {
+					extrapolate {
+
+					}
+				}
+			}
+			backToHprf {
+				stateFrom:t = "hprfOkMprfTry"
+				event:t = "targetNotDetected"
+				stateTo:t = "hprfTry"
+				actions {
+					extrapolate {
+
+					}
+				}
+			}
+			hprfToIrstTry {
+				stateFrom:t = "hprf"
+				stateFrom:t = "hprfTry"
+				event:t = "targetNotDetected"
+				stateTo:t = "irstTry"
+				actions {
+					extrapolate {
+
+					}
+				}
+			}
+			irstToMprfTry {
+				stateFrom:t = "irstOkHprfTry"
+				event:t = "targetNotDetected"
+				stateTo:t = "irstOkMprfTry"
+				actions {
+					extrapolate {
+
+					}
+				}
+			}
+			backToIrst {
+				stateFrom:t = "irstOkMprfTry"
+				event:t = "targetNotDetected"
+				stateTo:t = "irstTry"
+				actions {
+					extrapolate {
+
+					}
+				}
+			}
+			irstToMprf {
+				stateFrom:t = "irst"
+				event:t = "targetNotDetected"
+				stateTo:t = "mprfTry"
+				actions {
+					extrapolate {
+
+					}
+				}
+			}
+			irstTryToMprf {
+				stateFrom:t = "irstTry"
+				event:t = "targetNotDetected"
+				stateTo:t = "mprfTry"
+				actions {
+					extrapolate {
+
+					}
+					setModeName {
+						name:t = "track memory"
+					}
+				}
+			}
+		}
+	}
+	radarAcmHmdTrack {
+		stateInit:t = "init"
+		actionsTemplates {
+			setMprfTrack {
+				setTransiver {
+					transiver:t = "mprf"
+				}
+				setSignal {
+					signal:t = "mprfTrack"
+				}
+			}
+			setIrstTrack {
+				setTransiver {
+					transiver:t = "irst"
+				}
+				setSignal {
+					signal:t = "irstTrack"
+				}
+			}
+			trackRadar {
+				updateActiveTargetOfInterest {
+					dirFilter {
+						alpha:r = 0.8
+						betta:r = 0.1
+						rateLim:p2 = 0.78, 0.78
+						rateLimTimeOut:r = 0.1
+						inertialTimeMax:r = 1
+					}
+					distFilter {
+						alpha:r = 0.8
+						betta:r = 0.2
+						accelLim:p2 = 150, 150
+						accelLimTimeOut:r = 1
+						rateLim:p2 = 1500, 1500
+						rateLimTimeOut:r = 0.1
+						inertialTimeMax:r = 1
+					}
+					dopplerSpeedFilter {
+						alpha:r = 0.2
+						betta:r = 0.02
+						rateLim:p2 = 200, 200
+						rateLimTimeOut:r = 1
+						inertialTimeMax:r = 1
+					}
+				}
+				setCenterAzimuth {
+					source:t = "activeTargetOfInterest"
+				}
+				setCenterElevation {
+					source:t = "activeTargetOfInterest"
+				}
+				setDistGatePos {
+					source:t = "activeTargetOfInterest"
+					width:r = 0
+				}
+				setRelSpeedGatePos {
+					source:t = "activeTargetOfInterest"
+					width:r = 0
+				}
+			}
+			trackIrst {
+				updateActiveTargetOfInterest {
+					dirFilter {
+						alpha:r = 0.8
+						betta:r = 0.1
+						rateLim:p2 = 0.78, 0.78
+						rateLimTimeOut:r = 0.1
+						inertialTimeMax:r = 1
+					}
+					distFilter {
+						alpha:r = 0.8
+						betta:r = 0.2
+						accelLim:p2 = 150, 150
+						accelLimTimeOut:r = 1
+						rateLim:p2 = 1500, 1500
+						rateLimTimeOut:r = 0.1
+						inertialTimeMax:r = 1
+					}
+				}
+				setCenterAzimuth {
+					source:t = "activeTargetOfInterest"
+				}
+				setCenterElevation {
+					source:t = "activeTargetOfInterest"
+				}
+				setDistGatePos {
+					source:t = "activeTargetOfInterest"
+					width:r = 0
+				}
+			}
+			extrapolate {
+				extrapolateTargetsOfInterest {
+
+				}
+				clearTargetsOfInterest {
+					timeOut:r = 3
+					dirRateLim:r = 1
+				}
+				setCenterAzimuth {
+					source:t = "activeTargetOfInterest"
+				}
+				setCenterElevation {
+					source:t = "activeTargetOfInterest"
+				}
+				setDistGatePos {
+					source:t = "activeTargetOfInterest"
+					width:r = 0
+				}
+				setRelSpeedGatePos {
+					source:t = "activeTargetOfInterest"
+					width:r = 0
+				}
+			}
+		}
+		transitions {
+			start {
+				event:t = "fsmActivate"
+				stateTo:t = "mprf"
+				actions {
+					setMprfTrack {
+
+					}
+					setModeName {
+						name:t = "PD track"
+					}
+				}
+			}
+			tryDetectMprf {
+				stateFrom:t = "mprfTry"
+				event:t = "update"
+				actions {
+					setMprfTrack {
+
+					}
+					detectTarget {
+						ignoreOwnWeapon:b = true
+						rangeMult:r = 1
+					}
+				}
+			}
+			irstOkTryDetectMprf {
+				stateFrom:t = "irstOkMprfTry"
+				event:t = "update"
+				actions {
+					setMprfTrack {
+
+					}
+					detectTarget {
+						ignoreOwnWeapon:b = true
+						rangeMult:r = 1
+					}
+					setIrstTrack {
+
+					}
+				}
+			}
+			tryDetectIrst {
+				stateFrom:t = "irstTry"
+				event:t = "update"
+				actions {
+					setIrstTrack {
+
+					}
+					detectTarget {
+						ignoreOwnWeapon:b = true
+						rangeMult:r = 1
+					}
+					setMprfTrack {
+
+					}
+				}
+			}
+			detect {
+				stateFrom:t = "mprf"
+				stateFrom:t = "irst"
+				event:t = "update"
+				actions {
+					detectTarget {
+						ignoreOwnWeapon:b = true
+						rangeMult:r = 1
+					}
+				}
+			}
+			trackMprf {
+				stateFrom:t = "mprf"
+				event:t = "targetDetected"
+				actions {
+					trackRadar {
+
+					}
+				}
+			}
+			startTrackMprf {
+				stateFrom:t = "mprfTry"
+				stateFrom:t = "irstOkMprfTry"
+				event:t = "targetDetected"
+				stateTo:t = "mprf"
+				actions {
+					setMprfTrack {
+
+					}
+					trackRadar {
+
+					}
+					setModeName {
+						name:t = "PD track"
+					}
+				}
+			}
+			trackIrst {
+				stateFrom:t = "irst"
+				event:t = "targetDetected"
+				stateTo:t = "irstOkMprfTry"
+				actions {
+					trackIrst {
+
+					}
+				}
+			}
+			startTrackIrst {
+				stateFrom:t = "irstTry"
+				event:t = "targetDetected"
+				stateTo:t = "irst"
+				actions {
+					setIrstTrack {
+
+					}
+					trackIrst {
+
+					}
+					setModeName {
+						name:t = "IRST track"
+					}
+				}
+			}
+			mprfToIrst {
+				stateFrom:t = "mprf"
+				stateFrom:t = "mprfTry"
+				event:t = "targetNotDetected"
+				stateTo:t = "irstTry"
+				actions {
+					extrapolate {
+
+					}
+				}
+			}
+			backToIrst {
+				stateFrom:t = "irstOkMprfTry"
+				event:t = "targetNotDetected"
+				stateTo:t = "irstTry"
+				actions {
+					extrapolate {
+
+					}
+				}
+			}
+			irstToMprf {
+				stateFrom:t = "irst"
+				event:t = "targetNotDetected"
+				stateTo:t = "mprfTry"
+				actions {
+					extrapolate {
+
+					}
+				}
+			}
+			irstTryToMprf {
+				stateFrom:t = "irstTry"
+				event:t = "targetNotDetected"
+				stateTo:t = "mprfTry"
+				actions {
+					extrapolate {
+
+					}
+					setModeName {
+						name:t = "track memory"
+					}
+				}
+			}
+		}
+	}
+	irstTrack {
+		stateInit:t = "track"
+		transitions {
+			detect {
+				event:t = "update"
+				actions {
+					detectTarget {
+						ignoreOwnWeapon:b = true
+						rangeMult:r = 1
+					}
+				}
+			}
+			track {
+				event:t = "targetDetected"
+				actions {
+					updateActiveTargetOfInterest {
+						dirFilter {
+							alpha:r = 0.8
+							betta:r = 0.1
+							rateLim:p2 = 0.78, 0.78
+							rateLimTimeOut:r = 0.1
+							inertialTimeMax:r = 1
+						}
+						distFilter {
+							alpha:r = 0.8
+							betta:r = 0.2
+							accelLim:p2 = 150, 150
+							accelLimTimeOut:r = 1
+							rateLim:p2 = 1500, 1500
+							rateLimTimeOut:r = 0.1
+							inertialTimeMax:r = 1
+						}
+					}
+					setCenterAzimuth {
+						source:t = "activeTargetOfInterest"
+					}
+					setCenterElevation {
+						source:t = "activeTargetOfInterest"
+					}
+					setDistGatePos {
+						source:t = "activeTargetOfInterest"
+						width:r = 0
+					}
+				}
+			}
+			extrapolate {
+				event:t = "targetNotDetected"
+				actions {
+					extrapolateTargetsOfInterest {
+
+					}
+					clearTargetsOfInterest {
+						timeOut:r = 3
+						dirRateLim:r = 1
+					}
+					setCenterAzimuth {
+						source:t = "activeTargetOfInterest"
+					}
+					setCenterElevation {
+						source:t = "activeTargetOfInterest"
+					}
+					setDistGatePos {
+						source:t = "activeTargetOfInterest"
+						width:r = 0
+					}
+				}
+			}
+		}
+	}
+	illumination {
+		stateInit:t = "init"
+		transitions {
+			activate {
+				event:t = "fsmActivate"
+				stateTo:t = "active"
+				actions {
+					checkIlluminationTimeOut {
+						transiver:b = true
+						pauseMax:r = 30
+					}
+				}
+			}
+			deactivate {
+				event:t = "fsmDeactivate"
+				stateTo:t = "inactive"
+				actions {
+					setIllumination {
+						transiver:b = false
+					}
+				}
+			}
+			activateIllumination {
+				event:t = "sarhMissileLaunch"
+				actions {
+					setIlluminationTimeOut {
+						timeOut:r = 60
+					}
+				}
+			}
+			updateIllumination {
+				event:t = "update"
+				actions {
+					checkIlluminationTimeOut {
+						transiver:b = true
+						pauseMax:r = 30
+					}
+				}
+			}
+		}
+	}
+	helmetDesignation {
+		stateInit:t = "helmetDesignation"
+		actionsTemplates {
+			designateHelmetTargetDir {
+				designateHelmetTarget {
+					self:b = true
+				}
+				setCenterAzimuth {
+					source:t = "targetDesignation"
+				}
+				setCenterElevation {
+					source:t = "targetDesignation"
+				}
+			}
+		}
+		transitions {
+			activate {
+				event:t = "fsmActivate"
+				actions {
+					designateHelmetTargetDir {
+
+					}
+				}
+			}
+			updateDesignation {
+				event:t = "update"
+				actions {
+					designateHelmetTargetDir {
+
+					}
+				}
+			}
+		}
+	}
+	tws {
+		stateInit:t = "search"
+		transitions {
+			scan {
+				event:t = "update"
+				actions {
+					scan {
+
+					}
+					extrapolateTargetsOfInterest {
+
+					}
+					clearTargetsOfInterest {
+						timeOut:r = 12
+					}
+					setCueToActiveTargetOfInterest {
+
+					}
+					setCenterAzimuth {
+						source:t = "constant"
+						value:r = 0
+					}
+					setCenterAzimuth {
+						source:t = "designationCue"
+					}
+					setCenterElevation {
+						source:t = "constant"
+						value:r = 0
+					}
+					setCenterElevation {
+						source:t = "designationCue"
+					}
+				}
+			}
+			detect {
+				event:t = "targetInSight"
+				actions {
+					setDistGatePos {
+						source:t = "continuousScale"
+						width:r = 0
+					}
+					setRelSpeedGatePos {
+						source:t = "continuousScale"
+						width:r = 0
+					}
+					detectTarget {
+
+					}
+				}
+			}
+			addTarget {
+				event:t = "targetDetected"
+				actions {
+					addTargetOfInterestCandidate {
+
+					}
+					updateActiveDetectedTarget {
+
+					}
+					setCueToActiveTargetOfInterest {
+
+					}
+				}
+			}
+			matchTargets {
+				event:t = "scanFinished"
+				actions {
+					matchTargetsOfInterest {
+						limit:i = 10
+						timeMin:r = 2
+						posGateTimeInitial:p2 = 2, 4
+						posGateRangeInitial:r = 1500
+						posGateMaxTime:r = 2
+						posGateRange:p2 = 0, 300
+						dopplerSpeedGateMaxTime:r = 2
+						dopplerSpeedGateRange:p2 = 0, 400
+					}
+				}
+			}
+			switchSelectedTarget {
+				command:t = "switchTarget"
+				actions {
+					setNextDetectedTargetActive {
+
+					}
+				}
+			}
+			setCueAzimuth {
+				command:t = "cueAxisX"
+				actions {
+					setCueAzimuth {
+
+					}
+				}
+			}
+			setCueDist {
+				command:t = "cueAxisY"
+				actions {
+					setCueDist {
+
+					}
+				}
+			}
+			setCueElevation {
+				command:t = "cueAxisZ"
+				actions {
+					setCueElevation {
+
+					}
+				}
+			}
+			setSelectedTarget {
+				command:t = "switchToTarget"
+				actions {
+					setDetectedTargetActive {
+
+					}
+				}
+			}
+			centerZone {
+				command:t = "directionAxesReset"
+				actions {
+					setCueToBoresight {
+
+					}
+					setCenterAzimuth {
+						source:t = "designationCue"
+					}
+					setCenterElevation {
+						source:t = "designationCue"
+					}
+					updateActiveDetectedTarget {
+
+					}
+				}
+			}
+		}
+	}
+	velocityLock {
+		stateInit:t = "velocityLock"
+		transitions {
+			init {
+				event:t = "fsmActivate"
+				actions {
+					setTransiver {
+						transiver:t = "hprfVelocity"
+					}
+					setSignal {
+						signal:t = "hprfVelocitySearch"
+					}
+				}
+			}
+			scan {
+				event:t = "update"
+				actions {
+					scan {
+
+					}
+				}
+			}
+			detect {
+				event:t = "targetInSight"
+				actions {
+					detectTarget {
+						ignoreOwnWeapon:b = true
+						rangeMult:r = 1
+					}
+				}
+			}
+		}
+	}
+	gtmTrack {
+		stateInit:t = "track"
+		transitions {
+			detect {
+				event:t = "update"
+				actions {
+					detectTarget {
+						ignoreOwnWeapon:b = true
+						rangeMult:r = 1
+					}
+				}
+			}
+			track {
+				event:t = "targetDetected"
+				actions {
+					updateActiveTargetOfInterest {
+						dirFilter {
+							alpha:r = 0.8
+							betta:r = 0.1
+							rateLim:p2 = 0.78, 0.78
+							rateLimTimeOut:r = 0.1
+							inertialTimeMax:r = 1
+						}
+						distFilter {
+							alpha:r = 0.8
+							betta:r = 0.2
+							accelLim:p2 = 150, 150
+							accelLimTimeOut:r = 1
+							rateLim:p2 = 1500, 1500
+							rateLimTimeOut:r = 0.1
+							inertialTimeMax:r = 1
+						}
+					}
+					setCenterAzimuth {
+						source:t = "activeTargetOfInterest"
+					}
+					setCenterElevation {
+						source:t = "activeTargetOfInterest"
+					}
+					setDistGatePos {
+						source:t = "activeTargetOfInterest"
+						width:r = 0
+					}
+				}
+			}
+			extrapolate {
+				event:t = "targetNotDetected"
+				actions {
+					extrapolateTargetsOfInterest {
+
+					}
+					clearTargetsOfInterest {
+						timeOut:r = 3
+						dirRateLim:r = 1
+					}
+					setCenterAzimuth {
+						source:t = "activeTargetOfInterest"
+					}
+					setCenterElevation {
+						source:t = "activeTargetOfInterest"
+					}
+					setDistGatePos {
+						source:t = "activeTargetOfInterest"
+						width:r = 0
+					}
+				}
+			}
+		}
+	}
+}
+transivers {
+	mprf {
+		sideLobesAttenuation:r = -20
+		power:r = 1500
+		band:i = 8
+		rcs:r = 5
+		range:r = 50000
+		rangeMax:r = 55000
+		multipathEffect:p4 = 0, 1, 60, 0
+		antenna {
+			angleHalfSens:r = 3.3
+			sideLobesSensitivity:r = -32
+		}
+	}
+	hprf {
+		sideLobesAttenuation:r = -20
+		power:r = 1500
+		band:i = 8
+		rcs:r = 5
+		range:r = 120000
+		rangeMax:r = 150000
+		multipathEffect:p4 = 0, 1, 60, 0
+		antenna {
+			angleHalfSens:r = 3.3
+			sideLobesSensitivity:r = -32
+		}
+	}
+	hprfVelocity {
+		sideLobesAttenuation:r = -20
+		power:r = 1200
+		band:i = 8
+		rcs:r = 5
+		range:r = 130000
+		rangeMax:r = 200000
+		multipathEffect:p4 = 0, 1, 60, 0
+		antenna {
+			angleHalfSens:r = 3.3
+			sideLobesSensitivity:r = -32
+		}
+	}
+	GTM {
+		sideLobesAttenuation:r = -20
+		power:r = 1500
+		band:i = 8
+		rcs:r = 40
+		range:r = 30000
+		rangeMax:r = 150000
+		multipathEffect:p4 = 0, 1, 60, 0
+		antenna {
+			angleHalfSens:r = 3.3
+			sideLobesSensitivity:r = -35
+		}
+	}
+	irst {
+		power:r = 50
+		band:i = 1
+		rcs:r = 24000
+		range:r = 50000
+		range1:r = 10000
+		rangeMax:r = 100000
+		targetSignatureType:t = "infraRed"
+		antenna {
+			azimuth {
+				angleHalfSens:r = 10
+				sideLobesSensitivity:r = -120
+			}
+			elevation {
+				angleHalfSens:r = 7.5
+				sideLobesSensitivity:r = -120
+			}
+		}
+	}
+}
+illuminationTransmitter {
+	power:r = 900
+	antenna {
+		angleHalfSens:r = 3.5
+		sideLobesSensitivity:r = -30
+	}
+}
+scanPatterns {
+	radarSearchManualNarrow {
+		type:t = "pyramide"
+		azimuthLimits:p2 = -85, 85
+		elevationLimits:p2 = -40, 60
+		rollStabLimit:r = 120
+		pitchStabLimit:r = 60
+		period:r = 1.2
+		width:r = 10
+		barHeight:r = 2.5
+		barsCount:i = 4
+		rowMajor:b = true
+	}
+	radarSearchManualMedium2 {
+		type:t = "pyramide"
+		azimuthLimits:p2 = -85, 85
+		elevationLimits:p2 = -40, 60
+		rollStabLimit:r = 120
+		pitchStabLimit:r = 60
+		period:r = 1.7
+		width:r = 30
+		barHeight:r = 2.5
+		barsCount:i = 2
+		rowMajor:b = true
+	}
+	radarSearchManualMedium4 {
+		type:t = "pyramide"
+		azimuthLimits:p2 = -85, 85
+		elevationLimits:p2 = -40, 60
+		rollStabLimit:r = 120
+		pitchStabLimit:r = 60
+		period:r = 3.4
+		width:r = 30
+		barHeight:r = 2.5
+		barsCount:i = 4
+		rowMajor:b = true
+	}
+	radarSearchManualWide {
+		type:t = "pyramide"
+		azimuthLimits:p2 = -85, 85
+		elevationLimits:p2 = -40, 60
+		rollStabLimit:r = 120
+		pitchStabLimit:r = 60
+		period:r = 3.4
+		width:r = 60
+		barHeight:r = 2.5
+		barsCount:i = 2
+		rowMajor:b = true
+	}
+	radarTwsNarrow {
+		type:t = "pyramide"
+		azimuthLimits:p2 = -85, 85
+		elevationLimits:p2 = -40, 60
+		rollStabLimit:r = 120
+		pitchStabLimit:r = 60
+		period:r = 1.2
+		width:r = 10
+		barHeight:r = 2.5
+		barsCount:i = 4
+		rowMajor:b = true
+		preciseMinor:b = true
+		tws:b = true
+	}
+	radarTwsMedium2 {
+		type:t = "pyramide"
+		azimuthLimits:p2 = -85, 85
+		elevationLimits:p2 = -40, 60
+		rollStabLimit:r = 120
+		pitchStabLimit:r = 60
+		period:r = 1.7
+		width:r = 30
+		barHeight:r = 2.5
+		barsCount:i = 2
+		rowMajor:b = true
+		preciseMinor:b = true
+		tws:b = true
+	}
+	radarTwsMedium4 {
+		type:t = "pyramide"
+		azimuthLimits:p2 = -85, 85
+		elevationLimits:p2 = -40, 60
+		rollStabLimit:r = 120
+		pitchStabLimit:r = 60
+		period:r = 3.4
+		width:r = 30
+		barHeight:r = 2.5
+		barsCount:i = 4
+		rowMajor:b = true
+		preciseMinor:b = true
+		tws:b = true
+	}
+	radarTwsWide {
+		type:t = "pyramide"
+		azimuthLimits:p2 = -85, 85
+		elevationLimits:p2 = -40, 60
+		rollStabLimit:r = 120
+		pitchStabLimit:r = 60
+		period:r = 3.4
+		width:r = 60
+		barHeight:r = 2.5
+		barsCount:i = 2
+		rowMajor:b = true
+		preciseMinor:b = true
+		tws:b = true
+	}
+	radarBvrLockSearch {
+		type:t = "pyramide"
+		azimuthLimits:p2 = -85, 85
+		elevationLimits:p2 = -40, 60
+		rollStabLimit:r = 120
+		pitchStabLimit:r = 60
+		period:r = 0.5
+		width:r = 4
+		barHeight:r = 2.5
+		barsCount:i = 4
+		rowMajor:b = true
+		indicate:b = true
+	}
+	radarBvrLockTws {
+		type:t = "pyramide"
+		azimuthLimits:p2 = -85, 85
+		elevationLimits:p2 = -40, 60
+		rollStabLimit:r = 120
+		pitchStabLimit:r = 60
+		period:r = 0.25
+		width:r = 4
+		barHeight:r = 2.5
+		barsCount:i = 2
+		rowMajor:b = true
+		indicate:b = true
+	}
+	radarVerticalLock {
+		type:t = "pyramide"
+		azimuthLimits:p2 = -85, 85
+		elevationLimits:p2 = -40, 60
+		period:r = 1.1
+		width:r = 33
+		barHeight:r = 3.5
+		barsCount:i = 2
+		rowMajor:b = false
+		centerElevation:r = 23
+		indicate:b = true
+	}
+	radarHmdLock {
+		type:t = "pyramide"
+		azimuthLimits:p2 = -85, 85
+		elevationLimits:p2 = -40, 60
+		period:r = 0.2
+		width:r = 0.75
+		barHeight:r = 1.5
+		barsCount:i = 2
+		rowMajor:b = true
+		indicate:b = true
+		hmd:b = true
+	}
+	radarBoresightLock {
+		type:t = "cone"
+		azimuthLimits:p2 = -85, 85
+		elevationLimits:p2 = -40, 60
+		period:r = 0.3
+		width:r = 1.75
+		indicate:b = true
+	}
+	radarHudLock {
+		type:t = "pyramide"
+		azimuthLimits:p2 = -85, 85
+		elevationLimits:p2 = -40, 60
+		period:r = 1.8
+		width:r = 10
+		barHeight:r = 2.5
+		barsCount:i = 8
+		rowMajor:b = true
+		indicate:b = true
+	}
+	radarTrack {
+		type:t = "no"
+		azimuthLimits:p2 = -85, 85
+		elevationLimits:p2 = -40, 60
+	}
+	radarHmdTrack {
+		type:t = "no"
+		azimuthLimits:p2 = -85, 85
+		elevationLimits:p2 = -40, 60
+		hmd:b = true
+	}
+	irstBoresightLock {
+		type:t = "pyramide"
+		azimuthLimits:p2 = -30, 30
+		elevationLimits:p2 = -15, 15
+		period:r = 0.12
+		width:r = 3
+		barHeight:r = 4
+		barsCount:i = 1
+		rowMajor:b = false
+		centerElevation:r = 1
+		indicate:b = true
+	}
+	irstSearchWide {
+		type:t = "pyramide"
+		azimuthLimits:p2 = -90, 90
+		elevationLimits:p2 = -15, 60
+		rollStabLimit:r = 15
+		period:r = 2
+		width:r = 15
+		barHeight:r = 7.5
+		barsCount:i = 8
+		rowMajor:b = false
+		isSmoothMajor:b = false
+		barsOneWay:b = false
+		preciseMinor:b = true
+	}
+	irstSearchNarrow {
+		type:t = "pyramide"
+		azimuthLimits:p2 = -90, 90
+		elevationLimits:p2 = -15, 60
+		rollStabLimit:r = 15
+		period:r = 1
+		width:r = 15
+		barHeight:r = 7.5
+		barsCount:i = 4
+		rowMajor:b = false
+		isSmoothMajor:b = false
+		barsOneWay:b = false
+		preciseMinor:b = true
+	}
+	irstBvrLock {
+		type:t = "pyramide"
+		azimuthLimits:p2 = -90, 90
+		elevationLimits:p2 = -15, 60
+		rollStabLimit:r = 15
+		period:r = 0.75
+		width:r = 15
+		barHeight:r = 7.5
+		barsCount:i = 1
+		rowMajor:b = false
+		indicate:b = true
+	}
+	irstVerticalLock {
+		type:t = "pyramide"
+		azimuthLimits:p2 = -90, 90
+		elevationLimits:p2 = -15, 60
+		period:r = 0.5
+		width:r = 37.5
+		barHeight:r = 10
+		barsCount:i = 1
+		rowMajor:b = false
+		centerElevation:r = 22.5
+		indicate:b = true
+	}
+	irstHmdLock {
+		type:t = "pyramide"
+		azimuthLimits:p2 = -90, 90
+		elevationLimits:p2 = -15, 60
+		period:r = 0.2
+		width:r = 2
+		barHeight:r = 0.3
+		barsCount:i = 13
+		rowMajor:b = true
+		centerElevation:r = 1
+		indicate:b = true
+		hmd:b = true
+	}
+	irstTrack {
+		type:t = "no"
+		azimuthLimits:p2 = -90, 90
+		elevationLimits:p2 = -15, 60
+	}
+	irstHmdTrack {
+		type:t = "no"
+		azimuthLimits:p2 = -90, 90
+		elevationLimits:p2 = -15, 60
+		hmd:b = true
+	}
+}
+signals {
+	mprfSearch {
+		groundClutter:b = false
+		aircraftAsTarget:b = true
+		friendFoeId:b = true
+		mainBeamNotchWidth:r = 100
+		distance {
+			presents:b = true
+			minValue:r = 500
+			maxValue:r = 100000
+			width:r = 500
+		}
+		dopplerSpeed {
+			presents:b = true
+			minValue:r = -2500
+			maxValue:r = 2500
+			signalWidthMin:r = 2
+			width:r = 38
+		}
+	}
+	hprfSearch {
+		groundClutter:b = false
+		aircraftAsTarget:b = true
+		friendFoeId:b = true
+		mainBeamDopplerSpeed:b = true
+		distance {
+			presents:b = true
+			minValue:r = 9000
+			maxValue:r = 100000
+			width:r = 3000
+		}
+		dopplerSpeed {
+			presents:b = true
+			minValue:r = 50
+			maxValue:r = 1200
+			signalWidthMin:r = 5
+			width:r = 150
+		}
+	}
+	mprfTrack {
+		groundClutter:b = false
+		aircraftAsTarget:b = true
+		angularAccuracy:r = 0.05
+		distanceAccuracy:r = 15
+		mainBeamNotchWidth:r = 40
+		mainBeamNotchMaxElevation:r = 3.5
+		track:b = true
+		targetId:b = true
+		distance {
+			presents:b = true
+			minValue:r = 500
+			maxValue:r = 100000
+			width:r = 500
+		}
+		dopplerSpeed {
+			presents:b = true
+			minValue:r = -2500
+			maxValue:r = 2500
+			signalWidthMin:r = 2
+			width:r = 24
+		}
+	}
+	hprfTrack {
+		rangeFinder:b = true
+		dopplerSpeedFinder:b = true
+		dynamicRange:p2 = 40, 15
+		groundClutter:b = true
+		aircraftAsTarget:b = true
+		angularAccuracy:r = 0.05
+		distanceAccuracy:r = 15
+		absDopplerSpeed:b = false
+		mainBeamDopplerSpeed:b = false
+		track:b = true
+		targetId:b = true
+		distance {
+			presents:b = true
+			minValue:r = 200
+			maxValue:r = 100000
+			width:r = 500
+		}
+		dopplerSpeed {
+			presents:b = true
+			minValue:r = -1200
+			maxValue:r = 1200
+			signalWidthMin:r = 2
+			width:r = 24
+		}
+	}
+	acmLock {
+		groundClutter:b = false
+		aircraftAsTarget:b = true
+		angularAccuracy:r = 0.05
+		distanceAccuracy:r = 15
+		mainBeamNotchWidth:r = 40
+		distance {
+			presents:b = true
+			minValue:r = 250
+			maxValue:r = 15000
+			width:r = 250
+		}
+		dopplerSpeed {
+			presents:b = true
+			minValue:r = -2500
+			maxValue:r = 2500
+			signalWidthMin:r = 2
+			width:r = 24
+		}
+	}
+	hmdLock {
+		groundClutter:b = false
+		aircraftAsTarget:b = true
+		angularAccuracy:r = 0.05
+		distanceAccuracy:r = 15
+		mainBeamNotchWidth:r = 40
+		distance {
+			presents:b = true
+			minValue:r = 250
+			maxValue:r = 20000
+			width:r = 250
+		}
+		dopplerSpeed {
+			presents:b = true
+			minValue:r = -2500
+			maxValue:r = 2500
+			signalWidthMin:r = 2
+			width:r = 24
+		}
+	}
+	acmTrack {
+		groundClutter:b = false
+		aircraftAsTarget:b = true
+		angularAccuracy:r = 0.05
+		distanceAccuracy:r = 15
+		mainBeamNotchWidth:r = 40
+		mainBeamNotchMaxElevation:r = 3.5
+		track:b = true
+		distance {
+			presents:b = true
+			minValue:r = 250
+			maxValue:r = 15000
+			width:r = 250
+		}
+		dopplerSpeed {
+			presents:b = true
+			minValue:r = -2500
+			maxValue:r = 2500
+			signalWidthMin:r = 2
+			width:r = 24
+		}
+	}
+	irstSearch {
+		rangeFinder:b = false
+		groundClutter:b = false
+		showBScope:b = false
+		showCScope:b = true
+	}
+	irstTrack {
+		rangeFinder:b = true
+		groundClutter:b = false
+		angularAccuracy:r = 0.005
+		distanceAccuracy:r = 10
+	}
+	hprfVelocitySearch {
+		rangeFinder:b = false
+		dopplerSpeedFinder:b = true
+		groundClutter:b = false
+		aircraftAsTarget:b = true
+		friendFoeId:b = true
+		mainBeamDopplerSpeed:b = true
+		dopplerSpeed {
+			presents:b = true
+			minValue:r = -138.9
+			maxValue:r = 1388.9
+			signalWidthMin:r = 2
+			width:r = 30
+		}
+	}
+	GTMSearch {
+		groundClutter:b = false
+		aircraftAsTarget:b = false
+		groundVehiclesAsTarget:b = true
+		shipsAsTarget:b = true
+		angularAccuracy:r = 0
+		distanceAccuracy:r = 1
+		absDopplerSpeed:b = true
+		mainBeamDopplerSpeed:b = true
+		distance {
+			presents:b = true
+			minValue:r = 500
+			maxValue:r = 150000
+			width:r = 15
+		}
+		dopplerSpeed {
+			presents:b = true
+			minValue:r = 2.5
+			maxValue:r = 1000
+			signalWidthMin:r = 2.5
+			width:r = 0
+		}
+	}
+	GTMTrack {
+		groundClutter:b = false
+		aircraftAsTarget:b = false
+		groundVehiclesAsTarget:b = true
+		shipsAsTarget:b = true
+		angularAccuracy:r = 0
+		distanceAccuracy:r = 1
+		absDopplerSpeed:b = true
+		mainBeamDopplerSpeed:b = true
+		distance {
+			presents:b = true
+			minValue:r = 500
+			maxValue:r = 150000
+			width:r = 15
+		}
+	}
+	seaSearch {
+		groundClutter:b = false
+		aircraftAsTarget:b = false
+		groundVehiclesAsTarget:b = false
+		shipsAsTarget:b = true
+		detectWeapon:b = false
+		targetRadiusMin:r = 10
+		angularAccuracy:r = 0
+		distanceAccuracy:r = 1
+		distance {
+			presents:b = true
+			minValue:r = 500
+			maxValue:r = 150000
+			width:r = 15
+		}
+	}
+	seaTrack {
+		groundClutter:b = false
+		aircraftAsTarget:b = false
+		groundVehiclesAsTarget:b = false
+		shipsAsTarget:b = true
+		detectWeapon:b = false
+		targetRadiusMin:r = 10
+		angularAccuracy:r = 0
+		distanceAccuracy:r = 1
+		distance {
+			presents:b = true
+			minValue:r = 500
+			maxValue:r = 150000
+			width:r = 15
+		}
+	}
+}
+scanPatternSets {
+	radarSearchManual {
+		scanPattern1:t = "radarSearchManualMedium2"
+		scanPattern2:t = "radarSearchManualMedium4"
+		scanPattern3:t = "radarSearchManualWide"
+		scanPattern4:t = "radarSearchManualNarrow"
+	}
+	radarTws {
+		scanPattern1:t = "radarTwsMedium2"
+		scanPattern2:t = "radarTwsMedium4"
+		scanPattern3:t = "radarTwsWide"
+		scanPattern4:t = "radarTwsNarrow"
+	}
+	irstSearch {
+		scanPattern1:t = "irstSearchWide"
+		scanPattern1:t = "irstSearchNarrow"
+	}
+	radarAcmLock {
+		scanPattern1:t = "radarBoresightLock"
+		scanPattern2:t = "radarVerticalLock"
+		scanPattern3:t = "radarHudLock"
+	}
+	irstAcmLock {
+		scanPattern1:t = "irstBoresightLock"
+		scanPattern2:t = "irstVerticalLock"
+	}
+	radarHmdLock {
+		scanPattern1:t = "radarHmdLock"
+	}
+	irstHmdLock {
+		scanPattern1:t = "irstHmdLock"
+	}
+}
+targetTypeId {
+	name:t = "hud/small"
+	sizeRange:p2 = 0, 5
+}
+targetTypeId {
+	name:t = "hud/medium"
+	sizeRange:p2 = 5, 25
+}
+targetTypeId {
+	name:t = "hud/large"
+	sizeRange:p2 = 25, 500
+}

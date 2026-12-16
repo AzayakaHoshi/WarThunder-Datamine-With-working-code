@@ -1,5 +1,5 @@
 # War Thunder Datamine
-Updated to version 2.61.0.71 (days before spectre 35 update)
+Updated to version 2.63.0.9 (spectre 35 update)
 
 ## Description
 Using [WT Open Source Foundation](https://github.com/Warthunder-Open-Source-Foundation/wt_ext_cli) and automation to update this Repository
